@@ -2,13 +2,15 @@
 
 The purpose of this repository is to provide a human-readable reconstruction of the proof of the Riemann hypothesis in Alpöge and Claude's Lean archive. Given how quickly this has all developed and how I am not a number theorist, I cannot guarantee that everything in this repository is correct. All priority of the results belongs to Levent and Claude. I have learned a lot during this process and continue to do so.
 
-## Conditional classical-RH working manuscript
+## On Alpöge's Proof of the Riemann Hypothesis
 
-**Working manuscript — November 27, 2026.** The [`JustRH/`](JustRH/) directory contains a dated, 59-page specialization titled *On the Riemann Hypothesis*. It is an incomplete, conditional human-readable reconstruction of the classical Riemann-hypothesis specialization of the Alpöge–Claude formal argument. It is **not** presented as an unconditional proof, and the manuscript has not been independently verified as a mathematical manuscript. Research is ongoing.
+**Working manuscript, 28 November 2026.** The [`JustRH/`](JustRH/) directory contains *On Alpöge's Proof of the Riemann Hypothesis*, a 73-page readable account of Alpöge's proof for the Riemann zeta function. The manuscript does not prove every step. It states each step it leaves out precisely and marks it as a landmine, a statement that experts would expect to hold but that would take a great deal of specialized work to prove. The next goal is to certify the landmines and the rest of the manuscript in Lean. Until then the manuscript is conditional on its landmines, and it has not been independently verified.
 
-[Read the manuscript](JustRH/main.pdf) · [LaTeX source](JustRH/main.tex) · [Research status and dependencies](JustRH/RESEARCH_STATUS.md)
+[Read the manuscript](JustRH/main.pdf) · [LaTeX source](JustRH/main.tex) · [Research status](JustRH/RESEARCH_STATUS.md) · [Supporting documents](JustRH/docs/README.md)
 
-This dated specialization does not replace the broader working manuscript in `canonical/`. Its Section 7 now records a known node-spacing incompatibility with the source's standard record, and its status note distinguishes the direct source-to-window-estimate route from the arithmetic arguments that still require a conventional reconstruction.
+The supporting documents compare the manuscript with Luke Sernau's readable Lean edition, sort the landmines by origin, and collect the research notes the manuscript cites. None of the notes has been independently reviewed. The [`literature/`](literature/) folder records the published theorems the argument uses and which of them have been checked against the primary source. Remark 7.1 of the manuscript records a known node-spacing incompatibility with the source's standard record.
+
+This specialization does not replace the broader working manuscript in `canonical/`.
 
 ## Current status
 
@@ -39,6 +41,8 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 | Current working manuscript from the refactor | [PDF](canonical/main.pdf) · [LaTeX](canonical/main.tex) · [BibTeX](canonical/references.bib) |
 | Manuscripts from the original archive | [297-page PDF](manuscript/main.pdf) and [source](manuscript/) · [Earlier 66-page manuscript](archive/route-notes/RH_Route_Notes.pdf) and [source](archive/route-notes/RH_Route_Notes.tex) |
 | Structure of the argument | [Proof dependency map](docs/PROOF_DEPENDENCY_MAP.md) · [Published theorems](docs/EXTERNAL_THEOREMS.md) |
+| JustRH supporting documents | [Lean pinning, landmine triage and research notes](JustRH/docs/README.md) |
+| Published theorems checked against their sources | [Literature ledger](literature/README.md) |
 | Reconstruction history | [Dated status reports](docs/STATUS.md) · [21 November reconstruction](docs/RECONSTRUCTION_STATUS.md) |
 | Verification | [Archive version](docs/SOURCE_MANIFEST.md) · [Audit reports](audit/README.md) · [Passage-to-Lean review materials](review/README.md) · [Replay instructions](review/REPLAY.md) |
 | Citation and reuse | [Citation](CITATION.cff) · [License](LICENSE) |
@@ -46,6 +50,8 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 ## How to help
 
 Corrections and comments from specialists are very welcome. For the current working manuscript, please identify the section, the first inference in question, and any relevant result in the literature or declaration in the readable refactor. I would especially appreciate checks of the hypotheses and normalizations in Appendix E. The [review materials](review/README.md) collect the November 25 manuscript-to-Lean correspondences and unresolved questions. Please use the [issue tracker](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/new) to report corrections or raise questions.
+
+For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need checking. The [literature ledger](literature/README.md) lists 108 citations whose primary source has not yet been read at the theorem, mostly because it is paywalled, and each audit file there groups them by book or paper, so one reader with library access can settle several at once.
 
 ## Acknowledgments
 

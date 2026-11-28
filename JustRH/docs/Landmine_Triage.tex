@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage[textwidth=5.4in,textheight=8.7in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep}
+\emergencystretch=2em
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\hyp}[1]{\paragraph{Hypothesis #1.}}
+
+\title{Landmine triage for \emph{On the Riemann Hypothesis}}
+\author{Jimmie Adriazola}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{How to read this note}
+
+Each open hypothesis of the working revision is sorted by where it came
+from. A hypothesis is \emph{copied} when it restates a statement of the
+297-page reconstruction or the original Lean release up to notation. It
+is \emph{adapted} when the idea is the same and a parameter, quantifier,
+range or error budget changed. It is \emph{invented} when it does not have a
+counterpart in either source. Two more flags mark problems of a
+different kind. A hypothesis about an object that the manuscript does
+not yet define fully cannot be certified until the definition is
+complete, and a hypothesis that is true for trivial reasons as stated
+hides its real content elsewhere.
+
+The comparison is by reading. The manuscript is the working revision of
+27 November in the \lean{JustRH/} directory of the repository, whose numbering this note uses. Some numbers have moved since, so check them against the current manuscript. The 297-page
+reconstruction is cited at revision \lean{b50dae1}, and I compiled that
+revision to read its numbering. The Lean release is
+\lean{40e56ba}. I did not prove or refute any implication between a
+manuscript statement and its source, and the manuscript was not edited.
+
+\section{What Theorem A needs}
+
+Theorem~A assumes Hypotheses 8.3, 10.6, 11.3, 12.3, 13.1, 14.2, 14.5,
+15.1, 15.3 and 15.5 together with Hypothesis~18.3. The twisted part of
+the allowance in Hypothesis~15.1 comes from Corollary~17.19, which
+assumes Hypotheses 17.2, 17.3, 17.5, 17.9, 17.16 and 17.18 and one more
+condition that is not numbered. That condition asks for a positive
+integer $a_\#$ with $a_\#M_{j,w}\subseteq M_{j,w}^\#$ and
+$\log a_\#\le C_\varepsilon\,yB_0$. In all there are seventeen numbered
+hypotheses and one unnumbered one.
+
+By the manuscript's own account, Hypotheses 10.1 and 10.3 follow from
+Hypothesis~11.3 and Proposition~11.4, Hypotheses 12.6 and 13.5 are
+alternative forms that Theorem~A does not use, and Hypothesis~6.1 is a
+consequence of Hypothesis~18.3. They are left out below.
+
+\section{Three findings before the list}
+
+The node gap $h_0=2\lceil x^{402}\rceil$ of Remark~7.1 is inherited.
+The 297-page reconstruction uses the same exponent in Sections 12
+and~18, so this landmine was not created by your simplifications.
+
+Several copied hypotheses copy statements that are open in the 297-page
+reconstruction as well. Its Hypothesis~11.42 (the normalized kernel
+law), Hypothesis~12.12 (the engines of Hecke nondegeneracy, marked
+there as not proved), Hypotheses 14.71 to~14.76 (the Bessel
+estimates), Hypotheses 15.10 to~15.18 (the height inputs) and
+Hypothesis~17.36 (the per-component congruence bound) are all open
+there. The 297-page manuscript is therefore a source for the wording of
+these statements and does not prove them. Their certified counterparts
+are in the Lean release, for the release's own family.
+
+Three hypotheses involve objects that the manuscript does not yet pin
+down. The finite correction $\mathcal L$ in Hypothesis~15.1 contains an
+orbit term above the inert primes that Section~16 says it does not yet
+state. Hypothesis~15.5 concerns $M_u$, and the remark after it says the
+level of $M_u$ is not yet stated. Hypothesis~17.18 asserts the
+existence of $e_{\rm geo}\ge0$ and does not bound it, so any large
+$e_{\rm geo}$ satisfies it. Its content, that $e_{\rm geo}$ fits inside
+the budget $L\mathcal B$ of Hypothesis~15.1, is required by Theorem~A
+and stated nowhere.
+
+\section{The hypotheses one by one}
+
+\hyp{8.3, integrality of the inert kernel}
+\emph{Copied} from the normalized kernel law, Hypothesis~11.42 of the
+297-page reconstruction, which is open there. The manuscript says so
+after the statement. The crux is that the constant $c$ in the kernel
+expansion can be taken equal to $1$ for the prescribed lifts. The Lean
+counterpart is the kernel law reconstructed in the audit report
+\lean{Final_Kernel_Law}. Risk is medium, because the normalization
+constant is the open point.
+
+\hyp{10.6, endpoint inclusions}
+\emph{Invented.} The statements $N_{u,\mathfrak p}\subseteq p^{-a}D_B$
+and $P_u(I_m)\subseteq p^{-b}R^\vee_{\mathfrak p}$ do not have a counterpart in
+the 297-page reconstruction. The nearest Lean statements are the local
+inclusion \lean{DV.LocLe} in \lean{LinkG_at} and the integral inclusion
+\lean{OneMapIntoCC} in \lean{LinkDIV_at}. Risk is medium. The losses
+$a,b$ enter the gain directly.
+
+\hyp{11.3, one coefficient model for the jets}
+\emph{Adapted} from Hypothesis~11.38 of the 297-page reconstruction
+(the odd-position transfer) and Theorem~11.35 (the even positions,
+proved there). The last clause, that the corrected bounds on the
+shared-frame coefficients extend to the full source lattice, is new.
+Risk is medium, and the new clause is where to look first.
+
+\hyp{12.3, Hecke layers}
+\emph{Adapted.} The layer inclusions with the sets $C_k$ and the
+elementary symmetric bound restate the consequence of the engines of
+Hecke nondegeneracy, Hypothesis~12.12 of the 297-page reconstruction,
+which says the engines are not proved there. The Lean counterpart is
+the loss side \lean{LPprime} and the length clause of
+\lean{LinkG_at}. Risk is medium to high.
+
+\hyp{13.1, the period maps}
+\emph{Copied} in shape from the Lean predicate \lean{LinkDIV_at}, with
+the clauses \lean{OneMapIntoCC} and the height bound on
+\lean{div.Bk u}. The 297-page reconstruction proves its period-map
+heights under its Section~15 hypotheses. The integral inclusion uses
+the finite corrections $f_u$ of Definition~16.1, and the height $h_u$
+comes from Theorem~15.2. Risk is medium. The identification of $B_u$
+and $h_u$ with the Lean record is the work.
+
+\hyp{14.2, the seesaw transfer}
+\emph{Adapted} from the hypotheses of Theorem~14.15 of the 297-page
+reconstruction (the seesaw relation, the dictionary and rationality).
+The Lean counterpart is \lean{BesselId}. Risk is low to medium.
+
+\hyp{14.5, the Bessel estimates}
+\emph{Adapted and weakened.} The 297-page reconstruction states six
+open hypotheses (kernel expansion, main row, loops, nongeneric and
+degenerate terms, multiplicities). The manuscript asks for errors
+$o(\sigma)$ with $\sigma=x^{-C_H}$, while the Lean predicate
+\lean{LinkS_at} has errors below $\exp(-x^{\varepsilon/8})$. A weaker
+requirement is more likely to be true. Risk is low, provided the Lean
+quantities match the manuscript's $D,D',H,\lambda,\tau,\alpha,\beta,\vartheta$.
+
+\hyp{15.1, the height norms}
+\emph{Adapted and consolidated.} It merges Hypotheses 15.10 (kernel
+norms), 15.11 (final pairing), 15.12 (frame constants), 15.16 (target
+slope) and 15.18 (weights of the kernels) of the 297-page
+reconstruction. Those have separate explicit error bounds, and the
+manuscript replaces them by one budget $\ll_\varepsilon L\mathcal B$.
+It involves $\mathcal L$, whose orbit term is not yet stated, and its
+twisted part depends on Section~17 and on $e_{\rm geo}$. The Lean
+counterpart of its consequences is the target clause of
+\lean{LinkDIV_at}. Risk is high, since the uniform covolume bound sits inside this
+hypothesis.
+
+\hyp{15.3, the mass formula}
+\emph{Literature.} For $c=1$ it is the mass formula of Gan and Yu as
+stated by Terakado and Yu, under the assumption that $2$ is unramified
+in $F$. Here $2$ is totally ramified in $F$, and whether Gan and Yu
+cover the places above $2$ is the remaining point. The manuscript's
+deductions hold for every $c$, which makes this the safest hypothesis
+on the list. Risk is low.
+
+\hyp{15.5, the base lattices}
+\emph{Invented}, and it concerns an object whose level is not yet
+stated. The manuscript describes $M_u$ as a sum of stabilizer
+invariants with Fock norms. Its consequences, a lower bound for
+$\mu(M_u)$ and an upper bound for $\mu_{\max}(M_u)$, are the Lean
+predicate \lean{SlopesM_at}. Risk is medium. The definition has to be
+completed first.
+
+\hyp{17.2, the twisted lattices}
+\emph{Adapted} from Propositions 17.32 to~17.35 of the 297-page
+reconstruction, which are proved there, with trims from research notes
+of 27 November that have not been reviewed. The common integer $a_0$
+with $\log a_0\ll_\varepsilon x^{C_\varepsilon}$ is new. Risk is
+medium.
+
+\hyp{17.3, the generator primes}
+\emph{Adapted} from Hypothesis~17.36 of the 297-page reconstruction,
+which is open there, in the summed form of an unreviewed research note.
+The size term $Cx^C\eta_{\rm sz}$ is new. Risk is medium to high.
+
+\hyp{17.5, Galois attachments}
+\emph{Invented} from project notes. It asserts local properties of the
+Galois representations attached to the retained eigensystems, among
+them the exact eigencharacters at the exceptional inertia groups, $1$
+with multiplicity $r$ and $\chi$ with multiplicity $t$. Statements of
+this kind are where small errors in local types hide. In the Lean
+release this region rests on the Galois representations of regular
+algebraic polarized representations over CM fields, and the risk is
+high.
+
+\hyp{17.9, the residual Selmer bound}
+\emph{Adapted.} The target is the Selmer bound on the window that the
+Lean release proves for its own family, split here into the two
+generator primes and a residual term. Parts of it have research proofs
+from 27 November that have not been reviewed. This is the deepest
+arithmetic on the list. Risk is high.
+
+\hyp{17.16, the frame at the twisted places}
+\emph{Invented.} It is the matched frame of the Lemma~P note, and its
+Lean analogue is the rank equality \lean{SmallLevelRankEq}. The
+nondegeneracy of the form on $W_{j,w}$ is assumed separately, as the
+text explains. Risk is medium.
+
+\hyp{17.18, the base side}
+\emph{Adapted} from Proposition~15.53 of the 297-page reconstruction,
+and true for trivial reasons as stated, since $e_{\rm geo}$ is not
+bounded. The text gives an example in which the local terms outside
+the twisted set do not vanish. A bound $e_{\rm geo}\ll L\mathcal B$ is
+needed and has to be stated and proved, and the risk is high.
+
+\hyp{18.3, selection on the windows}
+\emph{Adapted} from the selection of Section~18 of the 297-page
+reconstruction and from the Lean package \lean{ChainTied}. The
+quantifier changed. The manuscript fixes one shift at each mesh point,
+while the Lean release proves its twisted bound \lean{DIVinN} for every
+index of its family, and the audit of the selected family noted that a
+bound at one successful shift does not give the family-wide statement.
+The node gap of Remark~7.1 enters here as well, and the risk is high.
+
+\paragraph{The unnumbered condition in Corollary~17.19.}
+\emph{Invented}, and not numbered. It asks for $a_\#$ with
+$\log a_\#\le C_\varepsilon\,yB_0$ uniformly. Its risk cannot be judged
+until it is stated with a number and with its quantifiers.
+
+\section{Ranking}
+
+The highest risk is in Hypothesis~18.3, Hypothesis~15.1 together with
+the missing bound on $e_{\rm geo}$ in Hypothesis~17.18, Hypothesis~17.9
+and Hypothesis~17.5. These four hold the selection, the covolume, the
+Selmer bound and the local Galois types. Next come Hypotheses 12.3 and
+17.3, which restate statements that are open in the 297-page
+reconstruction, and Hypotheses 15.5 and~15.1, which need definitions
+completed. Hypotheses 8.3, 10.6, 11.3, 13.1, 17.2 and 17.16 are of
+medium risk, and 14.2, 14.5 and 15.3 are the safest.
+
+\section{Suggested next steps}
+
+\begin{enumerate}[leftmargin=1.4em]
+\item State the orbit term in $\mathcal L$ and the level of $M_u$, so that
+Hypotheses 15.1 and 15.5 are about defined objects.
+\item Number the condition on $a_\#$, and add the bound on $e_{\rm geo}$
+to Hypothesis~17.18 so that the hypothesis says what Theorem~A uses.
+\item Decide the quantifier in Hypothesis~18.3, one shift or every shift,
+before anything downstream is certified.
+\item Add a provenance line under each hypothesis with its bin and source.
+\item Check the three weakened or literature items first (14.5, 15.3,
+14.2). They are the quickest to close and give the method a trial run.
+\end{enumerate}
+
+\section{Open questions}
+
+\begin{enumerate}[leftmargin=1.4em]
+\item Does the Lean release prove Hypothesis~14.5 for its family in the
+manuscript's normalization, or does the comparison need new estimates?
+\item Is the one-shift form of Hypothesis~18.3 essential to the
+manuscript, or can it take the every-shift form that the Lean release
+proves?
+\item Which of the research notes of 27 November behind 17.2, 17.3 and
+17.9 should be reviewed first?
+\end{enumerate}
+
+\end{document}

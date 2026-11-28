@@ -8,7 +8,7 @@ Choose $\varpi^{p^2-1}=p$ and put
  \gamma_p=\frac p{p^2-1}=\sum_{\substack{d\ge1\\d\ {\rm odd}}}p^{-d}.
 \]
 A derivative of order $D$ costs $\rho_pD$ on removing the scale
-$\varpi$. The factorials in the derivative supply $D/(p-1)$ up to a
+$\varpi$. The factorials in the derivative \rev{give} $D/(p-1)$ up to a
 digit error. We compute how much of the difference survives at a top.
 
 \subsection{The differential operators}
@@ -74,7 +74,7 @@ $c$ in the frame variables of $\langle P,\Theta\rangle
 \end{theorem}
 
 Taking $J=\varnothing$ gives $v_p(c)\ge g_B-\sum_{s\ {\rm even}}\alpha_s$.
-For a term carrying a factor $p^e$ with $e\ge N_J$, the second bound
+For a term \rev{with} a factor $p^e$ with $e\ge N_J$, the second bound
 gives $v_p(p^e c)\ge g_B$.
 
 \begin{proof}
@@ -147,7 +147,7 @@ $1/(p-1)-\rho_p=\gamma_p\ge1/p$, removing $\varpi^D$ leaves
 as a lower bound for each term.
 
 \emph{Counting the factors.}
-Assign each pure $t$ factor to the top carrying its larger exponent.
+Assign each pure $t$ factor to the top \rev{with} its larger exponent.
 The exponents are $p^d$ and $p^{2k}$ with opposite parities of $d,2k$.
 From the assigned top $s$ the other top lies a positive odd distance
 $|d-2k|$ forward, modulo $2\nu$. Its least positive residue $j$
@@ -172,7 +172,7 @@ pay for $A+\sum_{s\ {\rm even},j}b_{s,j}$. A pure factor uses one
 index $b$ at both parities. It uses at least one counted $t$ at the
 even top if $b\notin J$, and at the odd top if $b\in J$.
 A linear factor at an even top with $b\notin J$ also uses a counted
-$t$. Their total is bounded by the corresponding entries of $e$.
+$t$. \revp{The corresponding entries of $e$ bound their total.}
 Each remaining linear factor, from an even top with $b\in J$, acts on
 a column indexed by $b$ at an odd position. A minor there absorbs at
 most $|I\cap J|$ such factors by multilinearity in those columns.
@@ -244,14 +244,15 @@ gives the inclusion
  U:=\Big(\prod_v\vartheta_v^{-1}\Big)\Theta_{j,u,p}
       \in\mathcal O[[\,x_{v,l,a,b},y_{v,l,a,b}\,]].
 \]
-The pairing uses only terms of $U$ of total degree at most
-$\sum_v\deg P_v$, since the formal parameters have zero constant term.
+\rev{Terms of $U$ of total degree greater than
+$\sum_v\deg P_v$ do not contribute to the pairing}, since the formal parameters have zero constant term.
 Each such monomial is an integral coefficient times $\prod_v U_v$
 with $U_v$ a monomial in the parameters of $v$. Its pairing factors as
 $\prod_v\langle P_v,\vartheta_v U_v\rangle$. By
 \eqref{eq:inert-class} and Theorem~\ref{thm:inert-valuation} the
 valuations add across orbits. The ultrametric inequality gives the
-same lower bound for the sum over monomials. With only Proposition~\ref{prop:inert-kernel},
-the lower bound acquires the additional term $v_p(c_0)$ from its
-undetermined scalar $c_0$.
+same lower bound for the sum over monomials. \rev{Without
+Hypothesis~\ref{hyp:inert-kernel-integrality},
+Proposition~\ref{prop:inert-kernel} gives the lower bound with} the
+additional term $v_p(c_0)$ from its undetermined scalar $c_0$.
 \end{proof}

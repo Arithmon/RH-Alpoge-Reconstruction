@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.08}
+\setlist{itemsep=3pt,topsep=4pt}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\OF}{\mathcal{O}_F}
+
+\title{Referee report\\[2pt]\large ``The twisted term of the target slope on a matched frame''\\(Lemma P and Theorem P, note of 27 November 2026)}
+\date{27 November 2026}
+\author{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\section*{Summary of the note}
+
+The note proves that on a matched frame the local discriminant exponent of the projected lattice $T_{j,w}=\pi(M_{j,w})$ splits as
+\[
+j_w(T_{j,w}) = e_w\,\eta_j(w) + [\Lambda_{j,w}:\Lambda'_{j,w}]_w ,
+\]
+where $\Lambda_{j,w}=M_{j,w}\cap W_{j,w}$ and $\Lambda'_{j,w}=M_{j,w}^{\#}\cap W_{j,w}$. Weighting by $\ell_w$ and summing gives the twisted term as $D_0^{-1}\sum_j H_j+\cJ$, and the hypothesis $d_0M_{j,w}\subseteq M_{j,w}^{\#}$ gives $\cJ\le m\log d_0$. Theorem P then feeds this into Hypothesis 15.1, Proposition 18.2, Hypothesis 18.3 and Theorem 18.4 of the manuscript, under three conditions $(\mathcal G_1)$, $(\mathcal G_2)$, $(\Sigma)$ that the note marks as open.
+
+\section*{Verdict}
+
+Lemmas 1 to 4 and Lemma P are correct as stated. I checked each proof line by line, including the length bookkeeping $e_{\mathcal O}=e\,e_w$ in Lemma 3 and the identity $\sum_{w\mid l}\ell_we_w=\log l$ in Lemma P. The deduction of Theorem P from $(\mathcal G_1)$, $(\mathcal G_2)$, $(\Sigma)$ is correct, and so is the Corollary.
+
+The algebra is not where the risk lies. The risk lies in the interface between Lemma P and the determinant inequality of [2, Proposition 15.53], which the note encodes in $(\mathcal G_2)$ and in the definition of a matched frame. Four points there (comments 2 to 5 below) decide whether Lemma P bounds the quantity the argument of [1] actually needs. The framing of the note also overstates what is proved (comment 1). I recommend minor revision of the mathematics and major revision of the claims about how Lemma P connects to [1] and [2].
+
+\section*{Major comments}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+
+\item \textbf{Lemma P does not prove the supposition after Theorem 17.10.} The opening paragraph says the note proves that the twisted indices are bounded by a uniform multiple of the defects, ``with multiple one and as an identity.'' Lemma P proves an identity with an additive term $\cJ$, and $\cJ$ is not controlled by the defects. A one-dimensional example shows this. Take $F=\mathbb Q$, $V=\mathbb Q$, $h(x,y)=xy/2$, $M=\mathbb Z$ and $W=V$. Then $M^{\#}=2\mathbb Z$, the congruence module vanishes, and
+\[
+j_2(T)=[\mathbb Z:2\mathbb Z]_2=1>0 .
+\]
+So the twisted term is positive while every defect is zero, and the supposition as stated in [1] fails on this frame. What the note proves is the weaker statement
+\[
+\frac{1}{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w\,j_w(T_{j,w}) \;\le\; \frac{1}{D_0}\sum_{j=1}^m H_j + m\log d_0 ,
+\]
+which suffices for Theorem P because the allowance of Hypothesis 15.1 absorbs $m\log d_0$ under the bound on $\log d_0$ in $(\mathcal G_2)$. The opening paragraph and the paragraph after Lemma P should say exactly this, and the manuscript [1] should replace the supposition by this inequality instead of citing the note as a proof of it.
+
+\item \textbf{The sign of $j_w$ decides the direction of the whole argument.} With $j_w(A)=[A:A^{\#}]_w$, an integral lattice ($A\subseteq A^{\#}$) has $j_w(A)=-\operatorname{length}_w(A^{\#}/A)\le 0$. This is the negative of the usual discriminant exponent, and the note should say so in Section 1. Reviewer point 1 treats the convention as a bookkeeping check, but it is more than that. Under the opposite convention $-j_w$, Lemma P reads
+\[
+-j_w(T_{j,w}) = -e_w\,\eta_j(w) + [\Lambda'_{j,w}:\Lambda_{j,w}]_w ,
+\]
+so the defects would enter with the favorable sign and the needed input would be an upper bound on $[\Lambda':\Lambda]_w$. The hypothesis $d_0M\subseteq M^{\#}$ does not give that bound (it bounds $[\Lambda:\Lambda']_w$ from above, not from below). So $(\Sigma)$ and the $d_0$ hypothesis are the right inputs under one convention and the wrong inputs under the other. The check against [2, Proposition 15.53] should be made on the displayed inequality there, not on the name of a Lean definition. A clean test is the unimodular case $M=M^{\#}$. There the convention of the note gives $T\supseteq T^{\#}$ and $j_w(T)=e_w\eta(w)\ge 0$, so congruences enlarge the projected lattice and raise the target slope. Proposition 15.53 should be confirmed to have that direction.
+
+\item \textbf{One global lattice per lift.} The definition of a matched frame lets $V_{j,w}$, $h_{j,w}$, $W_{j,w}$ and $M_{j,w}$ depend on $w$. The base-side bound of [2, Proposition 15.53] concerns the Arakelov degree of one lattice $T_j$ in one hermitian space $W_j$, and its finite part is $\sum_w\ell_w\,j_w(T_j)$. For the sum in Lemma P to be that term one needs a single space $(V_j,h_j)$ and a single subspace $W_j$ for all $w\in S$, and a global lattice $M_j\subset V_j$ with
+\[
+M_j\otimes\mathcal O_{F,w}=M_{j,w}\otimes\mathcal O_{F,w}\qquad\text{for each } w\in S.
+\]
+Such an $M_j$ exists when the $M_{j,w}$ live in one space, since a lattice is determined by its localizations, and then $\pi(M_j)$ has the right localizations because projection commutes with localization. If the subspaces $W_{j,w}$ themselves vary with $w$, there is no global lattice and $(\mathcal G_2)$ is not the inequality of Proposition 15.53.
+
+When the involution on $F$ is nontrivial there is a further point. The localization of $A^{\#}$ at $w$ is cut out by $A$ at $\bar w$, because $h(s^{-1}x,a)=\bar s^{-1}h(x,a)$. So $j_w(T_j)$ for the glued lattice involves $M_{j,\bar w}$, while $j_w(T_{j,w})$ in Lemma P involves $M_{j,w}$ at $\bar w$. These agree when the prescribed types at $w$ and $\bar w$ are compatible, and the note should state that condition at split places. I suggest replacing ``they may depend on $w$'' by a single global datum $(V_j,h_j,W_j,M_j)$ per lift, with the type at $w$ entering through $M_j\otimes\mathcal O_{F,w}$.
+
+\item \textbf{Places outside $S$.} $(\mathcal G_2)$ sums the lift discriminants over $w\in S$, and reviewer point 1 says every other term of Proposition 15.53 goes into $e_{\mathrm{geo}}$. If the finite part of the degree in Proposition 15.53 runs over all finite places, then $e_{\mathrm{geo}}$ contains $\sum_{w\notin S}\ell_w\,j_w(T_j)$, and the allowance bound in $(\mathcal G_2)$ silently asks for a bound on lattice terms. These terms do not vanish. Lemmas 2 and 3 apply at any finite $w$ where the frame conditions hold, and $\operatorname{length}_w(T/\Lambda)$ is the congruence module at $w$, which can be nonzero at $w\notin S$. A two-dimensional example shows this. Take $F=\mathbb Q$, $V=\mathbb Q^2$ with the standard form, $M=\mathbb Z^2$, the Hecke ring generated by the swap $t(x_1,x_2)=(x_2,x_1)$, and $W=\mathbb Q(1,1)$. Then $M$ is unimodular,
+\[
+T=\tfrac12\mathbb Z(1,1),\qquad \Lambda=\Lambda'=\mathbb Z(1,1),\qquad j_2(T)=\operatorname{length}_2(T/\Lambda)=1 ,
+\]
+so a congruence at $2$ raises the slope even when $2\notin S$. The note should either show that Proposition 15.53 sums over $S$ alone (and say why), or extend $(\Sigma)$ to the congruence modules at all finite places. The term $\cJ$ causes no trouble here, since the bound $\sum_w\ell_wv_w(d_0)\le\log d_0$ already runs over all primes.
+
+\item \textbf{The normalization $1/D_0$.} The frame allows $\dim W_{j,w}\le D_0$, $(\mathcal G_2)$ normalizes the twisted term by $1/D_0$, and the Corollary asks for $D_0\ge\max_jd^0_j$. A slope is degree divided by rank. If Proposition 15.53 normalizes by the actual ranks, then $(\mathcal G_2)$ with $1/D_0$ is a different inequality. Since $\ell_w\,j_w(T_{j,w})$ can be positive (comments 1 and 4), enlarging $D_0$ shrinks the right side of $(\mathcal G_2)$ and makes $(\mathcal G_2)$ harder to satisfy. So $D_0$ cannot be enlarged freely to meet the Corollary. The note should state which $D_0$ appears in Proposition 15.53 and check that the same $D_0$ satisfies $D_0\ge\max_jd^0_j$.
+
+\end{enumerate}
+
+\section*{Minor comments}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+
+\item \textbf{Lemma 4.} The sentence ``Since $V=W\oplus W^{\perp}$, each $V_a$ is the sum of its intersections with $V_G$ and with $W^{\perp}\otimes K$'' needs one more line. The projection $P$ onto $W\otimes K$ along $W^{\perp}\otimes K$ commutes with $\mathbb T$ because both summands are stable, so $P$ preserves each eigenspace and $V_a=PV_a\oplus(1-P)V_a$. The conclusion also needs both containments. The argument gives $V_a\subseteq W^{\perp}\otimes K$ for $a\notin G$, and $W^{\perp}\otimes K\cap V_a=0$ for $a\in G$, and together with the decomposition of the stable subspace $W^{\perp}\otimes K$ into its intersections with the $V_a$ these give equality.
+
+\item \textbf{Nondegeneracy in (M2).} The condition $W\otimes K=V_G$ does not imply that $h$ is nondegenerate on $W$. With $\mathbb T$ adjoint-stable, $W\cap W^{\perp}$ is $\mathbb T$-stable, so $h|_W$ is degenerate exactly when some $V_a$ with $a\in G$ is orthogonal to all of $V_G$. The remark after (M3) should say that nondegeneracy must be checked separately. For Hecke algebras with nebentypus the adjoint of $T_n$ involves the diamond operator, so adjoint-stability of $\mathbb T$ should also be checked on the source family.
+
+\item \textbf{Lemma 3.} The sum over $m$ equals $e_{\mathcal O}^{-1}\operatorname{length}_{\mathcal O}\bigl(\pi_G(M\otimes\mathcal O)/((M\otimes\mathcal O)\cap V_G)\bigr)$, so the decomposition into local components is used to match the definition of $\eta$ in [1, \S17.1] and plays no other role. Saying so would shorten the proof.
+
+\item \textbf{Credit.} In the unimodular case, Lemmas 2 and 3 are the lattice description of the congruence module, $\pi(M)/(M\cap W)$, going back to the work of Ribet and Hida on congruences between modular forms and used in the recent work of B\"ockle, Khare and Manning on the Wiles defect. The note should cite these sources and say that Lemma P extends the relation to lattices that are self-dual up to $d_0$.
+
+\item \textbf{Quantifiers in Theorem P.} The theorem asks for the property ``for arbitrarily large $Y$,'' and $J$, $K$, $\delta_\varepsilon$ appear in the statement but not in the proof. Check that the quantifiers and constants match Hypothesis 18.3 of [1] word for word, and say that $J$, $K$, $\delta_\varepsilon$ pass unchanged to that hypothesis.
+
+\item \textbf{Self-assessment.} The sentence ``Lemma P and the proof of Theorem P are complete as written'' in Section 5 should be removed from a note marked ``pending independent review.''
+
+\item \textbf{Internal references.} References [3] to [7], [9] and [10] are working files, and the formal-source remarks after Lemma 2 and in Section 1 point to Lean line numbers. A referee for [1] cannot check either. For the manuscript, each input that the argument uses should appear as a statement in the paper, and the Lean remarks should move to a single remark outside the proofs.
+
+\end{enumerate}
+
+\section*{Notation}
+
+Several symbols are used for two or three different things. The calligraphic $\cJ$ of Lemma P sits next to $J\ge 3/2$ in Theorem P. The integer $d_0$ with $d_0M\subseteq M^{\#}$ sits next to $d^0_j$ in the Corollary and the prime $d$ in Theorem P. The letter $T$ names the lattice $\pi(M)$, the Hecke ring (in blackboard font) and the set ``chosen $T$'' in $(\mathcal G_1)$. The letter $j$ indexes lifts, appears in $j_w$, and appears in $c=(-1)^{j+1}$ in Section 5. The slope quantity $\ell$, the weights $\ell_w$ and the prime $l$ also sit close together. I suggest renaming the discriminant exponent (for example $\operatorname{disc}_w$), the twisted remainder (for example $\mathcal R$), and the integer $d_0$ (for example $N_0$).
+
+\end{document}

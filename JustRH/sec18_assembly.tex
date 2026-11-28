@@ -93,10 +93,9 @@ $V_M\ll_\varepsilon y\mathcal B$ to verify the bounds of
 \subsection{Selection on the windows}
 
 Suppose the base frame at $u_0$ has rank $D_0\ge\max_j d_j^0$,
-$D_0>0$. If its local index comparison holds, Theorem~\ref{thm:twisted-defect}
-with Hypothesis~\ref{hyp:twisted-residual} bounds the twisted term
-$D_0^{-1}\sum_j H_j$ in Hypothesis~\ref{hyp:height-norms} by
-$O_\varepsilon(y\mathcal B)$. The Bessel cutoff still requires a
+$D_0>0$. \rev{Under the hypotheses of
+Corollary~\ref{cor:twisted-target}, the twisted term in
+Hypothesis~\ref{hyp:height-norms} is $O_\varepsilon(y\mathcal B)$.} The Bessel cutoff still requires a
 bound on $s+\mu_{\max}(R)$ in this metric.
 
 \begin{hypothesis}[\openinput]\label{hyp:assembly-windows}
@@ -157,3 +156,49 @@ Theorem~\ref{thm:window-criterion} contradicts the bound on arbitrarily
 large windows. The functional equation gives $\operatorname{Re}\rho=1/2$
 for every nontrivial zero.
 \end{proof}
+
+\rev{The introduction states the following theorem in words.
+
+\begin{theoremA}
+Suppose that for arbitrarily small $\varepsilon>0$ there are
+arbitrarily large $Y$ with the following property. For one pair of
+primes $q,d$ as in Proposition~\ref{prop:field-window} on the window
+$[Y,Y^{3/2}]$ there is a mesh of spacing
+$O(x^{3/4})$, and at each mesh point $x$ one weight set $T$, one shift
+$u_0$ and the chain of $m$ theta lifts of \S\ref{sec:theta-chain}
+satisfy Hypotheses~\ref{hyp:inert-kernel-integrality},
+\ref{hyp:chain-endpoints}, \ref{hyp:true-jet-model},
+\ref{hyp:loss-hecke-layers}, \ref{hyp:period-maps},
+\ref{hyp:bessel-transfer}, \ref{hyp:bessel-estimates},
+\ref{hyp:height-norms}, \ref{hyp:height-dimensions}
+and~\ref{hyp:height-base} for every auxiliary word, with constants
+uniform in the mesh point and the window, and satisfy the budget
+\eqref{eq:assembly-budget}. Then the Riemann hypothesis holds.
+\end{theoremA}}
+
+\rev{\begin{proof}[Proof of Theorem~A]
+Condition~(i) of Proposition~\ref{prop:assembly-excess} holds under
+Hypotheses~\ref{hyp:inert-kernel-integrality}
+and~\ref{hyp:true-jet-model}, with the frame scalars of
+Proposition~\ref{hyp:true-frame-scalar}, through
+Corollary~\ref{cor:true-integral-chain}, under
+Hypothesis~\ref{hyp:chain-endpoints}, and under
+Hypothesis~\ref{hyp:loss-hecke-layers}, through
+Theorem~\ref{thm:loss-source} for the source \eqref{eq:loss-source}.
+Condition~(ii) holds under Hypothesis~\ref{hyp:height-norms}, through
+Theorem~\ref{thm:height-account}, and under
+Hypotheses~\ref{hyp:period-maps}, \ref{hyp:bessel-transfer}
+and~\ref{hyp:bessel-estimates}, through Corollary~\ref{cor:bessel-mean}.
+Condition~(iii) holds under Hypotheses~\ref{hyp:height-dimensions}
+and~\ref{hyp:height-base} and statement (C9) of
+\citep[\S5.8]{adriazola-grh}, through
+Propositions~\ref{prop:height-prime} and~\ref{prop:height-base}, and
+under the same statements, through Theorem~\ref{thm:finite-correction}
+with the exponents of Definition~\ref{hyp:finite-realization}. Proposition~\ref{prop:field-window}
+gives the primes on the window, \S\ref{sec:weights} gives the sets
+$T_2,T$, and the rank choice of \S\ref{sec:theta-chain} gives
+\eqref{eq:arithmetic-ranks}. With the budget
+\eqref{eq:assembly-budget}, the assumption of Theorem~A is therefore
+Hypothesis~\ref{hyp:assembly-windows}, and
+Theorem~\ref{thm:assembly-rh} gives the Riemann hypothesis.
+\end{proof}}

@@ -106,7 +106,7 @@ Cauchy--Binet expansion to a column choice $(I_a)_a$ is the pairing with
 \[
              \prod_a\det (ZD)_{[h_a],I_a}.
 \]
-The $k_0$ additional full-height minors each supply one $\det Z$.
+The $k_0$ additional full-height minors each \rev{give} one $\det Z$.
 
 At an odd position $Z\operatorname{adj}U=(\det Z)\operatorname{adj}(UZ^{-1})$.
 For a column of height $n-h$, Jacobi's identity therefore gives
@@ -118,8 +118,8 @@ Let $J$ reverse the $n$ rows. Expand as in Proposition~\ref{prop:true-polynomial
 now with $Z^{-\mathsf T}D$ in place of $D$. Multiplying the transfer
 by $(\det Z)^{|\mu|-c}$ gives, up to signs, the shared-frame pairings
 with $Z$ replaced by $J(\operatorname{adj}Z)^{\mathsf T}$.
-This substitution is integral. At either parity the edge correction depends
-only on $(I_a)_a$. A power of $\det Z$ preserves the minimum coefficient
+This substitution is integral. At either parity the edge correction \rev{is a
+function of} $(I_a)_a$. A power of $\det Z$ preserves the minimum coefficient
 valuation by Gauss's lemma. Taking coefficients in $Z$ proves the claim.
 \end{proof}
 
@@ -135,7 +135,7 @@ Every choice involving another column vanishes. Thus divisibility of
 all shared-frame coefficients by $p$ does not imply divisibility of
 each individual row pairing in Proposition~\ref{prop:true-polynomials}.
 
-The determinant factors can also be computed on the symbols. Put
+\revp{One can also compute the determinant factors on the symbols.} Put
 $Y'=(g')^{\mathsf T}Y$ and $(gG)(X)=G(g^{\mathsf T}X)$. At an even
 position take $D'=g^{\mathsf T}D(g')^{-\mathsf T}$. Then
 $D'Y'=g^{\mathsf T}DY$ and the extra determinant gives
@@ -186,41 +186,91 @@ Remove $p^{\gamma_v(\ell(L)-\ell(L'))}$ from the local step map as in
 \citep[Definition~11.9]{adriazola-grh}, and write $s_j(L,L')$ for
 the remaining frame scalar multiplying the character-normalized theta series.
 
-\begin{hypothesis}[\openinput]\label{hyp:true-frame-scalar}
-For the word $u$, the level data away from $v$ stay fixed under the
-edges, with the unramified lattice indicator at $v$. In the coefficient
-model of the lift, the adjusted frame scalar satisfies, for all moves at $v$,
+\rev{Let $U^1$ be the group of finite ideles $y$ of $E$ with
+$y\bar y=1$, let $U_0\subseteq U^1$ be the subgroup of ideles that are
+units at every finite place, and put
+$E^1=\{z\in E^\times:z\bar z=1\}$. The frame scalar of
+\citep[Definition~11.23]{adriazola-grh} at lift $j$ uses a step
+character, a continuous homomorphism
+$\psi_j\colon U^1\to\overline{\mathbb Q}^\times$ trivial on $U_0$ with
+\begin{equation}\label{eq:true-step}
+ \psi_j(z)=\prod_{\rho\in\Phi}\rho(z)^{w_j(\rho)+c_j}
+       \qquad(z\in E^1)
+\end{equation}
+for an integer $c_j$. Let $\varpi_v\in U^1$ have components $p$ at
+$w$, $p^{-1}$ at $\bar w$ and $1$ elsewhere, let $\chi$ be the function
+on ideals of \citep[\S7.3]{adriazola-grh}, and put
+$t_\ell=\ell(t_r+1)/2$.
+
+\begin{proposition}\label{hyp:true-frame-scalar}
+For every integer $c_j$ there is a step character $\psi_j$ with
+\eqref{eq:true-step}. Let the lift use the frame scalar of
+\citep[Definition~11.23]{adriazola-grh} with this character, let $p$
+be a prime unramified in $E$ and prime to the level, let $v$ be a
+place of $E^+$ above $p$ that splits in $E$ as $w\bar w$, and put
+\[
+ a=p^{-\gamma_v}\psi_j(\varpi_v)\chi((\varpi_v))^{t_{j-1}},\qquad
+ a'=p^{\gamma_v}\psi_j(\varpi_v)^{-1}\chi((\varpi_v))^{-t_j}
+\]
+in the fixed coefficient embedding. Then $a,a'\in\mathcal O^\times$,
+and for every word $u$ and all lattice pairs $(L,L')$ and
+$(L_0,L'_0)$ in the class sum that agree away from $v$,
 \[
  \frac{s_j(L,L')}{s_j(L_0,L'_0)}
-       =a^{\ell(L)-\ell(L_0)}(a')^{\ell(L')-\ell(L'_0)}
-       \qquad(a,a'\in\mathcal O^\times).
+       =a^{\ell(L)-\ell(L_0)}(a')^{\ell(L')-\ell(L'_0)} .
 \]
-The units depend on $v,j,u$ and are common to the class sum.
-\end{hypothesis}
+\end{proposition}
 
-The determinant-idele model of \citep[Definition~11.23 and
-Proposition~11.27]{adriazola-grh} gives this ratio explicitly.
-Let $\varpi_v$ have components $(p,p^{-1})$ at $w,\bar w$ and one
-elsewhere. Its step character $\psi_j$, unramified at $v$ and of
-type $w_j(\tau)+c_j$ on norm-one elements, satisfies
-$v_p(\psi_j(\varpi_v))=\gamma_v$ in the fixed coefficient embedding.
-Indeed if the ideal $(\varpi_v)^h=(\beta)$, then
-$(\varpi_v)^{2h}=(\beta/\bar\beta)$. The quotient idele is a unit
-everywhere, and its character value has valuation zero. Evaluating the
-type on $\beta/\bar\beta$ gives $2h\gamma_v$.
-With $\kappa=\chi((\varpi_v))$ the unit from the determinant character
-and $t_\ell=\ell(t_r+1)/2$, the model gives
-\[
- a=p^{-\gamma_v}\psi_j(\varpi_v)\kappa^{t_{j-1}},\qquad
- a'=p^{\gamma_v}\psi_j(\varpi_v)^{-1}\kappa^{-t_j}.
-\]
-Changing the two determinant ideles by $\varpi_v^{-\Delta\ell}$
-and $\varpi_v^{-\Delta\ell'}$ up to local units gives the stated ratio.
-Hypothesis~\ref{hyp:true-frame-scalar} requires it for the frames
-used in \eqref{eq:chain-class-sum}.
+\begin{proof}
+\emph{Existence.} An element of $E^1\cap U_0$ is a unit of $E$ whose
+conjugates all have absolute value one, hence a root of unity by
+Kronecker's theorem. The roots of unity of $E$ are $\pm1$,
+Lemma~\ref{lem:chain-nodes} gives
+$\prod_\rho\rho(\xi)^{w_j(\rho)}=1$ for them, and
+$\prod_\rho(\pm1)^{c_j}=1$ because $f$ is even. The formula
+$\psi^\circ(zy)=\prod_\rho\rho(z)^{w_j(\rho)+c_j}$ for $z\in E^1$ and
+$y\in U_0$ therefore defines a homomorphism $\psi^\circ$ on $E^1U_0$.
+
+The subgroup $E^1U_0$ has finite index in $U^1$. Let $I^1$ be the
+group of fractional ideals $\mathfrak a$ of $E$ with
+$\mathfrak a\bar{\mathfrak a}=\mathcal O_E$. Taking ideals identifies
+$U^1/U_0$ with a subgroup of $I^1$, and $E^1U_0/U_0$ with
+$P^1=\{(z):z\in E^1\}$. The principal ideals in $I^1$ have finite
+index in $I^1$, bounded by the class number. If $(\gamma)\in I^1$,
+then $\gamma\bar\gamma$ is a totally positive unit of $E^+$, and
+$(\gamma)\in P^1$ exactly when $\gamma\bar\gamma$ is the norm of a
+unit of $E$. The class of $\gamma\bar\gamma$ modulo norms of units
+does not change with the generator, and the totally positive units
+modulo norms of units form a quotient of
+$\mathcal O_{E^+}^\times/(\mathcal O_{E^+}^\times)^2$, which is finite by
+Dirichlet's unit theorem. Hence $I^1/P^1$ is finite.
+
+Since $\mathbb C^\times$ is divisible, $\psi^\circ$ extends to a
+homomorphism $\psi_j$ on $U^1$. With $N$ the index of $E^1U_0$, the
+value $\psi_j(y)^N=\psi^\circ(y^N)$ is algebraic, so $\psi_j$ has
+algebraic values. Its kernel contains the open subgroup $U_0$, so
+$\psi_j$ is continuous.
+
+\emph{The ratio.} The character $\psi_j$ is trivial on $U_0$, so it
+satisfies the unit condition of
+\citep[Definition~11.23(i)]{adriazola-grh} at every orbit, and
+\eqref{eq:true-step} is its condition at infinity. The orbit has as
+many even as odd positions, so $c_j$ cancels in
+\citep[Lemma~11.25]{adriazola-grh}, which gives
+$v_p(\psi_j(\varpi_v))=\gamma_v$. The number $\chi((\varpi_v))$ is a
+unit by \citep[Lemma~11.30]{adriazola-grh}. Hence $a$ and $a'$ are
+units. At a prime prime to the level the level data away from $v$ stay
+fixed under the edges, and the lattice indicator at $v$ is unramified
+\citep[Definition~11.5 and Proposition~11.20]{adriazola-grh}.
+Proposition~11.27 of \citep{adriazola-grh} at level $j-1$ gives the
+ratio.
+\end{proof}
+
+Every contributing inert prime is prime to the level, since $g_0$,
+$g_1$ and $T_u$ split in $K$ and $d$ ramifies in $K$.}
 
 \begin{proposition}\label{prop:true-hecke}
-Under Hypothesis~\ref{hyp:true-frame-scalar}, the lift satisfies
+\rev{With the frame scalar of Proposition~\ref{hyp:true-frame-scalar},} the lift satisfies
 \eqref{eq:chain-one-hecke} with
 $\epsilon_{vj}=(aa')^{-1}$ and $\eta_{vj}=p^{\gamma_v}a$.
 \end{proposition}
@@ -229,7 +279,7 @@ $\epsilon_{vj}=(aa')^{-1}$ and $\eta_{vj}=p^{\gamma_v}a$.
 Put $g=d-n=t_r+1$ and $Q=q^2$. For the split theta kernel the normalized
 series $\operatorname{vol}(\operatorname{Hom}(L,L'))^{1/2}
 \chi_F^{-1}\theta_{L,L'}$ depends linearly on the indicator
-$\mathbf1_{\{xL\subseteq L'\}}$ when the other data are fixed
+$\mathbf1_{\{xL\subseteq L'\}}$ \revp{with the other data fixed}
 \citep[Proposition~11.20]{adriazola-grh}. The volume is
 $q^{2(n\ell'-d\ell)}$ by change of basis. Thus the local step map is
 a fixed linear function of this indicator multiplied by
@@ -242,10 +292,7 @@ $p^{\gamma_vi}(a')^{-i}q^{ni}$. Enlarging the source by $k$ multiplies
 it by $p^{\gamma_vk}a^kq^{dk}$.
 
 If $xL\subseteq L'$, write $s$ for the rank of its reduction modulo
-$p$. The target sublattices of type $i$ containing $xL$ are counted by
-$\genfrac{[}{]}{0pt}{}{d-s}{i}_Q$, where the brackets count subspaces
-over $\mathbb F_Q$. The source overlattices of type $k$ mapped into $L'$
-are counted by $\genfrac{[}{]}{0pt}{}{n-s}{k}_Q$. Both counts vanish
+$p$. \revp{The Gaussian binomial coefficient $\genfrac{[}{]}{0pt}{}{d-s}{i}_Q$ counts the target sublattices of type $i$ containing $xL$, where the brackets count subspaces over $\mathbb F_Q$.} \revp{The coefficient $\genfrac{[}{]}{0pt}{}{n-s}{k}_Q$ counts the source overlattices of type $k$ that $x$ maps into $L'$.} Both counts vanish
 if $xL\not\subseteq L'$. Splitting the subspace count by intersection
 dimension gives
 \[
@@ -271,8 +318,9 @@ $l$ in $q^{g-1},q^{g-3},\ldots,q^{1-g}$. Summing in $i$ gives
 \subsection{The prescribed lattices}
 
 \begin{corollary}\label{cor:true-integral-chain}
-Assume Hypotheses~\ref{hyp:inert-kernel-integrality},
-\ref{hyp:true-jet-model} and~\ref{hyp:true-frame-scalar}. For the same
+\rev{Assume Hypotheses~\ref{hyp:inert-kernel-integrality}
+and~\ref{hyp:true-jet-model}, and let the lifts use the frame scalar of
+Proposition~\ref{hyp:true-frame-scalar}.} For the same
 $T,u_0$ and each word $u$, $\mathcal K_m D_B\subseteq p^{G_B}I_m$.
 \end{corollary}
 
@@ -282,8 +330,8 @@ ratios have total valuation $\sum_v\gamma_v(\ell(L''_v)-\ell(L_v))$.
 This cancels the length factor of the step map. Proposition~\ref{prop:true-polynomials}
 and the full-lattice assertion of Hypothesis~\ref{hyp:true-jet-model}
 give \eqref{eq:chain-entry-inclusion}. Hypothesis~\ref{hyp:inert-kernel-integrality}
-supplies its jet bounds by Corollary~\ref{cor:inert-chain-jets}.
-Proposition~\ref{prop:true-hecke} supplies Hypothesis~\ref{hyp:chain-hecke}.
+\rev{gives} its jet bounds by Corollary~\ref{cor:inert-chain-jets}.
+Proposition~\ref{prop:true-hecke} \rev{gives} Hypothesis~\ref{hyp:chain-hecke}.
 Apply Theorem~\ref{thm:chain-divisibility}.
 \end{proof}
 

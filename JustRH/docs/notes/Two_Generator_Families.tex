@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.91in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Oh}{\mathcal O}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\hdr}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+{\LARGE\bfseries Two families at the original generator primes}\par
+{\large The strict class-group test and the first inequality of Hypothesis 17.9}
+
+At a selected mesh point let $y=x^\varepsilon$, $b=\exp(y)$ and $p\in\{g_0,g_1\}$.
+The construction gives $p\ge(kb)^8\ge\exp(8y)$, $p>2t+1$ and $p\nmid N$.
+Use the noncritical characters $\chi(-1)=(-1)^e$, $1\le e<t$. Write
+$M_{p,e,\chi}$ for the strict Selmer group with coefficient
+$(L/O)(\chi^{-1}\kappa^{-e})$, where $O$ is an unramified splitting ring
+and $\kappa$ the cyclotomic character. All logarithms are natural.
+
+\hdr{1. Exact zeros from published results}
+
+\textbf{Rational even twists.} Let $g_*=\min(g_0,g_1)$.
+For every even $e\ge2$ in range such that
+\[
+              (e+1)^{224(e+1)^4}<\log g_* ,
+\]
+both strict groups vanish. In the residual test for $\chi=1$, the unique prime
+above $p$ in $\Q(\mu_p)$ is principal. The target is
+$\omega^{-e}=\omega^{p-1-e}$, where $\omega$ is the residual cyclotomic
+character. Soul\'e's Theorem 4, with odd index $e+1$, kills exactly this
+class-group component. Thus $M[p]=0$. Every nonzero $p$-primary torsion
+group contains an element of order $p$, so $M=0$. Since $g_*\to\infty$,
+the cutoff grows on the actual primes.
+\href{https://arxiv.org/pdf/math/9812171\#page=11}{Soul\'e, \S3.2, Theorem 4 and the bound immediately following.}
+
+\textbf{A nontrivial host character.} Take $\chi=\chi_8$, which cuts out
+$F=\Q(\sqrt2)$. For every positive even $e<t$ we have
+\[
+                 10^6 e^5\le\log y
+                 \qquad\Longrightarrow\qquad
+                 M_{g_0,e,\chi_8}=M_{g_1,e,\chi_8}=0 .
+\]
+Here is a size certificate for the residual class-group test. Over $F$
+the finite character becomes trivial. Restriction is injective because $[F:\Q]=2$
+is a unit at $p$. Poitou--Tate and the odd-primary Quillen--Lichtenbaum
+comparison bound the strict length over $F$ by
+$v_p(\#K_{2e}(\Oh_F))$. The dual strict group over $F$ is the
+kernel of localization in degree two with coefficient $\Z_p(e+1)$.
+At the primes over $p$ the local targets vanish by duality since
+$p-1\nmid e$ and $F$ is unramified there. This is the comparison on p.~1
+of \emph{Two generator primes and the residual Hecke defect}.
+
+Let $T$ be the order of the torsion quotient in Bayer-Fluckiger--Emery--Houriet,
+Theorem 1.1. Its cutoff is $\max(3,4e+2)<p$ at the scales in question,
+so $T$ retains all $p$-torsion. With degree $2$ and discriminant $8$ their
+explicit upper bound for $\log T$ is $\exp(E)$, where
+\[
+ E=9088 e^4\log(4e+1)+300032 e^5\log2+270336 e^5\log8 <10^6e^5 .
+\]
+It follows that $\log T\le y<\log p$ for each prime, forcing $v_p(T)=0$.
+By the residual test the corresponding eigenspace modulo $p$ in the
+strict class group of $\Q(\sqrt2,\mu_p)$ vanishes as well. Both examples
+upgrade already budgeted twists to exact zeros.
+\href{https://ems.press/content/book-chapter-files/27436\#page=2}{Bayer-Fluckiger, Emery and Houriet, Theorem 1.1, p.~72.}
+
+\newpage
+\hdr{2. A wider range for characters involving the prime \(q\)}
+
+Let $\psi$ be any character of the real $2$-power cyclotomic factor of
+the host, and set $\chi=\psi\chi_{-q}$ and $D=\operatorname{ord}(\chi)$.
+These characters are odd, so take odd $1\le e<t$. There exists an
+absolute constant $c>0$ such that, on every sufficiently large selected
+mesh, the set
+\[
+                         e^2D\le c\,y^{4/5}                         \tag{1}
+\]
+contributes $o(b)$ in total to $V_{g_0}+V_{g_1}$. This deduction uses
+Theorem 4.5 of de la Torre Dur\'an's November 2026 preprint.
+
+\textbf{Why this host gives extra room.} The field construction at
+window base $U\le x$ selects $\log q\le U^{\varepsilon/5}\le y^{1/5}$
+(Proposition 4.2, p.~16 and its proof). The conductor of $\psi$ divides
+$4\operatorname{ord}(\psi)$, including the trivial character.
+Independence of the two factors gives $D=\operatorname{lcm}(2,\operatorname{ord}(\psi))$.
+Thus the primitive conductor $f_\chi$ divides $4Dq$.
+For the cyclic field $F_\chi$ of degree $D$ cut out by $\chi$ the
+conductor--discriminant formula gives
+$\log|\operatorname{disc}F_\chi|\le D\log(4Dq)$.
+
+\textbf{One integer covers both primes.} Let $T_{e,\chi}$ be the order
+of the large-prime torsion quotient of $K_{2e}(\Oh_{F_\chi})$ in
+Theorem 4.5. The field is CM. Both generator primes exceed the theorem's
+general cutoff $D(4e+1)+1$, since $e,D$ are polynomially bounded in
+$x$. Character descent and the comparison used on p.~1 give
+\[
+ \sum_{p\in\{g_0,g_1\}}\log p\,\len_O M_{p,e,\chi}
+ \le\sum_{p\in\{g_0,g_1\}} v_p(T_{e,\chi})\log p
+ \le\log T_{e,\chi}.
+\]
+Extension to the unramified splitting ring preserves length under scalar
+extension, and each character component has length bounded by the full
+length over $F_\chi$. The last inequality uses that the primes are distinct.
+Theorem 4.5 in degree $2e$ gives an absolute $C$ such that
+\[
+ \log T_{e,\chi}\le
+ \exp\!\left(C e^2D\big[\log(2eD)+\log q\big]\right).
+\]
+On (1), $\log(2eD)=O(\log y)$. Choose $c$ sufficiently small so the
+exponent is at most $y/2$ for all large $y$. There are polynomially
+many character--twist pairs, so their combined cost is
+$O(x^A\exp(y/2))=o(b)$ for each fixed $\varepsilon>0$.
+\href{https://arxiv.org/html/2611.06300v2\#S4.SS2}{De la Torre Dur\'an, Theorem 4.5.}
+
+\textbf{Comparison with the earlier estimate.}
+The explicit all-host cutoff in \emph{Bounding the noncritical Selmer
+lengths}, p.~3, (5), was $e^2D\le y^{4/5}/(\log x)^3$.
+For $\psi=1$, $D=2$. The new range includes odd $e$ of order
+$c'\,y^{2/5}$ for a sufficiently small fixed $c'>0$. These indices lie
+inside the selected twist range (the rank construction has $t\ge x^{377}$).
+At window bases, where $\log q$ has order $y^{1/5}$, this example also
+reaches a fixed small multiple of $y$ in the exponent that the earlier
+sufficient little-$o(y)$ condition excluded. The gain uses the same
+torsion theorem and the actual conductor. It gives a total cost estimate
+and leaves open direct residual vanishing in the added band.
+\end{document}

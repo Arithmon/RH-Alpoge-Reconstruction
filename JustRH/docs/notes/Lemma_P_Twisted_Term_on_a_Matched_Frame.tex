@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[textwidth=5.3in,textheight=8.6in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\linespread{1.06}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{lemmaP}{Lemma P}
+\newtheorem*{theoremP}{Theorem P}
+\newtheorem*{corollaryP}{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\End}{End}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OF}{\mathcal O_F}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\cB}{\mathcal B}
+\title{\Large\bfseries The twisted term of the target slope on a matched frame}
+\author{}
+\date{Research note, 27 November 2026. Lemma P and Theorem P. Pending independent review.}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+Section 17 of the 59-page manuscript \cite{A59} bounds the congruence defects $H_j$ of the lifts, and Section 15 needs a bound for the twisted part of the slope of the target lattice. The manuscript connects the two by a supposition, stated after Theorem 17.10, that the twisted indices of the period frame are bounded by a uniform multiple of the defects. This note proves that statement, with multiple one and as an identity, on a frame whose rows are the lifted Hecke eigenspaces and whose lattices are the integral Hecke lattices (Lemma P). The proof is linear algebra over a discrete valuation ring. Theorem P then states the conditional form of the Riemann hypothesis that results, with the arithmetic bound on $\sum_jH_j$ and the geometric estimates as its two inputs.
+
+\section{Lattices in a hermitian space}
+
+Let $F$ be a number field with an involution $x\mapsto\bar x$, which may be trivial, and let $\OF$ be its ring of integers. A hermitian space over $F$ is a finite-dimensional $F$-vector space $V$ with a nondegenerate form $h$ that is linear in the second variable and satisfies $h(y,x)=\overline{h(x,y)}$. A lattice in $V$ is a finitely generated $\OF$-submodule that spans $V$. The dual of a lattice $A$ is the lattice
+\[
+A^\#=\{x\in V:\ h(x,a)\in\OF\ \text{for all}\ a\in A\}.
+\]
+For a finite place $w$ of $F$, write $\len_w$ for the length of the localization at $w$ over the local ring of $\OF$ at $w$, and $v_w$ for the valuation with value one on a uniformizer. For lattices $A,B$ in the same space put
+\[
+[A:B]_w=\len_w\frac{A}{A\cap B}-\len_w\frac{B}{A\cap B}.
+\]
+For every lattice $N\subseteq A\cap B$ this equals $\len_w(A/N)-\len_w(B/N)$, and therefore $[A:B]_w+[B:C]_w=[A:C]_w$ for three lattices. The local discriminant exponent of $A$ is $j_w(A)=[A:A^\#]_w$. The formal source uses the same definition \cite[\texttt{HermitianLattices/StatementLat.lean}, lines 95--99]{Lean}.
+
+\begin{lemma}\label{lem:dual}
+Let $(V,h)$ be a hermitian space over $F$, let $W\subseteq V$ be a subspace on which $h$ is nondegenerate, let $\pi\colon V\to W$ be the orthogonal projection, and let $M$ be a lattice in $V$. Then $\pi(M)$ is a lattice in $W$, and its dual in $W$ is
+\[
+\pi(M)^\#=M^\#\cap W .
+\]
+\end{lemma}
+
+\begin{proof}
+The module $\pi(M)$ is finitely generated and spans $\pi(V)=W$. Let $x\in W$ and $a\in M$. The vector $a-\pi(a)$ lies in the orthogonal complement of $W$, so $h(x,\pi(a))=h(x,a)$. Hence $h(x,\pi(M))\subseteq\OF$ exactly when $h(x,M)\subseteq\OF$, that is, when $x\in M^\#$.
+\end{proof}
+
+\begin{lemma}\label{lem:disc}
+Let $(V,h)$, $W$, $\pi$ and $M$ be as in Lemma \ref{lem:dual}, and let $w$ be a finite place of $F$. Put
+\[
+T=\pi(M),\qquad\Lambda=M\cap W,\qquad\Lambda'=M^\#\cap W .
+\]
+Then $\Lambda\subseteq T$ and
+\[
+j_w(T)=\len_w(T/\Lambda)+[\Lambda:\Lambda']_w .
+\]
+If a positive integer $a$ satisfies $aM\subseteq M^\#$, then $[\Lambda:\Lambda']_w\le\dim W\cdot v_w(a)$.
+\end{lemma}
+
+\begin{proof}
+The projection fixes $W$, so $\Lambda=\pi(\Lambda)\subseteq T$ and $[T:\Lambda]_w=\len_w(T/\Lambda)$. Lemma \ref{lem:dual} gives $T^\#=\Lambda'$, and additivity of the index gives
+\[
+j_w(T)=[T:\Lambda']_w=[T:\Lambda]_w+[\Lambda:\Lambda']_w .
+\]
+If $aM\subseteq M^\#$, then $a\Lambda\subseteq\Lambda'$, so $[\Lambda:\Lambda']_w=[\Lambda:a\Lambda]_w-[\Lambda':a\Lambda]_w\le[\Lambda:a\Lambda]_w$. The lattice $\Lambda$ has rank $\dim W$, and $[\Lambda:a\Lambda]_w=\dim W\cdot v_w(a)$.
+\end{proof}
+
+The formal source has the three lattices $\Lambda'\subseteq\Lambda\subseteq T$ under the names \texttt{delZ}, \texttt{cutZ} and \texttt{Tl}, and its inequality \texttt{BoundsIVAt} bounds $j_w(T)$ by $\len_w(T/\Lambda)$ plus a multiple of the rank \cite[\texttt{LocalToGlobal/Divisibility/LiftLat.lean}, lines 116 and 202--213]{Lean}. Lemma \ref{lem:disc} is the same statement with the multiple of the rank written as the index $[\Lambda:\Lambda']_w$.
+
+\section{Hecke components}
+
+Let $(V,h)$ be a hermitian space over $F$ with a lattice $M$, and let $\TT\subseteq\End_F(V)$ be a commutative ring that preserves $M$ and acts semisimply on $V$. Fix a finite place $w$ of residue characteristic $l$, and put $e_w=v_w(l)$. Let $O$ be a complete discrete valuation ring, finite over the completion of $\OF$ at $w$, with fraction field $K$ and valuation $v$, so large that
+\[
+V\otimes_FK=\bigoplus_{a\in X}V_a ,
+\]
+where $X$ is the set of characters $a\colon\TT\to K$ that occur and $V_a$ is the eigenspace of $a$. Put $e_O=v(l)$. For $G\subseteq X$ write $V_G=\bigoplus_{a\in G}V_a$ and let $\pi_G$ be the projection onto $V_G$ along $V_{X\setminus G}$. The $O$-algebra $\TT_O$ generated by $\TT$ in $\End_O(M\otimes O)$ is finite over the complete local ring $O$, so it is a product of local rings $\TT_{\mathfrak m}$, and $M\otimes O=\bigoplus_{\mathfrak m}M_{\mathfrak m}$. The manuscript defines \cite[\S17.1]{A59}
+\[
+\eta(M_{\mathfrak m},G)=\frac1{e_O}\,\len_O\frac{\pi_GM_{\mathfrak m}}{M_{\mathfrak m}\cap V_G},
+\qquad
+\eta(w)=\sum_{\mathfrak m}\eta(M_{\mathfrak m},G).
+\]
+
+\begin{lemma}\label{lem:hecke}
+In the setting above, let $W\subseteq V$ be a subspace on which $h$ is nondegenerate, with orthogonal complement $W^\perp$ and orthogonal projection $\pi$, and let $G\subseteq X$ satisfy
+\[
+W\otimes_FK=V_G,\qquad W^\perp\otimes_FK=V_{X\setminus G}.
+\]
+Put $T=\pi(M)$ and $\Lambda=M\cap W$. Then
+\[
+\len_w(T/\Lambda)=e_w\,\eta(w).
+\]
+\end{lemma}
+
+\begin{proof}
+The two conditions say that $\pi\otimes1=\pi_G$. Tensoring with the flat algebra $O$ gives
+\[
+T\otimes O=\pi_G(M\otimes O),\qquad\Lambda\otimes O=(M\otimes O)\cap V_G ,
+\]
+because $\Lambda$ is the kernel of $M\to V/W$ and tensoring preserves kernels. The idempotents $\varepsilon_{\mathfrak m}$ of $\TT_O$ and the projection $\pi_G$ all act by scalars on each $V_a$, so they commute. Hence $\pi_G(M\otimes O)=\bigoplus_{\mathfrak m}\pi_GM_{\mathfrak m}$ and $(M\otimes O)\cap V_G=\bigoplus_{\mathfrak m}(M_{\mathfrak m}\cap V_G)$, and
+\[
+\len_O\bigl((T/\Lambda)\otimes O\bigr)=\sum_{\mathfrak m}\len_O\frac{\pi_GM_{\mathfrak m}}{M_{\mathfrak m}\cap V_G}=e_O\,\eta(w).
+\]
+Let $e$ be the ramification index of $O$ over the completion at $w$, so that $e_O=e\,e_w$. A module of finite length $\lambda$ over the completion at $w$ has length $e\lambda$ after tensoring with $O$. The left side is therefore $e\,\len_w(T/\Lambda)$, and division by $e$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:adjoint}
+In the setting of Lemma \ref{lem:hecke}, suppose that $W\otimes_FK=V_G$ and that $\TT$ is stable under the adjoint for $h$. Then $W^\perp\otimes_FK=V_{X\setminus G}$.
+\end{lemma}
+
+\begin{proof}
+The subspace $W$ is stable under $\TT$ because $V_G$ is. For $t\in\TT$ with adjoint $t^*\in\TT$, $x\in W$ and $y\in W^\perp$, $h(x,ty)=h(t^*x,y)=0$, so $W^\perp$ is stable under $\TT$. A stable subspace of $V\otimes K$ is the sum of its intersections with the $V_a$. Since $V=W\oplus W^\perp$, each $V_a$ is the sum of its intersections with $V_G$ and with $W^\perp\otimes K$. For $a\in G$ the first intersection is $V_a$, and for $a\notin G$ it is zero. Hence $W^\perp\otimes K$ is the sum of the $V_a$ with $a\notin G$.
+\end{proof}
+
+\section{Matched frames and Lemma P}
+
+Fix a mesh point with its $m$ lifts, coefficient field $F$ and finite twisted support $S$, and keep $\ell_w=\log N\mathfrak p_w/[F:\Q]$ and $e_w$ from \cite[\S17.1]{A59}. The defect of lift $j$ is $H_j=\sum_{w\in S}\ell_we_w\eta_j(w)$ \cite[(17.1)]{A59}.
+
+\begin{definition}
+A \emph{matched frame of rank $D_0$} at the mesh point consists of the following data for every lift $j$ and every place $w\in S$. They may depend on $w$ through the type prescribed at $w$.
+\begin{enumerate}
+\item[(M1)] A hermitian space $(V_{j,w},h_{j,w})$ over $F$ with a lattice $M_{j,w}$ and a commutative ring $\TT_{j,w}$ as in Section 2, which together are the integral Hecke lattice of lift $j$ at $w$ that defines $\eta_j(w)$.
+\item[(M2)] A subspace $W_{j,w}\subseteq V_{j,w}$ of dimension at most $D_0$ on which $h_{j,w}$ is nondegenerate, with $W_{j,w}\otimes K=V_G$ and $W_{j,w}^\perp\otimes K=V_{X\setminus G}$, where $G$ is the set of eigensystems that occur in the lift.
+\item[(M3)] The lattice $T_{j,w}=\pi(M_{j,w})$ in $W_{j,w}$, where $\pi$ is the orthogonal projection onto $W_{j,w}$.
+\end{enumerate}
+\end{definition}
+
+By Lemma \ref{lem:adjoint}, the second condition in (M2) holds whenever the Hecke ring is stable under the adjoint. Write $\Lambda_{j,w}=M_{j,w}\cap W_{j,w}$ and $\Lambda'_{j,w}=M_{j,w}^\#\cap W_{j,w}$.
+
+\begin{lemmaP}
+For a matched frame of rank $D_0$, every lift $j$ and every $w\in S$,
+\[
+j_w(T_{j,w})=e_w\,\eta_j(w)+[\Lambda_{j,w}:\Lambda'_{j,w}]_w .
+\]
+Consequently
+\[
+\frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w\,j_w(T_{j,w})=\frac1{D_0}\sum_{j=1}^mH_j+\mathcal J,
+\qquad
+\mathcal J=\frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w\,[\Lambda_{j,w}:\Lambda'_{j,w}]_w .
+\]
+If a positive integer $d_0$ satisfies $d_0M_{j,w}\subseteq M_{j,w}^\#$ for all $j$ and $w$, then $\mathcal J\le m\log d_0$.
+\end{lemmaP}
+
+\begin{proof}
+Lemma \ref{lem:disc} gives $j_w(T_{j,w})=\len_w(T_{j,w}/\Lambda_{j,w})+[\Lambda_{j,w}:\Lambda'_{j,w}]_w$, and Lemma \ref{lem:hecke} with (M1) and (M2) gives $\len_w(T_{j,w}/\Lambda_{j,w})=e_w\eta_j(w)$. Multiplying by $\ell_w$ and summing over $w\in S$ and over $j$ gives the second display. For the last assertion, Lemma \ref{lem:disc} gives $[\Lambda_{j,w}:\Lambda'_{j,w}]_w\le D_0\,v_w(d_0)$. For a prime $l$, $v_w(d_0)=e_wv_l(d_0)$ at $w\mid l$ and $\sum_{w\mid l}\ell_we_w=\log l$, so
+\[
+\sum_{w\in S}\ell_w\,v_w(d_0)\le\sum_l v_l(d_0)\log l=\log d_0 ,
+\]
+and the sum over the $m$ lifts gives $\mathcal J\le m\log d_0$.
+\end{proof}
+
+Lemma P shows that the twisted discriminant term of the period frame equals the defect sum of Section 17 plus the term $\mathcal J$, which measures how far the Hecke lattices are from being self-dual and does not involve Selmer groups. The remaining sections use this identity in the argument of \cite{A59}.
+
+\section{Theorem P}
+
+Fix $0<\varepsilon<1/52$. At a mesh point $x$ use the notation of \cite[\S\S15, 17, 18]{A59}, in particular $y=x^\varepsilon$, $B_0$, $N_c$ with $m(B_0+N_c)\le\cB$, the slope $\mu(C)$ of the common target, the quantities $c$, $\mathcal L$, $\ell$, $p_j$, $q_j$, $w_{j\rho}$, and the allowances $e_{P,u}$, $e_{{\rm fr},u}$, $e_{K,j,u}$, $\Delta^\phi_u$, $\Delta^n_u$, $\mathcal S$ of Hypothesis 15.1. Consider the following three conditions at the mesh point, with a constant $C_\varepsilon$ that does not depend on the point or the window.
+
+\begin{enumerate}
+\item[$(\mathcal G_1)$] The hypotheses of Proposition 18.2 of \cite{A59} hold for all words at the chosen $T$ and $u_0$, except for the target bound of Hypothesis 15.1, and the budget (18.2) holds.
+\item[$(\mathcal G_2)$] There are a matched frame of rank $D_0>0$, a positive integer $d_0$ with $d_0M_{j,w}\subseteq M_{j,w}^\#$ and $\log d_0\le C_\varepsilon y(B_0+N_c)$, and a number $e_{\rm geo}\ge0$ such that
+\[
+\mu(C)-c-\mathcal L\ \le\ \ell\sum_{j,\rho}(p_j-q_j)w_{j\rho}+e_{\rm geo}+\frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w\,j_w(T_{j,w})
+\]
+and, for every word $u$,
+\[
+e_{\rm geo}+e_{P,u}+e_{{\rm fr},u}+\sum_je_{K,j,u}+\Delta_u^\phi+\lvert\ell\rvert\,(\Delta_u^n-\mathcal S)_+\ \le\ C_\varepsilon\,y\,\cB .
+\]
+\item[$(\Sigma)$] The defects satisfy $\displaystyle\frac1{D_0}\sum_{j=1}^mH_j\le C_\varepsilon\,y\,\cB$.
+\end{enumerate}
+
+\begin{theoremP}
+Suppose that for arbitrarily small $0<\varepsilon<1/52$ there are $J\ge3/2$, $K>0$, $0<\delta_\varepsilon<1$ and $C_\varepsilon$ with the following property for arbitrarily large $Y$. There are primes $q,d$ on one window containing $[Y,Y^{3/2}]$ and a mesh $Y=x_0<\dots<x_\nu=Y^{3/2}$ with $x_{i+1}-x_i\le Kx_i^{3/4}$, as in Hypothesis 18.3 of \cite{A59}, and at each mesh point there are ranks, sets $T_2$ and $T$, a shift $u_0$, weights, nodes and lifts for which $(\mathcal G_1)$, $(\mathcal G_2)$ and $(\Sigma)$ hold. Then the Riemann hypothesis holds.
+\end{theoremP}
+
+\begin{proof}
+Fix such an $\varepsilon$ and a mesh point. Lemma P and $(\mathcal G_2)$ give
+\begin{align*}
+\frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w\,j_w(T_{j,w})&=\frac1{D_0}\sum_{j=1}^mH_j+\mathcal J,\\
+\mathcal J\le m\log d_0&\le C_\varepsilon\,y\,m(B_0+N_c)\le C_\varepsilon\,y\,\cB .
+\end{align*}
+With $(\Sigma)$ the left side is at most $2C_\varepsilon y\cB$. Let $e_R$ be the sum of $e_{\rm geo}$ and the positive part of the left side. Then $(\mathcal G_2)$ gives the target bound $\mu(C)-c-\mathcal L\le\ell\sum_{j,\rho}(p_j-q_j)w_{j\rho}+e_R$ and
+\[
+e_R+e_{P,u}+e_{{\rm fr},u}+\sum_je_{K,j,u}+\Delta_u^\phi+\lvert\ell\rvert\,(\Delta_u^n-\mathcal S)_+\le3C_\varepsilon\,y\,\cB
+\]
+for every word. This is the target bound of Hypothesis 15.1 with its allowance. Together with $(\mathcal G_1)$, all hypotheses of Proposition 18.2 hold, and that proposition gives the estimate (18.1) with constants uniform on the windows. With the budget (18.2) from $(\mathcal G_1)$, this is Hypothesis 18.3. Theorem 18.4 of \cite{A59} then gives the Riemann hypothesis.
+\end{proof}
+
+\begin{corollaryP}
+In Theorem P, condition $(\Sigma)$ holds at a mesh point if $D_0\ge\max_jd_j^0$ and Hypotheses 17.2, 17.3, 17.5 and 17.9 of \cite{A59} hold there.
+\end{corollaryP}
+
+\begin{proof}
+Theorem 17.10 of \cite{A59} gives $H_j\le C_\varepsilon d_j^0\,y(B_0+N_c)$ for each lift. Since $d_j^0\le D_0$, summing over the $m$ lifts and dividing by $D_0$ gives $D_0^{-1}\sum_jH_j\le C_\varepsilon\,y\,m(B_0+N_c)\le C_\varepsilon\,y\,\cB$.
+\end{proof}
+
+\section{Where the two inputs stand}
+
+Lemma P and the proof of Theorem P are complete as written. The two inputs are open as conventional mathematics, and their present status is as follows.
+
+\begin{itemize}
+\item \emph{$(\Sigma)$, first inequality of Hypothesis 17.9, at the two generator primes.} The eigenspace $c=(-1)^{j+1}$ is bounded \cite{GP,CP}. The odd quadratic character is bounded for $e\le y^{2/5}/5$ by a research proof \cite{DP}. The remaining characters and twists are assumed.
+\item \emph{$(\Sigma)$, second inequality of Hypothesis 17.9, at the other primes.} The source's rank-three input reduces it to the resonant pairs $l-1\mid2k$ \cite{DL}. One fully resonant family at $l=3$ vanishes \cite{AR}, and the other resonant terms are open.
+\item \emph{$(\Sigma)$, Hypotheses 17.2, 17.3 and 17.5.} These comparisons of the Selmer and Hecke data with the actual lattices are open.
+\item \emph{$(\mathcal G_1)$ and $(\mathcal G_2)$.} Both are open as conventional mathematics. On the larger-gap family of the formal source, a reading of the release finds the three lattices of Lemma \ref{lem:disc} for each lift and a determinant inequality of the form in $(\mathcal G_2)$ \cite{LG,UA}. The family of \cite[\S7]{A59} with gap $2\lceil x^{402}\rceil$ is not known to have a matched frame.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Points for a reviewer.}
+\begin{enumerate}
+\item The convention for $j_w$ in the determinant inequality behind Hypothesis 15.1. Here $j_w(T)=[T:T^\#]_w$, as in the formal source. The inequality of $(\mathcal G_2)$ is the base-side bound of \cite[Proposition~15.53]{A297} with all terms except the lift discriminants placed in $e_{\rm geo}$.
+\item Condition (M1). The lattice whose projection enters the determinant inequality must be the lattice that defines $\eta_j(w)$, with the same form. On the source family this is the identification traced in \cite{LG}.
+\item The dependence of the data on the type prescribed at $w$, which Lemma P allows.
+\item The bound $\log d_0\le C_\varepsilon y(B_0+N_c)$. In the source the integer is the product of a group order and a least common multiple of class weights \cite[\texttt{LiftLat.lean}, line 124]{Lean}.
+\end{enumerate}
+
+\begin{thebibliography}{99}\small
+\bibitem{A59} J.~Adriazola, \emph{On the Riemann Hypothesis}, 59-page working manuscript, release of 27 November 2026, \texttt{GitHub\_Public\_Package/JustRH/}.
+\bibitem{A297} J.~Adriazola, 297-page reconstruction, Proposition 15.53, in \texttt{manuscript/sec15\_heights.tex} of the public repository.
+\bibitem{AR} \emph{Arithmetic root exclusion at $(3,2)$}, Kimi research report, 27 November 2026, unpublished.
+\bibitem{CP} \emph{The Selmer bound at odd primes in the critical parity}, research note, 27 November 2026, \texttt{Research\_Sprints/09\_Selmer\_Critical\_Parity/}.
+\bibitem{DL} \emph{Dyadic lifting and the surviving odd-prime contribution}, source reading, 27 November 2026, \texttt{Morning/Dyadic\_Lifting\_and\_Odd\_Plus\_on\_the\_Selected\_Frame.md}.
+\bibitem{DP} \emph{Deep powers at the two generators}, research note, 27 November 2026, \texttt{Research\_Sprints/05\_Strict\_Local\_Condition/}.
+\bibitem{GP} \emph{Two generator primes and the residual Hecke defect}, research note, 27 November 2026, \texttt{Research\_Sprints/}.
+\bibitem{Lean} L.~Alp\"oge and Claude, formal release at revision \texttt{40e56ba}, folder \texttt{src/Formalism/}.
+\bibitem{LG} \emph{The \S17 defect on the larger-gap \S15 period frame}, source reading, 27 November 2026, \texttt{Morning/Larger\_Gap\_Period\_Defect\_Comparison.md}.
+\bibitem{UA} \emph{The aggregate congruence estimate on the larger-gap family}, source reading, 27 November 2026, \texttt{Morning/Uniform\_Aggregate\_on\_the\_Larger\_Gap\_Family.md}.
+\end{thebibliography}
+\end{document}

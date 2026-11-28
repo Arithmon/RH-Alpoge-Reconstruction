@@ -11,24 +11,33 @@ $t\in T$, and the thick places $(0,1,s)$, $s\in T_2+u_0$.
 Choose even $k,m$ and odd $t_r>0$ as in
 \citep[Proposition~5.15]{adriazola-grh}, so that $k,m$ satisfy
 \eqref{eq:arithmetic-ranks}. Put $b'=xb/Z$, with $b,Z$ as in
-\S\ref{sec:weights}, and set $h_0=2\lceil x^{402}\rceil$.
+\S\ref{sec:weights}\rev{. Fix an exponent $c_h\ge402$ and set
+$h_0=2\lceil x^{c_h}\rceil$.}
 
-\begin{remark}[Open spacing compatibility]\label{rem:spacing-compatibility}
-The standard record in the released source uses
+\rev{\begin{remark}[The node gap in the source record]\label{rem:spacing-compatibility}
+The earlier reconstruction takes $c_h=402$
+\citep[\S18]{adriazola-grh}. Its node estimates hold for every fixed
+exponent \citep[Proposition~5.16]{adriazola-grh}, and its separation
+of the archimedean parameters uses the lower bound
+$h_0/2\ge x^{402}$. The standard record in the released source uses
 $T_O=\lceil x^{377}\rceil$ and requires
 \[
                          4T_O^2+2t_r\le h_0.
 \]
-The present choice cannot satisfy this requirement: for $x\ge2$ the
-left side is at least $4x^{754}$, whereas
-$h_0\le2(x^{402}+1)<4x^{754}$. Thus the chain below is not presently
-identified with that standard source record. Larger polynomial node
-gaps remain compatible with the asymptotic ranges used in
-\S\ref{sec:weights}, but this manuscript has not verified one common
-choice together with the corresponding lifts, period maps and height
-estimates. We therefore flag the incompatibility rather than claim a
-fix.
-\end{remark}
+For $c_h\le754$ and $x\ge2$ this requirement fails, since the left
+side is at least $4x^{754}$ and $h_0\le2(x^{754}+1)<4x^{754}$. For
+$c_h\ge755$ it holds at all large $x$, since $t_r\le x^{401}$
+\citep[Lemma~16.10]{adriazola-grh} gives
+\[
+ 4T_O^2+2t_r\le4(x^{377}+1)^2+2x^{401}\le2x^{755}\le h_0 .
+\]
+An identification of the chain below with the standard source record
+therefore requires $c_h\ge755$. Lemma~\ref{lem:chain-nodes} holds for
+every fixed $c_h$. The lifts, period maps and heights change with
+$c_h$ through the nodes \eqref{eq:chain-nodes}, and each hypothesis of
+Part~II refers to the chain for the one fixed exponent. This
+manuscript has not verified those hypotheses for any value of $c_h$.
+\end{remark}}
 
 For each $t\in T$ choose integers $a_t,b_t$ in the intervals
 \[
@@ -65,7 +74,7 @@ At a thick place $b\le w_j\le b+2+mh_0\le b(1+x^{-2})$. At every
 other place, including the top places,
 $w_j\le(1+x^{-1}+x^{-2})b'+1+mh_0\le2b'$.
 
-Here the only roots of unity in $E$ are $\pm1$. Indeed, an odd prime
+\revp{Here the roots of unity in $E$ are $\pm1$.} Indeed, an odd prime
 $\ell$ dividing the order of a root of unity would ramify in $E$,
 so $\ell=q$ or $d$. Both primes exceed $3$ at large scales. Each has
 inertia of order two, whereas $\mathbb Q(\zeta_\ell)$ has ramification
@@ -78,11 +87,31 @@ every $j$.
 \end{proof}
 
 The definite group at level $j$ has rank $N_j=k+j(t_r+1)$ for
-$0\le j\le m$. At each $\rho\in\Phi$ take a dominant integral weight
-$\lambda^{(0)}_\rho$ of length $k$. At $(0,0,t)$ its first and last
-entries are $a_t$ and $-b_t$. Bound the other entries there, and all
-entries away from the top places, in absolute value by some
-$C_0\le\min_\rho w_1(\rho)$. The $j$th lift uses the weight
+$0\le j\le m$. \rev{The level-zero weights depend on an auxiliary
+word, and we fix them as in \citep[\S15.6, (P1)--(P4)]{adriazola-grh}.
+Fix $c_\Delta\ge0$ and an integer $1\le\Delta\le x^{c_\Delta}$, put
+$S_c=4k\Delta$, and let $v_i=4\Delta(k-1-i)$ for $1\le i\le k-1$. A
+word $u$ assigns to each $\rho\in\Phi$ numbers
+$u_1(\rho)>\cdots>u_k(\rho)$ in $\tfrac12+\mathbb Z$ with
+$v_i<u_i(\rho)<v_{i-1}$ for $2\le i\le k-1$. At a top $\rho=(0,0,t)$
+they satisfy $u_1(\rho)=a_t+\tfrac{k-1}2$ and
+$u_k(\rho)=-b_t-\tfrac{k-1}2$. At every other place
+$4k\Delta\le u_1(\rho)-v_1\le8k\Delta$ and $u_k(\rho)=-\tfrac12$. The
+level-zero weight of $u$ at $\rho$ is
+\[
+ \lambda^{(0)}_{\rho,i}=u_i(\rho)-\tfrac{k+1}2+i\qquad(1\le i\le k).
+\]
+Since $v_i\in\mathbb Z$ and $u_i(\rho)\in\tfrac12+\mathbb Z$, the
+inequalities give $u_i(\rho)\ge v_i+\tfrac12$ and
+$u_{i+1}(\rho)\le v_i-\tfrac12$ for $1\le i\le k-1$, where $i=1$ uses
+$u_1(\rho)>v_1$ and $i=k-1$ uses $u_k(\rho)<0=v_{k-1}$. Hence
+$u_i(\rho)-u_{i+1}(\rho)\ge1$, so $\lambda^{(0)}_\rho$ is dominant,
+and it is integral because $k$ is even. At $(0,0,t)$ its first and
+last entries are $a_t$ and $-b_t$. Its other entries, and all its
+entries away from the tops, have absolute value at most
+$C_0=3S_c+k$. Since $w_1(\rho)\ge b'/(xn)$ grows faster than every
+power of $x$, $C_0\le\min_\rho w_1(\rho)$ for large $x$.} The $j$th
+lift uses the weight
 \begin{equation}\label{eq:chain-weights}
   \lambda^{(j)}_\rho=
   \bigl(\lambda^{(j-1)}_\rho,
@@ -125,8 +154,11 @@ The level data specify a finite linear combination of Heisenberg
 translates of the theta function. In the polynomial model, substitute
 $X=YD$ in the input polynomial times $\prod_\rho\det(X_\rho)^{n_\rho}$,
 replace each monomial in $D$ by the corresponding normalized derivative of the
-kernel at zero, and project to $V_j$. With the frame factors of
-\citep[Eq.~(7.4)]{adriazola-grh}, denote the resulting map by
+kernel at zero, and project to $V_j$. \rev{With the frames of unit determinant, the
+determinant ideles and the frame scalar of
+\citep[Definition~11.23]{adriazola-grh}, whose step characters
+Proposition~\ref{hyp:true-frame-scalar} constructs,} denote the
+resulting map by
 $A_j(L',L)\colon V_{j-1}\to V_j$.
 
 \begin{proposition}\label{prop:chain-lift}

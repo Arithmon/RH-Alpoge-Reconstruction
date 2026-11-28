@@ -9,12 +9,11 @@ positive index of the first hermitian space. The rank choices in
 \citep[Proposition~5.15]{adriazola-grh} satisfy
 \begin{equation}\label{eq:arithmetic-ranks}
   x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2},
-  \qquad xm\le k\le n^2x^{1/2-\varepsilon}.
+  \qquad xm\le k.
 \end{equation}
 Write
 \[
-  \mathcal B=N_Ta\left(1+\frac{m^2}{k}\right)
-       +m\left(2nmbx^\varepsilon+\frac{N_2kb x^{2\varepsilon}}{n^2}\right).
+  \mathcal B=N_Ta\left(1+\frac{m^2}{k}\right)+2nm^2bx^\varepsilon .
 \]
 
 \begin{hypothesis}[\openinput]\label{hyp:one-shift-arithmetic}
@@ -58,15 +57,13 @@ $\theta=1/2+8\varepsilon<1$. At a mesh point, division by $Q$ gives
 \[
   \frac{\mathcal B}{Q}
    =\frac{2x}{\delta_2}\left(\frac1m+\frac m k\right)
-     +\frac{4nm x^\varepsilon}{N_T\delta_2}
-     +\frac{2k x^{2\varepsilon}}{nN_T}.
+     +\frac{4nm x^\varepsilon}{N_T\delta_2}.
 \]
 Since $\delta_2\ge x^{-\varepsilon}$ and $n/N_T\le2x^{\varepsilon/8}$,
 \eqref{eq:arithmetic-ranks} bounds the right side by
 \[
   2x^{1/2+2\varepsilon}+2x^\varepsilon
-  +8x^{1/2+21\varepsilon/8}+4x^{1/2+9\varepsilon/8}
-  \ll x^{1/2+3\varepsilon}.
+  +8x^{1/2+21\varepsilon/8}\ll x^{1/2+3\varepsilon}.
 \]
 By \eqref{eq:one-shift}, \eqref{eq:field-projection} and
 \eqref{eq:field-window-bound}, the chosen shift therefore gives

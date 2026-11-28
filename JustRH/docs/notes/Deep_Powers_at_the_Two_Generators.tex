@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}\newcommand{\OO}{\mathcal O}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Tor}{\operatorname{Tor}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\hdr}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+{\LARGE\bfseries Deep powers at the two generator primes}\par
+{\large The odd twists of \(\chi_{-q}\) through \(y^{2/5}/5\)}\par
+Research note, 27 November 2026. Not independently reviewed.
+
+\hdr{1. Bound for the surviving lengths}
+Keep $F=\Q(\sqrt{-q})$, where $q\equiv3\bmod 8$ is the selected prime,
+$y=x^\varepsilon$, $b=\exp(y)$, and the two distinct primes
+$g_i\ge\exp(8y)$ of the construction. Proposition 4.2 of the
+reconstruction gives $\log q\le y^{1/5}$. For odd $1\le e<t$ put
+$h_{p,e}=\operatorname{length}_{\Z_p}M_{p,e,\chi_{-q}}$, with the
+strict local conditions in Hypothesis 17.9, p.~55.
+
+\textbf{Claim.} For all sufficiently large selected mesh points and every
+such $e\le y^{2/5}/5$,
+\[
+  \sum_{i=0}^1 h_{g_i,e}\log g_i\le \exp(y/3).
+  \tag{1}
+\]
+Hence the whole band costs $O(y^{2/5}b^{1/3})=o(b)$.
+For either $p=g_i$, no twist in the band passes the cyclotomic
+$p^a$-th power test of \emph{Measuring the odd quadratic Selmer lengths}
+at any integer $a>\lfloor\sqrt b\rfloor$. Indeed that test passes
+exactly when $h_{p,e}\ge a$, whereas (1) bounds $h_{p,e}$ by
+$b^{1/3}/\log p$. This leaves room for positive lengths below the
+cutoff. Section 4 also gives the budget for any fixed $c<1/\sqrt8$
+in $e\le c\,y^{2/5}$.
+
+\textbf{Arithmetic reduction.} Set $m=2e$, $N=2m+1$, $D=N^2-1$,
+$G=\GL_N(\OO_F)$ and
+\[
+ \Gamma=\ker\bigl(\SL_N(\OO_F)\longrightarrow\SL_N(\OO_F/3\OO_F)\bigr).
+\]
+Restriction to $F$ injects the strict classes for
+$(\Q_p/\Z_p)(\chi_{-q}\kappa^{-e})$, where $\kappa$ is the cyclotomic
+character: corestriction after restriction multiplies by two.
+Over $F$ these classes have coefficients $(\Q_p/\Z_p)(-e)$, are
+unramified away from $p$, and vanish at places above $p$. Poitou--Tate
+duality bounds their order by $\#H^2(\OO_F[1/p],\Z_p(e+1))$.
+For $p\ge4e+3$
+the $p$-part of $K_{2e}(\OO_F)$ surjects onto this group by the
+large-prime Chern class comparison in the proof of Soul\'e's Theorem 3.
+These even positive $K$-groups are finite. The Hurewicz map into
+$H_m(G,\Z)$ is injective on $p$-primary torsion for $p>(m+1)/2$:
+use Arlettaz's kernel bound and homological stability at $N=2m+1$.
+\href{https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-kato/soule.dm.pdf\#page=19}{Soul\'e, pp.~778--779};
+\href{https://doi.org/10.1007/s00229-024-01598-4}{Emery, Proposition 2.2}.
+
+The index $[G:\Gamma]\le6\cdot 9^{N^2}$ uses the units of an imaginary
+quadratic field and $|\OO_F/3\OO_F|=9$. Both original primes exceed
+this index throughout the band for large $y$, since $N^2=O(y^{4/5})$.
+Transfer is then injective on both primary parts. The two primes are
+distinct, so their weighted contributions together are bounded by
+$\log|\Tor H_m(\Gamma,\Z)|$. We prove the following estimate with an
+absolute error constant, keeping the discriminant coefficient explicit:
+\[
+ \log\log\bigl(2+|\Tor H_m(\Gamma,\Z)|\bigr)
+ \le \tfrac D2\log q+O\!\left(N^2\log(2N)+N\log(2+\log q)\right). \tag{2}
+\]
+
+\newpage
+\hdr{2. The part of the quotient that carries its homology}
+Put $X=\SL_N(\C)/\SU(N)$ and $M=\Gamma\backslash X$. On the group
+use the left-invariant metric given at the identity by the real
+Frobenius inner product $\operatorname{Re}\operatorname{tr}(A^*B)$.
+It is right $\SU(N)$-invariant and induces the quotient metric on $X$.
+The dimension of $X$ is $D$. The symmetric-space curvature formula
+for orthonormal Hermitian traceless $P,Q$ gives sectional curvature
+$-\|[P,Q]\|_F^2\in[-4,0]$. Distance from the basepoint to
+$\exp(P)\SU(N)$ is $\|P\|_F$. Thus displacement $s$ between two
+metrics on the lattice changes any vector length by at most a factor
+$\exp(s)$, by diagonalizing their relative positive operator.
+
+The group $\Gamma$ embeds into the principal level-three subgroup of
+$\GL_{2N}(\Z)$ via an integral basis of $\OO_F$. It is torsion-free
+by Minkowski's congruence lemma. The complete manifold $M$ is a
+classifying space for $\Gamma$ since $X$ is contractible.
+Let $R\subset M$ be the well-rounded retract. After normalizing the
+determinant, its lifts are metrics for which the shortest nonzero
+vectors of $\OO_F^N$ span $\C^N$. The equivariant retraction descends
+to $M$ and $R$ is compact because $\Gamma$ has finite index.
+\href{https://ems.press/content/book-chapter-files/27436\#page=4}{Ash's theorem in Bayer-Fluckiger--Emery--Houriet, Theorem 2.2};
+\href{https://arxiv.org/abs/math/9611220}{Ash--McConnell, \S4}.
+
+\textbf{Uniform displacement.} If $\gamma\in\Gamma$ moves a lift of a
+point of $R$ distance less than $\log 2$, it takes every shortest
+vector $v$, of length $\lambda$, to a vector of length less than
+$2\lambda$. But $\gamma v-v\in 3\OO_F^N$, whose nonzero vectors
+have length at least $3\lambda$. Thus $\gamma$ fixes every shortest
+vector and is the identity. Within distance $s$ of $R$ the same
+lower displacement bound drops by at most $2s$, by the triangle
+inequality. In particular all the small balls used below embed
+isometrically in the sense of the covering charts and have the volumes
+of the corresponding balls in $X$.
+
+\textbf{Metric covolume.} In this specific normalization,
+\[
+ \log(2+\vol M)\ \le\ \tfrac D2\log q + O\bigl(D\log(2N)\bigr).  \tag{3}
+\]
+Here are the measure details, which matter because $N$ varies. Normalize
+an invariant top form of $\SL_N$ to be one on the off-diagonal matrix
+units and the diagonal basis $E_{jj}-E_{j+1,j+1}$. Over a finite place
+with residue size $Q$, the integral group has top-form volume
+$|\SL_N(\mathbb F_Q)|/Q^D=\prod_{j=2}^N(1-Q^{-j})$ by smooth reduction.
+Strong approximation and Tamagawa number one for $\SL_N/F$ now give an
+archimedean group covolume of $q^{D/2}\prod_{j=2}^N\zeta_F(j)$ in the
+complex top-form normalization with additive measure $2\,dx\,dy$.
+Using $dx\,dy$ divides this by $2^D$. The zeta product is at most
+$\prod_{j\ge2}\zeta(j)^2<\infty$.
+\href{https://www.numdam.org/item/PMIHES_1989__69__91_0.pdf}{Prasad, Theorem 3.7};
+\href{https://doi.org/10.1007/s00229-024-01598-4}{Emery, proof of Proposition 3.6, eq.~(3.4) and following}.
+
+In real and imaginary coordinates on this complex basis the real
+Frobenius volume adds a Jacobian $N$: the diagonal Gram matrix is the
+type-$A_{N-1}$ Cartan matrix of determinant $N$ in each real block.
+Pass to $\Gamma$ at cost at most $9^{N^2}$ inside $\SL_N(\OO_F)$.
+Dividing by the metric volume of $\SU(N)$ gives $\vol M$ by Riemannian
+submersion. Its compact fiber has volume at least
+$\exp(-C D\log(2D))$: exponentiate a radius-$1/4$ ball in
+$\mathfrak{su}(N)$. The principal logarithm inverts this map there,
+and each singular value of the left-translated exponential derivative
+is bounded below by an absolute positive constant since
+$\|\operatorname{ad} A\|_{\rm op}\le2\|A\|_F$. The Euclidean ball
+volume bound follows from Stirling's formula. This proves (3).
+
+\newpage
+\hdr{3. A covering with controlled overlap}
+The purpose of the covering is to bound integral torsion in degree
+$m$ with constants uniform in $N$. Put $r=1/(100D)$, $\eta=r/(10D)$,
+and let $R_s$ be the closed $s$-neighborhood of $R$ in $M$. The
+displacement estimate on p.~2 ensures that balls of radius up to $4r$
+centered in $R_{3r}$ lift to embedded balls. Let $v(s)$ denote ball
+volume in $X$, and $\omega_D$ the Euclidean unit ball volume.
+Jacobi field comparison with sectional curvatures $0$ and $-4$ gives
+\[
+ \omega_D s^D\ \le v(s)\le
+ \omega_D s^D\left(\frac{\sinh(2s)}{2s}\right)^{D-1}.
+\]
+Consequently $v(r+\eta)/v(r-\eta)\le C_1$ with $C_1$ absolute:
+the Euclidean radii differ by a factor $1+O(1/D)$ and the curvature
+factor is $\exp(O(Dr^2))$. Also
+$v(\eta/2)^{-1}\le\exp(CD\log(2D))$.
+
+Choose a maximal $\eta$-separated set $Y\subset R_{3r}$. Writing
+$V=|Y|$, disjoint balls of radius $\eta/2$ give
+$V\le\vol(M)/v(\eta/2)$. Every point of $R_{3r}$ lies within $\eta$
+of $Y$. Set $L=3\log(4V)$ and sample a Poisson process on $M$ of
+constant intensity $L/v(r-\eta)$. There are almost surely finitely
+many samples, since $M$ has finite volume. The following events hold
+simultaneously for some realization.
+\begin{enumerate}
+\item Each $y_0\in Y$ within distance $\eta$ of $R$ has a sample in
+its open ball of radius $r-\eta$. Its expected count is $L$, hence
+the probability any such ball is empty is at most $V e^{-L}$.
+\item For every $y_0\in Y$, at most $C_2L$ samples lie within
+$r+\eta$. The expected count is at most $C_1L$. For a Poisson
+variable $Z$ of mean $\mu$, $\mathbb E\exp Z=\exp((\exp(1)-1)\mu)$.
+Choose $C_2>(\exp(1)-1)C_1+2$. Markov's inequality and a union bound
+give failure probability at most $Ve^{-2L}$.
+\end{enumerate}
+The two failure bounds add to less than one. Retain the open radius-$r$
+balls around samples in $R_{2r}$, with union $U$. Property 1 covers
+$R$: approximate a point of $R$ by its net point, then by a sample.
+The sample is within $r$ of that point of $R$ and is retained.
+
+These balls form a good cover. Lift one ball of any intersecting
+family to $X$. Each of the others has at most one translate meeting
+this ball: two such centers would be within $4r$ of one another
+and would contradict the lower displacement bound at that center.
+Nonempty intersections thus lift to intersections of convex balls
+in $X$, which are contractible. The nerve has the homotopy type of $U$.
+Every simplex has a point of common intersection in $R_{3r}$. A
+net point within $\eta$ of it sees all its centers in a ball of radius
+$r+\eta$. Put $K=\lceil C_2 L\rceil$. Each $(m+1)$-simplex consists
+of $m+2$ distinct centers among the at most $K$ seen by one witness.
+The number $s$ of these simplices therefore satisfies
+\[
+          s\le V K^{m+2},\qquad
+          \log V\le \tfrac D2\log q+O(D\log(2N)).                 \tag{4}
+\]
+The second inequality uses (3) and the disjoint fine balls. Since
+$K=O(\log(4V))$, the factor per center costs only $O(\log\log(4V))$
+in the logarithm. Counting around a common intersection is essential
+to this estimate.
+
+\newpage
+\hdr{4. Torsion, twist depth and the endpoint constant}
+The maps $R\hookrightarrow U\hookrightarrow M$ compose to a homotopy
+equivalence. On integral homology, $H_m(M)$ is therefore isomorphic
+to a direct summand of $H_m(U)$. To see the splitting, use the map
+$H_m(R)\to H_m(U)$ as a section after identifying $H_m(R)$ with
+$H_m(M)$. It suffices to bound the torsion in the integral homology
+of the finite nerve.
+
+Write $s$ for the number of $(m+1)$-simplices. The integral boundary
+matrix has columns of Euclidean norm $\sqrt{m+2}$. If its rank is $j$,
+the torsion order of its cokernel is the gcd of its nonzero $j$-rowed
+minors. Hadamard's bound gives order at most $(m+2)^{j/2}$, also valid
+at rank zero with value one. Homology embeds in this cokernel. Hence
+$\log|\Tor H_m(M)|\le(s/2)\log(m+2)$. Taking one more logarithm
+in (4), the additional cost beyond $\log V$ is at most
+$(m+2)\log K+O(\log(2m))$. As
+$\log K=O(\log(2N)+\log(2+\log q))$, this proves (2), including
+when $s=0$ by using $2+|\Tor|$.
+
+For $N=4e+1$, the coefficient $D/2$ is exactly $8e^2+4e$.
+Equation (2) bounds the two-prime charge of a single twist by
+\[
+ \exp\!\left((8e^2+4e)\log q
+       +O\bigl(e^2\log(2e)+e\log(2+\log q)\bigr)\right).
+\]
+For fixed $c>0$ and $e\le c\,y^{2/5}$, the exponent is at most
+$(8c^2+o(1))y$, uniformly since $\log q\le y^{1/5}$.
+At $c=1/5$, $8/25<1/3$, proving (1). More generally, for each
+fixed $c<1/\sqrt8$ the sum over $O(y^{2/5})$ twists costs $o(b)$.
+For $c<1/4$ the exponent is strictly below $y/2$ by a fixed
+fraction of $y$, which also excludes every depth above $\sqrt b$.
+
+\textbf{Frequency statement.} Let $\mathcal E_x$ contain the odd twists
+between the Soul\'e cutoff and $y^{2/5}/5$, and let $N_p(a;x)$ count
+the $e\in\mathcal E_x$ for which the unit $W_{p,e,a}$ has a $p^a$-th
+root in $\Q(\zeta_{qp^a})$. By the previously proved integral
+Huber--Kings specialization test, whenever $a\log p>\exp(y/3)$,
+\[
+                    N_p(a;x)=0\quad(p=g_0,g_1).
+\]
+At lower depths the trivial bound $N_p(a;x)\le|\mathcal E_x|$ suffices
+for the band. This proof gives a size bound, without computing individual
+Selmer lengths. The threshold $\log q\le y^{1/5}$ in the argument is
+the selected $q$-discriminant bound. The same threshold has not been
+assumed for other host characters.
+
+\textbf{Status and provenance.} This is a research derivation. The
+rank-uniform covering and its application to this band are arguments
+of this note. The published arithmetic inputs are the large-prime
+Chern and Hurewicz comparisons, Ash's retract, and the covolume
+formula. The power-test interpretation uses
+\href{https://arxiv.org/pdf/math/0101071\#page=40}{Huber--Kings, Theorem 5.2.3}.
+The November 2026 torsion estimate is not used. The main points for
+independent review are the metric normalization in (3), the coverage
+and intersection count in (4), and transfer on both selected primes.
+The conclusion concerns the single quadratic character in the first
+inequality of Hypothesis 17.9. The rest of 4C and the simultaneous
+conditions of the reconstruction remain open.
+\end{document}

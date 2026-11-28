@@ -1,25 +1,22 @@
-# On the Riemann Hypothesis
+# On Alpöge's Proof of the Riemann Hypothesis
 
-**Working manuscript — November 27, 2026**
+**Working manuscript, 28 November 2026**
 
-This directory is a dated release of a 59-page working manuscript specialized to the classical Riemann hypothesis. It is an incomplete, conditional human-readable reconstruction of the Alpöge–Claude formal argument.
+This directory contains a 73-page readable account of Levent Alpöge's proof of the Riemann hypothesis, specialized to the Riemann zeta function. The proof was found with Claude and certified in Lean. The manuscript follows Alpöge's adaptation of Stepanov's method, in which a chain of theta lifts gives a period map between hermitian lattices, and Bost's slope inequality for that map bounds the prime sums of the analytic criterion in Section 2.
 
-The manuscript is not presented as an unconditional proof of the Riemann hypothesis. It has not been independently verified as a mathematical manuscript, and it does not claim independent certification of the formal source or of the mathematical exposition. Research is ongoing.
+The manuscript does not prove every step. Each step it leaves out is stated precisely and marked as a landmine, and the introduction explains why each landmine is needed and why it is technical. Table 1 groups the landmines of Part II by the places of the product formula they control. The next goal is to certify the landmines and the rest of the manuscript in Lean. Until then the manuscript is conditional on its landmines, and it has not been independently verified. Remark 7.1 records a known node-spacing incompatibility with the standard record of the released source.
 
 ## Files
 
 | File | Description |
 | --- | --- |
-| [`main.pdf`](main.pdf) | Compiled working manuscript |
-| [`main.tex`](main.tex) and `sec*.tex` | Complete LaTeX source |
+| [`main.pdf`](main.pdf) | Compiled manuscript |
+| [`main.tex`](main.tex) and `sec*.tex` | LaTeX source |
 | [`references.bib`](references.bib) | Bibliography |
-| [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) | Conditional status, known incompatibility and current reconstruction priorities |
+| [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) | Dated status notes |
+| [`docs/`](docs/README.md) | Comparison with Luke Sernau's readable Lean edition, triage of the landmines, and the research notes the manuscript cites |
 
-## Scope of the release
-
-The manuscript proves an analytic criterion and a conditional deduction of RH from a uniform arithmetic estimate. Its arithmetic reconstruction contains hypotheses explicitly labeled **Open input**. In particular, Section 7 flags rather than silently repairs a node-spacing incompatibility with the source's standard record.
-
-A source-level trace also identifies a shorter route from the released source's window comparison to the manuscript's Section 2 criterion. That trace is conditional on arithmetic and geometric theorems in the released source; it is not an independent conventional proof of those inputs. See [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md).
+The published theorems the argument uses, and which of them have been checked against the primary source, are recorded in [`../literature/`](../literature/README.md).
 
 ## Building
 

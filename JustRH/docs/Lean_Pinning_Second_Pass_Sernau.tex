@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage[textwidth=5.4in,textheight=8.6in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=2em
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\rem}{\mathrm{rem}}
+\newtheorem*{statement}{Statement}
+
+\title{Pinning \emph{On the Riemann Hypothesis}\\ to Sernau's Lean edition, second pass}
+\author{Jimmie Adriazola}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{What changed}
+
+The first pass read Alp\"oge's original release. On 25 November the
+community repository moved its main branch to the readable edition of
+Sernau's shorter proof, and this pass reads that edition at commit
+\lean{72fead1}. I read it as text and did not build it. Its README
+reports that Comparator and three independent checkers accept the five
+final theorems, and that no mathematician has read it through. The
+file \lean{Sernau_Pinning_Ledger.md} links every declaration named
+below.
+
+\section{The criterion}
+
+Let $q_0$ be a positive integer, $d$ a prime, and $\chi_K$ the Legendre
+symbol modulo $d$. Put $\lambda(n)=\Lambda(n)\bigl(1-\chi_K(n)\bigr)$ for
+$n\equiv1 \pmod{q_0}$ and $\lambda(n)=0$ for all other $n$, and
+\[
+ R_{q_0}(x)=\sum_{n\le x}\lambda(n)\Bigl(\frac1n-\frac1x\Bigr)
+            -\frac{\log x}{\varphi(q_0)}-c_{q_0},
+\]
+where $c_{q_0}$ is the constant for which $R_{q_0}(x)\to0$.
+
+\begin{statement}[\lean{LFunction_ne_zero_of_primeRemainder_le}]
+Let $q_0$ be a positive multiple of $8$, let $d_0\equiv7\pmod 8$ be
+prime to $q_0$, and let $\beta>1/2$. Suppose that for every prime
+$d\equiv d_0\pmod{q_0}$ one has $R_{q_0}(x)\le x^{\beta-1}$ for all
+large $x$. Then $L(\rho,\psi)\ne0$ for every Dirichlet character
+$\psi$ modulo $q_0$ and every $\rho\ne1$ with
+$\operatorname{Re}\rho>\beta$.
+\end{statement}
+
+The Lean proof has 55 lines. A zero-density count gives a prime $d$ in
+the class for which the twisted functions $L(s,\psi\chi_K)$ do not
+vanish in a box containing $\rho$. The Laplace transform of
+$v\mapsto R_{q_0}(e^v)$ then has residue
+$n(s)/\bigl(\varphi(q_0)\,s(1-s)\bigr)$ at $s$, where $n(s)$ is the
+total order of vanishing of the $L(s,\psi)$, and this residue is
+nonnegative at real $s>\beta$. Landau's lemma gives $n(\rho)=0$.
+
+The Riemann hypothesis is the case $q_0=18480$ and
+$d\equiv9239\pmod{18480}$. The principal character modulo $18480$ has
+$L$-function $\zeta(s)$ times finitely many Euler factors.
+
+\section{The main inequality}
+
+Fix $q_0$, a multiple of $18480$, and a prime
+$d\equiv q_0/2-1\pmod{q_0}$. For $0<\varepsilon<1/100$ and every large
+integer $x$ the theorem \lean{eventually_exists_data} gives data with
+integer scales $x\le x_1\le b$,
+\[
+ (\log b)^{100}\le x,\qquad x^{10^6}\le x_1,\qquad x_1^{10^6}\le b,
+ \qquad x^{\varepsilon}\le\log b\le x^{\varepsilon}+1,
+\]
+a number $m$ of lifts with $\sqrt x\le m\le2\sqrt x$, the field
+$E=K(\zeta_{q_1})$ over $K=\mathbb Q(\sqrt{-d})$ with $f$ infinite
+places, and two sets $\Phi_a$, $\Phi_b$ of those places. Put $a=xb$.
+The total remainder is
+\[
+ \rem=a\Bigl(\#\Phi_b\bigl(R_{q_0}(x)-R_{q_0}(x_1)\bigr)
+              +\#\Phi_a\,R_1(x_1)\Bigr).
+\]
+
+\begin{statement}[\lean{star_inequality}]
+For all such data, $m\,\rem\le f\,a\,\log^5 b$.
+\end{statement}
+
+Since $f=\varphi(q_0)\,\#\Phi_a$ and $\#\Phi_a\le\#\Phi_b\log b$,
+\[
+ R_{q_0}(x)\le\frac{\varphi(q_0)\log^6 b}{m}
+   +\lvert R_{q_0}(x_1)\rvert+\log b\,\lvert R_1(x_1)\rvert .
+\]
+The first term is at most $64\,\varphi(q_0)\,x^{-1/2+6\varepsilon}$, and
+the prime number theorem at the much larger point $x_1$ bounds the
+other two. This gives $R_{q_0}(y)\le y^{-1/2+7\varepsilon}$ for all
+large real $y$, which is the hypothesis of the criterion.
+
+\section{Three theorems}
+
+Let $S$ be the space of ramified source forms and $T$ the space of
+target forms, of dimension $d_T$. For $s$ in a finite group $\bar G$
+there is a linear map $s\mathfrak p\colon S\to T$, and for each twist
+$\xi$ a chain $\Theta_\xi$ of $m$ theta lifts on $T$. A family $y$ in
+$T$ has covolume at most $c$ when the Gram determinant of every
+conjugate of $\Theta_1y$ is at most $e^{c}$. It has index at most
+$\delta$ when there are $\delta_\ell\ge0$ with
+$\sum_\ell\delta_\ell\log\ell\le\delta$ such that, at each
+$\iota\colon\mathbb C\simeq\overline{\mathbb Q}_\ell$, an integral
+matrix whose determinant has valuation at most $\delta_\ell$ takes $y$
+to integral forms. Write $M$ for the main amount and
+$L=f\,a\,\log^4 b$.
+
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.2em,itemsep=4pt]
+\item[(Aa)] \lean{span_short_integralRamified_eq_top}. The space $S$ is
+spanned by integral forms $\varphi$ with
+$\lVert\Theta_1\,s\mathfrak p\,\varphi\rVert_\sigma^2
+ \le\exp\bigl(M-m\,\rem+L\bigr)$
+for all $s\in\bar G$ and all automorphisms $\sigma$ of $\mathbb C$.
+\item[(Ab)] \lean{indexLe_normalizedPoincare}. A family of forms
+$s\mathfrak p\,\varphi$ with $s$ in a set $t\subseteq\bar G$ and
+$\varphi$ integral has index at most
+$\#t\cdot\dim S\cdot2f\,a\,\log^3 b$.
+\item[(B)] \lean{enough_forms}. One has $d_T\ge1$, and there is a set
+$t\subseteq\bar G$ with
+$\#t\cdot\dim S\le5\,d_T\log(1+2b^2)$ such that the spaces
+$s\mathfrak p\,S$, $s\in t$, span at least $(1-4/b^2)\,d_T$ dimensions.
+\item[(C)] \lean{integral_forms_long}. If $y_1,\dots,y_n$ in $T$ are
+independent with $n\ge(1-4/b^2)\,d_T$, of index at most $\delta$ and
+covolume at most $c$, then $c+2\delta\ge d_T\,(M-3L)$.
+\end{enumerate}
+
+Theorems (Aa), (Ab) and (B) give $n\ge d_T/2$ independent forms with
+\[
+ c=n\,(M-m\,\rem+L),\qquad
+ \delta=d_T\cdot10\log(1+2b^2)\,f\,a\,\log^3 b,
+\]
+where $c$ comes from Hadamard's inequality. Theorem (C) gives
+$d_T(M-3L)\le n(M-m\,\rem+L)+2\delta$. Since $M+L\ge0$ and
+$n\le d_T$,
+\[
+ n\,m\,\rem\le d_T\bigl(4L+20\log(1+2b^2)\,f\,a\,\log^3 b\bigr),
+\]
+and $n\ge d_T/2$ gives the main inequality. The main amount $M$
+cancels.
+
+\section{Where the sections of the manuscript fall}
+
+The manuscript follows the original release, and Sernau's edition
+proves many steps by other arguments, so the matches below are by
+role. I did not check a manuscript statement against a Lean statement
+term by term.
+
+\paragraph{Sections 2 to 6 and 18.} Theorem~2.4 is a criterion on
+windows $Y\le x\le Y^\lambda$ for the sum $G$, and Proposition~4.2
+chooses two primes on each window. Sernau's criterion holds for all
+large $x$ with $q_0$ and $d$ fixed, and his main inequality replaces
+the accounting of Sections~3, 6 and~18. Data exist at every large
+integer, so a mesh, a chosen shift and Hypothesis~18.3 do not appear.
+
+\paragraph{Sections 7 to 12 and 16.} Kernel integrality, the jet
+model, the endpoint inclusions and the Hecke layers
+(Hypotheses~8.3, 10.6, 11.3, 12.3) are steps toward the theorem
+\lean{exists_err_gaugeLe_compositeLift} on the divisibility of the
+composite lift at each prime, which feeds (Aa) and (Ab). The gap
+between the weights of consecutive lifts is $2r^8$ in the data, so the
+question of Remark~7.1 does not arise.
+
+\paragraph{Sections 13 and 14.} The height bound for the period maps
+(Hypothesis~13.1) corresponds to (Aa), and the seesaw transfer
+(Hypothesis~14.2) to \lean{seesaw_identity}. The Bessel estimates
+(Hypothesis~14.5) correspond to the second moment behind (B), which
+in Lean is \lean{isSpread_goodPoincare}.
+
+\paragraph{Sections 15 and 17.} The target slope
+(Hypotheses~15.1, 15.5) and the twisted defect correspond to (C). Its
+proof takes one twist for each prime, with modulus prime to it, and
+a Selmer sum over a window does not appear. The two declarations are
+\lean{covolume_add_index_nonneg} and \lean{exists_isRegularFamily}.
+
+\section{A proposal}
+
+Take as the main theorem of the manuscript that (Aa), (Ab), (B), (C)
+and the existence of the data imply the Riemann hypothesis. The
+manuscript would prove Sections~2 and~3 of this note in full, which in
+Lean is about six thousand lines with comments, and would state the
+four theorems after defining the data, the forms, the lifts, index and
+covolume. Each hypothesis then names one certified declaration.
+Sections~8 to~17 become proofs of four certified theorems, to be
+written at any pace.
+
+The risk moves to the definitions. A hypothesis is certified when the
+manuscript states it exactly as Lean does, and the data are a structure
+with many fields.
+
+\section{Open questions}
+
+\begin{enumerate}
+\item Does the manuscript keep Theorem~2.4 as a result of its own, or
+does Part~I become Landau's criterion?
+\item Do the words $u$ of the manuscript correspond to the translates
+$s\in\bar G$?
+\item Has the joint certification of 21 November been extended to this
+edition?
+\item In this edition the case of $\zeta$ runs the full argument at
+$q_0=18480$. Is there a step of (A), (B) or (C) that becomes shorter
+for the principal character?
+\end{enumerate}
+
+\end{document}

@@ -2,74 +2,270 @@
 
 The Riemann hypothesis asserts that every zero $\rho$ of $\zeta$ in
 $0<\operatorname{Re}s<1$ satisfies $\operatorname{Re}\rho=1/2$.
-We specialize the theta-lift argument of Levent Alp\"oge and Claude
-to $\zeta$, following the earlier reconstruction
-\citep{alpoge-archive,adriazola-grh}.
+\rev{Levent Alp\"oge and Claude proved the generalized Riemann hypothesis
+for Dirichlet $L$-functions \citep{alpoge-archive}, and the Lean FRO and
+the Mathlib Initiative certified their proof in the Lean proof assistant
+\citep{lean-fro-rh}. The formal proof runs to millions of lines of code.
+Even if one unpacked Luke Sernau's condensed edition of it
+\citep{sernau-grh} into ordinary mathematical language, the unpackings
+of the formal proof by Naskr\k{e}cki \citep{naskrecki-atlas} and
+Slijep\v{c}evi\'c \citep{slijepcevic-outline} indicate that the result
+would exceed a thousand pages. Zhang \citep{zhang-note} and Rubinstein
+\citep{rubinstein-page,rubinstein-zeta} took on the task of
+understanding the argument as mathematics, Zhang in a preliminary
+account of its principal ingredients and their history and Rubinstein in
+an exposition of the argument for the Riemann zeta function. Epstein
+\citep{epstein-blueprint} wrote a human-readable blueprint of the formal
+proof, and Brox \citep{brox-distill} leads a program to distill it into
+shorter human-readable proofs. This paper gives
+a readable account of the proof for $\zeta$. We do not prove every step,
+and each step we leave out is, we believe, a natural statement that
+experts would want and expect, but one that would cost them an enormous
+amount of routine, albeit elite-level, mathematics to prove. We call
+each such step a landmine.}
 
-The released formal source also contains a shorter route to the same
-analytic target. Accepting its arithmetic and geometric input theorems,
-its window comparison specializes at the trivial character to a bound
-for the function $G$ below on arbitrarily large windows
-$[Y,Y^{3/2}]$, before the source draws a conclusion about zeros. This
-observation has been checked at the level of the source statements; it
-has not been reconstructed here as an independent conventional proof.
-In particular, the uniform Selmer-window bound and the geometric
-covolume input on that branch remain reconstruction problems.
+\rev{Lean checked the formal proof, and a landmine inherits that check
+once someone matches it with a declaration of the formal proof. The
+matching asks two things. The Lean statement must say what the words of
+this manuscript say, which a reader settles by comparing the
+definitions in the two texts, and the objects of this manuscript, among
+them the chain of theta lifts of Section~\ref{sec:theta-chain}, must be
+the objects of the formal proof. Once someone matches a landmine, a
+reader knows it is true without reading the code behind it and can ask
+why it is true and whether a better argument exists. A conceptual proof
+of any landmine would considerably shorten the proof of the Riemann
+hypothesis and bring the type of understanding that we would all want as
+mathematicians.}
 
-Let $\Lambda$ be the von Mangoldt function and $\gamma$ Euler's constant.
-For $x\ge1$ put
+\rev{\paragraph{From the zeros to a prime sum.}
+Let $\Lambda$ be the von Mangoldt function and $\gamma$ Euler's
+constant. For $x\ge1$, put
 \[
  G(x)=\sum_{n\le x}\Lambda(n)\left(\frac{x}{n}-1\right)
                   -x\log x+(1+\gamma)x .
 \]
-The correction terms cancel the pole at $1$ in the Mellin transform.
-A nontrivial zero $\rho$ of multiplicity $m_\rho$ contributes a simple
-pole with residue $-m_\rho/(\rho(\rho-1))$. Fix $0\le\theta<1$.
-If $\operatorname{Re}\rho>\theta$, Theorem~\ref{thm:window-criterion}
-shows that for every $C>0$ and all sufficiently large $Y$ there is
-an $x\in[Y,Y^{3/2}]$ with $G(x)>Cx^\theta$.
+Here $x\log x-(1+\gamma)x$ is the main term of the prime sum, which
+comes from the pole of $\zeta$ at $s=1$, and a zero $\rho$ of $\zeta$ of
+multiplicity $m_\rho$ gives the Mellin transform of $G$ a simple pole
+with residue $-m_\rho/(\rho(\rho-1))$. A zero with
+$\operatorname{Re}\rho>\theta$ therefore forces $G(x)>Cx^\theta$, for
+every constant $C>0$, at some $x$ in each window $Y\le x\le Y^{3/2}$
+with $Y$ large. Section~\ref{sec:criterion} proves this fact in the
+following form. If $0\le\theta<1$, $C>0$ and $G(x)\le Cx^\theta$ for
+$Y\le x\le Y^{3/2}$ on arbitrarily large $Y$, then $\zeta$ does not have zeros
+with $\operatorname{Re}s>\theta$. To prove the Riemann hypothesis, it
+therefore suffices to show, for every small $\varepsilon>0$, that
+$G(x)\le C_\varepsilon x^{1/2+8\varepsilon}$ on such windows.}
 
-To bound $G$ from above, choose two auxiliary primes $q,d$ for the
-whole window. At a mesh point $x$, let $D_{u_0}$ be the excess of the
-weighted prime sum over its main term at a shift $u_0$ in the cyclic
-group $H$ of \S\ref{sec:auxiliary-field}. The weight set of
-\S\ref{sec:weights} meets each translate of the thick indices in nearly
-the same number of points. With the normalization $Q$ of
-Proposition~\ref{prop:one-shift}, character orthogonality gives
+\rev{\paragraph{From the prime sum to arithmetic.}
+Section~\ref{sec:auxiliary-field} fixes two primes $q$ and $d$ for a
+whole window and builds from them a CM field whose Galois group contains
+a cyclic group $H$. For a Dirichlet character $\eta$, put
+\[
+ G_\eta(x)=\sum_{n\le x}\eta(n)\Lambda(n)\left(\frac{x}{n}-1\right),
+\]
+the analogue of $G$, which does not have a main term when $\eta$ is not
+principal. Section~\ref{sec:auxiliary-field} chooses $q$ and $d$ so
+that $\lvert G_\eta(x)\rvert\le x^{1/2+\varepsilon}$ on the window for
+the quadratic characters $\eta=\chi_{-q},\chi_{-d},\chi_{-q}\chi_{-d}$
+of $\mathbb Q(\sqrt{-q})$, $\mathbb Q(\sqrt{-d})$ and
+$\mathbb Q(\sqrt{qd})$. At a point $x$ of the window,
+Section~\ref{sec:weights} chooses weights indexed by $H$ and a shift
+$u_0\in H$, and $D_{u_0}$ denotes the excess of the resulting weighted
+sum of the von Mangoldt function over its main term. Orthogonality of
+characters gives
 \[
  \frac{D_{u_0}}{Q}
    =G(x)+G_{\chi_{-q}}(x)-G_{\chi_{-d}}(x)
-             -G_{\chi_{-q}\chi_{-d}}(x)+o(1).
+             -G_{\chi_{-q}\chi_{-d}}(x)+o(1)
 \]
-Each of the three quadratic sums has absolute value at most
-$x^{1/2+\varepsilon}$ on the window. The comparison holds for every
-shift, so one may choose $u_0$ to suit the arithmetic at $x$.
+for an explicit normalization $Q$. Section~\ref{sec:arithmetic-bound}
+writes down an explicit quantity $\mathcal B$ with
+$\mathcal B/Q\ll x^{1/2+3\varepsilon}$, so the bound
+$D_{u_0}\le x^{5\varepsilon}\mathcal B$ gives
+$G(x)\ll x^{1/2+8\varepsilon}$. The function $G(x)+x\log x$ is convex,
+so it suffices to bound $D_{u_0}$ at points of the window spaced
+$x^{3/4}$ apart. Part~I, Sections~\ref{sec:criterion}
+to~\ref{sec:arithmetic-bound}, proves this reduction in full, and the
+rest of the paper bounds $D_{u_0}$.}
 
-Hypothesis~\ref{hyp:one-shift-arithmetic} asks for
-$D_{u_0}\le x^{5\varepsilon}\mathcal B$ at each mesh point, with
-$\mathcal B$ as in \S\ref{sec:arithmetic-bound}. Since
-$\mathcal B/Q\ll x^{1/2+3\varepsilon}$, the hypothesis would give
-$G(x)\le C_\varepsilon x^{1/2+8\varepsilon}$. For mesh spacing
-$O(x^{3/4})$, convexity of $G(x)+x\log x$ extends the upper bound
-between mesh points at a cost $O(\sqrt x)$. Theorem~\ref{thm:arithmetic-rh}
-then gives the Riemann hypothesis when the arithmetic bound holds on
-arbitrarily large windows for arbitrarily small $\varepsilon>0$.
+\rev{\paragraph{The product formula.}
+Alp\"oge describes the argument as an adaptation of Stepanov's method
+\citep{alpoge-remark}. Stepanov counted the points of a curve over a
+finite field with an auxiliary polynomial that vanishes to high order at
+every point to be counted, so that its degree bounds the number of those
+points. In Alp\"oge's adaptation, divisibility by primes takes the place
+of vanishing, archimedean size takes the place of degree, and the
+product formula takes the place of the fact that a nonzero polynomial
+has at most as many zeros as its degree. For a nonzero element $\alpha$
+of a number field $F$, with the absolute values of $F$ suitably
+normalized, the product formula says
+\[
+ \prod_v\lvert\alpha\rvert_v=1,
+\]
+where the product runs over all places $v$ of $F$. If $\alpha$ is an
+algebraic integer divisible by $p^k$ for a rational prime $p$, then
+$\lvert\alpha\rvert_v\le1$ at every finite place, the places above $p$
+contribute at most $p^{-k[F:\mathbb Q]}$, and the archimedean size of
+$\alpha$ bounds its divisibility,
+\[
+ k\,[F:\mathbb Q]\log p\le\sum_{v\mid\infty}\log\lvert\alpha\rvert_v .
+\]}
 
-At an inert prime $p$, let $g_p$ be the divisibility exponent common
-to the chain and $\tau_p$ the depth required in the source lattice.
-The net gain is $2\sum_p(g_p-\tau_p)\log p$ in the slope normalization
-of \S\ref{sec:inert-gain}. Part~II compares this sum with the heights
-of the period maps. All the lifts at $x$ must use the chosen weights
-and shift. The integral Hecke lattices must realize the local
-exponents, and their twisted congruence defects must satisfy a
-uniform bound. Hypothesis~\ref{hyp:one-shift-arithmetic} is open.
+\rev{Part~II applies the same principle to a linear map in place of a
+number, and the product formula for linear maps is Bost's slope
+inequality \citep{bost-bourbaki}, \citep[\S5]{gaudron-pentes}. Its
+statement compares the slopes of two hermitian lattices. A hermitian
+lattice $L$ over $F$ of rank $n$ has Arakelov degree
+\[
+ \widehat{\deg}(L)=-\sum_v\log\lVert s_1\wedge\cdots\wedge s_n\rVert_v
+\]
+for any basis $s_1,\dots,s_n$ of $L\otimes F$. By the product formula
+this sum does not depend on the basis, and for a lattice in
+$\mathbb R^n$ with the euclidean norm it equals the negative of the
+logarithm of the covolume. The slope of $L$ is its degree per dimension,
+$\mu(L)=\widehat{\deg}(L)/([F:\mathbb Q]\,n)$, and we write
+$\mu_{\max}(L)$ for the largest slope of a nonzero sublattice of $L$ and
+$\mu_{\min}(L)$ for the smallest slope of a nonzero quotient of $L$.
+Bost's inequality says that a nonzero map $\varphi\colon L\to L'$
+between hermitian lattices over $F$ satisfies
+\[
+ \mu_{\min}(L)\le\mu_{\max}(L')+h(\varphi),\qquad
+ h(\varphi)=\frac{1}{[F:\mathbb Q]}\sum_v\log\lVert\varphi\rVert_v ,
+\]
+where the sum runs over all places $v$ of $F$. Divisibility of $\varphi$
+at a finite place makes $\log\lVert\varphi\rVert_v$ negative, and at the
+archimedean places $\log\lVert\varphi\rVert_v$ measures the size of
+$\varphi$. When $L=L'=\mathcal O_F$ and $\varphi$ is multiplication by
+$\alpha$, the inequality is the product formula again.}
+
+\rev{In Part~II the linear map is a period map built from theta lifts. A
+chain of theta lifts $K_1,\dots,K_m$ takes automorphic forms on definite
+unitary groups from one rank to the next, and a pairing $P$ with a
+lattice $R$ of base forms ends the chain. On a lattice $N$ of forms of
+the lowest rank, the period map is
+\[
+ B=P\circ K_m\circ\cdots\circ K_1\colon N\to R^\vee .
+\]
+Part~I arranges that the divisibility of $B$ at the inert primes of the
+CM field measures the excess $D_{u_0}$, and the height of $B$ bounds its
+size at the archimedean places. Bost's inequality then bounds $D_{u_0}$
+by this height, up to losses at the remaining primes and losses that
+occur when the image of $B$ does not fill $R^\vee$. Each landmine of
+Part~II controls the divisibility, the height or one of these losses, or
+asks that all of them refer to one family of lifts, as
+Table~\ref{tab:landmines} shows.}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Places and task & Sections & Landmines\\
+\midrule
+Inert primes, divisibility of the chain & 8--12 &
+  \ref{hyp:inert-kernel-integrality}, \ref{hyp:chain-endpoints},
+  \ref{hyp:true-jet-model}, \ref{hyp:loss-hecke-layers}\\
+Archimedean places, coverage of the target & 13--14 &
+  \ref{hyp:bessel-transfer}, \ref{hyp:bessel-estimates}\\
+Archimedean places, heights & 13, 15 &
+  \ref{hyp:period-maps}, \ref{hyp:height-norms},
+  \ref{hyp:height-dimensions}, \ref{hyp:height-base}\\
+Remaining primes, losses & 16--17 &
+  \ref{hyp:twisted-lattices}, \ref{hyp:twisted-generators},
+  \ref{hyp:twisted-attachments}, \ref{hyp:twisted-residual},
+  \ref{hyp:twisted-frame}, \ref{hyp:twisted-base-side}\\
+All places, one family on every window & 18 &
+  \ref{hyp:assembly-windows}\\
+\bottomrule
+\end{tabular}
+\caption{The landmines of Part~II, grouped by the places of the product
+formula that they control.}
+\label{tab:landmines}
+\end{table}
+
+\rev{\paragraph{Why the landmines are technical.}
+Bost's inequality for the period map compares two enormous quantities.
+The divisibility of $B$ at the inert primes and its height at the
+archimedean places both grow with the ranks of the lattices, which are
+near $x^{9/2}$, and with weights as large as $\exp(x^{\varepsilon})$,
+and their main terms agree exactly. The Riemann hypothesis lives in what
+survives this cancellation, and Part~I needs it below
+$x^{5\varepsilon}\mathcal B$, which is of size $x^{1/2+8\varepsilon}$
+after division by $Q$. An estimate with even a tiny relative error at
+any group of places would swamp this square root, so the argument
+computes each contribution exactly. It uses mass formulas and the theta
+correspondence at the archimedean places, formal groups of CM elliptic
+curves at the inert primes, and Eisenstein congruences and Selmer groups
+at the remaining primes. Each of these exact formulas holds under
+hypotheses on levels, local types, small primes and uniformity in the
+parameters, and checking those hypotheses for every lift in the chain,
+at every point of every window, is the routine but enormous work that
+the landmines isolate.}
+
+\rev{\paragraph{The main theorem.}
+Theorem~A, which Section~\ref{sec:assembly} states in full and proves,
+says the following. Suppose that for arbitrarily small $\varepsilon>0$
+there are arbitrarily large windows on which, at every point of a mesh
+of spacing $x^{3/4}$, one family of theta lifts satisfies the landmines
+of Part~II with constants uniform in the point and the window, and the
+total error stays below $x^{5\varepsilon}\mathcal B$. Then the Riemann
+hypothesis holds. Besides the landmines, the proof uses one statement
+about primes in ray classes from the earlier reconstruction
+\citep[\S5.8]{adriazola-grh}, which follows from published theorems.}
+
+\rev{\paragraph{The choice of the zeta function.}
+Alp\"oge's argument proves the generalized Riemann hypothesis for every
+Dirichlet $L$-function, and the Riemann hypothesis is one of its
+consequences. We specialize to $\zeta$ so that a reader follows one
+$L$-function through the argument. The specialization simplifies Part~I,
+where the criterion concerns the function $G$ of $\zeta$ alone. It does
+much less for Part~II, because the CM field of
+Section~\ref{sec:auxiliary-field} brings back the quadratic characters
+$\chi_{-q}$, $\chi_{-d}$ and $\chi_{-q}\chi_{-d}$, and the theta lifts,
+their divisibility and their heights are the same objects as in the
+general argument. In Sernau's edition, the Riemann hypothesis is the case
+of the principal character modulo $18480$, and the formal proof of that
+case goes through the full argument \citep{sernau-grh}. We hope that
+experts will find structure particular to $\zeta$ that removes
+landmines of Part~II, and we state each landmine precisely so that such
+an improvement can replace it without disturbing the others.}
 
 \paragraph{Status of this version.}
-Part~I proves a conditional reduction to the one-shift arithmetic
-bound. Part~II organizes the arithmetic comparison but retains the
-hypotheses explicitly marked \openinput. Current priorities include the
-uniform Selmer-window bound, the rank-three automorphy step used in one
-proposed Selmer argument, and the uniform covolume estimate on deep
-covers. Section~\ref{sec:theta-chain} also records a numerical
-incompatibility between its present node spacing and the standard
-source record. None of these items is claimed to be resolved here.
+\rev{Part~I reduces the Riemann hypothesis to the bound on $D_{u_0}$ and
+proves this reduction in full. Part~II states each step that it does not
+prove as a landmine, marked with the symbol \openinput. We wrote each
+landmine by translating a statement of the formal proof, or of the
+earlier reconstruction \citep{adriazola-grh}, into ordinary mathematical
+language, and this translation is not yet finished. The gaps that remain
+are of two kinds, and we describe each kind with the way to close it.
+
+Some landmines are not yet complete statements. Section~\ref{sec:heights}
+refers to the level of one of its lattices and
+Section~\ref{sec:finite-correction} to an orbit term in the finite
+correction, and the manuscript does not yet define either object. The
+landmine of Section~\ref{sec:twisted-defect} asserts a number
+$e_{\rm geo}\ge0$ but omits the bound on it that Theorem~A uses. We close
+each of these gaps by writing down the missing definition or bound.
+
+Other landmines do not yet agree with the formal proof. The endpoint
+inclusions of Section~\ref{sec:chain-divisibility} do not match any
+declaration of the formal proof, although two of its declarations come close. The
+landmine of Section~\ref{sec:assembly} fixes one shift at each point of
+the mesh, while the formal proof establishes its bound for every shift
+in its family. Section~\ref{sec:theta-chain} leaves the spacing of the
+nodes of the chain free, and agreement with the formal proof requires a
+spacing of at least $x^{755}$, larger than the $x^{402}$ of the earlier
+reconstruction. For each of these we either change the manuscript to
+agree with the formal proof or prove the manuscript's version directly.
+The formal proof also contains a shorter route to the same bound on $G$,
+which Section~\ref{sec:criterion} describes and which we have not
+reconstructed.
+
+Once these gaps are closed, we plan to read the manuscript line by line
+and certify it, landmines included, in Lean. We hope that this paper
+offers one model of what a human-readable proof can mean now that
+AI-assisted formal proofs reach results that mathematicians, with
+today's tools, were many years from proving. The rest of the paper
+follows Alp\"oge's argument from the zeros of $\zeta$ to the product
+formula, and we hope that a reader who reaches the end sees why the
+argument works and where a better proof might begin.}

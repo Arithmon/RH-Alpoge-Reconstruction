@@ -5,8 +5,20 @@
 \usepackage{mathpazo}
 \usepackage{microtype}
 \usepackage{xcolor}
-\definecolor{openinputblue}{HTML}{174A72}
-\newcommand{\openinput}{\textcolor{openinputblue}{\normalfont\bfseries Open input}}
+\usepackage{tikz}
+\definecolor{landminered}{HTML}{C0141B}
+\newcommand{\landmineicon}{\begin{tikzpicture}[baseline=-0.62ex,x=1em,y=1em]%
+  \foreach \a in {0,45,...,315}{\draw[line width=0.55pt,line cap=round] (\a:0.24)--(\a:0.40);}%
+  \fill (0,0) circle (0.25);%
+  \fill (0,0.25) rectangle (0.07,0.36);%
+\end{tikzpicture}}
+\newcommand{\openinput}{\textcolor{landminered}{\landmineicon\,\normalfont\bfseries Landmine}}
+% \rev marks text changed since the noon release of November 27, 2026.
+% To show the marks in blue, use \newcommand{\rev}[1]{\begingroup\color{revblue}#1\endgroup}.
+\definecolor{revblue}{HTML}{0000FF}
+\newcommand{\rev}[1]{#1}
+% \revp marks the prose pass of November 28, 2026.
+\newcommand{\revp}[1]{#1}
 \usepackage{enumitem}
 \usepackage{booktabs,longtable,array}
 \usepackage[numbers,sort&compress]{natbib}
@@ -15,7 +27,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small J. Adriazola}
-\fancyhead[R]{\small On the Riemann Hypothesis}
+\fancyhead[R]{\small On Alp\"oge's Proof of the Riemann Hypothesis}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -27,7 +39,16 @@
 \newtheorem*{theoremA}{Theorem A}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheoremstyle{hypothesis}{\topsep}{0pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{hypothesis}
 \newtheorem{hypothesis}[theorem]{Hypothesis}
+\makeatletter
+\AtEndEnvironment{hypothesis}{\par
+  \ifdim\lastskip>\z@\vskip-\lastskip\fi
+  \nopagebreak\nointerlineskip\vskip 8pt
+  \hbox to\linewidth{\hfil\vrule width0.49\textwidth height0.4pt depth\z@\hfil}%
+  \nointerlineskip\vskip 7pt}
+\makeatother
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -39,14 +60,14 @@
 \makeatother
 \allowdisplaybreaks[2]
 
-\hypersetup{pdftitle={On the Riemann Hypothesis},pdfauthor={Jimmie Adriazola}}
-\title{\bfseries On the Riemann Hypothesis}
+\hypersetup{pdftitle={On Alpöge's Proof of the Riemann Hypothesis},pdfauthor={Jimmie Adriazola}}
+\title{\bfseries On Alp\"oge's Proof of the Riemann Hypothesis}
 \author{Jimmie Adriazola$^{1,2}$\thanks{\texttt{jimmie.adriazola@asu.edu}}\\[6pt]
 \small $^1$School of Mathematical and Statistical Sciences, Arizona State University,\\[-2pt]
 \small Tempe, AZ 85287, USA\\[3pt]
 \small $^2$Simon A. Levin Mathematical, Computational and Modeling Sciences Center,\\[-2pt]
 \small Arizona State University, Tempe, AZ 85287, USA}
-\date{\small Working manuscript --- November 27, 2026}
+\date{\small November 27, 2026}
 
 \begin{document}
 \maketitle
@@ -71,7 +92,7 @@
 \input{sec8_inert_kernel}
 \input{sec9_inert_divisibility}
 \input{sec10_chain_divisibility}
-\input{sec11_integral_lifts}
+\input{sec11_integral_lifts} 
 \input{sec12_inert_gain}
 \input{sec13_period_slopes}
 \input{sec14_bessel_periods}

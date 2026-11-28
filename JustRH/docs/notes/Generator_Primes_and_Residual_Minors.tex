@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.42em}
+\raggedbottom
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}\newcommand{\ShaS}{\mathrm{Sha}}
+\newcommand{\hdr}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+{\LARGE\bfseries Two generator primes and the residual Hecke defect}\par
+{\large A calculation for Hypothesis 17.9 of the 59-page reconstruction}\par
+\smallskip
+The first inequality on p.~55 concerns two primes. A published Fitting-ideal
+theorem bounds the entire critical parity there. A second published estimate
+bounds both parities in a growing range of twists and character orders. The
+remaining arithmetic is isolated on pp.~2--3 below. Page~4 treats the
+independent integral inequality for mixed Hecke components.
+
+\hdr{1. The critical parity fits the budget}
+Use the trivial-target abelian CM host $E$ of Proposition 4.2 (p.~16),
+$D=[E:\Q]=4n$, $N=4nqd$, $t=t_r$, $y=x^\varepsilon$ and $b=\exp(y)$.
+The actual generator construction takes $Y=(kb)^8\le g_0,g_1\le2Y$.
+Here $D,t,k$ are polynomially bounded in $x$ and
+$\log N\ll_\varepsilon x^{\varepsilon/5}\log^2 x$.
+Eventually both primes are unramified in $E$, exceed $2t+1$ and do
+not divide $D$. Write $c$ for complex conjugation. At twist $1\le e<t$
+the critical projector has $c$-eigenvalue $(-1)^{e+1}$.
+
+For $g=g_i$, inertia at each $v\mid g$ acts on $\mu_g$ through all of
+$\F_g^\times$. Thus the global and local invariants of
+$\Q_g/\Z_g(-e)$ vanish. Poitou--Tate duality and the odd-primary
+Quillen--Lichtenbaum comparison give an equivariant identification
+$\ShaS_g(E,e)^\vee\simeq K_{2e}(\OO_E)\otimes\Z_g$.
+Indeed the dual strict group is the kernel of localization in degree two,
+whose local targets are dual to these zero invariant groups. Localization
+at $g$ leaves the even $K$-group unchanged at $g$, by the finite-field
+calculation. In particular each required length is finite.
+
+Take $S=\{\infty\}\cup\{p:p\mid N\}$. Localization injects
+$K_{2e}(\OO_E)$ into $K_{2e}(\OO_{E,S})$, since even positive
+$K$-groups of finite fields vanish. In Theorem 7.14 of
+\href{https://doi.org/10.1007/s40687-025-00578-8}{Gambheera--Popescu}
+use $n_{\rm thm}=e+1$ and $p=g$. The odd $K$-torsion factor at $g$
+is trivial by the degree-one comparison and
+$H^0(E,\Q_g/\Z_g(e+1))=0$. The group ring at $g$ is finite
+\'etale over $\Z_g$. On each critical character its Fitting ideal
+therefore gives the valuation of $L_S(-e,\chi^{-1})$.
+
+These values are nonzero and their product is rational. One integer
+controlling both primes is
+\[
+ A_e=\prod_{\chi(c)=(-1)^{e+1}}
+        \big[(e+1)(e+2)!\,N\,L_S(-e,\chi)\big].
+\]
+Indeed the Bernoulli polynomial formula at level $N$ has denominator
+dividing $(e+1)(e+2)!\,N$ in the ring of character integers.
+Galois invariance then gives $A_e\in\Z\setminus\{0\}$.
+The same formula, using $|B_j|\le 4j!$ for the Bernoulli numbers,
+gives $\log |A_e|\ll D(e+1)\log(N(e+2))$. Summing over the
+characters counts the residue degrees of the local character factors.
+Consequently, with the $\log g$ weights of \S17,
+\[
+ \boxed{\quad V^{\rm crit}_{g_0}+V^{\rm crit}_{g_1}
+ \le \sum_{e<t,\ e\ge1}\log|A_e|
+ \ll D t^2\log(N(t+2))=o(b).\quad}
+\]
+
+\newpage
+\hdr{2. A growing part of the opposite parity also fits}
+At a generator prime the character idempotents of $\Gal(E/\Q)$ are
+integral after adjoining their values. This extension of $\Q_g$
+is unramified. Count the character lengths over its integer ring,
+one per character, so their sum is the original $\Z_g$-length.
+Let $m_\chi=\ord(\chi)$.
+For \emph{either} generator, the combined contribution of all pairs
+\[
+           1\le e<t,\qquad e\,m_\chi\le x^{\varepsilon/8}
+           \tag{1}
+\]
+is $o(b)$, including the corresponding noncritical characters.
+
+To see this, take $F_\chi=E^{\ker\chi}$ of degree $m_\chi$.
+Descent of the strict condition holds under the prime-to-$g$
+extension $E/F_\chi$. Restriction identifies cohomology over
+$F_\chi$ with the invariants under its relative Galois group.
+The same argument on inertia away from $g$ and on decomposition
+groups above $g$ gives the strict conditions. The length of a
+single character component is consequently bounded by the full
+strict length over $F_\chi$. This in turn is bounded by
+$v_g(\#K_{2e}(\OO_{F_\chi}))$ by duality, as on p.~1.
+For the trivial character one may pass from $\Q$ to $\Q(\sqrt2)$
+by restriction, which is injective by corestriction.
+
+Write $d_\chi=[F_\chi:\Q]$, taking $d_\chi=2$ in that last case.
+The conductor--discriminant formula gives
+$\log|\Delta_{F_\chi}|\le d_\chi\log N$. Apply
+\href{https://ems.press/content/book-chapter-files/27436}{Bayer-Fluckiger,
+Emery and Houriet, Theorem 1.1, p.~72}, at degree $2e$.
+Their excluded small-torsion cutoff is $\max(d_\chi+1,4e+2)<g$.
+If $K^{>}$ denotes their quotient of the torsion group, taking
+the logarithm of the theorem's upper bound on $\log\#K^{>}$
+gives
+\[
+ \log(1+\log\#K^{>})\ll
+ (e d_\chi)^5\{\log(2e d_\chi)+\log N\}.
+\]
+Here $\log N\ll_\varepsilon x^{\varepsilon/4}$ on sufficiently
+large windows. By (1) the right side is $O_\varepsilon(x^{7\varepsilon/8})$.
+There are at most $Dt$ character--twist pairs. Even after summing,
+their weighted $g$-valuations are bounded by
+$Dt\exp(O_\varepsilon(x^{7\varepsilon/8}))=o(b)$.
+This argument works on the original pair. At $e$ or $m_\chi$ of
+the full allowed scale the displayed estimate exceeds the budget.
+
+\hdr{What the existing report already claims}
+The file \texttt{Two\_Generator\_Sha\_Report.md} in the two-generator
+results archive derives $V_{g_0}+V_{g_1}\le 2y(B_0+N_c)$ on its
+balanced trivial-target construction with $R.o=1$. Sections 2--4
+use the source's fixed-prime inputs, including the rank-three
+\texttt{CorGK} estimate and \texttt{PsiBound}. The report describes
+its verification as a source audit. The estimates on pp.~1--2 here
+give separate proofs for the indicated parts. The large noncritical
+range still requires arithmetic input. Hypothesis 17.3 (p.~51)
+also compares these groups to the original integral lattices.
+
+\newpage
+\hdr{3. A class group test for the remaining generator terms}
+Fix a generator prime $g$, $1\le e<t$ and a depth $a\ge1$. Put
+$F_a=E(\mu_{g^a})$, $F_a^+=F_a^{\langle c\rangle}$,
+$\Delta_a=\Gal(F_a/E)$ and let $\kappa$ denote its cyclotomic character.
+Write $\ShaS_g(E,e)^{\rm nc}$ for the $(-1)^e$ eigenspace under
+the natural cohomological action of complex conjugation. Then
+\[
+ \boxed{\quad
+ \ShaS_g(E,e)^{\rm nc}[g^a]\ \simeq\
+ \Hom_{\Delta_a}\!
+ \left(\Cl(F_a^+)/g^a,\ (\Z/g^a)(\kappa^{-e})\right).
+ \quad} \tag{2}
+\]
+One real class group per generator and depth supplies all the tests in
+(2). The $t-1$ characters are distinct already modulo $g$.
+
+The coefficient sequence for multiplication by $g^a$
+identifies the $g^a$-torsion in strict cohomology with strict
+cohomology for $(\Z/g^a)(-e)$. The local check uses $H^0=0$ above $g$
+and divisibility of the inertia invariants of $\Q_g/\Z_g(-e)$
+away from $g$. Over $F_a$ the coefficients are constant.
+The subgroup of order $g-1$ in $\Delta_a$ acts with zero invariants
+on $(\Z/g^a)(-e)$ and its higher cohomology vanishes. Hence
+$H^i(\Delta_a,(\Z/g^a)(-e))=0$ for every $i$, by Hochschild--Serre.
+Inflation--restriction gives both descent and ascent. The same
+calculation applies locally at $g$ by total ramification. Away from
+$g$ inertia is unchanged. Class field theory now gives equivariant
+maps from $\Cl(F_a)/g^a$ killing prime classes above $g$. Each such
+class is fixed by $\Delta_a$, so its image vanishes automatically.
+
+On these homomorphisms $c$ sends $f$ to $(-1)^e f\circ c^{-1}$.
+Hence the noncritical projection keeps exactly the maps factoring
+through the $c$-coinvariants of the class group. Extension and norm
+identify these with $\Cl(F_a^+)/g^a$ since $2$ is invertible.
+At depth one, vanishing rules out the whole group in that parity.
+A positive dimension counts generators. Formula (2) at higher
+depths recovers their lengths using growing fields.
+
+In fact one finite depth per prime suffices for a given allowance $H>0$.
+Take $a_g=\lfloor H/\log g\rfloor+1$. If the weighted sum of the
+right-hand lengths in (2) at these depths, over both generators and
+the required twists, is at most $H$, the same holds for the full
+groups. Any summand reaching depth $a_g$ already costs
+$a_g\log g>H$. The converse follows by truncation. One can first
+apply the character idempotents that exclude the range (1), extending
+coefficients to an unramified splitting ring as on p.~2. No
+estimate of the resulting class groups is available from (2) alone.
+
+\hdr{If the prime pair can be chosen at construction time}
+The longer reconstruction, \S5, gives a candidate set $\mathcal P$ in
+$[Y,2Y]$ and proves that, for any fixed candidate, at most
+$D_r=(3r+1)(1+2r^2(Y^{3/4}+1))$ candidates fail its disjointness
+requirement. Write $M=|\mathcal P|>D_r$ and let $W$ be the sum
+over $\mathcal P$ of the remaining noncritical costs $u_g$, excluding
+the range (1). For $W>0$, fewer than or equal to $(M-D_r)/2$
+candidates have $u_g>2W/(M-D_r)$. The retained set has size
+greater than $D_r$, hence contains a compatible pair whose remaining
+cost is at most $4W/(M-D_r)$. The conclusion is immediate when $W=0$.
+Thus an average over this specific prime window would suffice at
+the selection stage. The resulting pair must also realize the
+downstream lifts, level data and integral comparisons on those same
+primes. For an already fixed pair, its own valuations are required.
+
+\newpage
+\hdr{4. Several test places on one mixed lattice}
+Use the setting of Lemma 17.8 (p.~55). Put $L_B=M'\cap V_B$,
+$d_B=\dim V_B$, $d_G=\dim V_G$ and $s=\min(d_G,d_B)$. Let
+$P_i$ be integral endpoint evaluations at admissible test places,
+each zero on $V_G$ and invertible on $V_B$. Stack their restrictions
+in one map
+\[
+  \Phi:L_B\longrightarrow L_B^{\,k},\qquad
+           z\longmapsto (P_1z,\ldots,P_kz).
+\]
+Let $I_a$ be the ideal of $a$-rowed minors, with $I_0=O$. Then
+\[
+ \boxed{\quad e_O\eta(M',G)\le
+           v(I_{d_B}(\Phi))-v(I_{d_B-s}(\Phi)).\quad}       \tag{3}
+\]
+For the proof put $U=\{z\in V_B:\Phi z\in L_B^k\}$. For $z=\pi_B m$
+with $m\in M'$, $P_i z=P_i m\in L_B$, hence $\pi_BM'\subset U$.
+The defect module $Q=\pi_B M'/L_B$ embeds in $U/L_B$. Smith form
+identifies the invariant exponents of $U/L_B$ with the $d_B$
+Smith exponents of $\Phi$. By the good projection presentation
+$Q$ has at most $d_G$ generators. A submodule with at most $s$
+generators has length at most the sum of the $s$ largest exponents
+of its containing module: at each depth $h$, its subspace
+$(\varpi^{h-1}Q)[\varpi]$ has dimension at most $s$ and embeds
+in $(\varpi^{h-1}(U/L_B))[\varpi]$. Summing these dimensions
+over $h$ gives (3).
+
+For example take $d_G=1$, $d_B=2$, and use bad restrictions
+$\operatorname{diag}(\varpi,\varpi^h)$ and
+$\operatorname{diag}(\varpi^h,\varpi)$ with $h>1$. Separately
+(3) gives $h$ at either place; stacked, its Smith exponents are
+$1,1$ and (3) gives $1$. This is attainable on
+$M'=Oe_G+Oe_1+Oe_2+O\varpi^{-1}(e_G+e_1+e_2)$.
+The exact single-place identity of the manuscript gives the same
+actual length for every choice of test. The advantage of (3) is
+that its upper bound uses only restrictions to $L_B$. A bound for
+the weighted sum on actual mixed components, including those at
+$2$, is still needed in Hypothesis 17.9.
+
+\hdr{A refinement in the rank-two case}
+Under \emph{all} the hypotheses of Corollary 17.7 (pp.~54--55),
+one can shrink its ray modulus to the primes over the set
+$\{v\in S:(Nv)^t\equiv1\bmod\ell\}$. Indeed, at $v\nmid\ell$,
+$E(\mu_\ell)/E$ is unramified; above $v$ the mod-$\ell$ residue
+unit quotients are the induced module from the cyclotomic character
+on the decomposition group. Its Frobenius acts by $Nv$. By
+Frobenius reciprocity it can map to $\bar\epsilon^{1-t}$ only when
+$(Nv)^t=1\bmod\ell$. The kernel of dropping a prime from the ray
+modulus is a quotient of its residue units. Consequently each
+required homomorphism factors through the reduced modulus, retaining
+the splitting condition above $\ell$. This support test leaves
+the rank-$(r+2)$ alternative and the sizes of surviving indices open.
+\end{document}
