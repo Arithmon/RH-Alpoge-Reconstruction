@@ -98,6 +98,10 @@ For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need chec
 
 The expository projects above are works in progress. Readers should consult each author's statement of scope and verification status.
 
+## Pictures from the process
+
+I find AI slop and AI-generated images super cringe. Even so, I generated [these pictures](pictures/RH_Process_Pictures.pdf) along the way to help me understand what was even going on during this manic process, so that I could visualize it and keep going. I am sharing them because maybe you will find some amusement in them. They are not part of the mathematics.
+
 ## Acknowledgments
 
 - I thank Timothy Wesley Stone for raising the rationality question for the period maps and pointing me to the relevant Lean declarations. [Issue 1](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/1)
