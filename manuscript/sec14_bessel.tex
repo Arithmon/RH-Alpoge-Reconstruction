@@ -496,12 +496,28 @@ proportionality constant $a_u$.
 
 For the finite-place estimates, nonvanishing alone is insufficient:
 the algebraic multiplier for the actual periods must have valuation
-zero at the places used. This condition is unchanged by inversion,
-since $v_w(a^{-1})=-v_w(a)$. In particular, for algebraic period and
+zero at the places used. At one place this condition is unchanged by
+inversion, since $v_w(a^{-1})=-v_w(a)$. For algebraic period and
 pairing values $P$ and $b$, the identity $b=aP$ with $a$ a local unit
-preserves valuation lower bounds. This fixes the scalar convention without proving
-the remaining comparison between independently defined period
-models; that comparison is the equality on basis pairs specified above.
+preserves valuation lower bounds.
+
+The source's reverse conversion to the off-base inverse matrix
+identity also requires a unit at the conjugate place for the same
+tuple. Write $\bar w=\operatorname{conjPl}(w)$ and put
+$a_w=\zeta(u,\mu(w))$.
+Applying the pairing unit condition at $\bar w$ gives
+$v_{\bar w}(\zeta(u,\mu(\bar w)))=0$.
+The tuple symmetry $\mu(\bar w)=\mu(w)$, the first clause of the
+source's hypothesis $H0$, therefore gives
+\[
+v_w(a_w)=v_{\bar w}(a_w)=0.
+\]
+Inversion preserves both equalities. Thus this reverse conversion
+retains the tuple symmetry, or must supply both unit conditions
+directly. The base-tuple rationality argument is unchanged.
+The comparison between independently defined period models and
+their local lattices remains necessary; its bilinear identity is
+the equality on basis pairs specified above.
 \end{remark}
 
 \subsubsection{The double-step seesaw identity}\label{w3s:sec}
