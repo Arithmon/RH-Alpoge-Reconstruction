@@ -1,8 +1,10 @@
 # Human-readable reconstruction of the Alpöge/Claude RH argument
 
-The purpose of this repository is to provide a human-readable reconstruction of the proof of the Riemann hypothesis in Alpöge and Claude's Lean archive. Given how quickly this has all developed and how I am not a number theorist, I cannot guarantee that everything in this repository is correct. All priority of the results belongs to Levent and Claude. I have learned a lot during this process and continue to do so.
+This repository has two aims. The first is a human-readable proof of the Riemann hypothesis along Alpöge's route, one that a mathematician can read without the Lean code. The second is a scientific question of reconstruction. How much of a formal proof of this size can be rewritten as conventional mathematics, statement by statement, and what does the formal proof actually contain? Each aim has its own working manuscripts, described below.
 
-## On Alpöge's Proof of the Riemann Hypothesis
+Given how quickly this has all developed and how I am not a number theorist, I cannot guarantee that everything in this repository is correct. All priority of the results belongs to Levent and Claude. I have learned a lot during this process and continue to do so.
+
+## A human-readable proof: *On Alpöge's Proof of the Riemann Hypothesis*
 
 **Working manuscript, 28 November 2026.** The [`JustRH/`](JustRH/) directory contains *On Alpöge's Proof of the Riemann Hypothesis*, a 73-page readable account of Alpöge's proof for the Riemann zeta function. The manuscript does not prove every step. It states each step it leaves out precisely and marks it as a landmine, a statement that experts would expect to hold but that would take a great deal of specialized work to prove. The next goal is to certify the landmines and the rest of the manuscript in Lean. Until then the manuscript is conditional on its landmines, and it has not been independently verified.
 
@@ -10,19 +12,23 @@ The purpose of this repository is to provide a human-readable reconstruction of 
 
 The supporting documents compare the manuscript with Luke Sernau's readable Lean edition, sort the landmines by origin, and collect the research notes the manuscript cites. None of the notes has been independently reviewed. The [`literature/`](literature/) folder records the published theorems the argument uses and which of them have been checked against the primary source. Remark 7.1 of the manuscript records a known node-spacing incompatibility with the source's standard record.
 
-This specialization does not replace the broader working manuscript in `canonical/`.
+## Reconstruction of the formal proof
 
-## Current status
+The second aim has two working manuscripts. They follow the formal proof closely, record what each part of it does, and trace open steps back to the Lean code. They are longer than the readable proof because they keep the formal proof's own route.
 
-**[Read the current working manuscript](canonical/main.pdf)** · *The Alpöge–Claude Argument for the Riemann Hypothesis* · Jimmie Adriazola · 117 pages · 26 November 2026. [LaTeX source](canonical/main.tex) · [Bibliography](canonical/references.bib)
+### From Luke Sernau's readable edition (117 pages)
 
-The project began with Levent Alpöge and Claude’s original Lean archive. The [297-page reconstruction of that archive](manuscript/main.pdf) remains available. I maintain the current working manuscript in this repository’s `canonical/` directory. It follows the [readable Lean 4 refactor by Luke Sernau, colleagues at Anthropic, and Claude](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+**[Read the manuscript](canonical/main.pdf)** · *The Alpöge–Claude Argument for the Riemann Hypothesis* · Jimmie Adriazola · 117 pages · 26 November 2026. [LaTeX source](canonical/main.tex) · [Bibliography](canonical/references.bib)
+
+This manuscript, in the `canonical/` directory, follows the [readable Lean 4 refactor by Luke Sernau, colleagues at Anthropic, and Claude](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
 
 This edition is open for community review. Theorem 1.1 deduces Dirichlet GRH from the signed determinant criterion, and Corollary 7.2 proves the converse. The remaining arithmetic task is to establish all the construction estimates on one datum at each sufficiently large cutoff. Appendix E records those inputs. Proposition 12.3 gives a sufficient precision for the two moment estimates when both hold for the same normalized map. The written reconstruction remains conditional.
 
-## Earlier reconstruction from the original archive
+### From the original archive (297 pages)
 
-Section 17.4.3 now follows the original cohomological argument for K1. Section 18.7 traces one family through the estimates to the final deduction and identifies the comparisons and inputs that still need mathematical verification. The correspondence between the manuscript and the archive remains partial.
+**[Read the manuscript](manuscript/main.pdf)** · [LaTeX source](manuscript/)
+
+The project began with Levent Alpöge and Claude’s original Lean archive, and this manuscript reconstructs it. Section 17.4.3 now follows the original cohomological argument for K1. Section 18.7 traces one family through the estimates to the final deduction and identifies the comparisons and inputs that still need mathematical verification. The correspondence between the manuscript and the archive remains partial.
 
 The reference is the original release, pinned at `40e56bab026552e089d7afcfeff08d2defb9c005`. Its terminal declaration is `riemannHypothesis : RiemannHypothesis`. The passage ledger currently links 60 manuscript passages to Lean declarations. The Lean companion to the November 25 manuscript checks ten deductions locally. Its two archive-dependent files still await a build against the full original environment.
 
@@ -38,8 +44,9 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 
 | Material | Where to find it |
 | --- | --- |
-| Current working manuscript from the refactor | [PDF](canonical/main.pdf) · [LaTeX](canonical/main.tex) · [BibTeX](canonical/references.bib) |
-| Manuscripts from the original archive | [297-page PDF](manuscript/main.pdf) and [source](manuscript/) · [Earlier 66-page manuscript](archive/route-notes/RH_Route_Notes.pdf) and [source](archive/route-notes/RH_Route_Notes.tex) |
+| Human-readable proof (73 pages) | [PDF](JustRH/main.pdf) · [LaTeX](JustRH/main.tex) · [BibTeX](JustRH/references.bib) |
+| Reconstruction from Sernau's readable edition (117 pages) | [PDF](canonical/main.pdf) · [LaTeX](canonical/main.tex) · [BibTeX](canonical/references.bib) |
+| Reconstructions from the original archive | [297-page PDF](manuscript/main.pdf) and [source](manuscript/) · [Earlier 66-page manuscript](archive/route-notes/RH_Route_Notes.pdf) and [source](archive/route-notes/RH_Route_Notes.tex) |
 | Structure of the argument | [Proof dependency map](docs/PROOF_DEPENDENCY_MAP.md) · [Published theorems](docs/EXTERNAL_THEOREMS.md) |
 | JustRH supporting documents | [Lean pinning, landmine triage and research notes](JustRH/docs/README.md) |
 | Published theorems checked against their sources | [Literature ledger](literature/README.md) |
@@ -49,7 +56,7 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 
 ## How to help
 
-Corrections and comments from specialists are very welcome. For the current working manuscript, please identify the section, the first inference in question, and any relevant result in the literature or declaration in the readable refactor. I would especially appreciate checks of the hypotheses and normalizations in Appendix E. The [review materials](review/README.md) collect the November 25 manuscript-to-Lean correspondences and unresolved questions. Please use the [issue tracker](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/new) to report corrections or raise questions.
+Corrections and comments from specialists are very welcome. For the 117-page reconstruction, please identify the section, the first inference in question, and any relevant result in the literature or declaration in the readable refactor. I would especially appreciate checks of the hypotheses and normalizations in Appendix E. The [review materials](review/README.md) collect the November 25 manuscript-to-Lean correspondences and unresolved questions. Please use the [issue tracker](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/new) to report corrections or raise questions.
 
 For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need checking. The [literature ledger](literature/README.md) lists 108 citations whose primary source has not yet been read at the theorem, mostly because it is paywalled, and each audit file there groups them by book or paper, so one reader with library access can settle several at once.
 
@@ -65,7 +72,11 @@ For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need chec
 
 - [What is the Riemann Hypothesis?](https://www.youtube.com/watch?v=tCF3XoQFE48) — Lozano-Robledo’s introduction to the statement and motivation.
 
+- [People are already publishing expositions of the Riemann Hypothesis proof](https://www.youtube.com/watch?v=uwZr120E134), in which Samuel Allen Alexander surveys three expositions of the proof, including this repository.
+
 ### Other expositions and proof maps
+
+- [Siniša Slijepčević’s outline of Alpöge’s proof of the generalised Riemann hypothesis](https://hexagonmath.org/abs/2611.00812), a 94-page outline of the formal proof as first released.
 
 - [Robin Zhang’s preliminary note](https://www.ihes.fr/~rzhang/files/GRH%20note.pdf) — An overview of the argument, emphasizing its mathematical sources and historical context.
 
