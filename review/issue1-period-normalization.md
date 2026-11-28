@@ -65,7 +65,7 @@ rather than `rho(t)`. If all pairing values at that tuple are zero, cancellation
 
 ## 3. Why H-rat does not need an off-base scalar comparison
 
-Fix the selected record's coefficient field and embedding. In [buRational_of](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/Divisibility/DivisibilityRemainder/RationalColumns/BuRationalOf.lean#L26), the rational column and row are first pulled back through their coordinate isomorphisms. The proof rewrites using `BuDefQ` and `colsBk`, then invokes `per_sec` at the base tuple. Its period-factorization step explicitly uses [the base identity zeta = 1](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/Divisibility/DivisibilityRemainder/RationalColumns/BuRationalOf.lean#L46). No numerical formula for the off-base pairing factor enters that proof.
+Fix the selected record's coefficient field and embedding. In [buRational_of](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/Divisibility/DivisibilityRemainder/RationalColumns/BuRationalOf.lean#L26), the rational column and row are first pulled back through their coordinate isomorphisms. The proof rewrites using `BuDefQ` and `colsBk`, then invokes `per_sec` at the base tuple. Its period-factorization step explicitly uses [the base identity zeta = 1](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/Divisibility/DivisibilityRemainder/RationalColumns/BuRationalOf.lean#L48). No numerical formula for the off-base pairing factor enters that proof.
 
 In ordinary linear algebra, the descent works as follows. The rational row preimage map `p` is onto, the complex level vectors `A(F)` span the degree-zero space, and their row and period values satisfy
 
@@ -88,6 +88,7 @@ Inversion preserves this condition:
 v_w(a^{-1})=-v_w(a),\qquad
 v_w(a)=0\Longleftrightarrow v_w(a^{-1})=0.
 ```
+The reverse conversion to MatrixIdentityOffBase also requires valuation zero at the conjugate place for the same tuple. Applying PairingFactorsThroughPeriods at conjPl w gives that condition for the factor at mu(conjPl w). The first clause of S.H0, namely mu(conjPl w) = mu(w), identifies this with the required factor. Inversion then preserves valuation zero at both places. This is the use of h0.1 in inverse_matrix_identity_of_pairing, lines 65–66. A valuation transfer at one fixed place requires only a unit there. The base-tuple H-rat descent remains unchanged.
 
 The source proves that transformation in [vw_inv](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/IndefiniteForms/PairingConditionOfInverseMatrixIdentity.lean#L16) and uses it in the pairing conversion. The normalized seesaw coefficient and its unit condition are produced, under the stated family hypotheses, in [rel_of_links_alt](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/RelOfLinks.lean#L34); the unit proof begins at line 41.
 
