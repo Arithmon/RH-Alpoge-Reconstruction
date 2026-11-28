@@ -72,6 +72,8 @@ For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need chec
 
 - [What is the Riemann Hypothesis?](https://www.youtube.com/watch?v=tCF3XoQFE48) — Lozano-Robledo’s introduction to the statement and motivation.
 
+- [The Riemann Hypothesis, Explained](https://www.youtube.com/watch?v=zlm1aajH6gY), Quanta Magazine's 2021 explainer, in which Alex Kontorovich introduces the hypothesis and its connection to the primes.
+
 - [People are already publishing expositions of the Riemann Hypothesis proof](https://www.youtube.com/watch?v=uwZr120E134), in which Samuel Allen Alexander surveys three expositions of the proof, including this repository.
 
 ### Other expositions and proof maps
