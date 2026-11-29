@@ -19,6 +19,7 @@ abstract: >-
   proof, from Luke Sernau's readable Lean edition (117 pages) and from the
   original archive (297 pages).
 version: "2026-11-28"
+doi: 10.5281/zenodo.24642418
 authors:
   - family-names: Adriazola
     given-names: Jimmie
@@ -46,6 +47,7 @@ preferred-citation:
     - family-names: Adriazola
       given-names: Jimmie
       affiliation: Arizona State University
+  doi: 10.5281/zenodo.24642418
   year: 2026
   month: 11
   notes: >-

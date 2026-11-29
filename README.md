@@ -1,5 +1,7 @@
 # Human-readable reconstruction of the Alpöge/Claude RH argument
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642418.svg)](https://doi.org/10.5281/zenodo.24642418)
+
 This repository has two aims. The first is a human-readable proof of the Riemann hypothesis along Alpöge's route, one that a mathematician can read without the Lean code. The second is a scientific question of reconstruction. How much of a formal proof of this size can be rewritten as conventional mathematics, statement by statement, and what does the formal proof actually contain? Each aim has its own working manuscripts, described below.
 
 Given how quickly this has all developed and how I am not a number theorist, I cannot guarantee that everything in this repository is correct. All priority of the results belongs to Levent and Claude. I have learned a lot during this process and continue to do so.
