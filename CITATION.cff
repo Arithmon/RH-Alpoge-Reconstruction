@@ -1,19 +1,24 @@
 cff-version: 1.2.0
 message: >-
-  If you cite this reconstruction, please cite it as below. The argument and
-  the formal Lean proof archive that it reconstructs originate with Levent
-  Alpöge and Claude (Anthropic); please cite Alpöge's note for the argument
-  itself (see "references").
+  If you cite this repository, please cite the manuscript On Alpöge's Proof
+  of the Riemann Hypothesis as below. The argument and the formal Lean proof
+  archive that it explains originate with Levent Alpöge and Claude
+  (Anthropic); please cite Alpöge's note for the argument itself (see
+  "references").
 type: software
 title: >-
-  The Alpöge–Claude Argument for the Riemann Hypothesis
+  RH-Alpoge-Reconstruction: a human-readable account and reconstruction of
+  Alpöge's proof of the Riemann hypothesis
 abstract: >-
-  A working reconstruction of the Alpöge–Claude determinant argument from
-  the readable Lean 4 refactor by Luke Sernau, colleagues at Anthropic,
-  and Claude. The manuscript gives a conditional reduction of Dirichlet
-  GRH to a signed determinant bound and identifies the arithmetic
-  hypotheses still needed for the theta lifts.
-version: "2026-11-26"
+  Working manuscripts on Levent Alpöge's Lean-certified proof of the Riemann
+  hypothesis, found with Claude. On Alpöge's Proof of the Riemann Hypothesis
+  (73 pages) gives a readable account of the proof for the Riemann zeta
+  function. It is conditional on a list of precisely stated steps, called
+  landmines, that it does not prove, and it has not been independently
+  verified. The repository also has two longer reconstructions of the formal
+  proof, from Luke Sernau's readable Lean edition (117 pages) and from the
+  original archive (297 pages).
+version: "2026-11-28"
 authors:
   - family-names: Adriazola
     given-names: Jimmie
@@ -22,18 +27,31 @@ authors:
       School of Mathematical and Statistical Sciences and Simon A. Levin
       Mathematical, Computational and Modeling Sciences Center, Arizona State
       University
-date-released: "2026-11-26"
+date-released: "2026-11-28"
 license: CC-BY-4.0
 repository-code: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction"
 url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction"
 keywords:
   - Riemann hypothesis
   - Dirichlet L-functions
-  - Landau's theorem
   - Stepanov's method
   - slope inequality
   - theta lifts
   - formal verification
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: On Alpöge's Proof of the Riemann Hypothesis
+  authors:
+    - family-names: Adriazola
+      given-names: Jimmie
+      affiliation: Arizona State University
+  year: 2026
+  month: 11
+  notes: >-
+    Working manuscript, 28 November 2026, conditional on the landmines
+    stated in the text
+  url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/main/JustRH/main.pdf"
 references:
   - type: report
     title: Remark
@@ -42,3 +60,12 @@ references:
         given-names: Levent
     date-published: "2026-11-20"
     url: "https://alpo.ge/remark.pdf"
+  - type: unpublished
+    title: The Alpöge–Claude Argument for the Riemann Hypothesis
+    authors:
+      - family-names: Adriazola
+        given-names: Jimmie
+    year: 2026
+    month: 11
+    notes: Reconstruction from Luke Sernau's readable Lean edition, 26 November 2026, 117 pages
+    url: "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/main/canonical/main.pdf"
