@@ -26,7 +26,7 @@ This manuscript, in the `canonical/` directory, follows the [readable Lean 4 ref
 
 This edition is open for community review. Theorem 1.1 deduces Dirichlet GRH from the signed determinant criterion, and Corollary 7.2 proves the converse. The remaining arithmetic task is to establish all the construction estimates on one datum at each sufficiently large cutoff. Appendix E records those inputs. Proposition 12.3 gives a sufficient precision for the two moment estimates when both hold for the same normalized map. The written reconstruction remains conditional.
 
-### From the original archive (297 pages)
+### From the original archive (293 pages)
 
 **[Read the manuscript](manuscript/main.pdf)** · [LaTeX source](manuscript/)
 
@@ -48,7 +48,7 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 | --- | --- |
 | Human-readable proof (73 pages) | [PDF](JustRH/main.pdf) · [LaTeX](JustRH/main.tex) · [BibTeX](JustRH/references.bib) |
 | Reconstruction from Sernau's readable edition (117 pages) | [PDF](canonical/main.pdf) · [LaTeX](canonical/main.tex) · [BibTeX](canonical/references.bib) |
-| Reconstructions from the original archive | [297-page PDF](manuscript/main.pdf) and [source](manuscript/) · [Earlier 66-page manuscript](archive/route-notes/RH_Route_Notes.pdf) and [source](archive/route-notes/RH_Route_Notes.tex) |
+| Reconstructions from the original archive | [293-page PDF](manuscript/main.pdf) and [source](manuscript/) · [Earlier 66-page manuscript](archive/route-notes/RH_Route_Notes.pdf) and [source](archive/route-notes/RH_Route_Notes.tex) |
 | Structure of the argument | [Proof dependency map](docs/PROOF_DEPENDENCY_MAP.md) · [Published theorems](docs/EXTERNAL_THEOREMS.md) |
 | JustRH supporting documents | [Lean pinning, landmine triage and research notes](JustRH/docs/README.md) |
 | Published theorems checked against their sources | [Literature ledger](literature/README.md) |
@@ -106,6 +106,7 @@ I find AI slop and AI-generated images super cringe. Even so, I generated [these
 
 ## Acknowledgments
 
+- I thank **pnikacevic** for correcting the top-set sampling probabilities and simplifying the window-criterion, primes-in-progressions and hermitian-plane counting arguments. [PR 4](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/4)
 - I thank Timothy Wesley Stone for raising the rationality question for the period maps and pointing me to the relevant Lean declarations. [Issue 1](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/1)
 - I thank **erythrofr** for proposing a sharper bound for the integrated deficit. [Issue 2](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/2)
 - I thank **a-ratz** for identifying the original commit to cite, questioning my attribution of V17, and pointing out discrepancies between the declaration names I cited and those in the later community repository. [Issue 3](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/3)
@@ -123,7 +124,7 @@ cd canonical
 latexmk -pdf main.tex
 ```
 
-For the 297-page manuscript, start at the repository root.
+For the 293-page manuscript, start at the repository root.
 
 ```
 cd manuscript
