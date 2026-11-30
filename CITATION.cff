@@ -17,7 +17,7 @@ abstract: >-
   landmines, that it does not prove, and it has not been independently
   verified. The repository also has two longer reconstructions of the formal
   proof, from Luke Sernau's readable Lean edition (117 pages) and from the
-  original archive (297 pages).
+  original archive (293 pages).
 version: "2026-11-28"
 doi: 10.5281/zenodo.24642418
 authors:
