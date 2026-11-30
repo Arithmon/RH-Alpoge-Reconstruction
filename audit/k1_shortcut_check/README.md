@@ -3,6 +3,8 @@
 This directory records an outside check of the shortcut and a comparison with the Lean archive.
 It responds to the request in the README for a check of §17.4.3 and to the questions in #7.
 
+**Historical scope.** This audit concerns the K1 shortcut at manuscript revision `aa9c86b`. That shortcut is preserved in [section17.4.3-baseline.tex](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/b9576a072bc20b75b9c01b4c2d5883add5226766/review/optimization_preservation/section17.4.3-baseline.tex). The manuscript has since replaced it with the cyclotomic/cohomological argument in [sec17_effectiveK.tex](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/b9576a072bc20b75b9c01b4c2d5883add5226766/manuscript/sec17_effectiveK.tex). The findings below concern the historical shortcut and the accompanying conditional Lean checks; they do not certify the replacement argument.
+
 **How it was made.** Prepared with Claude (Anthropic) working in Claude Code, at manuscript revision `aa9c86b`.
 No specialist has reviewed it. The Lean files here were compiled; the comparison with the two cited papers
 was made against their arXiv versions (1406.5953v3 and 1501.07561v2). Weibel's Theorem 73 and Schmidt's
