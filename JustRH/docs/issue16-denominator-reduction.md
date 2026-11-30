@@ -130,11 +130,11 @@ No local theorem establishing that estimate for the complete prescribed family h
 
 Fix one mesh point and its finite family of rational period maps, and keep the prescribed source and target lattices. At a finite place w above p, choose local lattice bases and write M_(u,w) for the matrix of B_u. Normalize the valuation by v_p(p)=1. Put
 
-\[
+$$
  t_{u,p}=\max_{w\mid p}\max\{0,-\min_{i,j}v_p((M_{u,w})_{ij})\},
  \qquad L_{u,p}=\lceil t_{u,p}\rceil,
  \qquad D_u=\prod_p p^{L_{u,p}}.
-\]
+$$
 
 For a zero matrix the minimum is infinity and the corresponding nonnegative loss is zero. The entrywise minimum is invariant under integral changes of source and target basis: multiplication by an integral matrix cannot decrease it, and the inverse basis changes give the reverse inequality. A rational integer with p-exponent L makes the map integral at every w above p precisely when L >= t_(u,p). Thus the displayed L_(u,p) are the exact minimal rational-integer exponents. Only finitely many are nonzero for each fixed finite family.
 
@@ -148,33 +148,33 @@ This section proves a refinement of the original common-shift argument. It uses 
 
 Define
 
-\[
+$$
  c_u=2\log D_u,\qquad
  \bar c=\Delta^{-1}\sum_u d_uc_u,\qquad
  c_{\min}=\min_u c_u,\qquad
  q=\bar c-c_{\min}\ge0.
-\]
+$$
 
 **Proposition.** With the original s,U,H, the same Gram parameters e,eta,delta give
 
-\[
+$$
  s\le\mu(C)+\bar c+
  \frac{(\eta+4\sqrt e)H+4\min\{U+q,H\}}{1-\delta}.
-\]
+$$
 
 If delta <= 1/2 and (eta+4 sqrt(e))H <= 6b, this implies
 
-\[
+$$
  s\le\mu(C)+8U+12b+9\bar c-8c_{\min}
        \le\mu(C)+8U+12b+9\bar c.
-\]
+$$
 
 **Proof.** Replace B_u by D_u B_u and h_u by h_u+c_u. The archimedean height changes by exactly c_u because every embedding sends the positive rational integer D_u to itself. The rank-weighted mean becomes s-bar(c). If a_u=mu_max(N_u)-h_u, the new spread is
 
-\[
+$$
  \widetilde U=\max_u(a_u-c_u)-s+\bar c
  \le U+\bar c-c_{\min}=U+q.
-\]
+$$
 
 The original target cutoff still works because the mean decreased. In the equation rho A_u=B_(u,v) J_u, replace J_u by D_u^{-1}J_u. These are still isomorphisms, and every matrix A_u and its Gram estimates stay fixed. The original mean-slope proof uses only the integral inclusions, height bounds, row identity and Gram estimates, so it applies to these auxiliary data. Use monotonicity of min(U,H) and add bar(c). This proves the first bound. The second follows from 1/(1-delta)<=2, q>=0 and min(U+q,H)<=U+q. When all c_u=c, q=0 and the first bound is the original error plus c. Unlike the common-shift case, word-dependent shifts generally change the deficit proportions; the spread estimate pays for that change. This completes the proof.
 
@@ -186,9 +186,9 @@ The [Section 13 proposition](../sec13_period_slopes.tex) records this argument. 
 
 In particular, the strictly weaker arithmetic target
 
-\[
+$$
  \frac{2}{\Delta}\sum_u d_u\sum_p L_{u,p}\log p=o(b)
-\]
+$$
 
 suffices for a negligible additional error. It does not require clearing the union of all auxiliary primes in one common integer. For example, conditional on residual auxiliary-prime losses A_u bounded by a fixed polynomial in x, the existing bound log T_u=O_epsilon(m x^epsilon) would give a polynomial bound for each 2 A_u log T_u, hence o(b), independently of the number of words. No such residual-exponent bound is proved here. The finite allowances already included in Section 16 must be kept separate to avoid charging them twice.
 
@@ -198,57 +198,57 @@ The o(b) criterion is convenient but stronger than necessary. To preserve Sectio
 
 For nontrivial factors write M_j=ell_j+r_j-1 >= 1 and a_j=binom(r_j,2). If one uses the full black-box allowance
 
-\[
+$$
  L_p=\sum_j a_j\lfloor\log_p M_j\rfloor,
-\]
+$$
 
 then its exact clearing integer is
 
-\[
+$$
  D_{\rm sandwich}
  =\prod_j\mathrm{lcm}(1,2,\ldots,M_j)^{a_j}.
-\]
+$$
 
 Indeed the exponent of p in lcm(1,...,M) is floor(log_p M). This is an exact identity for the chosen envelope, not a claim that every prescribed period needs that envelope.
 
 The problem is already present for a rank-two, one-row shape. Put
 
-\[
+$$
  F_\ell=\bigoplus_{i=0}^{\ell}\mathbb Z X^iY^{\ell-i},\qquad
  C_\ell=\bigoplus_{i=0}^{\ell}
       \binom\ell i\mathbb Z X^iY^{\ell-i}.
-\]
+$$
 
 These are precisely the full monomial lattice and the coefficient lattice of (z_1 X+z_2 Y)^ell. The rational functional
 
-\[
+$$
  \lambda(X^iY^{\ell-i})=\binom\ell i^{-1}
-\]
+$$
 
 is integral on C_ell. The least integer D with D lambda(F_ell) subset Z is lcm_i binom(ell,i). Consequently
 
-\[
+$$
  D\ge\max_i\binom\ell i\ge\frac{2^\ell}{\ell+1},
  \qquad 2\log D\ge2\ell\log2-2\log(\ell+1).
-\]
+$$
 
 The middle inequality is just the fact that the largest of ell+1 nonnegative binomial coefficients is at least their average. Hence a universal claim of o(b) cost from shared-frame integrality alone is false when ell is comparable with b. This is an obstruction for the abstract coefficient/full-lattice inference, not a counterexample for the prescribed theta kernels.
 
 The obstruction can be isolated in the large-prime tail. Legendre's formula gives
 
-\[
+$$
  v_p\binom\ell i=\sum_{a\ge1}
   \left(\left\lfloor\frac\ell{p^a}\right\rfloor
   -\left\lfloor\frac i{p^a}\right\rfloor
   -\left\lfloor\frac{\ell-i}{p^a}\right\rfloor\right)
   \le\lfloor\log_p\ell\rfloor,
-\]
+$$
 
 since each summand is zero or one and vanishes when p^a>ell. Thus the small-prime part of the exact D satisfies log D_(<=Y)<=Y log ell. Its remaining part satisfies
 
-\[
+$$
  \log D_{>Y}\ge\ell\log2-\log(\ell+1)-Y\log\ell.
-\]
+$$
 
 Taking ell=ceil(b) and the proposed Y, whose prefactor grows polynomially in x, gives a positive constant times b as a lower bound for this tail at large x. Thus the abstract lattice model really can have a non-negligible large-prime tail. This does not imply failure of the whole arithmetic argument: o(b) is a sufficient target, not a necessary one, and the prescribed theta family may enjoy additional integrality.
 
@@ -256,10 +256,10 @@ The same functional is realized by differential pairing with f(X,Y)=(sum_i X^i Y
 
 On the other hand, restricting the sandwich allowance to p<=Y really is cheap under the polynomial rank, factor-count and chain-length bounds. Since floor(log_p M) log p <= log M,
 
-\[
+$$
  2\log D_{\le Y}\le 2Y\sum_j a_j\log M_j
         \le Yx^{O_\varepsilon(1)}=o(b).
-\]
+$$
 
 Thus the reviewer's cutoff criterion works. What cannot be inferred is the missing large-prime integrality or a sufficiently small actual large-prime tail.
 
