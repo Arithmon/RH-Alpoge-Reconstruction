@@ -103,14 +103,14 @@ The [reconstruction cross-audit](https://github.com/Fundacion-de-Neurociencias/r
 | Document | Version | SHA-256 |
 |---|---|---|
 | `manuscript/main.tex` | 25 November 2026, community review edition (multi-file source) | `92042b1410b70ddb41eb8c08e43203567eb66d01d4a0ce36a4f827a6ed678dab` |
-| `manuscript/main.pdf` | 297 pages, compiled from the 25 November 2026 source | `8361fb258bd06713645b56eecc8a194791a9c6499cc14d5ef596824e8197e5f1` |
+| `manuscript/main.pdf` | 293 pages, rebuilt on 30 November 2026 with the reviewed PR #4 changes and the merged review corrections | `2988dda293112b036b8d17fea18818fdb60f6f1f389ba3880df9280444bcfbed` |
 | `RH_Route_Notes.tex` | 21 November 2026 (end-to-end reconciliation pass), 66 pages | `9613835dadf51040b800aed1db5119f59b19ffe6b2b491ffe4345238f546506a` |
 | `RH_Route_Notes.pdf` | compiled from the source above on 21 November 2026 | `7a403dc745cad5d665bf78dddb1cacf2936d3b94e8434eab051506cad6e397cd` |
 | `audit/Post_Closure_Synthesis.pdf` | post-closure-wave synthesis, 21 November 2026 | `0c7972aa3b155af86255865830b6dda90cce3e498c0cfaaa3610ab27ab56a4fc` |
 | `audit/Post_Closure_Internal_Residuals.md` | 21 November 2026 | `7fdc8a6f58111cb168e67630921dd659e36896c56d357e120555c8478e588e4a` |
 | `audit/Post_Closure_Verification_Boundary.md` | 21 November 2026 | `fbeec4c303342fc03fb7264b5feb2f5100cbdb31c3210c81f9c22ac048652e44` |
 
-Reconstruction snapshot dates: **21 November 2026** for `RH_Route_Notes` and the audit synthesis, **25 November 2026** for the current manuscript. All of them describe the archive identified in Section 1.
+Reconstruction snapshot dates: **21 November 2026** for `RH_Route_Notes` and the audit synthesis, **25 November 2026** for the manuscript source edition, with the reviewed proof corrections included in the **30 November 2026** build above. All of them describe the archive identified in Section 1. This rebuild checks compilation and references; it does not certify the prose mathematically or rerun the Lean archive.
 
 ## 4. Reproducing the formal check
 
