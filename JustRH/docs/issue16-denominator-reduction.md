@@ -9,14 +9,14 @@ The manuscript references below are pinned to `68f45d0770ebc9446c92d3c1138b4ec0a
 
 ## 1. A common denominator adds its height cost once
 
-Fix a finite family of rational maps $B_u:(N_u)_F\to C_F$ with the lattices and metrics of [Section 13](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/68f45d0770ebc9446c92d3c1138b4ec0a35def83/JustRH/sec13_period_slopes.tex). Suppose one positive integer $D_x$ makes every $D_xB_u$ integral, with every word and finite place included. Retain the original bounds $\operatorname{ht}(B_u)\le h_u$ for nonzero maps. Write
+Fix a finite family of rational maps $B_u:(N_u)_F\to C_F$ with the lattices and metrics of [Section 13](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/68f45d0770ebc9446c92d3c1138b4ec0a35def83/JustRH/sec13_period_slopes.tex). Suppose one positive integer $D_x$ makes every $D_xB_u$ integral, with every word and finite place included. Retain the original bounds $\mathrm{ht}(B_u)\le h_u$ for nonzero maps. Write
 
 $$
 c=2\log D_x,\qquad \widetilde B_u=D_xB_u,\qquad
 \widetilde h_u=h_u+c.
 $$
 
-Every complex embedding sends $D_x$ to the same positive real number. The doubled-height definition therefore gives $\operatorname{ht}(\widetilde B_u)=\operatorname{ht}(B_u)+c$ for nonzero maps. Zero maps remain zero. The rank-weighted mean becomes $\widetilde s=s-c$, and
+Every complex embedding sends $D_x$ to the same positive real number. The doubled-height definition therefore gives $\mathrm{ht}(\widetilde B_u)=\mathrm{ht}(B_u)+c$ for nonzero maps. Zero maps remain zero. The rank-weighted mean becomes $\widetilde s=s-c$, and
 
 $$
 \max_u(\mu_{\max}(N_u)-\widetilde h_u)-\widetilde s=U,
@@ -89,7 +89,7 @@ Here $t(2/y)$ is the coefficient in the local frame for $\mathcal O(\sum_{Q\in E
 
 ## 4. What Hacon's theorem supplies to the second test
 
-Hacon, [*Singularities of pluri-theta divisors in characteristic p > 0*, Theorem 1.1 and Remark 1.2](https://arxiv.org/pdf/1112.2219), treats a principally polarized abelian variety over an algebraically closed field of positive characteristic. The stated multiplicity consequence for a divisor in $|m\Theta|$ is $\operatorname{mult}_x(D)\le m\dim X$.
+Hacon, [*Singularities of pluri-theta divisors in characteristic p > 0*, Theorem 1.1 and Remark 1.2](https://arxiv.org/pdf/1112.2219), treats a principally polarized abelian variety over an algebraically closed field of positive characteristic. The stated multiplicity consequence for a divisor in $|m\Theta|$ is $\mathrm{mult}_x(D)\le m\dim X$.
 
 Thus a nonzero primitive specialization of the doubled base section as a principal theta section on a good model of dimension $2d$ has order at most $2d$. If its germ agrees with the doubled corrected expansion through the claimed integral invertible coordinate and frame comparisons, the preceding doubling argument detects the base coefficient minimum through degree $d$.
 
@@ -206,7 +206,7 @@ then its exact clearing integer is
 
 \[
  D_{\rm sandwich}
- =\prod_j\operatorname{lcm}(1,2,\ldots,M_j)^{a_j}.
+ =\prod_j\mathrm{lcm}(1,2,\ldots,M_j)^{a_j}.
 \]
 
 Indeed the exponent of p in lcm(1,...,M) is floor(log_p M). This is an exact identity for the chosen envelope, not a claim that every prescribed period needs that envelope.
