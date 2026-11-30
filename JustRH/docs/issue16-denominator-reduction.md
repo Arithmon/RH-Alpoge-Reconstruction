@@ -124,7 +124,7 @@ No local theorem establishing that estimate for the complete prescribed family h
 - Read Hacon's stated theorem and multiplicity consequence, without claiming a new independent verification of that paper's proof.
 - Checked the common-shift algebra symbolically and expanded the elliptic example using its formal equation.
 - The conditional arguments above are ordinary mathematical deductions from the explicit premises; they are not Lean-certified.
-- No manuscript LaTeX, existing hypothesis, numerical bound or research-status claim is changed by adding this note.
+- This PR adds a conditional denominator-cost proposition in Section 13 and an assembly remark in Section 18. The existing integrality hypotheses are retained. The uniform arithmetic denominator estimate and the remaining integral-model comparisons are not proved.
 
 ## 6. Exact denominators for a fixed finite family
 
