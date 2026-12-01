@@ -30,7 +30,9 @@ The audits were carried out by Claude sessions under my direction, one per sourc
 | `NEEDS_SPECIALIST_CHECK` | A source is named but the comparison needs a specialist. |
 | `SOURCE_NOT_LOCATED` | The primary source has not been read at the theorem. |
 
-The 180 main rows stand at 3 `VERIFIED_EXACT`, 46 `VERIFIED_DERIVED`, 3 `MISMATCH_REPAIRABLE`, 10 `NOT_EXTERNAL_OBLIGATION`, 10 `NEEDS_SPECIALIST_CHECK` and 108 `SOURCE_NOT_LOCATED`. A main row that bundles several theorems takes the status of its weakest component. The components appear as their own rows, with the bundle in the `parent_ID` column, together with the individual published statements the audits added. In all there are 381 rows.
+The 180 main rows stand at 3 `VERIFIED_EXACT`, 49 `VERIFIED_DERIVED`, 1 `MISMATCH_REPAIRABLE`, 10 `NOT_EXTERNAL_OBLIGATION`, 10 `NEEDS_SPECIALIST_CHECK` and 107 `SOURCE_NOT_LOCATED`. A main row that bundles several theorems takes the status of its weakest component. The components appear as their own rows, with the bundle in the `parent_ID` column, together with the individual published statements the audits added. In all there are 381 rows.
+
+The [progressions follow-up](S6-primes-in-progressions.md) checks the least-prime and relative prime counts and the inputs (C3), (C6) and (C8).
 
 ## Where help would matter most
 
