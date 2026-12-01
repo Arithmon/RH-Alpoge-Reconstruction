@@ -30,9 +30,9 @@ The audits were carried out by Claude sessions under my direction, one per sourc
 | `NEEDS_SPECIALIST_CHECK` | A source is named but the comparison needs a specialist. |
 | `SOURCE_NOT_LOCATED` | The primary source has not been read at the theorem. |
 
-The 180 main rows stand at 3 `VERIFIED_EXACT`, 49 `VERIFIED_DERIVED`, 1 `MISMATCH_REPAIRABLE`, 10 `NOT_EXTERNAL_OBLIGATION`, 10 `NEEDS_SPECIALIST_CHECK` and 107 `SOURCE_NOT_LOCATED`. A main row that bundles several theorems takes the status of its weakest component. The components appear as their own rows, with the bundle in the `parent_ID` column, together with the individual published statements the audits added. In all there are 381 rows.
+The 180 main rows stand at 3 `VERIFIED_EXACT`, 52 `VERIFIED_DERIVED`, 1 `MISMATCH_REPAIRABLE`, 10 `NOT_EXTERNAL_OBLIGATION`, 10 `NEEDS_SPECIALIST_CHECK` and 104 `SOURCE_NOT_LOCATED`. A main row that bundles several theorems takes the status of its weakest component. The components appear as their own rows, with the bundle in the `parent_ID` column, together with the individual published statements the audits added. In all there are 381 rows.
 
-The [progressions follow-up](S6-primes-in-progressions.md) checks the least-prime and relative prime counts, the inputs (C3), (C4), (C6) and (C8), and the nonvanishing and weighted prime sums used in Section 2.
+The [progressions follow-up](S6-primes-in-progressions.md) checks the least-prime and relative prime counts, the inputs (C2), (C3), (C4), (C6) and (C8), and the nonvanishing and weighted prime sums used in Section 2.
 
 ## Where help would matter most
 
