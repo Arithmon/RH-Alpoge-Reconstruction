@@ -1,0 +1,21 @@
+# The constant term of a unitary theta lift
+
+PCVB-V13, PCVB-Fth-2 and the component row PCVB-V13/Fth-2 refer to the same comparison. The published cuspidal tower formula accounts for the zero orbit. A primary source for the full two-orbit identity with the archive's convergence and measure conditions remains to be located.
+
+## Which orbit survives?
+
+Rallis's Theorem I.1.1 treats cuspidal input for the orthogonal–symplectic pair. For a **unitary** dual pair, Wu's Proposition 3.1 identifies the constant term of the lift of a cusp form with a lower lift of the zero slice. Equations (3.2)–(3.4) give its Levi character $\chi_1(\det t)|\det t|^{\dim Y/2}$. In equation (3.22) the positive-rank terms contain integrals of the source form over proper unipotent quotients. Cuspidality makes these integrals zero. With the constant function as source form, each such inner integral equals the quotient volume. [Rallis, Compositio Math. 51 (1984), Theorem I.1.1, p. 345](https://www.numdam.org/article/CM_1984__51_3_333_0.pdf#page=14) · [Wu, J. Number Theory 133 (2013), Proposition 3.1 and Levi character, author manuscript p. 9](https://arxiv.org/pdf/1409.0770#page=9) · [Equation (3.22), p. 11](https://arxiv.org/pdf/1409.0770#page=11) · [Published article](https://doi.org/10.1016/j.jnt.2013.04.014)
+
+In the archive's `GenAniso` the source has no rational isotropic line. This gives the one-orbit case of Wu's formula, with the model evaluation and the measure constant still to identify. In `GenBig` and `GenSmall` both spaces have an adapted hyperbolic plane. Their constant-input formula has two terms. Writing $n$ for the source dimension and $d$ for the target dimension, their Levi multipliers are $\chi_X(t)|t|^{n/2}$ and $(\chi_X/\chi_W)(t)|t|^{(d-n)/2}$. The second term involves a line orbit and a cone integral. Its two versions use different shifts and inverse choices of $\chi_W$. The nonzero coefficients must work for all compatible splitting characters and Weil actions at the fixed measures. The archive also states a separate first-occurrence implication for cuspidal inputs. [Three orbit formulas][orbits] · [Cuspidal first occurrence][cuspidal]
+
+## Convergence and measures
+
+For a split target of dimension $2N$, Yamana gives the ordinary convergence range $r_Y=0$ or $m-r_Y>N$, with $m$ the source dimension and $r_Y$ its rational Witt index. In `GenSmall`, $N=m+z-1$, $z\ge2$, and the source is isotropic. The ordinary integral can diverge for general Schwartz functions in this range. The archive restricts to a special subspace `M.So` and uses rapid decay there. A regularized Siegel–Weil identity for general data does not establish the asserted ordinary integral on this subspace. [Yamana, Pacific J. Math. 264 (2013), pp. 236–237 and Theorem 2](https://msp.org/pjm/2013/264-1/pjm-v264-n1-p11-p.pdf#page=3) · [Convergence and decay definitions][convergence]
+
+The target constant term uses a unipotent quotient of volume one. Matching the two coefficients also requires the source, stabilizer, compact-subgroup and idele measures. The archive constructs the formulas from kernel decomposition, Fubini and cone estimates. The cited cuspidal tower theorem supplies no independent verification of that construction. [Constant-term normalization][ct] · [Archive assembly][assembly]
+
+[orbits]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/ThetaLifts/SmallCones/ThetaUniq.lean#L237-L268
+[cuspidal]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors%E2%82%82/RallisTowerUnitary.lean#L14
+[convergence]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Definitions/Divisors/CTSmallCone.lean#L153-L165
+[ct]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AbelianVarietyTheory/Definitions/Divisors/CTSmallCone.lean#L86-L101
+[assembly]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/WeilBound/ThetaLifts/SphericalLattices/SphericalClosure/EndCore.lean#L110-L141
