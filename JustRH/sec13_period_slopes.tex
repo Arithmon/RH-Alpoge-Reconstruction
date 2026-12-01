@@ -162,6 +162,20 @@ $D^{-1}\sum_i(s-\lambda_i(C))_+$ by \eqref{eq:period-error}.
 Since $s-\mu(C)$ is at most this mean, the result follows.
 \end{proof}
 
+The same theorem also holds with the refined allowance below. Put
+$M=\min\{U,H\}$ and apply the first bound of Lemma~\ref{lem:period-rank}
+to the target count in the proof. By Cauchy--Schwarz,
+$\int_0^H\sqrt{p(t)}\,dt\le\sqrt{H\int_0^H p(t)\,dt}\le\sqrt{HM}$.
+Thus one can take
+\[
+ e_3=\frac{\eta H+2(M+\sqrt e\sqrt{HM})/(1-\sqrt e)}
+                 {(1+\eta)(1-\delta)} .
+\]
+When $H=0$ the allowance is zero. Since $\sqrt{HM}\le H$ and
+$1-\sqrt e\ge1/2$, this allowance is at most \eqref{eq:period-error}.
+The same argument uses \eqref{eq:bessel-filtered-rows} in the
+scalar-row setting.
+
 \begin{proposition}[Word-dependent denominator costs]
 \label{prop:period-denominator-average}
 Assume the hypotheses of Theorem~\ref{thm:period-mean}, except for
