@@ -60,7 +60,7 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 
 Corrections and comments from specialists are very welcome. For the 117-page reconstruction, please identify the section, the first inference in question, and any relevant result in the literature or declaration in the readable refactor. I would especially appreciate checks of the hypotheses and normalizations in Appendix E. The [review materials](review/README.md) collect the November 25 manuscript-to-Lean correspondences and unresolved questions. Please use the [issue tracker](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/new) to report corrections or raise questions.
 
-For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need checking. The [literature ledger](literature/README.md) lists 107 citations whose primary source has not yet been read at the theorem, mostly because it is paywalled, and each audit file there groups them by book or paper, so one reader with library access can settle several at once.
+For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need checking. The [literature ledger](literature/README.md) lists 102 citations whose primary source has not yet been read at the theorem, mostly because it is paywalled, and each audit file there groups them by book or paper, so one reader with library access can settle several at once.
 
 ## Additional Resources
 
@@ -114,6 +114,7 @@ I find AI slop and AI-generated images super cringe. Even so, I generated [these
 - I thank **D3m0sthene5** for identifying the overlap between identity and nongeneric terms in the earlier manuscript’s pair-bound argument and suggesting the missing identity-degeneracy condition. [Issue 8](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/8)
 - I thank **pawlowskialex** for reviewing the historical K1 shortcut and providing conditional Lean checks and extraction instructions for the archive’s torsion and stability results. [PR 9](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/9)
 - I thank **Manuel Menéndez-González** (Fundación de Neurociencias / CoResearcher) for sharing external verification artifacts for the original Lean archive and a cross-audit of the reconstruction. [Issue 10](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/10)
+- I thank **UnkieYX** for deriving the short-interval ray class estimate from Thorner–Zaman, including the treatment of shrinking intervals and a possible exceptional zero. [PR 23](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/23)
 
 <details>
 <summary>Building the manuscripts</summary>
