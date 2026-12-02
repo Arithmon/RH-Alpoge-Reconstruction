@@ -91,3 +91,144 @@ proportionality scalars. The original source lattice remains the one
 used in the construction and accounting.
 [JustRH §13](../../JustRH/sec13_period_slopes.tex)
 · [JustRH §14](../../JustRH/sec14_bessel_periods.tex)
+
+## Local invariant factors and scalar clearing
+
+At a finite place $w\mid p$ let $\mathcal O_w$ be the local ring of
+integers with residue cardinality $q_w=p^{f_w}$ and uniformizer $\pi_w$.
+Use $v_w(\pi_w)=1$ and $e_w=v_w(p)$, so the valuation normalized by
+$v_p(p)=1$ in the denominator note is $v_w/e_w$. Localization or
+completion preserves the kernel of reduction modulo the target by
+flatness. The two projective modules admit bases over this DVR.
+Multiply the local matrix by $\pi_w^k$ for $k$ large enough to make
+it integral. Take its Smith normal form and subtract $k$ from each
+of the nonzero invariant-factor valuations. The resulting signed
+valuations $a_{u,w,j}$ are independent of $k$ and of the choice of
+integral bases. There are $\operatorname{rk}_F B_u$ such entries.
+
+In these bases the $j$th nonzero diagonal entry restricts its source
+coordinate to $\pi_w^{b_{u,w,j}}\mathcal O_w$, where
+$b_{u,w,j}=\max(0,-a_{u,w,j})$. Zero diagonal entries and unused source
+coordinates impose no condition. Thus
+$$
+\operatorname{length}_{\mathcal O_w}
+   ((N_u/N_u^{\mathrm{int}})_w)=\sum_j b_{u,w,j},\qquad
+\log[N_u:N_u^{\mathrm{int}}]
+   =\sum_w\log q_w\sum_j b_{u,w,j}.
+$$
+Each composition factor has cardinality $q_w$. The local contributions
+multiply to give the global index because the finite quotient splits
+into its primary parts. A fixed clearing integer bounds the support.
+This argument applies to nonfree global projective modules.
+
+The least rational-integer denominator has $p$-exponent
+$$
+\max_{w\mid p}\left\lceil\frac{\max_j b_{u,w,j}}{e_w}\right\rceil,
+$$
+where an empty maximum over $j$ is zero. Indeed $p^k$ adds $e_wk$
+to each local valuation. The least invariant-factor valuation equals
+the minimum valuation of the entries, since the first Smith divisor
+generates the entry ideal of the cleared matrix. This recovers the
+entrywise formula in §6 of the issue #16 note.
+[Exact scalar denominators](../../JustRH/docs/issue16-denominator-reduction.md#6-exact-denominators-for-a-fixed-finite-family)
+
+If $D_u$ clears $B_u$, then $b_{u,w,j}\le v_w(D_u)$. Also
+$\sum_w v_w(D_u)\log q_w=n_F\log D_u$, since the principal ideal $(D_u)$
+has norm $D_u^{n_F}$, or by $\sum_{w\mid p}e_w f_w=n_F$. Consequently
+$$
+0\le \ell_u^{\mathrm{int}}\le
+   \frac{\operatorname{rk}_F B_u}{d_u}\,2\log D_u\le 2\log D_u .
+$$
+This comparison includes ramification and residue extensions and
+holds for any clearing integer. The frame lemma controls a joint
+image and supplies no useful upper bound on the individual ranks.
+
+## Exact examples and counterexamples
+
+The following matrices act between standard integral lattices over
+$\mathbb Q$. In the table $D_0$ is the least clearing integer, the
+Smith entries are for $D_0B$, and the index is the order of the image
+of $D_0B$ modulo $D_0$. An integer Smith entry $s_j$ contributes
+$D_0/\gcd(D_0,s_j)$ to this order, with a zero entry contributing one.
+
+| $B$ | $D_0$ | Smith entries | Integral source | Index |
+| --- | ---: | --- | --- | ---: |
+| $\operatorname{diag}(2,3)$ | 1 | $1,6$ | $\mathbb Z^2$ | 1 |
+| $0_{2\times2}$ | 1 | $0,0$ | $\mathbb Z^2$ | 1 |
+| $\operatorname{diag}(1/4,1/2,2)$ | 4 | $1,2,8$ | $4\mathbb Z\oplus2\mathbb Z\oplus\mathbb Z$ | 8 |
+| $(1,2,-1,0)/3^{12}$ | $531441$ | $1$ | $x_1+2x_2-x_3\equiv0\bmod 3^{12}$ | $531441$ |
+| $p^{-k}I_d$ for $k\ge1$ | $p^k$ | $1$ repeated $d$ times | $p^k\mathbb Z^d$ | $p^{kd}$ |
+
+For the mixed diagonal the local valuations at 2 are $-2,-1,1$.
+The denominator exponent is 2 and the length is 3. In the rank-one
+case the first coordinate alone surjects onto $\mathbb Z/3^{12}$.
+The normalized index cost is one quarter of the scalar cost.
+The full-rank scalar matrix gives equality of the two costs, so
+there is no universal strict saving.
+
+For a ramified example take $F=\mathbb Q(i)$, $p=2$, $\pi_w=1+i$,
+$e_w=2$ and $q_w=2$. With $B=\operatorname{diag}(\pi_w^{-3},\pi_w^{-2})$
+on $\mathbb Z[i]^2$, the two source coordinates are multiples of
+$\pi_w^3$ and $\pi_w^2$ respectively. The length is 5, the index
+is 32, the minimal rational denominator is 4, and the normalized
+cost is $(5/2)\log 2$ compared to $4\log 2$ for the scalar. Thus
+neither the sum 5 nor the maximum 3 is the rational denominator
+exponent 2. In general with the same two valuations at a place
+with $q_w=p^{f_w}$ the local contribution to the index is $p^{5f_w}$,
+while the local constraint on the rational denominator exponent is
+$\lceil3/e_w\rceil$.
+
+The $B=\operatorname{diag}(1/2,1)$ example with unit Euclidean norms
+also checks the slope and filtration. The new lattice is
+$2\mathbb Z e_1\oplus\mathbb Z e_2$, a proper full-rank sublattice
+whose saturation is $\mathbb Z^2$. Its mean is $-\log2$ and its
+Harder–Narasimhan slopes are $0,-2\log2$. Indeed its shortest
+nonzero vectors are $\pm e_2$, and the orthogonal quotient by
+$\mathbb Z e_2$ has generator of length 2. The old lattice is
+semistable of slope zero. Its step at threshold zero intersects
+the new lattice in the entire new lattice, whereas the new step
+there is $\mathbb Z e_2$. In particular both slope and filtration
+can change while the rational space stays fixed.
+
+### The binomial coefficient-lattice obstruction
+
+Use the example of §8 in Adriazola's issue #16 note, with degree $m$
+in this example only. On the full monomial lattice in degree $m$ set
+$B(X^iY^{m-i})=1/\binom mi$. It is integral on the coefficient lattice
+generated by $\binom mi X^iY^{m-i}$. Let $D_0=\operatorname{lcm}_i\binom mi$.
+The integer row $D_0B$ is primitive, since for each prime dividing
+$D_0$ some binomial coefficient attains the maximum valuation at
+that prime. Hence $B$ has image $(1/D_0)\mathbb Z$, giving index $D_0$
+and comparing the two costs as follows.
+$$
+2\log D_0\ge 2m\log2-2\log(m+1),\qquad
+\ell^{\mathrm{int}}=\frac{2\log D_0}{m+1}.
+$$
+The lower bound follows from the maximum binomial coefficient being
+at least the average $2^m/(m+1)$. For $m\ge1$, Legendre's formula gives
+$$
+v_p\binom mi=\sum_{a\ge1}
+ \left(\left\lfloor\frac m{p^a}\right\rfloor
+ -\left\lfloor\frac i{p^a}\right\rfloor
+ -\left\lfloor\frac{m-i}{p^a}\right\rfloor\right)
+ \le\lfloor\log_p m\rfloor .
+$$
+Each summand is zero or one and vanishes for $p^a>m$. Hence $D_0$
+divides $\operatorname{lcm}(1,\ldots,m)$, and $D_0\le m!\le m^m$
+implies $\ell^{\mathrm{int}}\le2\log m$. For $m=0$ both costs are
+zero. Scalar extension to $\mathcal O_F$ gives image
+$(1/D_0)\mathcal O_F$ and index $D_0^{n_F}$, with the same normalized
+cost. When $m$ is comparable with $b$ the scalar cost is bounded
+below by a positive constant times $b$, and the index cost is
+$O(\log b)=o(b)$. The example is an abstract coefficient-lattice
+calculation. Individual ranks and integral source indices of the
+actual theta maps remain to be estimated.
+[Issue #16 note, §8](../../JustRH/docs/issue16-denominator-reduction.md#8-why-the-lattice-sandwich-alone-does-not-give-a-cheap-denominator)
+
+Run `python3 -B audit/period_integrality_cost/check_examples.py` from the repository root. The script enumerates
+the finite modular kernels and images for the small matrices and
+compares their orders with the hand-computed Smith entries. For the
+large rank-one row and binomial rows it uses integer gcd and lcm.
+For binomial degrees $0,1,8,12$ it returns indices $1,1,280,27720$.
+The calculations use exact integers and fractions. The ramified
+case and the filtration comparison above are checked directly.
