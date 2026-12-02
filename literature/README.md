@@ -30,7 +30,11 @@ The audits were carried out by Claude sessions under my direction, one per sourc
 | `NEEDS_SPECIALIST_CHECK` | A source is named but the comparison needs a specialist. |
 | `SOURCE_NOT_LOCATED` | The primary source has not been read at the theorem. |
 
-The 180 main rows stand at 3 `VERIFIED_EXACT`, 49 `VERIFIED_DERIVED`, 3 `MISMATCH_REPAIRABLE`, 10 `NOT_EXTERNAL_OBLIGATION`, 10 `NEEDS_SPECIALIST_CHECK` and 105 `SOURCE_NOT_LOCATED`. A main row that bundles several theorems takes the status of its weakest component. The components appear as their own rows, with the bundle in the `parent_ID` column, together with the individual published statements the audits added. In all there are 381 rows.
+The 180 main rows stand at 3 `VERIFIED_EXACT`, 56 `VERIFIED_DERIVED`, 1 `MISMATCH_REPAIRABLE`, 10 `NOT_EXTERNAL_OBLIGATION`, 12 `NEEDS_SPECIALIST_CHECK` and 98 `SOURCE_NOT_LOCATED`. A main row that bundles several theorems takes the status of its weakest component. The components appear as their own rows, with the bundle in the `parent_ID` column, together with the individual published statements the audits added. In all there are 381 rows.
+
+The [progressions follow-up](S6-primes-in-progressions.md) checks the least-prime and relative prime counts, the inputs (C2), (C3), (C4), (C6) and (C8), and the nonvanishing and weighted prime sums used in Section 2.
+
+The [Clozel comparison](S3-clozel.md) gives the derivations for PCVB-D-19 and the two related cohomology entries under GC-1.2.
 
 The [S6-02 follow-up](S6-02-shortnorm.md) verifies the short-interval ray class estimate shared by PCVB-V2 and PCVB-AF-4.
 
@@ -40,10 +44,9 @@ The [S6-02 follow-up](S6-02-shortnorm.md) verifies the short-interval ray class 
 
 The rows of importance A that are still open are the ones the argument leans on hardest.
 
-- Thorne's localized $R=T$ theorem at nice points for $n=3,4$ (PCVB-V15, PCVB-D-11)
-- Kato's theorem in the range used (PCVB-V4, PCVB-D-12)
-- Rallis's constant-term formula for theta integrals in the convergent range (PCVB-V13)
-- Clozel's purity and automorphy clauses (PCVB-D-19)
+- Compare the deformation rings and hypotheses in Allen–Newton–Thorne's Theorem 4.1 with `P1core` in ranks three and four. [PCVB-V15 and PCVB-D-11](S4-kato-thorne.md#pcvb-v15-and-pcvb-d-11)
+- Check the coefficient and local-condition comparison for Kato's Theorem 14.2(1), and the separate Hecke projection bundled with it. [PCVB-V4 and PCVB-D-12](S4-kato-thorne.md#pcvb-v4-and-pcvb-d-12)
+- Locate a unitary constant-term formula for the surviving line orbit with constant input and the archive's special-vector convergence estimates. [PCVB-V13 and PCVB-Fth-2](S2-rallis.md)
 - Taylor–Wiles–Kisin patching in the form used (PCVB-D-9)
 - The normalization of the Harris–Taylor reciprocity map (GC-1.9)
 - The source list for Row0b as a whole, where a repair is proposed (GC-1.0)
