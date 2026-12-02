@@ -30,7 +30,11 @@ The audits were carried out by Claude sessions under my direction, one per sourc
 | `NEEDS_SPECIALIST_CHECK` | A source is named but the comparison needs a specialist. |
 | `SOURCE_NOT_LOCATED` | The primary source has not been read at the theorem. |
 
-The 180 main rows stand at 3 `VERIFIED_EXACT`, 49 `VERIFIED_DERIVED`, 3 `MISMATCH_REPAIRABLE`, 10 `NOT_EXTERNAL_OBLIGATION`, 12 `NEEDS_SPECIALIST_CHECK` and 103 `SOURCE_NOT_LOCATED`. A main row that bundles several theorems takes the status of its weakest component. The components appear as their own rows, with the bundle in the `parent_ID` column, together with the individual published statements the audits added. In all there are 381 rows. The [Clozel comparison](S3-clozel.md) gives the derivations for PCVB-D-19 and the two related cohomology entries under GC-1.2.
+The 180 main rows stand at 3 `VERIFIED_EXACT`, 55 `VERIFIED_DERIVED`, 1 `MISMATCH_REPAIRABLE`, 10 `NOT_EXTERNAL_OBLIGATION`, 12 `NEEDS_SPECIALIST_CHECK` and 99 `SOURCE_NOT_LOCATED`. A main row that bundles several theorems takes the status of its weakest component. The components appear as their own rows, with the bundle in the `parent_ID` column, together with the individual published statements the audits added. In all there are 381 rows.
+
+The [progressions follow-up](S6-primes-in-progressions.md) checks the least-prime and relative prime counts, the inputs (C2), (C3), (C4), (C6) and (C8), and the nonvanishing and weighted prime sums used in Section 2.
+
+The [Clozel comparison](S3-clozel.md) gives the derivations for PCVB-D-19 and the two related cohomology entries under GC-1.2.
 
 The [S6-02 follow-up](S6-02-shortnorm.md) verifies the short-interval ray class estimate shared by PCVB-V2 and PCVB-AF-4.
 
