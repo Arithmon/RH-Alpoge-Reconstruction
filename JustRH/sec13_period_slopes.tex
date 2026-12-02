@@ -274,3 +274,50 @@ Under Hypotheses~\ref{hyp:period-maps} and~\ref{hyp:period-frame},
 Theorem~\ref{thm:period-mean} gives \eqref{eq:acct-mean} at the chosen
 shift. In particular, $D\ge D'/2$ and $(\eta+4\sqrt e)H\le6b$ give
 $e_3\le8U+12b$.
+
+\paragraph{Normalized source index costs.}
+Retain the hypotheses of Theorem~\ref{thm:period-mean} except for
+integrality on $N_u$. For the prescribed rational maps put
+\[
+ N_u^{\mathrm{int}}=N_u\cap B_u^{-1}(C),\qquad
+ \ell_u^{\mathrm{int}}
+   =\frac{2\log[N_u:N_u^{\mathrm{int}}]}{[F:\mathbb Q]d_u},
+ \qquad
+ \overline\ell^{\mathrm{int}}=\langle\ell_u^{\mathrm{int}}\rangle .
+\]
+Clearing denominators on finitely many generators shows that
+$N_u^{\mathrm{int}}$ has finite additive index in $N_u$. It is the
+largest sublattice of $N_u$ on which $B_u$ takes values in $C$.
+Give it the induced metrics. Its covolume is multiplied by the
+index, so its slope is $\mu(N_u)-\ell_u^{\mathrm{int}}$.
+Its maximal slope is at most $\mu_{\max}(N_u)$, by comparison of
+sublattices with the same norms. The inclusion identifies the
+complexified sources and preserves the operator norms of $B_u$.
+
+Keep the original $s,U,H$ and set $M_{\mathrm{int}}=0$ if $H=0$.
+For $H>0$ put
+\[
+ M_{\mathrm{int}}
+  =\min\left\{H,\frac{H(U+\overline\ell^{\mathrm{int}})}{H+U}\right\}.
+\]
+Then \eqref{eq:acct-mean} holds with
+\begin{equation}\label{eq:period-index-mean}
+ e_3=\frac{(\eta+4\sqrt e)H+4M_{\mathrm{int}}}{1-\delta}.
+\end{equation}
+Indeed, use the filtration of $N_u^{\mathrm{int}}$ in
+Lemma~\ref{lem:period-filtration}, with the original height allowances.
+Transport the source identifications through complexification, then
+apply Lemma~\ref{lem:period-rank} and the codimension comparison from
+the proof of Theorem~\ref{thm:period-mean}. This also works for the
+scalar rows of Proposition~\ref{prop:bessel-rows}, including zero
+proportionality scalars.
+
+The shifted slopes of these auxiliary lattices have mean
+$s-\overline\ell^{\mathrm{int}}$ and are at most $s+U$. Integrate the
+deficit below $s-t$ for $0\le t\le H$ at the original center $s$.
+The integral is the mean of $\min\{H,(s-z)_+\}$ over the shifted slopes
+$z$. For $z\le s+U$ and $H>0$ this truncated deficit is at most
+$H(s+U-z)/(H+U)$, as follows on the intervals separated by $s-H$ and
+$s$. Averaging gives $M_{\mathrm{int}}$ as an upper bound. The target
+cutoff and integration now give \eqref{eq:period-index-mean}, with
+$H=0$ following directly from the cutoff.
