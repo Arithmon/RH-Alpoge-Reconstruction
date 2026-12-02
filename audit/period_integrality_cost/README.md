@@ -362,3 +362,114 @@ $E_{\mathrm{index,refined}}\le4(U+L)+(2+o(1))b$.
 This bound uses the centered rank estimate as a separate premise.
 The square-root term generally varies like $\sqrt L$ near $L=0$
 when $U=0$ and $aH>0$. [PR #22, centered rank estimate](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/22/files)
+
+## Substitution in the assembly and comparison of costs
+
+Keep the original sources of §12 and the original heights
+$h_u=h_*-A\log T_u$ from §15. Retain all other hypotheses of the
+§18 assembly, including those on the true chain, endpoint inclusions
+needed for the gain, source realization and its losses, the
+same-family Bessel estimates and cutoff, and the auxiliary primes,
+base metrics and finite corrections. The alternative assumes
+rationality over $F$ and the original height bound for nonzero
+maps, with the normalized index measured on the prescribed $N_u$.
+
+The original proof gives
+$$
+D_{u_0}\le e_1+\bar e_2+e_3+e_4+e_5+Ae_6+e_7 .
+$$
+For $1-\delta\ge1/2$ and $(\eta+4\sqrt e)H\le6b$ the index estimate
+gives $e_3\le8U+12b+8L$, since $M_L\le U+L$. The same spread lemma
+gives $U\le V_M+\bar e_2+2e_5$. Thus
+$$
+D_{u_0}\le e_1+9\bar e_2+8V_M
+  +O_\varepsilon(x^\varepsilon\mathcal B)+8L.
+$$
+The original cancellation in $E_u-A\log T_u$ still uses the original
+heights. The auxiliary lattice does not enter the calculation of
+$e_{2,u}$, the height calculation, or the finite corrections.
+[JustRH §18](../../JustRH/sec18_assembly.tex)
+
+The simplified scalar allowance in excess of $8U+12b$ is
+$9\bar c-8c_{\min}$, which equals $c=2\log D_x$ for a common
+denominator. The index allowance is $8L$. The bound $L\le\bar c$
+alone gives no ordering. The sharper finite-cutoff formulas
+can also be compared directly. For example, take one word with
+source and target $\mathbb Z^d$, $D'=D=d$, $\rho=A_u=I$ in the
+chosen coordinates, $J_u=B_u^{-1}$ and $e=\eta=\delta=0$.
+
+- With unit metrics and $B_u=D_x^{-1}I_d$ for $D_x>1$, take
+  $h_u=-c$. Then $s=H=c$, $U=0$, $L=c$ and $\mu(C)=0$.
+  The scalar mean-slope allowance is $c$, attained here.
+  The index estimate gives $4c$ with the same cutoff. This
+  is a common-denominator example with all directions incurring
+  the full denominator.
+- Give the first target coordinate norm $D_x$ and the rest unit
+  norm, and take $B_u=\operatorname{diag}(D_x^{-1},1,\ldots,1)$.
+  With the same unit source norms its height is zero. Now
+  $s=U=0$, $H=c$ is the cutoff, and $L=c/d$. The scalar
+  allowance is still $c$. The index estimate gives $4c/d$,
+  and even the simplified additional allowance $8c/d$ is smaller
+  if $d>8$. The map again has full rank.
+
+These examples compare the bounds with the same data within each
+example. The two alternatives are complementary. The binomial
+saving is particularly large because only one direction contributes.
+
+For each fixed admissible $\varepsilon$ in the §18 window hypothesis,
+a sufficient bound is
+$L=O_\varepsilon(x^\varepsilon\mathcal B)$, uniformly at all mesh
+points of the same selected windows for that $\varepsilon$ and
+with the same choices of field, words and shift at each mesh point
+as in the other hypotheses. With this additional allowance the
+error is still smaller than the fixed
+$\delta_\varepsilon x^{5\varepsilon}\mathcal B$ slack for sufficiently
+large windows. The stronger uniform bound $L=o(b)$ would make
+the additional cost negligible at scale $b$.
+
+The arithmetic quantity still to estimate is
+$$
+L=\frac{2}{n_F\Delta}\sum_{u,w}\log q_w
+       \sum_j\max(0,-a_{u,w,j})
+$$
+for the prescribed period matrices on those lattices. The exact
+formula and the conditional slope argument give no such uniform
+bound. The shared-frame, endpoint, auxiliary-prime and normalization
+comparisons for the chosen family remain open, as does its
+identification with the canonical source family. There is no new
+large-prime integrality assertion. Issue #16 remains open.
+[Issue #16](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/16)
+· [Source transport in the denominator review](../../JustRH/docs/issue16-denominator-reduction.md#9-the-source-result-and-the-missing-transport)
+
+## Verification
+
+- Built scratch copies of upstream main and the revised JustRH
+  sources with TeX Live 2025/Debian, pdfTeX 1.40.28 and BibTeX 0.99d.
+  In each copy run `pdflatex -halt-on-error -interaction=nonstopmode main.tex`,
+  `bibtex main`, and pdfLaTeX twice more with the same options.
+  The baseline has 74 pages and the revised build has 75.
+  The values of all 188 existing labels and all 171 citation and
+  bibliography records in the auxiliary files agree. The new label
+  is equation (13.6), and the bibliography output is byte-identical.
+- Each final log has the same pre-existing 11.85889 pt overfull box
+  in §15 at line 431. Both final builds have zero unresolved
+  references or citations, multiply defined labels or underfull
+  boxes. A first diagnostic scan mistook BibTeX's `warning$ -- 0`
+  function counter for a warning. A scan for actual diagnostics
+  and inspection of the two logs confirmed the result.
+- With Python 3.14.4, the exact matrix tests above passed. A scratch
+  check integrated 17,568 finite counting functions exactly by
+  splitting at the thresholds and evaluating on the intervening
+  intervals. It used $s=0$, $H,U\in\{0,\ldots,5\}$ and triples
+  of integer slopes from $-5$ to $U$ with nonpositive mean.
+  A second check used 972 rational choices of $H$, $a$,
+  $\sqrt{M_L/H}$ (for $H>0$), and $\eta$ to test the two
+  centered-bound comparisons, including $H=0$ with $M_L=0$.
+  The universal arguments are the proofs above.
+- The attachment in the earlier issue #16 comment could not be
+  retrieved separately in the scratch environment. This review
+  used the merged note in the repository. The public issue and
+  PR comments were available.
+- The verification for this contribution consists of conventional
+  proofs, exact calculations and the TeX builds. No Lean execution
+  or independent specialist review was performed for this contribution.
