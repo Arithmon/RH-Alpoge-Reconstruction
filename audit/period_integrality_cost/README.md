@@ -232,3 +232,133 @@ large rank-one row and binomial rows it uses integer gcd and lcm.
 For binomial degrees $0,1,8,12$ it returns indices $1,1,280,27720$.
 The calculations use exact integers and fractions. The ramified
 case and the filtration comparison above are checked directly.
+
+## Mean slope at the original threshold
+
+Use the hypotheses of JustRH §13 through its original rank lemma and
+mean-slope theorem, with rationality and the original height bound
+for every nonzero $B_u$. The integral restriction supplies the
+integrality used by the filtration lemma. Retain the Gram hypotheses
+$D'\ge D\ge1$, $\delta=1-D/D'$, $0\le e\le1/4$, $\eta\ge0$ and the
+same matrices and rows. The scalar-row version uses the original
+hypotheses of the Bessel transfer and its identity
+$\rho A_u=\kappa_u B_{u,v}I_u$, allowing $\kappa_u=0$. Keep
+$$
+s=\langle\mu(N_u)-h_u\rangle,\qquad
+U=\max_u(\mu_{\max}(N_u)-h_u)-s,\qquad
+H\ge(s+\mu_{\max}(R))_+ .
+$$
+Here $U\ge0$ since the weighted mean is at most the maximum, and
+$\mu_{\min}(C)=-\mu_{\max}(R)\ge s-H$. The shifted slopes
+$a_{ui}=\lambda_i(N_u^{\mathrm{int}})-h_u$ have weighted mean
+$s-\overline\ell^{\mathrm{int}}$ when counted with multiplicity
+(one term per rank), and each is at most $s+U$.
+
+Write $L=\overline\ell^{\mathrm{int}}$ in the following estimates and
+$p_{\mathrm{int}}(t)=\Delta^{-1}\#\{(u,i):a_{ui}<s-t\}$ for
+$0\le t\le H$. Its integral is the mean of $\min(H,(s-a_{ui})_+)$.
+For $H+U>0$ the pointwise estimate adapted from PR #14 is
+$$
+\min(H,(s-z)_+)\le\frac{H}{H+U}(s+U-z),\qquad z\le s+U .
+$$
+For $z\ge s$ the left side is zero. For $s-H\le z\le s$,
+put $r=s-z\in[0,H]$. The right side minus the left is
+$U(H-r)/(H+U)\ge0$. For $z\le s-H$ the left side is $H$ and
+$s+U-z\ge H+U$. Averaging and using the pointwise upper bound $H$
+gives
+$$
+\int_0^H p_{\mathrm{int}}(t)\,dt\le
+ M_L:=\min\left(H,\frac{H(U+L)}{H+U}\right).
+$$
+Set $M_L=0$ whenever $H=0$, including $H=U=0$. For $U=0<H$,
+$M_L=\min(H,L)$. For $L=0$ and $H+U>0$, $M_0=HU/(H+U)$.
+For $L\ge H$ and $H>0$, $M_L=H$. In general
+$M_L\le\min(H,U+L)$ and $0\le M_L-M_0\le L$ since the
+uncapped expression is affine in $L$ with slope $H/(H+U)\le1$.
+These are upper bounds for the integral. For example, with $s=0$,
+$H=3$, $U=2$ and shifted slopes $-3,1$, the integral is $3/2$
+and $M_L=9/5$. With slopes $-3,2$ it is $3/2=M_L$.
+The strict threshold excludes ties from the deficit, as required
+by the rank convention for the filtration. The value at an isolated
+tie has no effect on the integral. [PR #14](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/14)
+· [Long manuscript §13](../../manuscript/sec13_frame.tex)
+
+At each $t$, form the inverse image $V_u(t)$ of the complexification
+of $(N_u^{\mathrm{int}})_{\ge s-t+h_u}$ under the transported source
+isomorphism. Use the Harder–Narasimhan filtration of this auxiliary
+lattice with its induced norms. The total relative codimension of the
+$V_u(t)$ is $p_{\mathrm{int}}(t)$. The proof of JustRH's integral-map
+filtration lemma applies to the restriction. It sends this filtered
+source into $C_{\ge s-t}$. For the Bessel relation multiplication
+by $\kappa_u$ preserves the complexified target subspace, even for
+zero $\kappa_u$. If $S_t=\sum_u A_uV_u(t)$, then
+$\rho(S_t)\subseteq(C_{\ge s-t})_v$. The induced surjection from
+$\mathbb C^{D'}/S_t$ onto $C_v/\rho(S_t)$ proves the absolute
+codimension comparison. Dividing by $D=(1-\delta)D'$ and using
+the current rank lemma gives
+$$
+\frac1D\#\{i:\lambda_i(C)<s-t\}
+\le\frac{\eta+4\sqrt e+4p_{\mathrm{int}}(t)}{1-\delta}.
+$$
+Every target slope is at least $s-H$. Integration of the target
+count therefore equals the mean of $(s-\lambda_i(C))_+$, which
+bounds $s-\mu(C)$ from above. This proves
+$$
+s-\mu(C)\le
+E_{\mathrm{index}}=
+\frac{(\eta+4\sqrt e)H+4M_L}{1-\delta}.
+$$
+The index loss appears in the source deficit at threshold $s$.
+This is the original center and the estimate has no additional
+term $L$. If $H=0$, the target cutoff directly gives $\mu(C)\ge s$
+for any $L$. If $L=0$, the bound recovers or improves the original
+one since $M_0\le\min(H,U)$. The increase over the bound with $M_0$
+is at most $4L/(1-\delta)$.
+
+For comparison, one can apply the original mean-slope theorem to
+the auxiliary lattices centered at their new mean $s'=s-L$.
+Their actual spread is at most $U+L$ and the original $H$ still
+works. Translated to $s$, this gives the separate bound
+$$
+s-\mu(C)\le L+
+ \frac{(\eta+4\sqrt e)H+4\min(H,U+L)}{1-\delta}.
+$$
+With the same $H$ the original-center estimate is at most this
+fallback since $M_L\le\min(H,U+L)$. [JustRH §13](../../JustRH/sec13_period_slopes.tex)
+· [JustRH §14](../../JustRH/sec14_bessel_periods.tex)
+
+### Conditional consequence of the centered rank estimate
+
+PR #22 was open at the base snapshot. The manuscript estimate above
+uses the current coarse rank lemma. If one also assumes the centered
+rank estimate from PR #22 for the same matrices and subspaces, put
+$a=\sqrt e$. At source deficit $p=p_{\mathrm{int}}(t)$ that estimate
+bounds the ambient relative codimension by
+$$
+\frac{\eta+2(p+a\sqrt p)/(1-a)}{1+\eta}.
+$$
+Use the same projection and cutoff. By Cauchy–Schwarz,
+$\int_0^H\sqrt{p_{\mathrm{int}}(t)}\,dt\le\sqrt{HM_L}$. Thus the
+conditional refinement is
+$$
+E_{\mathrm{index,refined}}=
+\frac{\eta H+2(M_L+a\sqrt{HM_L})/(1-a)}
+     {(1+\eta)(1-\delta)}.
+$$
+It is at most $E_{\mathrm{index}}$. Indeed, $0\le a\le1/2$ and
+$M_L\le H$ imply $2(M_L+a\sqrt{HM_L})/(1-a)\le4M_L+4aH$,
+and dividing the nonnegative numerator by $1+\eta$ can only help.
+
+In the uniform asymptotic regime of §14, $a=o(\sigma)$,
+$\eta\le\sigma+o(\sigma)$, $H\le b/\sigma$ and $1-\delta\ge1/2$.
+Writing $2M_L/(1-a)=2M_L+2aM_L/(1-a)$ and using $M_L\le H$ gives
+$$
+\frac{2(M_L+a\sqrt{HM_L})}{1-a}
+ \le 2M_L+\frac{4aH}{1-a}.
+$$
+The last term is $o(b)$, and $\eta H\le(1+o(1))b$. Since
+$M_L\le U+L$, it follows that
+$E_{\mathrm{index,refined}}\le4(U+L)+(2+o(1))b$.
+This bound uses the centered rank estimate as a separate premise.
+The square-root term generally varies like $\sqrt L$ near $L=0$
+when $U=0$ and $aH>0$. [PR #22, centered rank estimate](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/22/files)
