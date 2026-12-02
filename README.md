@@ -60,7 +60,7 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 
 Corrections and comments from specialists are very welcome. For the 117-page reconstruction, please identify the section, the first inference in question, and any relevant result in the literature or declaration in the readable refactor. I would especially appreciate checks of the hypotheses and normalizations in Appendix E. The [review materials](review/README.md) collect the November 25 manuscript-to-Lean correspondences and unresolved questions. Please use the [issue tracker](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/new) to report corrections or raise questions.
 
-For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need checking. The [literature ledger](literature/README.md) lists 102 citations whose primary source has not yet been read at the theorem, mostly because it is paywalled, and each audit file there groups them by book or paper, so one reader with library access can settle several at once.
+For the JustRH manuscript, the [research notes](JustRH/docs/README.md) need checking. The [literature ledger](literature/README.md) lists 99 citations whose primary source has not yet been read at the theorem, mostly because it is paywalled, and each audit file there groups them by book or paper, so one reader with library access can settle several at once.
 
 ## Additional Resources
 
