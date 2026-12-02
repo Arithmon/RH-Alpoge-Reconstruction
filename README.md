@@ -114,6 +114,7 @@ I find AI slop and AI-generated images super cringe. Even so, I generated [these
 - I thank **D3m0sthene5** for identifying the overlap between identity and nongeneric terms in the earlier manuscript’s pair-bound argument and suggesting the missing identity-degeneracy condition. [Issue 8](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/8)
 - I thank **pawlowskialex** for reviewing the historical K1 shortcut and providing conditional Lean checks and extraction instructions for the archive’s torsion and stability results. [PR 9](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/9)
 - I thank **Manuel Menéndez-González** (Fundación de Neurociencias / CoResearcher) for sharing external verification artifacts for the original Lean archive and a cross-audit of the reconstruction. [Issue 10](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/10)
+- I thank **UnkieYX** for deriving the short-interval ray class estimate from Thorner–Zaman, including the treatment of shrinking intervals and a possible exceptional zero. [PR 23](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/23)
 
 <details>
 <summary>Building the manuscripts</summary>
