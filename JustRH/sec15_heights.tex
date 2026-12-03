@@ -478,6 +478,12 @@ duals satisfy $[L_{c'}^\#:L_{c'}]=T_u^{2f}$. The $\lambda_\rho$ are
 the level-zero weights of the word $u$ in \S\ref{sec:theta-chain}.}
 \end{hypothesis}
 
+The Fock norms here use orthonormal frames of the given metrics on
+$Q_{c',\rho}$, as in the base lattice construction of
+\citep[\S15]{adriazola-grh}. The determinant twists carry the
+induced determinant-line metrics, with dual metrics for negative
+powers. The invariant lattices carry the restricted tensor norms.
+
 \rev{The slope condition holds when the stabilizers are trivial. If
 the classes $c'$ are the double cosets of the level $K_u$ of
 \S15.3, the argument in the proof of
@@ -541,75 +547,78 @@ estimates give
 under Hypotheses~\ref{hyp:height-norms}
 and~\ref{hyp:height-base}. \revp{It remains to estimate the finite correction $E_u$ in \eqref{eq:acct-local} for the same words.}
 
-\begin{proposition}[Maximal slope with compatible Fock metrics]
+\begin{proposition}[The maximal slope of the base lattice]
 \label{prop:height-base-max}
-Assume Hypothesis~\ref{hyp:height-base} at the prescribed level-zero
-weights and use the auxiliary primes of
-Proposition~\ref{prop:height-prime}. Suppose the coefficient field
-$F$ has an involution inducing complex conjugation at every embedding
-and the embeddings used for the base changes respect conjugation.
-On the prescribed finite class lattices, take as reference metrics
-the normalized Fock metrics in orthonormal frames of the
-base-changed global hermitian forms, with the induced determinant-line
-metrics and their duals for negative powers. If the actual squared
-norms on each invariant summand are bounded below by the reference
-squared norms times $e^{-\gamma_{u,c',\sigma}}$ at each embedding, with
+Under Hypothesis~\ref{hyp:height-base}, let $D_\nu$ be the squared
+Fock norm of the standard highest vector of weight $\nu$. Then
 \[
-  \gamma_{u,c',\sigma}\ge0,\qquad
-  \max_{c'}\mathbb E_\sigma\gamma_{u,c',\sigma}
-         \ll_\varepsilon N_TaL ,
+  \mu_{\max}(M_u)\le\sum_\rho\log D_{\nu_\rho}
+                      -\log T_u\sum_\rho\lambda_{\rho k}.
 \]
-then $\mu_{\max}(M_u)\le C_\varepsilon N_TaL$. The bound is uniform
-on the selected words and windows when the metric comparison is uniform.
+For the prescribed weights and the auxiliary primes of
+Proposition~\ref{prop:height-prime} this gives
+$\mu_{\max}(M_u)\le C_\varepsilon N_TaL$ uniformly on the selected
+words and windows.
 \end{proposition}
 
 \begin{proof}
+Let $E_0\subseteq F$ be the compositum of the images of $E$ under the
+embeddings used to form $Q_{c',\rho}$. Here these images coincide since
+$E/\mathbb Q$ is Galois by Proposition~\ref{prop:aux-field}, so $E_0$
+is CM and the embeddings into $E_0$ respect conjugation. The base
+changes of $L_{c'}$ to $E_0$ have integral global hermitian pairings,
+by $L_{c'}\subseteq L_{c'}^\#$.
+
 For a lattice with a global hermitian pairing $h$, if $Dh$ is integral
 for a positive integer $D$ and the metrics are induced by $h$, every
-nonzero sublattice has slope
-at most $\log D$. Indeed, if its determinant line is $I z$ in rank
-$r$, the ideal $D^r h_{\det}(z,z)\overline I I$ is integral.
-Taking absolute norms gives the bound in the doubled slope convention
-of \S\ref{sec:accounting}. A squared-norm lower comparison by the
-factor $e^{-\gamma_\sigma}$ adds at most
-$\mathbb E_\sigma\gamma_\sigma$ to the bound, by taking Gram
-determinants on each subspace.
+nonzero sublattice has slope at most $\log D$. Indeed, if its
+determinant line is $I z$ in rank $r$, the ideal
+$D^r h_{\det}(z,z)\overline I I$ is integral. Taking absolute norms
+gives the bound in the doubled slope convention of
+\S\ref{sec:accounting}.
 
 In the covariant polynomial model of \S\ref{sec:integral-lifts},
 the unnormalized Fock pairing on products of $d$ variables is the
 sum over all matchings of the products of the $d$ variable pairings.
 It is integral on the symmetric algebra of the column copies of
-$Q_{c',\rho}$ and restricts to the span of products of minors.
+the input lattice and restricts to the span of products of minors.
 In an orthonormal frame its monomial squared norms are $\alpha!$.
-Let $D_\nu$ be the standard squared Fock norm of the highest vector,
-the product of the leading minors with multiplicities
-$\nu_i-\nu_{i+1}$. Each minor of size $i$ has coefficient sum in
-absolute value at most $i!\le k^i$. Thus for $d=|\nu|$,
-$1\le D_\nu\le d!k^{2d}$. The normalized polynomial pairing is
-the unnormalized one divided by $D_\nu$.
+The change of basis is the same row substitution on variables
+and minors, by Cauchy--Binet. The standard Fock form is unitary
+invariant, so division by $D_\nu$ gives the normalized form
+independently of the orthonormal frame. Each minor of size $i$
+has coefficient sum in absolute value at most $i!\le k^i$.
+The highest vector is the product of leading minors with
+multiplicities $\nu_i-\nu_{i+1}$, so for $d=|\nu|$ one has
+$1\le D_\nu\le d!k^{2d}$.
 
-Tensor the polynomial pairings before clearing the product of the
-$D_{\nu_\rho}$. The determinant twists shift the slope by
-$-\log T_u\sum_\rho\lambda_{\rho k}$, since
-$\mu(\det Q_{c',\rho})=-\log T_u$. Induced invariants inherit the
-upper bound, and the maximal slope of an orthogonal sum is the
-maximum of the summand maximal slopes. Indeed, a sublattice can
-be intersected with one summand and projected onto the rest. The
-projected metric is at most the quotient metric, so determinant
-degrees give the upper bound.
+Take the tensor product of these pairings over $E_0$ and clear
+the product of the $D_{\nu_\rho}$. The determinant twists shift
+the slope by $-\log T_u\sum_\rho\lambda_{\rho k}$, since each
+determinant line has slope $-\log T_u$ by the index calculation in
+Proposition~\ref{prop:height-base}. The class tensor lattice over
+$F$ is the metrized base change of this construction. On the finite
+side, the minor span is the image of the product of the alternating
+column maps from exterior powers, and flat base change preserves
+that image and the determinant lines. At infinity the metrics
+pull back by the same variable and determinant transports.
+By \citep[Proposition~1.2]{bost-chen-tensor}, the successive slopes
+are invariant under metrized base change, also after doubling.
+
+The invariant lattice is a sublattice of the transported tensor
+lattice with the induced metric. The maximal slope of the orthogonal
+sum is the maximum of the summand maximal slopes. Indeed, a
+sublattice can be intersected with one summand and projected onto
+the rest. The projected metric is at most the quotient metric, so
+determinant degrees give the upper bound.
 
 As in Proposition~\ref{prop:height-base},
 $\sum_\rho|\nu_\rho|=O(N_Ta)$ and
-$\log\max(1,|\nu_\rho|)=O_\varepsilon(L)$. The bottom weights
-are $-b_t$ at the tops and $k/2-1\ge0$ elsewhere by
+$\log\max(1,|\nu_\rho|)=O_\varepsilon(L)$. The bottom weights are
+$-b_t$ at the tops and $k/2-1\ge0$ elsewhere by
 \S\ref{sec:theta-chain}. Hence the positive determinant cost is
 $O_\varepsilon(mN_Tb'L)$, using $\log T_u\le22mL$. Since
 $b'=a/Z$ and $Z$ grows faster than every fixed power of $x$,
-this is $o(N_TaL)$. The polynomial and metric costs are both
-$O_\varepsilon(N_TaL)$.
+this is $o(N_TaL)$. The bound for $D_\nu$ gives
+$\sum_\rho\log D_{\nu_\rho}=O_\varepsilon(N_TaL)$.
 \end{proof}
-
-The reference metric is determined by the global base pairing and
-the polynomial transport of the finite model. Applying the proposition
-to the prescribed family requires verifying this metric comparison,
-including any class weights, on that identification.

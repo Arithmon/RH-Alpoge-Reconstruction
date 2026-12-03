@@ -5,8 +5,9 @@ $\mu_{\max}(M_u)\le C_\varepsilon N_Ta x^\varepsilon$. The norms
 specified by the base hypothesis agree with the permanent pairing
 transported from the metrized input lattices. The comparison is
 internal to that model; its realization by the prescribed theta
-family remains the open base hypothesis. The form argument below
-first uses a coefficient field with CM conjugation.
+family remains the open base hypothesis. The tensors carry the
+pairing over the CM compositum of the base embeddings. Metrized base
+change transfers their maximal slopes to the full coefficient field.
 
 The base is `1d45f30cc37c442eca003329219b623c5df8e90c`, the common
 `main` of the fork and upstream after fetching. It contains PRs #22,
@@ -269,6 +270,79 @@ is unbounded as $R$ varies. The replacement form fails the
 Fock transport above, so this is a counterexample to using
 highest-vector and mean-slope data alone.
 
+## Descent of the class tensor
+
+Let $\iota_\rho:E\to F$ be the embeddings used in the base
+hypothesis and $E_0$ the compositum of their images inside $F$.
+In general, after fixing an embedding into $\mathbb C$, ordinary
+conjugation preserves each CM image, so it preserves $E_0$.
+Every embedding of $E_0$ into $\mathbb C$ intertwines conjugation
+on each generating field, hence on $E_0$. The fixed field is
+totally real, and the involution is nontrivial since $E_0$
+contains a CM image. Thus $E_0$ is CM. In the actual construction
+$E/\mathbb Q$ is Galois by JustRH §4, and all its images in $F$
+already coincide.
+
+Construct each variable lattice over $\mathcal O_{E_0}$ by base
+change of $L_{c'}$ along $\iota_\rho$ with image in $E_0$.
+Integrality of the hermitian pairing follows from
+$L_{c'}\subseteq L_{c'}^\#$, and its archimedean metrics are
+the pullbacks of the original metrics. Base change further to
+$F$ gives the given metrized $Q_{c',\rho}$ by transitivity.
+The exterior and symmetric powers commute with base change.
+Since $\mathcal O_F$ is torsion-free and therefore flat over
+the Dedekind ring $\mathcal O_{E_0}$, the image of the
+alternating-column product map commutes with this extension.
+This gives the exact $W_{\nu_\rho}(Q_{c',\rho})$ at the finite
+places. The determinant-line twists commute with extension,
+including the duals of the determinant lines, which are finite
+projective of rank one. Both constructions commute with taking
+the class tensor product.
+
+At an embedding $\sigma:F\hookrightarrow\mathbb C$, the
+identification of the complex spaces over $\sigma$ and over
+$\sigma|_{E_0}$ takes the variable metrics to one another.
+The permanent and the signed determinant twist use exactly
+those metrics and a standard rational normalization scalar.
+This identifies the whole class tensor with the metrized
+pullback from $E_0$ at every infinite place as well. In
+particular, $\sigma$ and its complex conjugate carry
+conjugate norms, regardless of whether $F$ itself has an
+involution. The argument applies to the whole class tensor
+before taking invariants. It therefore needs no descent of the
+stabilizer action or of its invariant lattice.
+
+Proposition 1.2 of Bost and Chen applies to a finite projective
+lattice with these conjugation-compatible archimedean norms
+and to its pullback by a finite number-field extension. It
+preserves the Harder--Narasimhan filtration after scalar
+extension and preserves each of its normalized slopes. Their
+degree sums logarithms of norms over all embeddings and
+divides by the field degree. The slopes here are twice theirs,
+so the same invariance holds for $\mu_{\max}$. Apply it to
+each full class tensor, then bound the invariant sublattices
+over $F$ by inclusion. [Published Proposition 1.2, p. 439][bost-chen-print]
+· [arXiv version, §1.3][bost-chen-arxiv]
+
+For example, $F=\mathbb Q(i,\sqrt[3]{2})$ with the real cube
+root in its chosen embedding contains the CM field $\mathbb Q(i)$
+but admits no involution inducing conjugation at all embeddings.
+One would have to fix $\sqrt[3]{2}$ in the chosen embedding,
+whereas an embedding sending it to a nonreal root of $X^3-2$
+would require the involution to exchange that root with its
+conjugate. The class-tensor construction and the slope comparison
+still apply over such an extension. As a control on the word
+“metrized”, extend the trivial line from $\mathbb Q(i)$ to this
+field and replace its squared norm by $R^{-2}$ on one complex
+pair and by $1$ on the two others, with $R>1$. The finite
+lattice remains the scalar extension and the norms still
+respect conjugation, but the doubled slope becomes
+$\tfrac23\log R$. This metric is not a pullback and the
+invariance proposition does not apply to it.
+
+[bost-chen-print]: https://webusers.imj-prg.fr/~huayi.chen/Recherche/bost_chen.pdf#page=4
+[bost-chen-arxiv]: https://arxiv.org/pdf/1203.0216#page=5
+
 ## Exact controls
 
 * Over $\mathbb Q$ the line $\mathbb Z$ with squared norm $g$ on $1$
@@ -379,11 +453,11 @@ word exponent and the window parameters of the construction. All
 bounds above apply uniformly to the words of the selected shift
 at each sufficiently large mesh point. The polynomial and determinant
 estimates give the required upper bound with the induced Fock
-metrics. The earlier conditional formulation also allows a metric
-loss of order $N_TaL$. For the base model the class metrics are
-already specified by the two operations in the hypothesis, scalar
-extension of a metrized lattice and normalized Fock transport.
-The field comparison is a separate question.
+metrics. For the base model the class metrics are already specified by both
+operations in the hypothesis, scalar extension of a metrized
+lattice and normalized Fock transport. The class comparison has
+zero discrepancy, and the field-extension argument preserves the
+resulting bound over $F$.
 
 The base lattice here is the $M_u$ of §12 whose saturated sublattice
 has induced metrics before the finite rescaling to $N_u$.
@@ -419,7 +493,7 @@ citation needs to be upgraded.
 | --- | --- | --- |
 | The level-zero lattice and word | The object bounded is `((D.fm u).lat 0).muMax`. In [`FlipTwoThree.lean`, lines 369–437][colval], `ColVal` uses one class evaluation map `co` for both `fin` and `inf`, with finite bases for its `Q` and the real majorant of the same lattice. `PColFin.localization_lattice_eq` gives the local transport on class bases. | This identifies the source object internally. The class representatives, finite level and evaluation map still need to be identified with the $M_u$ used in §§12 and 15. |
 | Finite coefficient lattice | `IntSpanAt` uses tensor products of `delSq ℤ` and `actAll` with the inverse matrix of a local basis. [`DataCoeff.lean`, lines 17–71][coeff] defines `delSq` by `weyl`, which is generated by divided row operators in `GradedWeylDivisibility/StatementA.lean`. The latter file defines products of minors separately. | JustRH assumes the span $W_\lambda$ and already distinguishes it from this Weyl lattice. Even with the same rational representation, the finite equality cannot be inferred. |
-| Variable pairing and field | The class form is `(D.sp.X 0).hT` over the CM field `D.host.E`. `dualSub` requires $h_T(L,x)$ integral, and `LatT` requires containment and the stated additive index. `columnHypotheses` records total complexity, positivity, degree $2f$ for the base field and the finite place transport. | Integrality on $L_{c'}$ follows from the dual inclusion in §15. The permanent form supplies integrality on the covariant variable module after hermitian base change. The coefficient involution and the pairing used by the selected metrics must agree. |
+| Variable pairing and field | The class form is `(D.sp.X 0).hT` over the CM field `D.host.E`. `dualSub` requires $h_T(L,x)$ integral, and `LatT` requires containment and the stated additive index. `columnHypotheses` records total complexity, positivity, degree $2f$ for the base field and the finite place transport. | Integrality on $L_{c'}$ follows from the dual inclusion in §15. The permanent form supplies integrality on the covariant variable module after hermitian base change. The variable pairing is defined over the CM compositum of the images of $E$, and its norms extend to the coefficient field. |
 | Finite base change and archimedean isometry | `ColBase_exists` and `base_exists` in [`StandardIntegralLatticeExists.lean`, lines 826–855][colbase] construct `bc_L` and `bc_norm` from the class form. `rhoC` in `SigDEqStar.lean` uses the host embedding composed with the CM conjugation and the selected automorphism, and `rhoC_conj` verifies the relation with the complex label. `TransposeBaseMatrixInfinity.finCo_of` supplies the finite clause with its inverse and transpose transports. | The archive checks both comparisons for its chosen map and field `D.what₂.LL`. The words “metrized base changes” describe the pullback on $Q$. Its polynomial transport gives the normalized Fock metrics in the base hypothesis. Identifying that model with the selected realization remains part of the hypothesis. |
 | Highest vector and determinant line | `DomWeight.natW` subtracts the last entry and `extremal` is the leading-minor product. `nfAll` divides by the product of its standard Fock squared norms, and `PColInf.majorant_lattice_eq_sum` uses inverse complex frames and swaps the arguments to put the form in the second-linear convention. `actAll` multiplies by determinants to the signed bottom powers. `PacketOfFrameDegree.classMapT_of` combines the norm of the fractional determinant ideal and the archimedean determinants via `q_frame_degree` and `q_lattice_slope`. | This verifies the sign and representation conventions in the source. The direct calculation for $W_\lambda$ uses the corresponding signed line on the prescribed $Q$, with its metric and finite identification explicit. |
 | Stabilizers and class metric | `colRest_of_fin` invokes `inf_coT` of [`WeightLevelZeroEqOne.lean`, lines 25–120][weights] with trivial stabilizers from `adm3`. `weight_level_zero_eq_one` removes the inverse stabilizer weight; `latT_of_sym` supplies the index and integral containment for that level. In [`ThirdPropositionOfClass.lean`, lines 13–90 and 93–109][class], the projections preserve the lattice and the sublattices are orthogonal. | This does not identify the level in `hyp:height-base`. For induced invariant metrics a nontrivial stabilizer causes no cost. Any different class normalization enters the stated norm comparison. |
@@ -480,7 +554,7 @@ They do not supply a compiled Lean check or an isometry to the
 independently selected JustRH class lattices. The exact choices of
 coefficient embeddings and inverse frames, the finite model at the
 chosen level, and the class metrics on that model are the first
-comparison to establish. The conditional polynomial argument is
+comparison to establish. The polynomial argument uses the base-model hypothesis directly and is
 independent of an identification with the source Weyl lattice.
 
 [colval]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalSchurBounds/FlipTwoThree.lean#L369-L437
@@ -535,3 +609,29 @@ archive. Prepared with OpenAI Codex assistance. Verification consists
 of conventional proofs, exact calculations, pinned source inspection
 and manuscript builds. Lean execution, independent model review
 and human specialist review remain pending for this contribution.
+
+### Metric transport and descent revision
+
+The comparison for this revision starts at
+`087594b890b84b1ad7a2f581822a208c067d5105`. The expanded exact
+checks passed under Python 3.14.4. They compare the permanent
+form with substitution in two orthonormal frames, check a negative
+determinant twist, and test the effects of altering a norm away
+from the highest vector or changing metrics in a scalar extension.
+The field and slope assertions are proved above and use the
+published Proposition 1.2 as stated.
+
+Both clean scratch builds produced 77 pages with the same
+pdfLaTeX and BibTeX commands and versions as above. All 190
+label numbers and anchors agreed, with eight page fields shifted
+and the maximal-slope proposition retitled. The citation records
+increased from 132 to 134, with one additional citation of the
+long reconstruction and one of Bost–Chen. The bibliography
+changed only by adding the Bost–Chen entry and updating its item
+count. Initial passes had the usual unresolved references and
+citations, including two additional reference warnings and two
+additional citation warnings on the first revision pass. Both
+final pdfLaTeX passes and both BibTeX runs were warning-free.
+The revised proposition was inspected with `pdftotext -layout`,
+and `git diff --check` passed. This follow-up used OpenAI Codex
+assistance and did not add Lean execution or independent review.

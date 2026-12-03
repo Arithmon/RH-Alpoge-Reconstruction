@@ -181,6 +181,18 @@ def metric_transport_controls():
     assert 1 / rescaled[1] == r / fock[1]
 
 
+
+def extension_metric_controls():
+    # Three complex pairs above one pair in Q(i), using squared norms.
+    downstairs = (Fraction(5),) * 2
+    upstairs = downstairs * 3
+    assert prod(upstairs) == prod(downstairs) ** 3
+    # Compare exp(6 * mu) in the doubled slope convention.
+    r = 17
+    moved = (Fraction(1, r ** 2),) * 2 + (Fraction(1),) * 4
+    assert 1 / prod(moved) == r ** 4
+
+
 def weight_controls():
     # Synthetic half-integral parameters from the form of the level-zero rule.
     k = 4
@@ -199,5 +211,6 @@ if __name__ == "__main__":
     fock_controls()
     degree_and_class_controls()
     metric_transport_controls()
+    extension_metric_controls()
     weight_controls()
     print("Exact Fock, degree, determinant twist, and weight controls passed.")
