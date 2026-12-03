@@ -81,7 +81,7 @@ $$
 $$
 where $1\le j\le m$. The normalized twisted sum is exactly $D_0^{-1}\sum_jH_j+\mathcal R_{\rm signed}$ and is at most $D_0^{-1}\sum_jH_j+\mathcal R_{\rm eff}$. If the scalar inclusion $a_\# M_{j,w}\subseteq M_{j,w}^\#$ holds, then $a_\#\Lambda_{j,w}\subseteq\Lambda_{j,w}\cap P^\#_{j,w}$, so the effective local length is at most $D_0v_w(a_\#)$. Since $\ell_w=f_w\log l/[F:\mathbb Q]$ and $\sum_{w\mid l}e_w f_w=[F:\mathbb Q]$, one has $\sum_{w\mid l}\ell_we_w=\log l$. The sum on the actual support is at most the sum over all places for the nonnegative $v_w(a_\#)$, giving $\mathcal R_{\rm eff}\le m\log a_\#$.
 
-Keep the selected family and every other hypothesis of `cor:twisted-target`. By `thm:twisted-defect`, $H_j\le C''_\varepsilon d_j^0 yB_0$. The inequalities $d_j^0\le D_0$ and $mB_0\le\mathcal B$ give $D_0^{-1}\sum_j H_j\le C''_\varepsilon y\mathcal B$. Either $\mathcal R_{\rm eff}\le C_\varepsilon y\mathcal B$ or the weaker $\mathcal R_{\rm signed}\le C_\varepsilon y\mathcal B$ suffices (the latter is equivalent to the same bound on its positive part for $C_\varepsilon\ge0$). Apply the positive part to the whole twisted sum and add $e_{\rm geo}$ to obtain $0\le e_R\le e_{\rm geo}+(C_\varepsilon+C''_\varepsilon)y\mathcal B$. The scalar input $\log a_\#\le C_\varepsilon yB_0$ implies both alternatives. Clearing denominators is possible for any finite collection of these global lattices, but a uniform size bound is an arithmetic condition.
+Keep the selected family and every other hypothesis of `cor:twisted-target`. By `thm:twisted-defect`, $H_j\le C''_\varepsilon d_j^0 yB_0$. Since $f=2n$ (§4), $mB_0=fm^2by$ is the second summand of $\mathcal B$ (§6), and the first is nonnegative. Now $d_j^0\le D_0$ and $mB_0\le\mathcal B$ give $D_0^{-1}\sum_j H_j\le C''_\varepsilon y\mathcal B$. Either $\mathcal R_{\rm eff}\le C_\varepsilon y\mathcal B$ or the weaker $\mathcal R_{\rm signed}\le C_\varepsilon y\mathcal B$ suffices (the latter is equivalent to the same bound on its positive part for $C_\varepsilon\ge0$). Apply the positive part to the whole twisted sum and add $e_{\rm geo}$ to obtain $0\le e_R\le e_{\rm geo}+(C_\varepsilon+C''_\varepsilon)y\mathcal B$. The scalar input $\log a_\#\le C_\varepsilon yB_0$ implies both alternatives. Clearing denominators is possible for any finite collection of these global lattices, but a uniform size bound is an arithmetic condition.
 
 The factor $1/D_0$ is the one in `hyp:twisted-base-side`, which uses the signed discriminant in its determinant inequality. The conversion of an ordinary additive lattice index to a doubled mean-slope loss in PR #28 concerns $e_3$ and plays no role here. Section 15 uses the resulting $e_R$ once in the target inequality and requires its total allowance with the period height, frame, kernel and other errors. Section 18 still needs those bounds and its fixed budget margin on the same choices at the selected mesh points in arbitrarily large windows. For each fixed $\varepsilon$, the constants here are uniform in the mesh point and window. The covolume and height hypotheses, the finite correction $E_u$, the shift and the asymptotic exponent follow the existing statements. The uniform arithmetic allowance and the base-side comparison on the chosen family remain open.
 
@@ -202,7 +202,7 @@ manuscript's assembly. In JustRH the base-side hypothesis leaves
 everything beyond the displayed twisted discriminants in the stated
 target comparison, including the Gram and remaining finite terms.
 The formal support conditions apply to the archived record. The
-corresponding bounds on the selected JustRH realization are still needed.
+corresponding bounds on the selected JustRH realization are still needed. The [review guide](../../review/README.md) records the remaining row, form and index comparisons.
 
 The [frameforms passage](../../manuscript/sec15_frameforms.tex) uses
 the specified rational preimage of the adjoint range and a lift matrix
@@ -225,3 +225,43 @@ One must prescribe both local lattices in a conjugate pair for the dual
 comparison. The type-indexed formula already permits distinct global
 frames for distinct types. No common global lattice across those types
 is needed for the identity or for applying that formula.
+
+## Verification
+
+The exact controls run with `python3 audit/twisted_discriminant/check_examples.py`
+and passed under Python 3.14.4. They compute Smith valuations from
+minors, enumerate the rational pairing images modulo integrality, and
+use integer division in \(\mathbb Z[i]\) at the split and ramified
+primes. They illustrate strict improvement, equality and cancellation
+for explicit lattices. A uniform estimate or numerical saving on the
+selected theta family has yet to be established.
+
+JustRH was built in separate clean scratch copies of the baseline
+and revision. With `latexmk` unavailable, the manual sequence in
+the [prior index audit](../period_integrality_cost/README.md) was used
+in each copy.
+
+```sh
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+bibtex main
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+pdfinfo main.pdf
+```
+
+The tools were pdfTeX 1.40.28 and BibTeX 0.99d (TeX Live
+2025/Debian). The baseline produced 75 pages and the revision 76.
+The 189 labels retained their numbers and anchors. Three page
+fields changed (`sec:assembly`, `lem:assembly-spread` and
+`thm:assembly-rh`). The 132 citation records agreed and the
+`.bbl` files were byte-identical. Both builds had transient
+reference, citation and rerun warnings, which cleared by the
+third pass. The baseline also had a first-pass overfull box of
+19.51974 pt. Both final pdfLaTeX and both BibTeX runs were warning-free.
+Pages 69–71 of the revision were checked with `pdftotext -layout`.
+The patch passed `git diff --check`.
+
+Prepared with OpenAI Codex assistance. The verification consists of
+conventional proofs, exact computations, source inspection and
+manuscript builds. Independent model review and human specialist
+review of this contribution remain pending.

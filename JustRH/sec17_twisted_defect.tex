@@ -681,9 +681,26 @@ dimension of an adjoint image gives $d_j^0\le D_0$, so $d_j^0=D_0$
 and the lifted eigenspace fills the row space at every twisted place.
 
 \begin{proposition}\label{prop:twisted-disc}
-Assume Hypothesis~\ref{hyp:twisted-frame}, and let $a_\#$ be a
-positive integer with $a_\#M_{j,w}\subseteq M_{j,w}^\#$ for every $j$
-and every $w\in S$. Then
+Assume Hypothesis~\ref{hyp:twisted-frame}. Put
+\begin{align*}
+ \mathcal R_{\rm signed}
+   &=\frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w
+                   [\Pi^\circ_{j,w}:\Pi^\#_{j,w}]_w,\\
+ \mathcal R_{\rm eff}
+   &=\frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w
+       \operatorname{length}_w
+       \frac{\Pi^\circ_{j,w}}{\Pi^\circ_{j,w}\cap\Pi^\#_{j,w}} .
+\end{align*}
+Then
+\[
+ \frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w
+      \operatorname{disc}_w(\Pi_{j,w})
+   =\frac1{D_0}\sum_{j=1}^mH_j+\mathcal R_{\rm signed}
+   \le\frac1{D_0}\sum_{j=1}^mH_j+\mathcal R_{\rm eff}.
+\]
+If a positive integer $a_\#$ satisfies
+$a_\#M_{j,w}\subseteq M_{j,w}^\#$ for every $j$ and $w\in S$, then
+$\mathcal R_{\rm eff}\le m\log a_\#$ and in particular
 \begin{equation}\label{eq:twisted-disc}
  \frac1{D_0}\sum_{j=1}^m\sum_{w\in S}\ell_w
       \operatorname{disc}_w(\Pi_{j,w})
@@ -692,27 +709,38 @@ and every $w\in S$. Then
 \end{proposition}
 
 \begin{proof}
-Fix $j$ and $w\in S$. Lemma~\ref{lem:twisted-adjoint} gives
-$W_{j,w}^\perp\otimes K=V_{X\setminus G}$, and
-Lemma~\ref{lem:twisted-eigen} gives
+Fix $j$ and $w\in S$. Lemmas~\ref{lem:twisted-adjoint}
+and~\ref{lem:twisted-eigen} give
 $\operatorname{length}_w(\Pi_{j,w}/\Pi^\circ_{j,w})=e_w\eta_j(w)$.
-Lemma~\ref{lem:twisted-split} then gives
-\[
- \operatorname{disc}_w(\Pi_{j,w})
-   =e_w\eta_j(w)+[\Pi^\circ_{j,w}:\Pi^\#_{j,w}]_w
-   \le e_w\eta_j(w)+D_0v_w(a_\#).
-\]
-Multiply by $\ell_w/D_0$ and sum over $w\in S$. By
-\eqref{eq:twisted-sum} the first terms give $H_j/D_0$. For a prime
-$l$ and $w\mid l$ one has $v_w(a_\#)=e_wv_l(a_\#)$, and
-$\sum_{w\mid l}\ell_we_w=\log l$, so
-\[
- \sum_{w\in S}\ell_wv_w(a_\#)\le\sum_lv_l(a_\#)\log l=\log a_\# .
-\]
-Summing over the $m$ lifts proves \eqref{eq:twisted-disc}.
+Sum \eqref{eq:twisted-split} with weights $\ell_w/D_0$ and use
+\eqref{eq:twisted-sum}. Each signed index is at most the length
+in the definition of $\mathcal R_{\rm eff}$. If the scalar inclusion
+holds, then
+$a_\#\Pi^\circ_{j,w}\subseteq\Pi^\circ_{j,w}\cap\Pi^\#_{j,w}$,
+so the local length is at most $D_0v_w(a_\#)$. For $w\mid l$ one has
+$v_w(a_\#)=e_wv_l(a_\#)$ and $\sum_{w\mid l}\ell_we_w=\log l$.
+Thus $\sum_{w\in S}\ell_w v_w(a_\#)\le\log a_\#$ for each lift.
 \end{proof}
 
-\revp{The bound needs the term $m\log a_\#$.} For $F=\mathbb Q$,
+For a fixed datum write $\Pi=\pi(M)$, $\Pi^\circ=M\cap W$ and
+$c_w=\operatorname{length}_w(\Pi/\Pi^\circ)$. Choose bases $(x_j)$
+of $\Pi^\circ$ at $w$ and $(y_i)$ of $\Pi$ at the conjugate place
+$\bar w$. Conjugation transports the first factor to $w$, so the
+square pairing matrix $G_w=(h(y_i,x_j))_{i,j}$ has entries in $F_w$.
+It is nonsingular by nondegeneracy on $W$. In the $x_j$ coordinates the
+dual consists of columns $z$ with $G_wz\in\mathcal O_w^{\dim W}$.
+If $a_{w,i}$ are the Smith valuations, with the denominator clearing
+valuation subtracted, the dual has coordinate ideals
+$\pi_w^{-a_{w,i}}\mathcal O_w$ in Smith coordinates. Hence
+$[\Pi^\circ:\Pi^\#]_w=-v_w(\det G_w)$ and the effective local length is
+$\sum_i(-a_{w,i})_+$. The elementary divisors of
+$\Pi^\circ\subseteq\Pi$ at $\bar w$ also give
+$\operatorname{length}_w((\Pi^\circ)^\#/\Pi^\#)=c_{\bar w}$. Thus the
+same signed index is $\operatorname{disc}_w(\Pi^\circ)+c_{\bar w}$,
+where $c_{\bar w}$ is computed in the datum chosen at $w$.
+
+\revp{A self-duality allowance can be necessary even when the defect vanishes.}
+For $F=\mathbb Q$,
 $V=W=\mathbb Q$, $h(u,v)=uv/2$ and $M=\mathbb Z$, one has
 $M^\#=2\mathbb Z$, every defect vanishes, and
 $\operatorname{disc}_2(\Pi)=[\mathbb Z:2\mathbb Z]_2=1$. If $M$ is
@@ -725,12 +753,12 @@ Ribet \citep{ribet-mod-p}, and the congruence modules in the work of
 B\"ockle, Khare and Manning on the Wiles defect have the same form
 \citep{bkm-wiles-defect}. Proposition~\ref{prop:twisted-disc} extends
 the relation to lattices that are self-dual up to the factor $a_\#$.
-The formal source works with the same three lattices
-$\Pi^\#\subseteq\Pi^\circ\subseteq\Pi$ and bounds
-$\operatorname{disc}_w(\Pi)$ by $\operatorname{length}_w(\Pi/\Pi^\circ)$
-plus a multiple of the rank \citep{alpoge-archive}. The target
-comparison that uses \eqref{eq:twisted-disc} is the base-side
-determinant inequality of \citep[Proposition~15.53]{adriazola-grh}.
+The formal source uses a chain of a projected lattice, its cut
+lattice and an auxiliary lattice. Its discriminant is taken against
+the actual hermitian dual, with separate bounds for the auxiliary
+quotient and the class and level factors \citep{alpoge-archive}.
+The relevant target comparison is the base-side determinant inequality
+of \citep[Proposition~15.53]{adriazola-grh}.
 
 \begin{hypothesis}[\openinput]\label{hyp:twisted-base-side}
 For the lattices of Hypothesis~\ref{hyp:twisted-frame} there is
@@ -766,8 +794,11 @@ Assume Hypotheses~\ref{hyp:twisted-lattices},
 and~\ref{hyp:twisted-base-side} at the chosen shift, with
 $d_j^0\le D_0$ for every $j$. Suppose a positive integer $a_\#$ with
 $a_\#M_{j,w}\subseteq M_{j,w}^\#$ for every $j$ and every $w\in S$
-satisfies $\log a_\#\le C_\varepsilon yB_0$, with $C_\varepsilon$
-independent of the mesh point and the window. Then the target bound of
+satisfies $\log a_\#\le C_\varepsilon yB_0$. Alternatively, suppose
+$\mathcal R_{\rm eff}\le C_\varepsilon y\mathcal B$, or more generally
+$\mathcal R_{\rm signed}\le C_\varepsilon y\mathcal B$. In each case
+$C_\varepsilon$ is independent of the mesh point and the window.
+Then the target bound of
 Hypothesis~\ref{hyp:height-norms} holds with
 $e_R\le e_{\rm geo}+C'_\varepsilon y\mathcal B$, where
 $C'_\varepsilon$ is independent of the mesh point and the window.
@@ -778,19 +809,22 @@ Theorem~\ref{thm:twisted-defect} gives
 $H_j\le C''_\varepsilon d_j^0yB_0$ for every lift. Since
 $d_j^0\le D_0$ and $mB_0\le\mathcal B$,
 \[
- \frac1{D_0}\sum_{j=1}^mH_j\le C''_\varepsilon y\mathcal B,\qquad
- m\log a_\#\le C_\varepsilon y\mathcal B .
+ \frac1{D_0}\sum_{j=1}^mH_j\le C''_\varepsilon y\mathcal B .
 \]
-Proposition~\ref{prop:twisted-disc} bounds the twisted sum in
-Hypothesis~\ref{hyp:twisted-base-side} by
+The scalar hypothesis gives $m\log a_\#\le C_\varepsilon y\mathcal B$.
+Any of these three bounds gives
+$\mathcal R_{\rm signed}\le C_\varepsilon y\mathcal B$ by
+Proposition~\ref{prop:twisted-disc}. The twisted sum in
+Hypothesis~\ref{hyp:twisted-base-side} is at most
 $(C_\varepsilon+C''_\varepsilon)y\mathcal B$. Take $e_R$ to be
-$e_{\rm geo}$ plus the positive part of that sum.
+$e_{\rm geo}$ plus the positive part of the whole twisted sum.
 \end{proof}
 
 Corollary~\ref{cor:twisted-target} reduces the twisted part of the
 target allowance in Hypothesis~\ref{hyp:height-norms} to the defect
-bounds of this section, the frame of Hypothesis~\ref{hyp:twisted-frame}
-and the comparison of Hypothesis~\ref{hyp:twisted-base-side}. Whether
+bounds of this section, the frame of Hypothesis~\ref{hyp:twisted-frame},
+the comparison of Hypothesis~\ref{hyp:twisted-base-side} and a uniform
+self-duality allowance on the same family. Whether
 the chain of \S\ref{sec:theta-chain} has such a frame for some $c_h$ is
 open. The period comparison of Hypothesis~\ref{hyp:period-frame} uses
 these same lattices. The finite correction $E_u$ of

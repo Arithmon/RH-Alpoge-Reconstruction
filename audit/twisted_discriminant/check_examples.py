@@ -47,7 +47,7 @@ def smith_valuations(matrix, prime_valuation, column_count):
     return tuple(result)
 
 
-def check_rational(matrix, expected, effective, signed, prime=2):
+def check_rational(matrix, expected, effective, signed, scalar_cost=None, prime=2):
     columns = len(expected)
     values = smith_valuations(matrix, lambda q: valuation(q, prime), columns)
     assert values == expected
@@ -58,6 +58,9 @@ def check_rational(matrix, expected, effective, signed, prime=2):
 
     # These examples have denominators supported at the tested prime.
     denominator = lcm(*(Fraction(a).denominator for row in matrix for a in row))
+    if scalar_cost is not None:
+        assert columns * valuation(denominator, prime) == scalar_cost
+        assert effective <= scalar_cost
     image = {
         tuple(sum((denominator * a) * z for a, z in zip(row, vector))
               % denominator for row in matrix)
@@ -125,9 +128,9 @@ def main():
     assert -valuation(squared_norm, 2) + 2 * congruence_length == 1
 
     quarter = Fraction(1, 4)
-    check_rational([[quarter, 0], [0, 1]], (-2, 0), 2, 2)
-    check_rational([[quarter, 0], [0, quarter]], (-2, -2), 4, 4)
-    check_rational([[1, 0], [0, 1]], (0, 0), 0, 0)
+    check_rational([[quarter, 0], [0, 1]], (-2, 0), 2, 2, scalar_cost=4)
+    check_rational([[quarter, 0], [0, quarter]], (-2, -2), 4, 4, scalar_cost=4)
+    check_rational([[1, 0], [0, 1]], (0, 0), 0, 0, scalar_cost=0)
     check_rational([[4, 0], [0, 1]], (0, 2), 0, -2)
     check_rational([[quarter, 0], [0, 4]], (-2, 2), 2, 0)
     # Add twice the second row to the first, then the first column to the second.
@@ -149,10 +152,15 @@ def main():
     ramification = gaussian_valuation((2, 0), (1, 1))
     assert ramification == 2 and gaussian_valuation((1, 1), (1, 1)) == 1
     weight = Fraction(1, 2)  # log N(w) / [F:Q] in units of log 2.
-    assert weight * ramification == 1
     assert Fraction(-ramification, ramification) == valuation(Fraction(1, 2), 2)
-    assert weight * ramification / 2 == Fraction(1, 2)
-    assert 2 ** ramification == 4
+    ramified_factors = smith_valuations(
+        [[Fraction(1, 2), 0], [0, 1]], lambda q: ramification * valuation(q, 2), 2
+    )
+    assert ramified_factors == (-2, 0)
+    local_length = sum(max(-a, 0) for a in ramified_factors)
+    assert weight * local_length / 2 == Fraction(1, 2)
+    assert weight * ramification == 1
+    assert 2 ** local_length == 4
     check_split_places()
 
     # [D:P^#] equals the valuation of a generator of P^# minus that of D.
