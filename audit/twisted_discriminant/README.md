@@ -94,3 +94,134 @@ The factor $1/D_0$ is the one in `hyp:twisted-base-side`, which uses the signed 
 * At the ramified prime of $\mathbb Q(i)$ above $2$, $v_w(1+i)=1$, $v_w(2)=2$, and the residue field has size $2$. For $W=V$ and the form $\operatorname{diag}(1/2,1)$ on $\mathcal O_F^2$, the Smith valuations are $(-2,0)$. The quotient has cardinality $2^2$. The rational-prime valuation of $1/2$ is $-1$, the normalized weight is $\tfrac12\log 2$, and the normalized effective allowance is $\tfrac12\log 2$ for $D_0=2$, compared with the scalar $\log 2$.
 * Unimodular row and column changes of $\operatorname{diag}(1/4,4)$ preserve the two signed Smith valuations by the determinantal ideals argument. The image of the corresponding pairing modulo integrality has order four, also after appending a dependent row with integral coefficients. In dimension zero the determinant is one and both lengths vanish. In contrast, the line $\mathbb Q(1,1)$ for the form $\operatorname{diag}(1,-1)$ is isotropic. Its restriction is zero, there is no orthogonal projection along its orthogonal complement, and its dual with the restricted form is the entire line.
 * For a synthetic auxiliary-lattice comparison over $\mathbb Q$, let $P=\Lambda=\mathbb Z$ and $D=2\mathbb Z$. The forms $h(x,y)=xy$ and $h(x,y)=xy/4$ give $P^\#=\mathbb Z$ and $P^\#=4\mathbb Z$, respectively. Both have $D\subseteq\Lambda\subseteq P$, but $[D:P^\#]_2$ is respectively $-1$ and $1$. These examples test the inference from the lattice chain alone.
+
+## The original block
+
+The comparison uses the [original archive](https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005) at `40e56bab026552e089d7afcfeff08d2defb9c005`. Eighteen files used in the trace were checked byte for byte against the pinned Git objects. This is source inspection and conventional derivation. No Lean compilation or axiom audit was performed.
+
+Under `BlockHyp`, `conj` is `IsConjAt v0`, `irr` is absolute irreducibility for the specified characters, and `ok` is `B.Ok s`. The latter supplies the good class data, compatible group action and positive forms used below. In `QuotientMetricDivisors/Statement.lean`, `IsConjAt` identifies the field star with complex conjugation at the distinguished embedding. The induced ring automorphism `cO` acts on ideals via `conjPl`, and `lw_conjPl` proves equality of the weights. This action may exchange finite places.
+
+| Manuscript quantity | Pinned definition, hypotheses and supplier | Identification |
+| --- | --- | --- |
+| Local length, signed index and hermitian dual | [`StatementLat.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/HermitianLattices/StatementLat.lean) defines `locLen` via `localization₂` at the ordinary prime complement, `lidx` by subtracting the two intersection lengths, and `jIdx` against the global `dual`. `dualBasic_mem_dual` gives the integral pairing condition in the second variable. `idx` and `jw` in `QuotientMetricDivisors/Statement.lean` specialize these definitions, the latter with `hform H`. | The signs and lengths agree for the same lattice and pairing. `dualAt` uses `locR` and `hcompl`, whose denominators avoid both conjugate primes. The theorem `locDual` compares the global dual with `dualAt` at that conjugation-stable localization. The ordinary length at one place uses `localization₂`. |
+| $P$, $\Lambda$ and the induced form | [`RowLat.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/Divisibility/RowLat.lean) defines `Tl = matLat lPr lvlNab`, `cutZ = cutLat fE nabLat`, and `HZ = zEᴴ HV zE`. Here `matLat` is image and `cutLat` is inverse image. The relations collected in `LvlCoords` are supplied individually by `lf_lvlE_lE`, `lf_l_proj`, `lf_lE_form`, `lf_cut_nab` and `lf_cut_del` in `LiftLatLemmas.lean` under `BlockHyp`. | The internal block realizes $P$ and $\Lambda$ for ambient `lvlNab` with form `lvlH` and embedding `lE`. Transport to the selected JustRH form and Hecke lattice is open. |
+| $c_w=e_w\eta_j(w)$ | [`LiftLat.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/Divisibility/LiftLat.lean) defines `etaW` as `locLen w Tl cutZ`. The class lattices are full and `cutZ ≤ Tl` by `lift_lattices`. `etaU = Col.lenUW w Tl cutZ` divides by `Col.eW`, the ramification index. `eta_units` and `etaJ_units` give the conversion, and `lf_eW_eq_ramw` identifies it with `ramw`. | The quotient and valuation units agree internally. The equality with particular Hecke congruence modules in the independent frame requires identifying the lattices and spectral projection. |
+| $[\Lambda:P^\#]_w$ | `delZ = cutLat fE delLat` pulls back the auxiliary lattice, and `lf_cut_del` rewrites it as `cutLat lE lvlDel`. `JidxW = idx w cutZ delZ`. `JexpW = expW w cutZ delZ` is the least local ideal-power exponent, supplied by `exponent_weight_spectral`. The rational-prime exponent `JexpU` divides it by `Col.eW`. | `JidxLeExp` states the rank bound on `JidxW`. Its estimate also follows from `lf_exp_incl` and `exponent_index_local` with a valuation-one uniformizer. The quotient is $\mathrm{cutZ}/\mathrm{delZ}$ and the index is nonnegative by `lift_lattices`. The signed index to the actual dual is a different expression. |
+| $\operatorname{disc}_w(P)$ | `jT = jw HZ w Tl` by definition. `local_bounds_from_exponent` applies `boundsIVAt_of` to `exponent_weight_spectral`. The proof uses `level_class_sum`, `bounds_fourth_class_fixed`, `bounds_fourth` and `ValuationLatticeDual`. | Internally this is the signed discriminant of the actual projected lattice. The theorem uses both $v_w(\mathrm{DG})$ and $v_w(s)$ in addition to the auxiliary exponent. |
+| Base-side twisted term | `DefFam.side` exports `HT = HZ`, `XT = XQ` on the lifted block, and `Tl` at level `lvlA` with character $\psi^{-1}$. `DefFam.jw_le` applies the bound on that block. `biv_def` in `LinkDef.lean` uses `rankZ` to replace $d_Z$ by the actual base rank $D$ and keeps the $\mathrm{DG}$ and $s$ valuations in `etaYOf`. | The internal type and rank transports are explicit. Matching the JustRH shift, type, Hecke labels, projected lattice and normalized metric at both places of each conjugate pair remains open. |
+
+The class and level normalizations yield more than the chain
+$\mathrm{delZ}\subseteq\mathrm{cutZ}\subseteq\mathrm{Tl}$.
+Put $A=\mathrm{lvlNab}$, $B=\mathrm{lvlDel}$, and write $E$ and $\mathrm{Pr}$ for
+`lE` and `lPr`. The level Gram form `lvlH` is the restriction of `S.H`
+divided by $|\ell.P|$. The class-sum formula in `level_class_sum` therefore has
+weights $g_c=|\ell.P|\,\mathrm{wt}(c)$ in the denominators. The integer
+$\mathrm{DG}=|\ell.P|\,\mathrm{DGam}$ is a multiple of all $g_c$, since
+$\mathrm{DGam}$ is the least common multiple of the class weights.
+`CSD.Good.del_dual` pairs $s\mathrm{Del}(c)$ integrally against
+$\mathrm{Nab}(c)$. The proof `class_sum_dual_ge_fixed` multiplies each
+level pairing term by $\mathrm{DG}\,s$, obtaining
+$(\mathrm{DG}\,s) B\subseteq A^\#$ in the level form.
+In the reverse direction, `level_dual_lattice_le` (via `lvlDualLe_of`)
+supplies $s A^\#\subseteq B$ using the class hypotheses
+`dual_le` and `del_stable`, the stable action, and the level projector.
+Its proof uses the $|\ell.P|^{-1}$ in `lvlH` and the integral
+$|\ell.P|$-multiple of that projector.
+
+The archived theorem `projection_dual_lattice` gives
+$\mathrm{Tl}^\#=\operatorname{cutLat}(E,A^\#)$ with form `HZ`.
+Taking inverse images under $E$ in the two scaled inclusions gives
+$$
+(\mathrm{DG}\,s)\mathrm{delZ}\subseteq\mathrm{Tl}^\#,
+\qquad s\mathrm{Tl}^\#\subseteq\mathrm{delZ}.
+$$
+By additivity the exact conventional identity is
+$$
+\mathrm{jT}=\mathrm{etaW}+\mathrm{JidxW}
+            +[\mathrm{delZ}:\mathrm{Tl}^\#]_w.
+$$
+The last summand is bounded below by $-d_Zv_w(s)$ and above by
+$d_Z(v_w(\mathrm{DG})+v_w(s))$. Indeed, each scaled containment bounds the
+length in its direction by the rank times the corresponding valuation.
+Also $(\mathrm{DG}\,s)\mathrm{delZ}\subseteq\mathrm{cutZ}\cap\mathrm{Tl}^\#$,
+so the effective length for the block is at most
+$\mathrm{JidxW}+d_Z(v_w(\mathrm{DG})+v_w(s))$.
+Using the rank bound on `JidxW` recovers the original `BoundsIVAt` estimate
+$$
+\mathrm{jT}\le\mathrm{etaW}+d_Z\bigl(\mathrm{JexpW}+v_w(\mathrm{DG})+v_w(s)\bigr).
+$$
+Its proof uses the local containment after scaling
+`cutZ` by an element of valuation `JexpW` and then by $\mathrm{DG}\,s$.
+
+At a place where $s$ is a unit the actual dual is locally contained in
+`delZ` and thus in `cutZ`. There the signed remainder equals the
+effective length, and the auxiliary lattice equals the dual if
+$\mathrm{DG}$ is a unit there as well. At places dividing $s$, the
+reverse inclusion bounds the length of
+$\mathrm{Tl}^\#/(\mathrm{cutZ}\cap\mathrm{Tl}^\#)$ by $d_Zv_w(s)$.
+The trace gives these bounds and does not establish mixed signs or
+cancellation on the selected theta family. The mixed-sign example above
+concerns the abstract hermitian statement.
+
+### The base-side determinant inequality
+
+In [the long manuscript](../../manuscript/sec15_heights.tex), the proof
+at `w3:W3:base` compares the archimedean determinant ratios for the row
+and lift maps, uses the product formula and the finite-unit condition on
+the twisted scalar, and obtains a finite term with a **positive**
+coefficient. With $t=\mu(w)$ the summand before division by the base
+rank $D$ is
+$$
+\ell_w\left(v_w(G_{t,w})+\sum_j\left(
+ [M_j:\theta_{j,t}T_{j,t}]_w+
+ [M_j:\theta_{j,t}T_{j,t}]_{\bar w}+
+ \operatorname{disc}_w(T_{j,t})\right)\right).
+$$
+The second theta-image index uses the **same type** $t$ at $\bar w$.
+The signed conventions follow from `IndefData.Iw` and `Aw`.
+The inequality is an upper bound for $\operatorname{lcv}(R)$, and
+$\mu(R^\vee)=\operatorname{lcv}(R)/D$ in this convention.
+The two theta-image indices are separately accounted for. The coefficient
+on the discriminant is $\ell_w/D$.
+
+In the pin, `IndefRows.stepB` uses `StepBW`, supplied by `weak_form_b`.
+The slope consumer `IndefSide.boundsMu` invokes `BoundsMu`;
+`boundsMu` is supplied by `slope_bounds`, which uses
+`divisor_bounds_chain_weak` and converts covolume to dual slope.
+`IndefData.H0` requires $\mu(\bar w)=\mu(w)$ and identifies twisted
+places with the non-base type. The formal support hypotheses concern
+two sets $\mathrm{Tw}\subseteq\mathrm{Sy}$. Inside $\mathrm{Sy}\setminus\mathrm{Tw}$
+the combined theta-image indices and discriminant vanish by
+`IndefData.Untwisted`. Outside $\mathrm{Sy}\), `IndefSide.boundsMu`
+combines that hypothesis with the Gram valuation hypothesis `hG0`.
+On $\mathrm{Sy}$ the Gram term is bounded in $LG$ via
+`LinkDef.bi_def` and `bLG_def`. The separate theta-image estimate and
+the local bound for `jT` feed into the terms $E_{1,j}$, $E_{2,j}$ and
+$E_3$, with the leading local term entering $\mathcal L$ in the long
+manuscript's assembly. In JustRH the base-side hypothesis leaves
+everything beyond the displayed twisted discriminants in the stated
+target comparison, including the Gram and remaining finite terms.
+The formal support conditions apply to the archived record. The
+corresponding bounds on the selected JustRH realization are still needed.
+
+The [frameforms passage](../../manuscript/sec15_frameforms.tex) uses
+the specified rational preimage of the adjoint range and a lift matrix
+in the chosen bases. It records the Petersson, lowest-$K$-type and
+finite-level adjoint normalizations, and the off-base sharp quotient
+normalization $s^{-1}$ in both quadratic forms, with $s^{-1/2}$ in the
+realization vectors. In the formal determinant statement `IsHermAt`
+relates the rational Gram matrix to the Gram matrix of the **inverse**
+complex frame at $v_0$. An identification of JustRH's frame therefore
+requires the pairing in the specified coordinates, including the level
+scalars. Equality of two projections as rational matrices would still
+leave this metric check. The first missing interface is an isometry
+with the correct type-specific lattices at $w$ and $\bar w$, for the
+same rows, shift and theta maps used by the target metric.
+
+A common rational space, form and subspace with compatible prescribed
+local lattices, equal to a reference lattice outside finitely many
+places, would allow global gluing by intersecting the local conditions.
+One must prescribe both local lattices in a conjugate pair for the dual
+comparison. The type-indexed formula already permits distinct global
+frames for distinct types. No common global lattice across those types
+is needed for the identity or for applying that formula.
