@@ -212,28 +212,41 @@ the sum running over $G(F)\backslash G(\mathbb A_{F,f})/K'$. Then
 $\operatorname{mass}(M)$ is this mass for the stabilizer of
 $\mathcal O_E^M$.
 
-\begin{hypothesis}[\openinput]\label{hyp:height-dimensions}
-There are constants $c_0>0$, independent of $M$, and $c\ge0$,
-absolute, such that for every $M\ge1$
+\begin{proposition}\label{prop:height-mass}
+For every $M\ge1$ the standard positive definite hermitian lattice
+$\mathcal O_E^M$ has genus mass
 \[
- \operatorname{mass}(M)=c_0\,2^{-cfM}\prod_{i=1}^M
+ \operatorname{mass}(M)=2^{1-fM}\prod_{i=1}^M
         \bigl\lvert L_F(1-i,\chi^i)\bigr\rvert .
 \]
-\end{hypothesis}
+\end{proposition}
 
-For $c=1$ this is the exact mass formula for the self-dual lattice
-$\mathcal O_E^M$ when $E/F$ is unramified at every finite place, which
-Terakado and Yu state \citep[Theorem~2.3.4]{terakado-yu} as a
-consequence of the mass formula of Gan and Yu
-\citep[Theorem~10.20]{gan-yu}. Their statement assumes that $2$ is
-unramified in $F$. Here $2$ is totally ramified in $F$, while $E/F$ is
-unramified at the places above $2$ and the stabilizer of
-$\mathcal O_E^M$ is hyperspecial there. Whether
-\citep[Theorem~10.20]{gan-yu} covers these places is the point that
-remains, and the deductions below hold for every value of $c$.
+\begin{proof}
+At a finite place $w$ of $F$, put $A=\mathcal O_{F_w}$ and
+$B=\mathcal O_E\otimes_{\mathcal O_F} A$. Since $B/A$ is \'etale, its
+trace pairing is perfect. The standard lattice $\Lambda=B^M$ is
+maximal for integral norms: if $x$ belongs to an overlattice with
+integral norms, expanding the norm of $x+by$ for $y\in\Lambda$ and
+$b\in B$ gives $\operatorname{Tr}_{B/A}(b\,h(x,y))\in A$ for every $b$.
+Thus $h(x,\Lambda)\subset B$ and $x\in\Lambda^\#=\Lambda$.
+
+Apply the mass formula of Gan, Hanke and Yu
+\citep[Propositions~4.4 and~4.5]{gan-hanke-yu} to this maximal lattice.
+At split places the stabilizer is $\mathrm{GL}_M(A)$. At inert places
+the signed determinant is a unit, hence a norm from the unramified
+quadratic extension. In both parities all local correction factors
+therefore equal $1$. Equations~(4.2) and~(4.3) of the same reference
+give the displayed product of $L$-values and the Tamagawa number $2$.
+\end{proof}
+
+In particular, at $2$ the field $F=K_e(\sqrt{dq})$ has one place of
+ramification index $n$ and residue degree $2$. Indeed, $K_e$ is totally
+ramified at $2$, and $\mathbb Q_2(\sqrt{dq})/\mathbb Q_2$ is unramified
+quadratic since $dq\equiv5\pmod8$. This place splits in $E=F(\sqrt{-d})$ since
+$-d\equiv1\pmod8$.
 
 \begin{proposition}\label{prop:height-prime}
-Assume Hypothesis~\ref{hyp:height-dimensions} and statement (C9) of
+Assume statement (C9) of
 \citep[\S5.8]{adriazola-grh}. For every sufficiently large mesh point
 and every word $u$ the following hold.
 \begin{enumerate}[label=\textup{(\roman*)},nosep]
@@ -242,11 +255,11 @@ and every word $u$ the following hold.
 \[
  \frac{\operatorname{mass}(M)}{\operatorname{mass}(M-1)}
    =\left(\frac{(M-1)!\,(v/\pi)^M}{(2v)^{1/2}}\right)^f\mathsf L(M),
-   \qquad|\log\mathsf L(M)|\le f\bigl(\log\zeta(M)+|1-c|\log2\bigr).
+   \qquad|\log\mathsf L(M)|\le f\log\zeta(M).
 \]
 \item $D^*=\operatorname{mass}(r)\,I_\Sigma
         \prod_{\rho\in\Phi}\dim(\lambda^{\rm row}_\rho)$.
-\item With $C$ depending on $\varepsilon$ and $c$,
+\item With $C$ depending on $\varepsilon$,
 \[
  \Bigl|\log X_u-\sum_{j=1}^m\log\frac{\bar w_jv}{\pi}-mg\Bigr|
      \le C\Bigl(L+\frac{m^2L}k\Bigr),
@@ -272,11 +285,11 @@ $e_6\ll_\varepsilon L(1+m^2/k)$.
 \S\ref{sec:theta-chain}, $m\le2\sqrt x$ and $k\ge x^{9/2+10\varepsilon}$,
 so $C_\Gamma m^5L\le32C_\Gamma x^{5/2+\varepsilon}\le k$ for large $x$.
 
-(ii) Dividing the formula of Hypothesis~\ref{hyp:height-dimensions} at
+(ii) Dividing the formula of Proposition~\ref{prop:height-mass} at
 $M$ by its value at $M-1$,
 \[
  \frac{\operatorname{mass}(M)}{\operatorname{mass}(M-1)}
-   =2^{-cf}\bigl\lvert L_F(1-M,\chi^M)\bigr\rvert .
+   =2^{-f}\bigl\lvert L_F(1-M,\chi^M)\bigr\rvert .
 \]
 Let $\delta\in\{0,1\}$ with $\delta\equiv M\pmod2$. Since $E/F$ is
 unramified at every finite place, $\chi^M$ has conductor
@@ -298,7 +311,7 @@ $\lvert\Gamma_{\mathbb R}(M+\delta)/\Gamma_{\mathbb R}(1-M+\delta)\rvert
    =2^f\Bigl((M-1)!\Bigl(\frac v\pi\Bigr)^M\Bigr)^f(2v)^{-f/2}
      L_F(M,\chi^M),
 \]
-which gives (ii) with $\mathsf L(M)=2^{(1-c)f}L_F(M,\chi^M)$. Each
+which gives (ii) with $\mathsf L(M)=L_F(M,\chi^M)$. Each
 Euler factor of $L_F(M,\chi^M)$ lies between $(1+N\!w^{-M})^{-1}$ and
 $(1-N\!w^{-M})^{-1}$, so
 $\lvert\log L_F(M,\chi^M)\rvert\le\log\zeta_F(M)\le f\log\zeta(M)$,
@@ -348,9 +361,8 @@ Lemma~\ref{lem:chain-nodes} gives $w_m(\rho)\le2b$.
 
 \emph{The lower bound.} Proposition~15.25 of \citep{adriazola-grh}
 applies with these parameters, with (ii), and with (iii), whose factor
-$1$ exceeds the factor $(2/3)^f$ assumed there. Its proof uses the
-lower bound $\log\mathsf L(M)\ge-f$, and with (ii) the same argument
-runs with $-f(1+|1-c|)$ in its place.
+$1$ exceeds the factor $(2/3)^f$ assumed there. The lower bound
+$\log\mathsf L(M)\ge-f$ used there follows from (ii).
 
 \emph{The upper bound.} By (iii) and the definition of $d^*_u$,
 \[
@@ -364,7 +376,7 @@ By (ii) the mass ratio is
 $\sum_{M=k+1}^r\bigl(f\log(M-1)!+fM\log\tfrac v\pi
 -\tfrac f2\log(2v)+\log\mathsf L(M)\bigr)$. Here
 $\sum_MM\le(m-1)(k+m)$, $\log(2v)\ge0$ and
-$\sum_M\log\mathsf L(M)\le fm(1+|1-c|)$. The bounds of
+$\sum_M\log\mathsf L(M)\le fm$. The bounds of
 \citep[Lemma~15.21]{adriazola-grh} for the two indices give
 $I_\Sigma/I_\Pi\le2^{2f}(g_0g_1)^{fm(2k+m-1)/2}$. The factorials in the
 two Weyl dimensions cancel the terms $f\log(M-1)!$ exactly. The
@@ -474,7 +486,7 @@ trivial, and the slope condition holds. The manuscript does not yet
 state the level of $M_u$.}
 
 \begin{proposition}\label{prop:height-base}
-Under Hypotheses~\ref{hyp:height-dimensions} and~\ref{hyp:height-base},
+Under Hypothesis~\ref{hyp:height-base},
 \eqref{eq:acct-base} holds with
 $e_7\ll_\varepsilon N_T aL(1+m/k)$.
 \end{proposition}
@@ -526,5 +538,5 @@ estimates give
 \[
  e_4+A e_6+e_7\ll_\varepsilon x^\varepsilon\mathcal B
 \]
-under Hypotheses~\ref{hyp:height-norms}, \ref{hyp:height-dimensions}
+under Hypotheses~\ref{hyp:height-norms}
 and~\ref{hyp:height-base}. \revp{It remains to estimate the finite correction $E_u$ in \eqref{eq:acct-local} for the same words.}
