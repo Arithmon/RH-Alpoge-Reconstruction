@@ -60,12 +60,12 @@ $G(x)\le C_\varepsilon x^{1/2+8\varepsilon}$ on such windows.}
 \rev{\paragraph{From the prime sum to arithmetic.}
 Section~\ref{sec:auxiliary-field} fixes two primes $q$ and $d$ for a
 whole window and builds from them a CM field whose Galois group contains
-a cyclic group $H$. For a Dirichlet character $\eta$, put
+a cyclic group $H$. For a nonprincipal primitive Dirichlet character $\eta$, put
 \[
- G_\eta(x)=\sum_{n\le x}\eta(n)\Lambda(n)\left(\frac{x}{n}-1\right),
+ G_\eta(x)=\sum_{n\le x}\eta(n)\Lambda(n)\left(\frac{x}{n}-1\right)
+             +x\,\frac{L'(1,\eta)}{L(1,\eta)}.
 \]
-the analogue of $G$, which does not have a main term when $\eta$ is not
-principal. Section~\ref{sec:auxiliary-field} chooses $q$ and $d$ so
+The added term cancels the linear main term of the weighted sum. Section~\ref{sec:auxiliary-field} chooses $q$ and $d$ so
 that $\lvert G_\eta(x)\rvert\le x^{1/2+\varepsilon}$ on the window for
 the quadratic characters $\eta=\chi_{-q},\chi_{-d},\chi_{-q}\chi_{-d}$
 of $\mathbb Q(\sqrt{-q})$, $\mathbb Q(\sqrt{-d})$ and
