@@ -264,3 +264,177 @@ identification with $M_u$ remains open.
   costs $\log 2$. Two norm-one coordinate lines in a nonorthogonal
   metric with off-diagonal entry $3/4$ would give slope $\log 2$
   on their difference. This tests the orthogonality premise.
+
+## The bound on the selected words
+
+Fix $0<\varepsilon<1/52$, the node and word exponents of JustRH §7,
+and the same selected mesh points, windows, sets $T_2,T$ and shift
+$u_0$ as in §18. Put $L=x^\varepsilon$, $b=e^L$, $a=xb$ and
+$b'=a/Z$, with $Z=\exp(x^{\varepsilon/3})$. At every top the
+shift $u_i-(k+1)/2+i$ gives $\lambda_{\rho,1}=a_t$ and
+$\lambda_{\rho,k}=-b_t$. At a non-top the bottom weight is
+$k/2-1\ge0$, also for $k=2$. Dominance and integrality follow
+from the strict ordering of the half-integers with gaps at
+least one, and even $k$. The other top entries and all non-top
+entries have absolute value at most $3S_c+k$, where $S_c=4k\Delta$.
+This is at most $b'$ for large $x$ because $\Delta$ is polynomial
+and $\log b'=L+\log x-x^{\varepsilon/3}$.
+
+Thus $d_\rho=|\nu_\rho|$ is at most $2a+3kb'$ at a top and
+$2kb'$ elsewhere. These bounds use $a_t\le2a$ and $b_t\le2b'$
+and hold also when the set of intermediate indices is empty.
+Consequently
+$$
+\sum_\rho d_\rho\le 2N_Ta+3fkb',
+\qquad
+\sum_\rho(-\lambda_{\rho,k})_+=\sum_{t\in T}b_t\le2N_Tb'.
+$$
+The field choice gives $n<2x^{2+8\varepsilon}$ and $f=2n$.
+Section 5 gives $1\le N_T\le n$ for large $x$ and §6 gives
+$m\le x^{1/2+\varepsilon/2}$. The rank choice cited in §7
+(long manuscript `ranks`) gives $k\le2x^{9/2+10\varepsilon}\le x^5$
+for sufficiently large $x$. Proposition `prop:height-prime`(v)
+gives $0\le\log T_u\le22mL$ on the selected words. For every fixed
+power $C$, $x^C/Z\to0$ at fixed $\varepsilon$, because
+$x^{\varepsilon/3}/\log x\to\infty$. Hence $fkb'=o(N_Ta)$
+and $fmb'=o(N_Ta)$. Also $k/Z\to0$, so $d_\rho=O(a)$
+individually and $\log\max(1,d_\rho)=O_\varepsilon(L)$.
+The estimates give $\sum_\rho\log D_{\nu_\rho}=O_\varepsilon(N_TaL)$
+and a determinant contribution $O_\varepsilon(mN_Tb'L)$.
+
+If the only extra metric factor is $1/|\Gamma_{c'}|$ and
+$\Gamma_{c'}$ acts faithfully on the underlying $L_{c'}$, then
+$\log|\Gamma_{c'}|=O((fk)^2)$ suffices. Indeed the kernel of reduction
+modulo $3$ in $\operatorname{GL}_{2fk}(\mathbb Z)$ has no nontrivial
+torsion. For a prime-order element $1+3^tB$ with $B$ nonzero modulo
+$3$ and $t\ge1$, expansion modulo $3^{t+1}$ excludes order prime
+to $3$. Expansion modulo $3^{t+2}$ excludes order $3$ by retaining
+$3^{t+1}B$. Thus the finite group injects into a group of order
+at most $3^{(2fk)^2}$. This cost is $o(N_TaL)$ by the size of $b$.
+This observation requires the specified factor and faithful action.
+A different metric comparison must supply its own bound.
+
+For fixed $\varepsilon$, the size threshold may depend on the fixed
+word exponent and the window parameters of the construction. All
+bounds above apply uniformly to the words of the selected shift
+at each sufficiently large mesh point. With exact metric transport,
+or with largest class average loss $O_\varepsilon(N_TaL)$, the required
+upper bound follows. The global hermitian pairing produces the
+metrics automatically when the two phrases in `hyp:height-base`
+are interpreted as hermitian scalar extension and transport by
+the same polynomial functor from its orthonormal frames. With
+merely an abstract finite identification and an unspecified
+highest-vector normalization, they do not supply this comparison.
+The current hypothesis gives the intended model in words without
+specifying the coefficient involution at every embedding or the
+metric comparison on the chosen finite identification. The
+conditional statement makes these requirements explicit while
+retaining the original §18 input.
+
+The base lattice here is the $M_u$ of §12 whose saturated sublattice
+has induced metrics before the finite rescaling to $N_u$.
+Section 13 bounds the spread through this same maximal slope.
+In §18 the mean bound gives $-\langle\mu^M_u\rangle\le e_7$,
+and the independent bound on $\log(\max_u T_u/\min_u T_u)$
+is still needed in the displayed sufficient estimate for $V_M$.
+The target cutoff $s+\mu_{\max}(R)$, coefficients of the budget
+and window selection retain their existing hypotheses. Condition
+(K8) of the long manuscript uses $C_\ast N_Ta\Lambda_a$ for the
+maximal slope together with lower and upper slope conditions on
+$M_u$ and $N_u$. Its record hypothesis also ranges over all shifts
+in the indicated set at every point of the window, with the same
+constants, for each primitive character and fixed sufficiently
+small $\varepsilon$. The argument here supplies just the maximal
+slope contribution for the chosen RH words, subject to the stated
+metric comparison. (K7), including the spread of auxiliary primes,
+is a separate condition.
+
+## Comparison with the pinned archive
+
+The source pin is `40e56bab026552e089d7afcfeff08d2defb9c005`.
+Thirty-one files in this trace were compared byte for byte with their
+Git objects. The [passage ledger](../../review/passage-ledger.tsv)
+records the base slope comparison at P51 and the auxiliary
+counting at P50. The [source-name review](../../review/issue3-source-name-review.md)
+distinguishes the original and community pins. The existing literature
+entry for Weyl branching records the transpose convention. The cap
+on $D_\nu$ here is elementary, so no Capelli or representation-duality
+citation needs to be upgraded.
+
+| Comparison | Original source and conventional argument | Status for JustRH |
+| --- | --- | --- |
+| The level-zero lattice and word | The object bounded is `((D.fm u).lat 0).muMax`. In [`FlipTwoThree.lean`, lines 369–437][colval], `ColVal` uses one class evaluation map `co` for both `fin` and `inf`, with finite bases for its `Q` and the real majorant of the same lattice. `PColFin.localization_lattice_eq` gives the local transport on class bases. | This identifies the source object internally. The class representatives, finite level and evaluation map still need to be identified with the $M_u$ used in §§12 and 15. |
+| Finite coefficient lattice | `IntSpanAt` uses tensor products of `delSq ℤ` and `actAll` with the inverse matrix of a local basis. [`DataCoeff.lean`, lines 17–71][coeff] defines `delSq` by `weyl`, which is generated by divided row operators in `GradedWeylDivisibility/StatementA.lean`. The latter file defines products of minors separately. | JustRH assumes the span $W_\lambda$ and already distinguishes it from this Weyl lattice. Even with the same rational representation, the finite equality cannot be inferred. |
+| Variable pairing and field | The class form is `(D.sp.X 0).hT` over the CM field `D.host.E`. `dualSub` requires $h_T(L,x)$ integral, and `LatT` requires containment and the stated additive index. `columnHypotheses` records total complexity, positivity, degree $2f$ for the base field and the finite place transport. | Integrality on $L_{c'}$ follows from the dual inclusion in §15. The permanent form supplies integrality on the covariant variable module after hermitian base change. The coefficient involution and the pairing used by the selected metrics must agree. |
+| Finite base change and archimedean isometry | `ColBase_exists` and `base_exists` in [`StandardIntegralLatticeExists.lean`, lines 826–855][colbase] construct `bc_L` and `bc_norm` from the class form. `rhoC` in `SigDEqStar.lean` uses the host embedding composed with the CM conjugation and the selected automorphism, and `rhoC_conj` verifies the relation with the complex label. `TransposeBaseMatrixInfinity.finCo_of` supplies the finite clause with its inverse and transpose transports. | The archive checks both comparisons for its chosen map and field `D.what₂.LL`. The words “metrized base changes” describe the pullback on $Q$; to apply the argument the invariant class metric must use the corresponding polynomial transport on the selected finite lattice. |
+| Highest vector and determinant line | `DomWeight.natW` subtracts the last entry and `extremal` is the leading-minor product. `nfAll` divides by the product of its standard Fock squared norms, and `PColInf.majorant_lattice_eq_sum` uses inverse complex frames and swaps the arguments to put the form in the second-linear convention. `actAll` multiplies by determinants to the signed bottom powers. `PacketOfFrameDegree.classMapT_of` combines the norm of the fractional determinant ideal and the archimedean determinants via `q_frame_degree` and `q_lattice_slope`. | This verifies the sign and representation conventions in the source. The direct calculation for $W_\lambda$ uses the corresponding signed line on the prescribed $Q$, with its metric and finite identification explicit. |
+| Stabilizers and class metric | `colRest_of_fin` invokes `inf_coT` of [`WeightLevelZeroEqOne.lean`, lines 25–120][weights] with trivial stabilizers from `adm3`. `weight_level_zero_eq_one` removes the inverse stabilizer weight; `latT_of_sym` supplies the index and integral containment for that level. In [`ThirdPropositionOfClass.lean`, lines 13–90 and 93–109][class], the projections preserve the lattice and the sublattices are orthogonal. | This does not identify the level in `hyp:height-base`. For induced invariant metrics a nontrivial stabilizer causes no cost. Any different class normalization enters the stated norm comparison. |
+| Assembly and uniformity | The archive applies the bound on each `ColVal D u` and obtains `SlopeMaxOpenPart D 4`. Its family statement concerns all available words for each record, and `SlopeMaxB.boundB_of_sel` obtains a polynomial-in-$x$ times $b$ bound from the selected family and its auxiliary-prime hypothesis. | The result here has the JustRH order $N_TaL$ and requires the same upper comparison uniformly on its selected words and windows. It supplies no additional family existence or selection statement. |
+
+The archive slope is the doubled degree convention. In
+`HarderNarasimhan/StatementPl.lean` the slopes `muDef` and
+`muMaxDef` double the raw lattice slopes and subtract the
+normalizing discriminant and complex-place contribution with the
+stated signs. Concretely, `PMuFrames.mu_of_frames` writes rank
+times slope as minus the average log Gram determinant minus twice
+the finite sum with weights $\log N\mathfrak p/[F:\mathbb Q]$.
+This is the frame formula for the determinant-line normalization
+above, using all embeddings in the degree convention.
+
+The proof suppliers in the active route start with
+`PStmtFree.slopeMaxGiven_free`. It applies `slopeMaxGiven_of_class`
+to `slopeMaxClass_of_map`, with `class_map_of_archimedean` and
+`class_map_archimedean` providing the coefficient map from each
+class to a Fock monomial lattice with a fractional ideal. The short
+vectors lie in the hermitian dual of the class lattice and are
+provided by `shortDual_holds`. The explicit class bound, with
+$v=\mathrm{rd}_E/2$, has terms
+$$
+|\nu_\tau|\log(4k^4v^2)+\log c_{\nu_\tau}
+  -\lambda_{\tau,k}\log T_u .
+$$
+Here `muMax_le_mon` supplies the bound on monomial slopes and
+`class_map_of_archimedean` averages the logarithm of the short-basis
+cost over embeddings. Hook and size estimates give
+`slope_inequality_constant_four` and `slope_inequality_family_four`.
+The factor four in that statement is on the term
+$|\nu_\tau|\log(kv)$. It is neither the Fock normalization scalar
+nor the constant $C_\ast$ of the long record. The selected-family
+consumer `SlopeMaxB.slopes_of_values` uses this route and
+`slopes_family_of_column_values`, and `slopes_of_sel` obtains
+the column comparison by `tCV_of_ties` from the selected
+record. `colValOfTiedS_holds` supplies the immediate comparison
+from `ColsTiedSym` and `adm3` through the class and frame ties
+in the table. [Class coefficient estimate][classmap] · [Slope supplier][pstmt] · [Family consumer][consumer]
+
+The related `Columns/ColForms.lean` model has `MfL = ColL u 0`
+with `ColL = intDel`. Its `colVal` uses `roundPk` and
+`delAtr` on the decorated lattice `Lsh`, so its variable
+lattice `EEC` is `dualFr (tauLat ... Lsh)`. The definition
+of `dualFr` in `CoefMod.lean` is a bilinear coordinate dual;
+the action `rhoVr` uses inverse transpose and the pairing
+`pairVr` uses the inverse-transpose Gram. In the standard
+Gram-one coordinates `colValH_eq_tenH` gives its tensor
+model; `max_slope_summand_of_fock` uses a short basis in
+`Lsh`, the substitution norm estimate and a separate
+determinant ideal calculation. This related result is distinct
+from the `ColVal` supplier used by `SlopeMaxB`. Its
+coordinate dual is not a license to put the original metric
+on an arbitrary dual variable lattice.
+
+These comparisons are source inspection and conventional deductions.
+They do not supply a compiled Lean check or an isometry to the
+independently selected JustRH class lattices. The exact choices of
+coefficient embeddings and inverse frames, the finite model at the
+chosen level, and the class metrics on that model are the first
+comparison to establish. The conditional polynomial argument is
+independent of an identification with the source Weyl lattice.
+
+[colval]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalSchurBounds/FlipTwoThree.lean#L369-L437
+[coeff]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalRingCardinality/DataCoeff.lean#L17-L71
+[colbase]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/SharpRestriction/GlobalSchurBounds/StandardIntegralLatticeExists.lean#L826-L855
+[weights]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/GlobalTheory/WeightLevelZeroEqOne.lean#L25-L120
+[class]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/GlobalTheory/GL4/ThirdPropositionOfClass.lean#L13-L109
+[classmap]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/GlobalTheory/GL4/ThirdLinkOfArchimedean.lean#L18-L59
+[pstmt]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/GlobalTheory/GL4/PStmtFree.lean#L11-L19
+[consumer]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/Divisibility/DivisibilityRemainder/ValueBounds/SlopeMaxB.lean#L137-L167
