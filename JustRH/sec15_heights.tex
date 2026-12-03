@@ -540,3 +540,76 @@ estimates give
 \]
 under Hypotheses~\ref{hyp:height-norms}
 and~\ref{hyp:height-base}. \revp{It remains to estimate the finite correction $E_u$ in \eqref{eq:acct-local} for the same words.}
+
+\begin{proposition}[Maximal slope with compatible Fock metrics]
+\label{prop:height-base-max}
+Assume Hypothesis~\ref{hyp:height-base} at the prescribed level-zero
+weights and use the auxiliary primes of
+Proposition~\ref{prop:height-prime}. Suppose the coefficient field
+$F$ has an involution inducing complex conjugation at every embedding
+and the embeddings used for the base changes respect conjugation.
+On the prescribed finite class lattices, take as reference metrics
+the normalized Fock metrics in orthonormal frames of the
+base-changed global hermitian forms, with the induced determinant-line
+metrics and their duals for negative powers. If the actual squared
+norms on each invariant summand are bounded below by the reference
+squared norms times $e^{-\gamma_{u,c',\sigma}}$ at each embedding, with
+\[
+  \gamma_{u,c',\sigma}\ge0,\qquad
+  \max_{c'}\mathbb E_\sigma\gamma_{u,c',\sigma}
+         \ll_\varepsilon N_TaL ,
+\]
+then $\mu_{\max}(M_u)\le C_\varepsilon N_TaL$. The bound is uniform
+on the selected words and windows when the metric comparison is uniform.
+\end{proposition}
+
+\begin{proof}
+For a lattice with a global hermitian pairing $h$, if $Dh$ is integral
+for a positive integer $D$ and the metrics are induced by $h$, every
+nonzero sublattice has slope
+at most $\log D$. Indeed, if its determinant line is $I z$ in rank
+$r$, the ideal $D^r h_{\det}(z,z)\overline I I$ is integral.
+Taking absolute norms gives the bound in the doubled slope convention
+of \S\ref{sec:accounting}. A squared-norm lower comparison by the
+factor $e^{-\gamma_\sigma}$ adds at most
+$\mathbb E_\sigma\gamma_\sigma$ to the bound, by taking Gram
+determinants on each subspace.
+
+In the covariant polynomial model of \S\ref{sec:integral-lifts},
+the unnormalized Fock pairing on products of $d$ variables is the
+sum over all matchings of the products of the $d$ variable pairings.
+It is integral on the symmetric algebra of the column copies of
+$Q_{c',\rho}$ and restricts to the span of products of minors.
+In an orthonormal frame its monomial squared norms are $\alpha!$.
+Let $D_\nu$ be the standard squared Fock norm of the highest vector,
+the product of the leading minors with multiplicities
+$\nu_i-\nu_{i+1}$. Each minor of size $i$ has coefficient sum in
+absolute value at most $i!\le k^i$. Thus for $d=|\nu|$,
+$1\le D_\nu\le d!k^{2d}$. The normalized polynomial pairing is
+the unnormalized one divided by $D_\nu$.
+
+Tensor the polynomial pairings before clearing the product of the
+$D_{\nu_\rho}$. The determinant twists shift the slope by
+$-\log T_u\sum_\rho\lambda_{\rho k}$, since
+$\mu(\det Q_{c',\rho})=-\log T_u$. Induced invariants inherit the
+upper bound, and the maximal slope of an orthogonal sum is the
+maximum of the summand maximal slopes. Indeed, a sublattice can
+be intersected with one summand and projected onto the rest. The
+projected metric is at most the quotient metric, so determinant
+degrees give the upper bound.
+
+As in Proposition~\ref{prop:height-base},
+$\sum_\rho|\nu_\rho|=O(N_Ta)$ and
+$\log\max(1,|\nu_\rho|)=O_\varepsilon(L)$. The bottom weights
+are $-b_t$ at the tops and $k/2-1\ge0$ elsewhere by
+\S\ref{sec:theta-chain}. Hence the positive determinant cost is
+$O_\varepsilon(mN_Tb'L)$, using $\log T_u\le22mL$. Since
+$b'=a/Z$ and $Z$ grows faster than every fixed power of $x$,
+this is $o(N_TaL)$. The polynomial and metric costs are both
+$O_\varepsilon(N_TaL)$.
+\end{proof}
+
+The reference metric is determined by the global base pairing and
+the polynomial transport of the finite model. Applying the proposition
+to the prescribed family requires verifying this metric comparison,
+including any class weights, on that identification.

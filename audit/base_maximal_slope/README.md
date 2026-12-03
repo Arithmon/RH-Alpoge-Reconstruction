@@ -159,7 +159,9 @@ preserves the highest-weight normalization of the polynomial factor.
 
 For the base fields $[E:\mathbb Q]=2f$, the given index
 $[L_{c'}^\#:L_{c'}]=T_u^{2f}$ and duality give
-$-2\deg(L_{c'})=2f\log T_u$. Thus $\mu(L_{c'})=-\log T_u/k$, and a
+$-2\deg(L_{c'})=2f\log T_u$. The pairing identifies the hermitian
+dual with the conjugate of the module dual isometrically; summing
+over embeddings removes the conjugation from the degree formula. Thus $\mu(L_{c'})=-\log T_u/k$, and a
 metrized base change gives $\mu(\det Q_{c',\rho})=-\log T_u$.
 Integrality of the pairing is preserved under such a base change
 as it extends the integral pairing on $L_{c'}$. The involution
@@ -373,9 +375,8 @@ citation needs to be upgraded.
 
 The archive slope is the doubled degree convention. In
 `HarderNarasimhan/StatementPl.lean` the slopes `muDef` and
-`muMaxDef` double the raw lattice slopes and subtract the
-normalizing discriminant and complex-place contribution with the
-stated signs. Concretely, `PMuFrames.mu_of_frames` writes rank
+`muMaxDef` double the raw lattice slopes and add
+$-\log 2+\log|\operatorname{disc}F|/[F:\mathbb Q]$. Concretely, `PMuFrames.mu_of_frames` writes rank
 times slope as minus the average log Gram determinant minus twice
 the finite sum with weights $\log N\mathfrak p/[F:\mathbb Q]$.
 This is the frame formula for the determinant-line normalization
@@ -438,3 +439,47 @@ independent of an identification with the source Weyl lattice.
 [classmap]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/GlobalTheory/GL4/ThirdLinkOfArchimedean.lean#L18-L59
 [pstmt]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/GlobalTheory/GL4/PStmtFree.lean#L11-L19
 [consumer]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/Divisibility/DivisibilityRemainder/ValueBounds/SlopeMaxB.lean#L137-L167
+
+## Verification
+
+Run the exact controls with
+`python3 audit/base_maximal_slope/check_examples.py`. They passed
+under Python 3.14.4. The small rational and integer computations
+exercise sign and normalization, including the split conjugate
+ideals, determinant degree after scalar extension, the repeated
+variable factorial, a nonintegral dual form, the strict difference
+between the minor and Weyl lattices, and the cost of a class scale.
+The synthetic weight examples test the Harish-Chandra shift. The
+uniform estimates use the inequalities in §7 and the fixed
+window parameters.
+
+Baseline and revision were built in separate scratch directories.
+`latexmk` was unavailable, so each copy used the manual sequence
+recorded in the prior period-index audit.
+
+```sh
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+bibtex main
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+pdfinfo main.pdf
+```
+
+The tools were pdfTeX 1.40.28 and BibTeX 0.99d (TeX Live
+2025/Debian). The baseline produced 76 pages and the revision 77.
+All 189 existing labels retain their numbers and anchors, with
+40 page fields shifted and one new proposition label (15.7).
+The 132 citation records and the byte contents of the bibliography
+output agreed. Both builds had transient reference and citation
+warnings on the initial passes. The revision had seven additional
+first-pass reference warnings. Both final pdfLaTeX passes and
+both BibTeX runs were warning-free. The proposition was inspected
+in the revised PDF using `pdftotext -layout`. The patch passed
+`git diff --check`.
+
+The proof builds on Jimmie Adriazola's base-lattice and slope
+discussion and on the Fock normalization in the Alpöge–Claude
+archive. Prepared with OpenAI Codex assistance. Verification consists
+of conventional proofs, exact calculations, pinned source inspection
+and manuscript builds. Lean execution, independent model review
+and human specialist review remain pending for this contribution.
