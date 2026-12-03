@@ -1,13 +1,12 @@
 # The base maximal slope from the Fock pairing
 
 For the base model of JustRH §15, the normalized Fock pairing yields
-$\mu_{\max}(M_u)\le C_\varepsilon N_Ta x^\varepsilon$ when the finite span
-of products of minors and the archimedean forms are transported by the
-same polynomial functor from the integral hermitian lattices. It suffices
-to compare the squared norms in one direction, with a uniform logarithmic
-cost of this order. The first comparison needed for the prescribed
-$M_u$ is between its class metrics and those induced by the global
-hermitian forms on the very lattices used at the finite places.
+$\mu_{\max}(M_u)\le C_\varepsilon N_Ta x^\varepsilon$. The norms
+specified by the base hypothesis agree with the permanent pairing
+transported from the metrized input lattices. The comparison is
+internal to that model; its realization by the prescribed theta
+family remains the open base hypothesis. The form argument below
+first uses a coefficient field with CM conjugation.
 
 The base is `1d45f30cc37c442eca003329219b623c5df8e90c`, the common
 `main` of the fork and upstream after fetching. It contains PRs #22,
@@ -211,6 +210,65 @@ The triviality proof for the auxiliary-prime level in
 `prop:height-prime` concerns that specific level, whose
 identification with $M_u$ remains open.
 
+## The metrics in the base hypothesis
+
+The existing base hypothesis describes a metrized orthogonal sum.
+Its factors are the polynomial lattices of §11 applied to the
+metrized base changes $Q_{c',\rho}$. The Fock convention of the
+long manuscript at `r4:R4:schur` uses orthonormal frames of the
+input metric. The mean-slope proof in JustRH already uses that
+convention to transport the normalized form and equip the Weyl
+and minor lattices with the same metrics. The restriction to
+invariants uses the norms of the tensor product.
+
+Here is the transport on the minor lattice itself. At an embedding,
+let $B$ be the matrix of the chosen $Q$-basis in an orthonormal
+frame, with basis vectors as columns. The variable Gram matrix is
+$B^*B$. On products of generators, the permanent of the entries
+of $B^*B$ is exactly the pairing of the images under
+$X_{aj}\mapsto\sum_b B_{ba}X_{bj}$ in the standard Fock form.
+By Cauchy--Binet the same substitution is the basis change of the
+minor span in §11. Including $\det(B)^{\lambda_k}$ on the
+polynomial agrees with the determinant-line factor in that basis
+change; in squared norms it contributes $|\det B|^{2\lambda_k}$
+for either sign. Changing the orthonormal frame acts by a
+unitary substitution, and the determinant factor has modulus
+one. Dividing by the squared norm $D_\nu$ of the standard
+highest vector therefore gives the stated normalized Fock norm
+in every frame. This proves equality of the pairings on the
+specified finite model at every embedding.
+
+Class weights enter the theta sum in JustRH §7 and the edge
+sums in §11, where the weights are reciprocals of stabilizer
+orders. The base hypothesis equips its orthogonal invariant
+summands with the normalized Fock norms of its tensor factors.
+The theta and edge weights do not occur in that metric
+specification. The corresponding source calculation includes
+a class weight in `termN`, and `weight_level_zero_eq_one`
+removes it for the archive's trivial stabilizers in the
+level-zero comparison. The present slope argument only uses
+inclusion of the invariant lattice with its induced metric.
+For a realization with a separate inverse stabilizer weight
+on squared norms, the cost would be $\log|\Gamma_{c'}|$ as in
+the general comparison above. Such a weight would have to be
+accounted for when identifying that realization with the
+base hypothesis. This makes no inference about the level
+of the prescribed $M_u$.
+
+Normalizing a single vector would be insufficient without the
+specified Fock form. For example take $Q=\mathbb Z[i]^2$ with
+Gram matrix $\operatorname{diag}(1,T)$, $T\ge2$ an integer, and
+weight $(2,0)$. The dual index is $T^2$, and the normalized
+Fock Gram matrix on $x^2,xy,y^2$ is
+$\operatorname{diag}(1,T/2,T^2)$. Replace it at both embeddings
+by $\operatorname{diag}(1,T/(2R),RT^2)$ for $R>0$.
+This preserves the finite lattice, the norm of the highest
+vector and the mean slope, even with a trivial stabilizer.
+The line spanned by $xy$ now has slope $\log(2R/T)$, which
+is unbounded as $R$ varies. The replacement form fails the
+Fock transport above, so this is a counterexample to using
+highest-vector and mean-slope data alone.
+
 ## Exact controls
 
 * Over $\mathbb Q$ the line $\mathbb Z$ with squared norm $g$ on $1$
@@ -319,19 +377,13 @@ A different metric comparison must supply its own bound.
 For fixed $\varepsilon$, the size threshold may depend on the fixed
 word exponent and the window parameters of the construction. All
 bounds above apply uniformly to the words of the selected shift
-at each sufficiently large mesh point. With exact metric transport,
-or with largest class average loss $O_\varepsilon(N_TaL)$, the required
-upper bound follows. The global hermitian pairing produces the
-metrics automatically when the two phrases in `hyp:height-base`
-are interpreted as hermitian scalar extension and transport by
-the same polynomial functor from its orthonormal frames. With
-merely an abstract finite identification and an unspecified
-highest-vector normalization, they do not supply this comparison.
-The current hypothesis gives the intended model in words without
-specifying the coefficient involution at every embedding or the
-metric comparison on the chosen finite identification. The
-conditional statement makes these requirements explicit while
-retaining the original §18 input.
+at each sufficiently large mesh point. The polynomial and determinant
+estimates give the required upper bound with the induced Fock
+metrics. The earlier conditional formulation also allows a metric
+loss of order $N_TaL$. For the base model the class metrics are
+already specified by the two operations in the hypothesis, scalar
+extension of a metrized lattice and normalized Fock transport.
+The field comparison is a separate question.
 
 The base lattice here is the $M_u$ of §12 whose saturated sublattice
 has induced metrics before the finite rescaling to $N_u$.
@@ -348,7 +400,7 @@ in the indicated set at every point of the window, with the same
 constants, for each primitive character and fixed sufficiently
 small $\varepsilon$. The argument here supplies just the maximal
 slope contribution for the chosen RH words, subject to the stated
-metric comparison. (K7), including the spread of auxiliary primes,
+base hypothesis. (K7), including the spread of auxiliary primes,
 is a separate condition.
 
 ## Comparison with the pinned archive
@@ -368,7 +420,7 @@ citation needs to be upgraded.
 | The level-zero lattice and word | The object bounded is `((D.fm u).lat 0).muMax`. In [`FlipTwoThree.lean`, lines 369–437][colval], `ColVal` uses one class evaluation map `co` for both `fin` and `inf`, with finite bases for its `Q` and the real majorant of the same lattice. `PColFin.localization_lattice_eq` gives the local transport on class bases. | This identifies the source object internally. The class representatives, finite level and evaluation map still need to be identified with the $M_u$ used in §§12 and 15. |
 | Finite coefficient lattice | `IntSpanAt` uses tensor products of `delSq ℤ` and `actAll` with the inverse matrix of a local basis. [`DataCoeff.lean`, lines 17–71][coeff] defines `delSq` by `weyl`, which is generated by divided row operators in `GradedWeylDivisibility/StatementA.lean`. The latter file defines products of minors separately. | JustRH assumes the span $W_\lambda$ and already distinguishes it from this Weyl lattice. Even with the same rational representation, the finite equality cannot be inferred. |
 | Variable pairing and field | The class form is `(D.sp.X 0).hT` over the CM field `D.host.E`. `dualSub` requires $h_T(L,x)$ integral, and `LatT` requires containment and the stated additive index. `columnHypotheses` records total complexity, positivity, degree $2f$ for the base field and the finite place transport. | Integrality on $L_{c'}$ follows from the dual inclusion in §15. The permanent form supplies integrality on the covariant variable module after hermitian base change. The coefficient involution and the pairing used by the selected metrics must agree. |
-| Finite base change and archimedean isometry | `ColBase_exists` and `base_exists` in [`StandardIntegralLatticeExists.lean`, lines 826–855][colbase] construct `bc_L` and `bc_norm` from the class form. `rhoC` in `SigDEqStar.lean` uses the host embedding composed with the CM conjugation and the selected automorphism, and `rhoC_conj` verifies the relation with the complex label. `TransposeBaseMatrixInfinity.finCo_of` supplies the finite clause with its inverse and transpose transports. | The archive checks both comparisons for its chosen map and field `D.what₂.LL`. The words “metrized base changes” describe the pullback on $Q$; to apply the argument the invariant class metric must use the corresponding polynomial transport on the selected finite lattice. |
+| Finite base change and archimedean isometry | `ColBase_exists` and `base_exists` in [`StandardIntegralLatticeExists.lean`, lines 826–855][colbase] construct `bc_L` and `bc_norm` from the class form. `rhoC` in `SigDEqStar.lean` uses the host embedding composed with the CM conjugation and the selected automorphism, and `rhoC_conj` verifies the relation with the complex label. `TransposeBaseMatrixInfinity.finCo_of` supplies the finite clause with its inverse and transpose transports. | The archive checks both comparisons for its chosen map and field `D.what₂.LL`. The words “metrized base changes” describe the pullback on $Q$. Its polynomial transport gives the normalized Fock metrics in the base hypothesis. Identifying that model with the selected realization remains part of the hypothesis. |
 | Highest vector and determinant line | `DomWeight.natW` subtracts the last entry and `extremal` is the leading-minor product. `nfAll` divides by the product of its standard Fock squared norms, and `PColInf.majorant_lattice_eq_sum` uses inverse complex frames and swaps the arguments to put the form in the second-linear convention. `actAll` multiplies by determinants to the signed bottom powers. `PacketOfFrameDegree.classMapT_of` combines the norm of the fractional determinant ideal and the archimedean determinants via `q_frame_degree` and `q_lattice_slope`. | This verifies the sign and representation conventions in the source. The direct calculation for $W_\lambda$ uses the corresponding signed line on the prescribed $Q$, with its metric and finite identification explicit. |
 | Stabilizers and class metric | `colRest_of_fin` invokes `inf_coT` of [`WeightLevelZeroEqOne.lean`, lines 25–120][weights] with trivial stabilizers from `adm3`. `weight_level_zero_eq_one` removes the inverse stabilizer weight; `latT_of_sym` supplies the index and integral containment for that level. In [`ThirdPropositionOfClass.lean`, lines 13–90 and 93–109][class], the projections preserve the lattice and the sublattices are orthogonal. | This does not identify the level in `hyp:height-base`. For induced invariant metrics a nontrivial stabilizer causes no cost. Any different class normalization enters the stated norm comparison. |
 | Assembly and uniformity | The archive applies the bound on each `ColVal D u` and obtains `SlopeMaxOpenPart D 4`. Its family statement concerns all available words for each record, and `SlopeMaxB.boundB_of_sel` obtains a polynomial-in-$x$ times $b$ bound from the selected family and its auxiliary-prime hypothesis. | The result here has the JustRH order $N_TaL$ and requires the same upper comparison uniformly on its selected words and windows. It supplies no additional family existence or selection statement. |

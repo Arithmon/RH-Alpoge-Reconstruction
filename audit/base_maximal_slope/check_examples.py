@@ -153,6 +153,34 @@ def degree_and_class_controls():
     assert 1 + 1 - 2 * Fraction(3, 4) == Fraction(1, 2)
 
 
+
+def metric_transport_controls():
+    # The columns of B describe an integral basis in an orthonormal frame.
+    basis = ((2, 0), (1, 1))
+    gram = ((4, 2), (2, 2))
+    monomials = ((0, 0), (0, 1), (1, 1))
+    expected = [[16, 8, 4], [8, 6, 4], [4, 4, 4]]
+    assert [[Fraction(permanent_pair(gram, a, b), 2) for b in monomials]
+            for a in monomials] == expected
+    # Change the orthonormal frame by a rational rotation.
+    rotated = tuple((Fraction(3 * x - 4 * y, 5), Fraction(4 * x + 3 * y, 5))
+                    for x, y in basis)
+    for frame_coordinates in (basis, rotated):
+        expanded = [expand_product(frame_coordinates, m) for m in monomials]
+        assert [[Fraction(standard_fock(p, q), 2) for q in expanded]
+                for p in expanded] == expected
+    det_squared = (basis[0][0] * basis[1][1] - basis[0][1] * basis[1][0]) ** 2
+    assert Fraction(expected[0][0], det_squared) == 4  # Twist by det^{-1}.
+
+    # The highest vector and the determinant of the metric can agree while
+    # the slope of a different line changes. The diagonal is for Q with norm T.
+    t, r = 5, 2 ** 20
+    fock = (1, Fraction(t, 2), t ** 2)
+    rescaled = (1, Fraction(t, 2 * r), r * t ** 2)
+    assert fock[0] == rescaled[0] and prod(fock) == prod(rescaled)
+    assert 1 / rescaled[1] == r / fock[1]
+
+
 def weight_controls():
     # Synthetic half-integral parameters from the form of the level-zero rule.
     k = 4
@@ -170,5 +198,6 @@ def weight_controls():
 if __name__ == "__main__":
     fock_controls()
     degree_and_class_controls()
+    metric_transport_controls()
     weight_controls()
     print("Exact Fock, degree, determinant twist, and weight controls passed.")
