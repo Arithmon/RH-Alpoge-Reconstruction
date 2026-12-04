@@ -83,9 +83,11 @@ for an explicit normalization $Q$. Section~\ref{sec:arithmetic-bound}
 writes down an explicit quantity $\mathcal B$ with
 $\mathcal B/Q\ll x^{1/2+3\varepsilon}$, so the bound
 $D_{u_0}\le x^{5\varepsilon}\mathcal B$ gives
-$G(x)\ll x^{1/2+8\varepsilon}$. The function $G(x)+x\log x$ is convex,
-so it suffices to bound $D_{u_0}$ at points of the window spaced
-$x^{3/4}$ apart. Part~I, Sections~\ref{sec:criterion}
+$G(x)\le C_\varepsilon x^{1/2+8\varepsilon}$.
+Lemma~\ref{lem:sparse-sampling} shows that it suffices to bound
+$D_{u_0}$ on a mesh with gaps at most $Kx^{1-\kappa_\varepsilon}$,
+for any fixed $0<\kappa_\varepsilon<1$ at the chosen $\varepsilon$.
+Part~I, Sections~\ref{sec:criterion}
 to~\ref{sec:arithmetic-bound}, proves this reduction in full, and the
 rest of the paper bounds $D_{u_0}$.}
 
@@ -206,9 +208,11 @@ the landmines isolate.}
 Theorem~A, which Section~\ref{sec:assembly} states in full and proves,
 says the following. Suppose that for arbitrarily small $\varepsilon>0$
 there are arbitrarily large windows on which, at every point of a mesh
-of spacing $x^{3/4}$, one family of theta lifts satisfies the landmines
+with gaps at most $Kx^{1-\kappa_\varepsilon}$, one family of theta lifts satisfies the landmines
 of Part~II with constants uniform in the point and the window, and the
-total error stays below $x^{5\varepsilon}\mathcal B$. Then the Riemann
+total error stays below $x^{5\varepsilon}\mathcal B$.
+Here $K>0$ and $0<\kappa_\varepsilon<1$ are fixed for the chosen
+$\varepsilon$ before the windows grow. Then the Riemann
 hypothesis holds. Besides the landmines, the proof uses one statement
 about primes in ray classes from the earlier reconstruction
 \citep[\S5.8]{adriazola-grh}, which follows from published theorems.}

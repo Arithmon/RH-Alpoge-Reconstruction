@@ -1,7 +1,10 @@
 \section{The arithmetic bound and the Riemann hypothesis}\label{sec:arithmetic-bound}
 
-It suffices to bound the excess at points spaced $O(x^{3/4})$ apart.
-The convexity of $G(y)+y\log y$ controls the error between them.
+It suffices to bound the excess on a mesh with gaps
+$O_\varepsilon(x^{1-\kappa_\varepsilon})$, for any fixed
+$0<\kappa_\varepsilon<1$ at the chosen $\varepsilon$.
+Lemma~\ref{lem:sparse-sampling} gives the required zero exclusion
+from the bounds at the mesh points.
 
 At a point $x$ put $a=xb$ and keep $Q=N_Tmb\delta_2/2$ from
 \S\ref{sec:weights}. Let $m$ be the number of lifts and $k$ the
@@ -18,13 +21,13 @@ Write
 
 \begin{hypothesis}[\openinput]\label{hyp:one-shift-arithmetic}
 For arbitrarily small $0<\varepsilon<1/52$ there are constants
-$J\ge3/2$ and $K>0$ with the following property for arbitrarily
+$J\ge3/2$, $K>0$ and $0<\kappa_\varepsilon<1$ with the following property for arbitrarily
 large $Y$. There are primes $q,d$ as in
 Proposition~\ref{prop:field-window} on a window $[U,U^J]$ containing
 $[Y,Y^{3/2}]$, and there is a finite mesh
 \[
   Y=x_0<\cdots<x_\nu=Y^{3/2},\qquad
-  x_{i+1}-x_i\le Kx_i^{3/4}\quad(0\le i<\nu).
+  x_{i+1}-x_i\le Kx_i^{1-\kappa_\varepsilon}\quad(0\le i<\nu).
 \]
 At each mesh point $x$ there are ranks satisfying
 \eqref{eq:arithmetic-ranks}, a set $T_2$ with $N_2\ge nx^{-\varepsilon}$,
@@ -37,6 +40,8 @@ such that
 \end{equation}
 \end{hypothesis}
 
+For each $\varepsilon$, the constants $J,K,\kappa_\varepsilon$ are
+fixed before choosing the windows.
 The primes stay fixed on a window. The sets, ranks, and shift may
 depend on the mesh point. To prove \eqref{eq:arithmetic-bound} by
 Proposition~\ref{prop:accounting}, it suffices to realize
@@ -74,25 +79,18 @@ By \eqref{eq:one-shift}, \eqref{eq:field-projection} and
 Here \eqref{eq:arithmetic-bound} bounds the first term, and
 Proposition~\ref{prop:one-shift} bounds the error uniformly on the mesh.
 
-Take consecutive mesh points $u<v$ and let $L$ denote affine
-interpolation at $u,v$. Put $f(y)=y\log y$. By \eqref{eq:prime-sum},
-\[
-  G(y)+f(y)=(1+\gamma)y+\sum_{r\ge1}\Lambda(r)(y/r-1)_+
-\]
-is convex. Thus $G(y)\le LG(y)+Lf(y)-f(y)$ on $[u,v]$.
-The mesh estimate and concavity of $y^\theta$ give
-$LG(y)\le C_\varepsilon y^\theta$. Since $f''(y)=1/y\le1/u$,
-the function $f(y)-y^2/(2u)$ is concave, whence
-\[
-  Lf(y)-f(y)\le\frac{(y-u)(v-y)}{2u}
-        \le\frac{(v-u)^2}{8u}\le\frac{K^2}{8}\sqrt y .
-\]
-Consequently $G(y)\le(C_\varepsilon+K^2/8)y^\theta$ throughout
-$[Y,Y^{3/2}]$, with one constant for all the chosen windows.
-
-Theorem~\ref{thm:window-criterion} now excludes zeros of $\zeta$ in
+The bound at the mesh points has one constant for all the chosen
+windows. Lemma~\ref{lem:sparse-sampling}, with $\lambda=3/2$ and
+$\kappa=\kappa_\varepsilon$, now excludes zeros of $\zeta$ in
 $\operatorname{Re}s>1/2+8\varepsilon$. The hypothesis admits
 arbitrarily small $\varepsilon$, so every nontrivial zero $\rho$
 satisfies $\operatorname{Re}\rho\le1/2$. The functional equation gives
 the same inequality for $1-\rho$, hence $\operatorname{Re}\rho=1/2$.
 \end{proof}
+
+Alternatively, for any fixed integer $h\ge2$, it suffices to impose
+the same arithmetic conditions only at the perfect $h$th powers in
+each window. The pointwise calculation above and
+Corollary~\ref{cor:power-sampling} give the same zero exclusion.
+In particular, one may use perfect hundredth powers. Realizing the
+simultaneous arithmetic conditions at those points remains open.
