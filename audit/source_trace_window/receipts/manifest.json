@@ -1,0 +1,7 @@
+{
+  "accepted_source_sha256": "f6004c9ac67366fc52ad19f567a920cef526878d9a5704753188a2b2b0f5fdef",
+  "exact_instrumented_compiled_source_sha256": "0e563f64ec03a509277a91257fc2f5c3c62a4cef39bcc4e5d8a14fc1856ffd7a",
+  "both_statements_are_verbatim_substrings": true,
+  "kernel_replay_passed": true,
+  "compile_evidence": "overnight-evidence/runpod/attempt4/extras-evidence/NativeFamily.SourceTrace-all-fix1/NativeFamily.SourceTrace-all-fix1"
+}
