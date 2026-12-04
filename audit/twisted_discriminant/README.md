@@ -192,7 +192,7 @@ The slope consumer `IndefSide.boundsMu` invokes `BoundsMu`;
 places with the non-base type. The formal support hypotheses concern
 two sets $\mathrm{Tw}\subseteq\mathrm{Sy}$. Inside $\mathrm{Sy}\setminus\mathrm{Tw}$
 the combined theta-image indices and discriminant vanish by
-`IndefData.Untwisted`. Outside $\mathrm{Sy}\), `IndefSide.boundsMu`
+`IndefData.Untwisted`. Outside $\mathrm{Sy}$, `IndefSide.boundsMu`
 combines that hypothesis with the Gram valuation hypothesis `hG0`.
 On $\mathrm{Sy}$ the Gram term is bounded in $LG$ via
 `LinkDef.bi_def` and `bLG_def`. The separate theta-image estimate and

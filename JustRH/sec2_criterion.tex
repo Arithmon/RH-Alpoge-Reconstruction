@@ -564,3 +564,99 @@ G(x)\le x^{1/2+\delta}
 \]
 This is the hypothesis of Corollary~\ref{thm:rh-criterion} with $c=1$, $\lambda_\varepsilon=3/2$ and $C_\varepsilon=1$. The bound is a reading of the source declarations at the cited revision. \revp{The source does not contain it as a separate formal corollary, and this manuscript does not prove it.}
 \end{remark}}
+
+\subsection{Sampling on sparse meshes}\label{subsec:sparse-sampling}
+
+The upper bound need only be checked on a mesh whose gaps have any
+fixed power saving from linear size. The saving may depend on the
+exponent in the bound, but it must remain fixed as the windows grow.
+
+\begin{lemma}[sparse sampling]\label{lem:sparse-sampling}
+Fix $0\le\theta<1$, $\lambda>1$, $0<\kappa<1$ and $C,K>0$.
+Suppose that for arbitrarily large $Y$ there is a finite mesh
+\[
+ Y=x_0<\cdots<x_\nu=Y^\lambda
+\]
+such that $x_{i+1}-x_i\le Kx_i^{1-\kappa}$ for $0\le i<\nu$
+and $G(x_i)\le Cx_i^\theta$ at every node.
+Then every nontrivial zero of $\zeta$ has real part at most $\theta$.
+\end{lemma}
+
+\begin{proof}
+Put $\Theta=\sup_\rho\operatorname{Re}\rho$, where $\rho$ runs over
+the nontrivial zeros, and put $\psi(t)=\sum_{n\le t}\Lambda(n)$.
+Unconditionally $1/2\le\Theta\le1$, and
+\begin{equation}\label{eq:sampling-psi}
+ |\psi(t)-t|\le A t^\Theta\log^2(2t)\qquad(t\ge2)
+\end{equation}
+for an absolute constant $A>0$.
+Indeed, take truncation height comparable with $t$ in von Mangoldt's
+explicit formula \citep[Theorem~1]{kedlaya-von-mangoldt}.
+The unit-interval zero count \citep[Lemma~4]{kedlaya-von-mangoldt}
+gives $\sum_{|\operatorname{Im}\rho|\le t}|\rho|^{-1}
+\ll\log^2(2t)$. Bound each $|t^\rho|$ by $t^\Theta$; the truncation
+error is $O(\log^2(2t))$. Replacing the half-weighted sum at a prime
+power by $\psi(t)$ costs at most $\log t$.
+This proves \eqref{eq:sampling-psi}, including when $\Theta=1$.
+
+Away from the integers, \eqref{eq:prime-sum} gives
+$tG'(t)-G(t)=\psi(t)-t$. Continuity and integration over the finitely
+many intervening integer points therefore give, for $2\le u\le y$,
+\begin{equation}\label{eq:sampling-identity}
+ G(y)=\frac yuG(u)+y\int_u^y\frac{\psi(t)-t}{t^2}\,dt.
+\end{equation}
+If $u$ is the preceding mesh node, then
+$0\le y-u\le Ku^{1-\kappa}$ and $y/u\le1+Ku^{-\kappa}\le2$
+for all sufficiently large windows. The multiplier $y/u$ is positive,
+so the one-sided bound at $u$ suffices. By
+\eqref{eq:sampling-psi}--\eqref{eq:sampling-identity}, there are
+constants $C_1,C_2>0$, independent of the window, such that
+\begin{equation}\label{eq:sampling-propagation}
+ G(y)\le C_1 y^\theta+C_2 y^{\Theta-\kappa}\log^2(2y)
+ \qquad(Y\le y\le Y^\lambda).
+\end{equation}
+For the integral term, use $t^{\Theta-2}\le u^{\Theta-2}$ and the
+gap bound; its absolute value is at most
+$AKy u^{\Theta-1-\kappa}\log^2(2y)
+\le4AKy^{\Theta-\kappa}\log^2(2y)$.
+
+If $\Theta>\theta$, choose
+\[
+ \max\{\theta,\Theta-\kappa\}<\theta'<\Theta.
+\]
+Then \eqref{eq:sampling-propagation} gives
+$G(y)\le C' y^{\theta'}$ on arbitrarily large full windows, with one
+constant $C'>0$. Since $0\le\theta'<1$,
+Theorem~\ref{thm:window-criterion} excludes all zeros with real part
+greater than $\theta'$, contradicting the definition of $\Theta$.
+No zero attaining the supremum is required. Thus $\Theta\le\theta$.
+\end{proof}
+
+\begin{corollary}[samples at perfect powers]\label{cor:power-sampling}
+Fix an integer $k\ge2$, $0\le\theta<1$, $\lambda>1$ and $C>0$.
+Suppose that for arbitrarily large $Y$,
+\[
+ G(n^k)\le C(n^k)^\theta
+ \qquad\text{whenever }n\in\mathbb Z_{\ge1},\quad Y\le n^k\le Y^\lambda.
+\]
+Then every nontrivial zero of $\zeta$ has real part at most $\theta$.
+\end{corollary}
+
+\begin{proof}
+Let $\Theta$ be the supremum of the real parts of the nontrivial
+zeros, as in the preceding proof.
+Choose $1<\lambda'<\lambda$ and put $Z=2Y$.
+For large $Y$, $[Z,Z^{\lambda'}]\subset[Y,Y^\lambda]$.
+Consecutive $k$th powers have gaps at most $K_k u^{1-1/k}$ after a
+node $u$, for a constant $K_k$ depending only on $k$.
+For each $y\in[Z,Z^{\lambda'}]$ the preceding $k$th power
+$u=\lfloor y^{1/k}\rfloor^k$ belongs to $[Y,Y^\lambda]$ once $Y$
+is large. The comparison \eqref{eq:sampling-propagation} therefore
+holds throughout $[Z,Z^{\lambda'}]$ with $\kappa=1/k$.
+If $\Theta>\theta$, choose
+$\max\{\theta,\Theta-1/k\}<\theta'<\Theta$.
+The resulting bound $G(y)\le C'y^{\theta'}$ on these arbitrarily large
+windows contradicts Theorem~\ref{thm:window-criterion} as before.
+This argument does not require the original window endpoints to be
+perfect powers.
+\end{proof}
