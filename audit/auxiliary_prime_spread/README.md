@@ -75,6 +75,25 @@ endpoint is dropped, an arbitrarily large multiplicative displacement
 is consistent with the lower endpoint. In each case the indicated
 estimate uses precisely the missing restriction.
 
+The dependence on the word exponent also appears at growing even ranks.
+Take one word with interior entries `v_i + 2 Delta + 1/2` and a second
+with `v_i + 1/2` for even interior `i` and `v_(i-1) - 1/2` for odd
+interior `i`. The first word has gaps `4 Delta` at the `(k-2)/2`
+adjacent pairs with even first index, where the second word has gap
+one. At the other adjacent interior pairs the first-to-second ratio is
+at least `1/2`. For common top endpoints separated from the interiors
+by at least `4k Delta`, the first-to-second endpoint ratios are also at
+least `1/2`. The same holds away from the tops if the first entry is
+common, since the two gaps to `-1/2` at index `i` are `v_i+2 Delta+1`
+and at most `v_i+4 Delta`. The nonadjacent pairs can subtract at most
+`2k(1+log k)` from the logarithm of the ratio. After division by `k`,
+these allowed interlacing patterns give a lower bound
+`((k-2)/(2k)) log(4 Delta) - 2(1+log k) - 3 log 2` on the log dimension
+ratio. At polynomially growing `k` the term from `log Delta` can
+therefore be arbitrarily large relative to `log k` as the fixed word
+exponent increases. This control concerns the interlacing inequalities
+and the dimension ratio.
+
 ## Earlier arguments and the pinned archive
 
 Jimmie Adriazola's longer reconstruction, §15.6, already uses
@@ -129,6 +148,45 @@ intervals. A comparison of the two constructed families, including the
 node-spacing issue in JustRH §7, belongs to the separate source
 correspondence work in issue #38.
 
+## Assembly and the fixed margin
+
+Under `hyp:height-base`, the mean-slope estimate bounds
+`-<mu^M_u>` by `O_epsilon(N_T a y (1+m/k))` with the positive weights
+`rk N_u`. PR #36 bounds the maximal slope on the same base lattices
+by `O_epsilon(N_T a y)` in the doubled slope convention. Since
+`m/k <= 1/x`, `A <= 2 N_T a`, and the prescribed ranks give
+`k <= 2 x^(9/2+10 epsilon)`, the prime contribution is
+`O_(epsilon,c_Delta)(N_T a y)`. Here `log x <= x^epsilon/(e epsilon)`
+for `x >= 1`. It follows that `0 <= V_M <= C N_T a y <= C y Bcal`.
+As a check on the order needed for absorption, the coarser estimate
+in `prop:height-prime` (iv), with (i) and (v), also gives
+`O_epsilon(y (1+m^2/k))` for the prime spread on this datum.
+The prescribed ranks bound `m^2/k`, and the interlacing argument
+supplies the sharper logarithmic comparison in (K7).
+
+Section 18 keeps (18.1) and uses the reduced budget in (18.2). For each
+chosen `epsilon`, fix the word exponent `c_Delta`, the window constants,
+the mesh exponent and the positive margin `delta_epsilon` before
+choosing a sufficiently large window. With `C` the uniform error
+constant after absorption, choose `Y` so that
+`C Y^(-4 epsilon) <= delta_epsilon`. Every mesh point has `x >= Y`,
+so the error fits within the margin there. The one pair `q,d` is
+chosen for the window. The sets, weights and ranks can depend on the
+mesh point, with one shift for all words and lifts there. The same
+pointwise bound gives the perfect-power alternative of PR #37.
+
+The primary estimate uses integral periods. Under their respective
+hypotheses, the two rational-period variants pay `9 cbar - 8 c_min`
+or `8 ellbar_int`. Either allowance can be budgeted explicitly or
+absorbed when it is uniformly `O(y Bcal)`. Arithmetic realization,
+integrality or the cost of clearing denominators, the target bound
+on `s + mu_max(R)`, and simultaneous selection on arbitrarily large
+windows remain open. The coefficient `9` comes from the existing
+assembly argument. Issue #34 concerns a separate mean-slope estimate.
+[Maximal slope, PR #36](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/36),
+[sparse sampling, PR #37](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/37),
+[mean slope, issue #34](https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/34).
+
 ## Exact controls
 
 `python3 audit/auxiliary_prime_spread/check_examples.py` passed under
@@ -150,3 +208,31 @@ the archive texts. Ten inspected files were compared byte for byte with
 assistance. Verification used conventional proofs, exact calculations
 and textual source inspection. Lean execution and independent review
 remain outstanding for this contribution.
+
+## Manuscript verification
+
+The baseline `7bea127b6b8b9d5f87b9e92874d8de375eae4092`, the §15 change
+alone, and the final patch were built in separate scratch directories.
+With `latexmk` unavailable, each used pdfTeX 1.40.28 and BibTeX 0.99d
+(TeX Live 2025/Debian) and the following sequence.
+
+```sh
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+bibtex main
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+pdflatex -halt-on-error -interaction=nonstopmode main.tex
+pdfinfo main.pdf
+pdftotext -layout main.pdf main.txt
+```
+
+All three builds produced 79 pages. All 196 existing labels keep their
+numbers and anchors, with 21 shifted page fields in the final build.
+The assembly equation (18.1), budget (18.2), Hypothesis 18.3, Theorem
+18.4, and sampling statements 2.7 and 2.8 keep their original numbers.
+The bibliography output is byte-identical. The citation count drops
+from 138 to 137 because §18's reference to (K7) as an outstanding
+estimate is replaced by the reference to the proved §15 comparison.
+Initial passes had transient reference and citation warnings. The
+final LaTeX passes and the BibTeX logs have no warnings or box
+diagnostics. The §15 passage, §18 budget and Theorem A were inspected
+in the PDF text. `git diff --check` passed.
