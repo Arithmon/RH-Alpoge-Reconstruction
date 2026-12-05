@@ -160,28 +160,28 @@ Table~\ref{tab:landmines} shows.}
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
 \toprule
 Places and task & Sections & Landmines\\
 \midrule
 Inert primes, divisibility of the chain & 8--12 &
-  \ref{hyp:inert-kernel-integrality}, \ref{hyp:chain-endpoints},
-  \ref{hyp:true-jet-model}, \ref{hyp:loss-hecke-layers}\\
+  \ref{hyp:inert-kernel-integrality}\,\lmtreasure, \ref{hyp:chain-endpoints}\,\lmbookkeeping,
+  \ref{hyp:true-jet-model}\,\lmbookkeeping, \ref{hyp:loss-hecke-layers}\,\lmtreasure\\
 Archimedean places, coverage of the target & 13--14 &
-  \ref{hyp:bessel-transfer}, \ref{hyp:bessel-estimates}\\
+  \ref{hyp:bessel-transfer}\,\lmknown, \ref{hyp:bessel-estimates}\,\lmbookkeeping\\
 Archimedean places, heights & 13, 15 &
-  \ref{hyp:period-maps}, \ref{hyp:height-norms},
-  \ref{hyp:height-base}\\
+  \ref{hyp:period-maps}\,\lmbookkeeping, \ref{hyp:height-norms}\,\lmbookkeeping,
+  \ref{hyp:height-base}\,\lmtreasure\\
 Remaining primes, losses & 16--17 &
-  \ref{hyp:twisted-lattices}, \ref{hyp:twisted-generators},
-  \ref{hyp:twisted-attachments}, \ref{hyp:twisted-residual},
-  \ref{hyp:twisted-frame}, \ref{hyp:twisted-base-side}\\
+  \ref{hyp:twisted-lattices}\,\lmbookkeeping, \ref{hyp:twisted-generators}\,\lmbookkeeping,
+  \ref{hyp:twisted-attachments}\,\lmknown,\newline \ref{hyp:twisted-residual}\,\lmbookkeeping,
+  \ref{hyp:twisted-frame}\,\lmknown, \ref{hyp:twisted-base-side}\,\lmbookkeeping\\
 All places, one family on every window & 18 &
-  \ref{hyp:assembly-windows}\\
+  \ref{hyp:assembly-windows}\,\lmbookkeeping\\
 \bottomrule
 \end{tabular}
 \caption{The landmines of Part~II, grouped by the places of the product
-formula that they control.}
+formula that they control\rev{, with the symbol of each landmine's kind}.}
 \label{tab:landmines}
 \end{table}
 
@@ -203,6 +203,29 @@ hypotheses on levels, local types, small primes and uniformity in the
 parameters, and checking those hypotheses for every lift in the chain,
 at every point of every window, is the routine but enormous work that
 the landmines isolate.}
+
+\rev{\paragraph{Three kinds of landmines.}
+The landmines differ in what a proof of them would require, and we mark
+each one with one of three symbols. A landmine marked \lmbookkeeping\ is
+bookkeeping. It asserts that the prescribed lifts, lattices and frames
+realize the data that the argument assigns to them, or that a list of
+error terms fits the budget $x^{5\varepsilon}\mathcal B$ uniformly on
+the windows, and one proves it by matching it with declarations of the
+formal proof. A landmine marked \lmknown\ is known mathematics that
+nobody has formalized, including the Galois representations attached to
+automorphic representations of unitary groups over CM fields, the
+unramified local theta correspondence and the seesaw identity, and a
+formal proof of it would follow the published literature. A landmine
+marked \lmtreasure\ is a clean statement whose conceptual proof would be
+new mathematics, and three landmines fall in this class.
+Hypothesis~\ref{hyp:inert-kernel-integrality} is an integrality
+statement for the theta kernel at an inert prime in the spirit of
+Dwork's exponential, Hypothesis~\ref{hyp:height-base} compares the slope
+of an invariant lattice with the slope of a tensor product of hermitian
+lattices, close to Bost's work on slopes of tensor products, and
+Hypothesis~\ref{hyp:loss-hecke-layers} covers a lattice by sets counted
+with elementary symmetric polynomials. We regard these three as the
+places where a better proof of the Riemann hypothesis might begin.}
 
 \rev{\paragraph{The main theorem.}
 Theorem~A, which Section~\ref{sec:assembly} states in full and proves,
