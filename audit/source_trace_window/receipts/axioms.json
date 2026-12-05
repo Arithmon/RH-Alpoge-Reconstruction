@@ -1,0 +1,51 @@
+{
+  "source_sha256": "f6004c9ac67366fc52ad19f567a920cef526878d9a5704753188a2b2b0f5fdef",
+  "theorems": [
+    {
+      "name": "JustRH.SourceTrace.kept_cyc_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "proved-standard-axioms"
+    },
+    {
+      "name": "JustRH.SourceTrace.gm_cyc_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "proved-standard-axioms"
+    },
+    {
+      "name": "JustRH.SourceTrace.window_points",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "proved-standard-axioms"
+    },
+    {
+      "name": "JustRH.SourceTrace.source_trace_window_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "proved-standard-axioms"
+    },
+    {
+      "name": "JustRH.SourceTrace.source_trace_window_bound_all",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "proved-standard-axioms"
+    }
+  ],
+  "missing_axiom_receipts": []
+}

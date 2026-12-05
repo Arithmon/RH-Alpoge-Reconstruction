@@ -1,0 +1,116 @@
+{
+  "module_count": 18,
+  "all_exit_zero": true,
+  "archive_imports_replayed": false,
+  "independent_kernel": false,
+  "modules": [
+    {
+      "module": "LabelledScales",
+      "exit_code": 0,
+      "elapsed_seconds": 84.35240719793364,
+      "peak_RSS_KiB": 6363292
+    },
+    {
+      "module": "NativeFamily.Adm2Retained",
+      "exit_code": 0,
+      "elapsed_seconds": 176.976208508946,
+      "peak_RSS_KiB": 52443552
+    },
+    {
+      "module": "NativeFamily.BaseSlopeRetained",
+      "exit_code": 0,
+      "elapsed_seconds": 162.48748424788937,
+      "peak_RSS_KiB": 52429128
+    },
+    {
+      "module": "NativeFamily.Concrete",
+      "exit_code": 0,
+      "elapsed_seconds": 172.2368480572477,
+      "peak_RSS_KiB": 52418376
+    },
+    {
+      "module": "NativeFamily.ConcreteCompositions",
+      "exit_code": 0,
+      "elapsed_seconds": 173.126814938616,
+      "peak_RSS_KiB": 52430000
+    },
+    {
+      "module": "NativeFamily.Export",
+      "exit_code": 0,
+      "elapsed_seconds": 99.02834988385439,
+      "peak_RSS_KiB": 13890384
+    },
+    {
+      "module": "NativeFamily.GainAndSlopes",
+      "exit_code": 0,
+      "elapsed_seconds": 178.89536906871945,
+      "peak_RSS_KiB": 52419636
+    },
+    {
+      "module": "NativeFamily.LandminesAccounting",
+      "exit_code": 0,
+      "elapsed_seconds": 163.35906780185178,
+      "peak_RSS_KiB": 52438232
+    },
+    {
+      "module": "NativeFamily.LandminesEasy",
+      "exit_code": 0,
+      "elapsed_seconds": 165.96105401404202,
+      "peak_RSS_KiB": 52414164
+    },
+    {
+      "module": "NativeFamily.LiveProducer",
+      "exit_code": 0,
+      "elapsed_seconds": 91.51143794087693,
+      "peak_RSS_KiB": 13878848
+    },
+    {
+      "module": "NativeFamily.NativeWindowNine",
+      "exit_code": 0,
+      "elapsed_seconds": 175.92426956817508,
+      "peak_RSS_KiB": 52407344
+    },
+    {
+      "module": "NativeFamily.RetainedCore",
+      "exit_code": 0,
+      "elapsed_seconds": 84.91584558412433,
+      "peak_RSS_KiB": 7119032
+    },
+    {
+      "module": "NativeFamily.SelectedHyps",
+      "exit_code": 0,
+      "elapsed_seconds": 89.78072185721248,
+      "peak_RSS_KiB": 13240208
+    },
+    {
+      "module": "NativeFamily.SourceTrace",
+      "exit_code": 0,
+      "elapsed_seconds": 164.0958155989647,
+      "peak_RSS_KiB": 52404356
+    },
+    {
+      "module": "NativeWindowSupplier",
+      "exit_code": 0,
+      "elapsed_seconds": 167.85665688104928,
+      "peak_RSS_KiB": 51702348
+    },
+    {
+      "module": "ReviewInputs.Budget",
+      "exit_code": 0,
+      "elapsed_seconds": 85.46228103898466,
+      "peak_RSS_KiB": 6518400
+    },
+    {
+      "module": "ReviewInputs.Height",
+      "exit_code": 0,
+      "elapsed_seconds": 84.81922773318365,
+      "peak_RSS_KiB": 6484180
+    },
+    {
+      "module": "WinPairsRetained",
+      "exit_code": 0,
+      "elapsed_seconds": 87.76951762288809,
+      "peak_RSS_KiB": 6349472
+    }
+  ]
+}

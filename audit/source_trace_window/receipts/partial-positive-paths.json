@@ -1,0 +1,218 @@
+{
+  "root": "UpperTheory.FinalTheorems.riemannHypothesis",
+  "parsed_nodes": 128683,
+  "incomplete_json_lines": 1,
+  "missing_nodes_in_traversed_value_closure": 55319,
+  "targets": [
+    {
+      "target": "UpperTheory.Top.topDesWin",
+      "positive_proof_value_path": [
+        {
+          "name": "UpperTheory.FinalTheorems.riemannHypothesis",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.FinalTheorems.everyCharacter",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin"
+        },
+        {
+          "name": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses"
+        },
+        {
+          "name": "UpperTheory.Top.every_character_of_green_v_win",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug"
+        },
+        {
+          "name": "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug"
+        },
+        {
+          "name": "UpperTheory.Top.shape_closed_link_n_of_green",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopShape"
+        },
+        {
+          "name": "UpperTheory.Top.topDesWin",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.DesWin"
+        }
+      ],
+      "absence_not_established": false
+    },
+    {
+      "target": "UpperTheory.Comparison\u2082.level_gm_le_on_family_scales",
+      "positive_proof_value_path": [
+        {
+          "name": "UpperTheory.FinalTheorems.riemannHypothesis",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.FinalTheorems.everyCharacter",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin"
+        },
+        {
+          "name": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses"
+        },
+        {
+          "name": "UpperTheory.Top.every_character_of_green_v_win",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug"
+        },
+        {
+          "name": "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug"
+        },
+        {
+          "name": "UpperTheory.Top.zeroFreeAll_of_topG",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.ZeroFreeAllOfTopG"
+        },
+        {
+          "name": "UpperTheory.Comparison\u2082.level_gm_le_on_family_scales",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.PrimitiveCosets.LevelGmLeOnFamilyScales"
+        }
+      ],
+      "absence_not_established": false
+    },
+    {
+      "target": "UpperTheory.Comparison\u2082.core_gm",
+      "positive_proof_value_path": [
+        {
+          "name": "UpperTheory.FinalTheorems.riemannHypothesis",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.FinalTheorems.everyCharacter",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin"
+        },
+        {
+          "name": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses"
+        },
+        {
+          "name": "UpperTheory.Top.every_character_of_green_v_win",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug"
+        },
+        {
+          "name": "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug"
+        },
+        {
+          "name": "UpperTheory.Top.zeroFreeAll_of_topG",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.ZeroFreeAllOfTopG"
+        },
+        {
+          "name": "UpperTheory.Comparison\u2082.level_gm_le_on_family_scales",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.PrimitiveCosets.LevelGmLeOnFamilyScales"
+        },
+        {
+          "name": "UpperTheory.Comparison\u2082.windowInequality_of_artinInputs",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.PrimitiveCosets.WindowInequalityOfArtinInputs"
+        },
+        {
+          "name": "UpperTheory.Comparison\u2082.core_gm",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.PrimitiveCosets.CoreGm"
+        }
+      ],
+      "absence_not_established": false
+    },
+    {
+      "target": "UpperTheory.Top.shape_closed_link_n_of_green",
+      "positive_proof_value_path": [
+        {
+          "name": "UpperTheory.FinalTheorems.riemannHypothesis",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.FinalTheorems.everyCharacter",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion"
+        },
+        {
+          "name": "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin"
+        },
+        {
+          "name": "UpperTheory.Lit.every_character_of_theta_integrals_local_matching",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses"
+        },
+        {
+          "name": "UpperTheory.Top.every_character_of_green_v_win",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug"
+        },
+        {
+          "name": "UpperTheory.Top.zero_free_all_of_green_v_win",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug"
+        },
+        {
+          "name": "UpperTheory.Top.shape_closed_link_n_of_green",
+          "kind": "theorem",
+          "sourceModule": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopShape"
+        }
+      ],
+      "absence_not_established": false
+    }
+  ],
+  "scope": "Positive syntactic value-reference paths from the timed-out Lean environment export. Partial graph: no absence, completeness or root-axiom conclusion. Each adjacent pair is a recorded Lean proof/value constant reference, not an import edge or semantic-necessity assertion."
+}

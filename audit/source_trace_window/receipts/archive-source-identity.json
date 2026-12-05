@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "cache_commit": "dfb571ff830b527224f1af09b00c7cccfc3b7ab3",
+  "as_published_src_tree": "b41b516b1f7baee4d83ced235ecc71fd43c97695",
+  "cache_src_tree": "24df20b62d9976ccd20da819bc20b16f808f0fdd",
+  "allowed_difference": "A\tsrc/Challenge.lean",
+  "working_tree_clean": true
+}

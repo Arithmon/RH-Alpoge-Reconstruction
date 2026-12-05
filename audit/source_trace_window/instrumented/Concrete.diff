@@ -1,0 +1,10 @@
+--- NativeFamily/Concrete.lean
++++ instrumented/Concrete.instrumented.lean
+@@ -4,0 +5 @@
++#eval IO.eprintln "RUNPOD_IMPORTS_LOADED NativeFamily.Concrete"
+@@ -135,0 +137,5 @@
++
++#print axioms JustRH.NativeFamily.selected_hyps_of_unramified_exponents
++#print axioms JustRH.NativeFamily.selected_hyps_of_closed_bound
++#print axioms JustRH.NativeFamily.selected_hyps_of_literature
++#print axioms JustRH.NativeFamily.exists_native_character_families

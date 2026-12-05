@@ -1,0 +1,8 @@
+--- NativeFamily/RetainedCore.lean
++++ instrumented/RetainedCore.instrumented.lean
+@@ -2,0 +3 @@
++#eval IO.eprintln "RUNPOD_IMPORTS_LOADED NativeFamily.RetainedCore"
+@@ -106,0 +108,3 @@
++
++#print axioms JustRH.NativeFamily.topDesWin_retained
++#print axioms JustRH.NativeFamily.constructedOn_of_isSel

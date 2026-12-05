@@ -1,0 +1,7 @@
+{
+  "existing_four_statement_bytes_unchanged": true,
+  "all_delta_statement_bytes_unchanged": true,
+  "existing_four_full_theorems_unchanged": true,
+  "proof_repair_attempts": 1,
+  "change": "add_le_add_left hd\u03b4 _ replaced by add_le_add le_rfl hd\u03b4"
+}

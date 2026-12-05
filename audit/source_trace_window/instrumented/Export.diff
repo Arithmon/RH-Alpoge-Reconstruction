@@ -1,0 +1,8 @@
+--- NativeFamily/Export.lean
++++ instrumented/Export.instrumented.lean
+@@ -1,0 +2 @@
++#eval IO.eprintln "RUNPOD_IMPORTS_LOADED NativeFamily.Export"
+@@ -67,0 +69,3 @@
++
++#print axioms JustRH.NativeFamily.rawConditions_closed
++#print axioms JustRH.NativeFamily.exists_retained_family_of_allRows

@@ -1,0 +1,25 @@
+{
+  "module": "NativeFamily.SourceTrace",
+  "olean_sha256": "4279fa98c2dcdc515ab7506611c391d5d258fd783aa118120bad943c8e1b383e",
+  "raw_package_source_sha256": "f6004c9ac67366fc52ad19f567a920cef526878d9a5704753188a2b2b0f5fdef",
+  "checked_source_sha256": "0e563f64ec03a509277a91257fc2f5c3c62a4cef39bcc4e5d8a14fc1856ffd7a",
+  "kernel_command": {
+    "argv": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/root/evidence/kernel-replay/NativeFamily.SourceTrace/time.txt",
+      "timeout",
+      "--kill-after=30s",
+      "600",
+      "lake",
+      "env",
+      "leanchecker",
+      "-v",
+      "NativeFamily.SourceTrace"
+    ],
+    "cwd": "/root/rh-cache-companions",
+    "threads": 1,
+    "olean_sha256": "4279fa98c2dcdc515ab7506611c391d5d258fd783aa118120bad943c8e1b383e"
+  }
+}

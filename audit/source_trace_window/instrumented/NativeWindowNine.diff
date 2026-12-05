@@ -1,0 +1,8 @@
+--- NativeFamily/NativeWindowNine.lean
++++ instrumented/NativeWindowNine.instrumented.lean
+@@ -3,0 +4 @@
++#eval IO.eprintln "RUNPOD_IMPORTS_LOADED NativeFamily.NativeWindowNine"
+@@ -57,0 +59,3 @@
++
++#print axioms JustRH.NativeFamily.window_nine_of_evidence
++#print axioms JustRH.NativeFamily.exists_native_character_families_with_nine
