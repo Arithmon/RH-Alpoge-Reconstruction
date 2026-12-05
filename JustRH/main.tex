@@ -13,9 +13,12 @@
   \fill (0,0.25) rectangle (0.07,0.36);%
 \end{tikzpicture}}
 \newcommand{\openinput}{\textcolor{landminered}{\landmineicon\,\normalfont\bfseries Landmine}}
-% The three kinds of landmine: bookkeeping (a balance), known mathematics
-% (an open book) and treasure (a gem).
-\newcommand{\lmbookkeeping}{\begin{tikzpicture}[baseline=-0.62ex,x=1em,y=1em,line width=0.55pt,line cap=round,line join=round]%
+% The three kinds of landmine: bookkeeping (a gold balance), known
+% mathematics (a column) and treasure (a royal purple gem).
+\definecolor{lmgold}{HTML}{B8902A}
+\definecolor{lmslate}{HTML}{2F5D7C}
+\definecolor{lmpurple}{HTML}{6A2C91}
+\newcommand{\lmbookkeeping}{\begin{tikzpicture}[baseline=-0.62ex,x=1em,y=1em,line width=0.6pt,line cap=round,line join=round,draw=lmgold]%
   \draw (0,-0.34)--(0,0.30);%
   \draw (-0.17,-0.34)--(0.17,-0.34);%
   \draw (-0.40,0.30)--(0.40,0.30);%
@@ -24,21 +27,19 @@
   \draw (-0.55,0.00) arc[start angle=180,end angle=360,x radius=0.15,y radius=0.09];%
   \draw (0.25,0.00) arc[start angle=180,end angle=360,x radius=0.15,y radius=0.09];%
 \end{tikzpicture}}
-\newcommand{\lmknown}{\begin{tikzpicture}[baseline=-0.62ex,x=1em,y=1em,line width=0.55pt,line cap=round,line join=round]%
-  \draw (0,-0.30)--(0,0.30);%
-  \draw (0,0.30) .. controls (-0.17,0.38) and (-0.34,0.38) .. (-0.48,0.30)
-        -- (-0.48,-0.30) .. controls (-0.34,-0.22) and (-0.17,-0.22) .. (0,-0.30);%
-  \draw (0,0.30) .. controls (0.17,0.38) and (0.34,0.38) .. (0.48,0.30)
-        -- (0.48,-0.30) .. controls (0.34,-0.22) and (0.17,-0.22) .. (0,-0.30);%
+\newcommand{\lmknown}{\begin{tikzpicture}[baseline=-0.62ex,x=1em,y=1em,line width=0.6pt,line cap=round]%
+  \fill[lmslate] (-0.36,0.24) rectangle (0.36,0.35);%
+  \fill[lmslate] (-0.36,-0.35) rectangle (0.36,-0.24);%
+  \foreach \x in {-0.20,0,0.20}{\draw[lmslate] (\x,-0.24)--(\x,0.24);}%
 \end{tikzpicture}}
-\newcommand{\lmtreasure}{\begin{tikzpicture}[baseline=-0.62ex,x=1em,y=1em,line width=0.55pt,line cap=round,line join=round]%
-  \draw (-0.42,0.12)--(-0.24,0.34)--(0.24,0.34)--(0.42,0.12)--(0,-0.36)--cycle;%
-  \draw (-0.42,0.12)--(0.42,0.12);%
-  \draw (-0.11,0.34)--(-0.17,0.12)--(0,-0.36)--(0.17,0.12)--(0.11,0.34);%
+\newcommand{\lmtreasure}{\begin{tikzpicture}[baseline=-0.62ex,x=1em,y=1em,line width=0.4pt,line cap=round,line join=round]%
+  \fill[lmpurple] (-0.42,0.12)--(-0.24,0.34)--(0.24,0.34)--(0.42,0.12)--(0,-0.36)--cycle;%
+  \draw[white] (-0.42,0.12)--(0.42,0.12);%
+  \draw[white] (-0.11,0.34)--(-0.17,0.12)--(0,-0.36)--(0.17,0.12)--(0.11,0.34);%
 \end{tikzpicture}}
-\newcommand{\openinputB}{\openinput\textcolor{landminered}{\,\lmbookkeeping}}
-\newcommand{\openinputK}{\openinput\textcolor{landminered}{\,\lmknown}}
-\newcommand{\openinputT}{\openinput\textcolor{landminered}{\,\lmtreasure}}
+\newcommand{\openinputB}{\lmbookkeeping}
+\newcommand{\openinputK}{\lmknown}
+\newcommand{\openinputT}{\lmtreasure}
 % \rev marks text changed since the noon release of November 27, 2026.
 % To show the marks in blue, use \newcommand{\rev}[1]{\begingroup\color{revblue}#1\endgroup}.
 \definecolor{revblue}{HTML}{0000FF}
