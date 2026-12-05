@@ -11,7 +11,7 @@ G(x)
 \sum_{n\leq x}\Lambda(n)\left(\frac{x}{n}-1\right)
 -x\log x+(1+\gamma)x.
 \end{equation}
-The last two terms remove the singularity at $s=1$ from the Mellin transform. The poles that remain in the right half-plane will detect the zeros of $\zeta$.
+The last two terms remove the singularity at $s=1$ from the Mellin transform. The poles that remain in the right half-plane will detect the zeros of $\zeta$. \rev{The Lean formalization of this manuscript \citep{justrh-lean} defines $G$ as \lean{JustRH.G}.}
 
 We first record the growth and regularity of $G$. Mertens' elementary estimate~\cite[Theorem~0.20]{vaughan-mertens} gives
 \[
@@ -286,7 +286,7 @@ whose right side tends to $1$.
 
 \subsection{The window criterion}\label{subsec:window-criterion}
 
-\begin{theorem}\label{thm:window-criterion}
+\begin{theorem}[\rev{\lean{JustRH.window_criterion}}]\label{thm:window-criterion}
 Let $0\leq\theta<1$. Suppose that there are constants $\lambda>1$ and $C>0$ such that, for arbitrarily large $Y$,
 \begin{equation}\label{eq:window-bound}
 G(x)\leq Cx^\theta
@@ -500,7 +500,7 @@ This is the obstruction that the arithmetic estimate must exclude.
 
 The arithmetic argument will allow a small loss in the exponent. The relevant requirement is that the coefficient of that loss remain fixed as the exponent approaches $1/2$.
 
-\begin{corollary}\label{thm:rh-criterion}
+\begin{corollary}[\rev{\lean{JustRH.rh_criterion}}]\label{thm:rh-criterion}
 \revp{Fix $c>0$.} Suppose that, for every sufficiently small $\varepsilon>0$, there are constants
 \[
 \lambda_\varepsilon>1,
@@ -571,7 +571,7 @@ The upper bound need only be checked on a mesh whose gaps have any
 fixed power saving from linear size. The saving may depend on the
 exponent in the bound, but it must remain fixed as the windows grow.
 
-\begin{lemma}[sparse sampling]\label{lem:sparse-sampling}
+\begin{lemma}[sparse sampling\rev{, \lean{JustRH.sparse_sampling}}]\label{lem:sparse-sampling}
 Fix $0\le\theta<1$, $\lambda>1$, $0<\kappa<1$ and $C,K>0$.
 Suppose that for arbitrarily large $Y$ there is a finite mesh
 \[

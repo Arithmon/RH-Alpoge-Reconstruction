@@ -8,7 +8,7 @@ Given how quickly this has all developed and how I am not a number theorist, I c
 
 ## A human-readable proof: *On Alpöge's Proof of the Riemann Hypothesis*
 
-**Working manuscript, 28 November 2026.** The [`JustRH/`](JustRH/) directory contains *On Alpöge's Proof of the Riemann Hypothesis*, a 73-page readable account of Alpöge's proof for the Riemann zeta function. The manuscript does not prove every step. It states each step it leaves out precisely and marks it as a landmine, a statement that experts would expect to hold but that would take a great deal of specialized work to prove. The next goal is to certify the landmines and the rest of the manuscript in Lean. Until then the manuscript is conditional on its landmines, and it has not been independently verified.
+**Working manuscript, 28 November 2026.** The [`JustRH/`](JustRH/) directory contains *On Alpöge's Proof of the Riemann Hypothesis*, a 79-page readable account of Alpöge's proof for the Riemann zeta function. The manuscript does not prove every step. It states each step it leaves out precisely and marks it as a landmine, a statement that experts would expect to hold but that would take a great deal of specialized work to prove. Lean certification of the manuscript has begun in a separate repository, [JustRH-Lean](https://github.com/jimjamzola/JustRH-Lean). It started with the analytic criterion of Section 2, and the manuscript names the Lean declaration of each statement that has one. Each landmine will enter the final Lean theorem as an explicit hypothesis, and the certification will then discharge the landmines one at a time. Until then the manuscript is conditional on its landmines, and it has not been independently verified.
 
 [Read the manuscript](JustRH/main.pdf) · [LaTeX source](JustRH/main.tex) · [Research status](JustRH/RESEARCH_STATUS.md) · [Supporting documents](JustRH/docs/README.md)
 
@@ -46,7 +46,8 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 
 | Material | Where to find it |
 | --- | --- |
-| Human-readable proof (73 pages) | [PDF](JustRH/main.pdf) · [LaTeX](JustRH/main.tex) · [BibTeX](JustRH/references.bib) |
+| Human-readable proof (79 pages) | [PDF](JustRH/main.pdf) · [LaTeX](JustRH/main.tex) · [BibTeX](JustRH/references.bib) |
+| Lean certification of the human-readable proof | [JustRH-Lean](https://github.com/jimjamzola/JustRH-Lean) |
 | Reconstruction from Sernau's readable edition (117 pages) | [PDF](canonical/main.pdf) · [LaTeX](canonical/main.tex) · [BibTeX](canonical/references.bib) |
 | Reconstructions from the original archive | [293-page PDF](manuscript/main.pdf) and [source](manuscript/) · [Earlier 66-page manuscript](archive/route-notes/RH_Route_Notes.pdf) and [source](archive/route-notes/RH_Route_Notes.tex) |
 | Structure of the argument | [Proof dependency map](docs/PROOF_DEPENDENCY_MAP.md) · [Published theorems](docs/EXTERNAL_THEOREMS.md) |

@@ -50,6 +50,9 @@
 \usepackage{booktabs,longtable,array}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,pdfencoding=auto]{hyperref}
+% \lean[file]{declaration} links a statement to its declaration in the
+% Lean formalization (JustRH-Lean), file JustRHLean/<file>.lean.
+\newcommand{\lean}[2][Criterion]{\href{https://github.com/jimjamzola/JustRH-Lean/blob/main/JustRHLean/#1.lean}{\texttt{\detokenize{#2}}}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
