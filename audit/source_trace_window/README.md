@@ -83,8 +83,7 @@ extraction did not finish, so the graph was not shown to be complete.
   the companion files import (its identity receipt); the corollary's own receipt records the pin and the
   module count, not a separate tree hash.
 - One proof repair was needed in the companion file that builds the families: a name inside a
-  proof body was written out in full. The four theorem statements of that file are byte-identical
-  before and after.
+  proof body was written out in full. The four theorem statements of that file were unchanged.
 - The corollary's file (five theorems: `kept_cyc_one`, `gm_cyc_one`, `window_points`,
   `source_trace_window_bound`, `source_trace_window_bound_all`) compiled the same day with the
   same three axioms for each. Two earlier attempts at the proof of `kept_cyc_one` and one at the proof of
@@ -92,19 +91,15 @@ extraction did not finish, so the graph was not shown to be complete.
 - A kernel replay (`leanchecker`) passed for eighteen companion modules, including `SourceTrace` (the file of both corollaries) and the six companion files it imports: `NativeWindowNine`, `Concrete`, `Export`, `LiveProducer`, `RetainedCore` and `SelectedHyps`. The replay
   re-checks the companions' own declarations against the loaded source and does not re-check the
   source's own proofs.
-- The companion files are attached beside this note, byte-identical to the compiled sources;
-  their SHA-256 values match the compile receipts. Header comments such as "Compilation pending"
-  were written before the files compiled.
+- The seven [submitted companion files](NativeFamily) match the saved uninstrumented inputs. The
+  [instrumented copies](instrumented/README.md) are the exact files passed to Lean. The plain
+  diffs show only import-load diagnostics and appended axiom queries. The theorem statements
+  and proofs are identical. The [source bindings](instrumented/source-bindings.json) identify
+  both versions and the object used in replay for each module. Header comments such as
+  "Compilation pending" were written before the files compiled.
 
-  | File | SHA-256 |
-  |---|---|
-  | `NativeFamily/RetainedCore.lean` | `b1e626a37b83ada4a21c68ba1e7565b439d7051563262277d2402b2471b522d4` |
-  | `NativeFamily/SelectedHyps.lean` | `7b1985846757c790151ede22866fc2c011511a1519d712c71e2947a0fd94c07a` |
-  | `NativeFamily/LiveProducer.lean` | `4e57c9f876df5c3425b6a8f3301fb1271bb5dea217094ee3c580a75e8cc5560d` |
-  | `NativeFamily/Export.lean` | `cb967ef4fca618ac773cc19a5c02aa2d71cbb1112e1bec4a16eca587f9fe151a` |
-  | `NativeFamily/Concrete.lean` | `144bb8ea13da325956837fa1389bf73ee339e97c3241b57bc56be920ba5c0c00` |
-  | `NativeFamily/NativeWindowNine.lean` | `6bc672e62b8cabe2d12948054bee7f7e40f58dc69dc4670311624b4b833ee2e5` |
-  | `NativeFamily/SourceTrace.lean` | `f6004c9ac67366fc52ad19f567a920cef526878d9a5704753188a2b2b0f5fdef` |
+See [REPRODUCE.md](REPRODUCE.md) for the cache pin, environment, and commands that repeat
+the seven companion checks.
 
 The folder `receipts/` beside this note holds the compile, axiom, source-identity and
 kernel-replay receipts referred to above.

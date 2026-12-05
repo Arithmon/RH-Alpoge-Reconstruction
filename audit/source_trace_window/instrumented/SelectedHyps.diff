@@ -1,0 +1,7 @@
+--- NativeFamily/SelectedHyps.lean
++++ instrumented/SelectedHyps.instrumented.lean
+@@ -12,0 +13 @@
++#eval IO.eprintln "RUNPOD_IMPORTS_LOADED NativeFamily.SelectedHyps"
+@@ -112,0 +114,2 @@
++
++#print axioms JustRH.NativeFamily.exists_hyps_of_allRows_with_selection

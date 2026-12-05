@@ -1,0 +1,16 @@
+name = "justrh_native_review"
+version = "0.1.0"
+defaultTargets = ["NativeFamily"]
+moreLeanArgs = ["--tstack=400000"]
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+maxHeartbeats = 4000000
+pp.unicode.fun = true
+[[require]]
+name = "tree"
+path = "../rh-original-cache"
+[[lean_lib]]
+name = "NativeFamily"
+globs = ["NativeFamily.RetainedCore", "NativeFamily.SelectedHyps", "NativeFamily.LiveProducer", "NativeFamily.Export", "NativeFamily.Concrete", "NativeFamily.NativeWindowNine", "NativeFamily.SourceTrace"]

@@ -1,0 +1,3 @@
+NativeFamily/*.lean -text
+instrumented/*.lean -text
+reproduce.sh text eol=lf

@@ -1,0 +1,9 @@
+--- NativeFamily/LiveProducer.lean
++++ instrumented/LiveProducer.instrumented.lean
+@@ -4,0 +5 @@
++#eval IO.eprintln "RUNPOD_IMPORTS_LOADED NativeFamily.LiveProducer"
+@@ -183,0 +185,4 @@
++
++#print axioms JustRH.NativeFamily.shape_retained_of_green
++#print axioms JustRH.NativeFamily.result_of_shape_of_hyps
++#print axioms JustRH.NativeFamily.retained_of_selected_hyps
