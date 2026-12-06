@@ -11,13 +11,16 @@ is, we believe, a natural statement that experts would want and expect, but one 
 would cost them an enormous amount of routine, albeit elite-level, mathematics
 to prove. The proof we present in this manuscript follows Alp\"oge's adaptation of Stepanov's
 method for curves over finite fields, in which a chain of theta lifts
-produces a period map between hermitian lattices. Its divisibility at the inert
-primes measures the excess of a weighted sum of the von Mangoldt function
-over its main term, and its size at the archimedean places is bounded by
-its height. The slope inequality for this map, which is the product
+produces a period map between hermitian lattices. The divisibility of the period
+map at the inert primes measures the excess of a weighted sum of the von
+Mangoldt function over the main term of the sum. At the archimedean places
+we estimate the height of the period map from the operator norms of the
+theta lifts and the final pairing. The slope inequality for the period map, which is the product
 formula of a number field in higher rank, bounds that excess at
 square-root size on arbitrarily large windows. The proof concludes by showing that this
-bound forces the zeros of the zeta function onto the critical line. We state each step we leave out precisely, and our
-next goal is to certify these steps and the rest of the manuscript in
-Lean.}
+bound forces the zeros of the zeta function onto the critical line. We state each omitted step explicitly. We have begun the Lean formalization with five items in
+Sections~2 and~3. In Section~2 we define the smoothed prime sum, state the
+window criterion and the sparse sampling lemma, and derive the criterion
+for the Riemann hypothesis from the window criterion. In Section~3 we
+prove the accounting inequality in Lean.}
 \end{abstract}
