@@ -6,20 +6,18 @@ formal code. Even if one unpacked Luke Sernau's condensed
 edition of the formal proof into ordinary mathematical language,
 independent reconstruction efforts indicate that the result would
 exceed a thousand pages. This paper gives a readable account of the proof for
-the Riemann zeta function. We state explicitly the steps we omit. We believe experts would
-expect these statements to hold, though proving them would require an
-enormous amount of routine, albeit elite-level, mathematics.
-We follow Alp\"oge's adaptation of Stepanov's
+the Riemann zeta function. We do not prove every step, and each step we leave out
+is, we believe, a natural statement that experts would want and expect, but one that
+would cost them an enormous amount of routine, albeit elite-level, mathematics
+to prove. The proof we present in this manuscript follows Alp\"oge's adaptation of Stepanov's
 method for curves over finite fields, in which a chain of theta lifts
 produces a period map between hermitian lattices. The divisibility of the period
 map at the inert primes measures the excess of a weighted sum of the von
 Mangoldt function over the main term of the sum. At the archimedean places
 we estimate the height of the period map from the operator norms of the
-theta lifts and the final pairing. The slope inequality, a higher-rank form of the product formula,
-bounds the excess at square-root size on arbitrarily large windows.
-By the window criterion, such a bound forces every nontrivial zero of
-the zeta function onto the critical line. Our Lean formalization covers
-five items from Sections~2 and~3, including proofs of the accounting
-inequality for the excess and of the final deduction from the window
-criterion.}
+theta lifts and the final pairing. The slope inequality for the period map, which is the product
+formula of a number field in higher rank, bounds that excess at
+square-root size on arbitrarily large windows. The proof concludes by showing that this
+bound forces the zeros of the zeta function onto the critical line. We have begun to certify this manuscript in Lean,
+with the accounting inequality in Section~3 as one example.}
 \end{abstract}
