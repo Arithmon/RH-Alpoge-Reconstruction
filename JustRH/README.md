@@ -6,6 +6,8 @@ This directory contains a 78-page readable account of Levent Alpöge's proof of 
 
 The manuscript does not prove every step. Each step it leaves out is stated precisely and marked as a landmine, and the introduction explains why each landmine is needed and why it is technical. Table 1 groups the landmines of Part II by the places of the product formula they control. The next goal is to certify the landmines and the rest of the manuscript in Lean. Until then the manuscript is conditional on its landmines, and it has not been independently verified. Remark 7.1 records a known node-spacing incompatibility with the standard record of the released source.
 
+Lean verifies the [§3 accounting proposition](https://github.com/jimjamzola/JustRH-Lean/blob/c3128ea6c0934c1992a71730206e10f0b54d2b63/JustRHLean/Accounting.lean#L39), which bounds the excess under the seven stated inequalities.
+
 ## Files
 
 | File | Description |
