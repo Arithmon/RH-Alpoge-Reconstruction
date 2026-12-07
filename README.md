@@ -6,6 +6,12 @@ This repository has two aims. The first is a human-readable proof of the Riemann
 
 Given how quickly this has all developed and how I am not a number theorist, I cannot guarantee that everything in this repository is correct. All priority of the results belongs to Levent and Claude. I have learned a lot during this process and continue to do so.
 
+## An Arithmetic Criterion for the Riemann Hypothesis
+
+Paper 1 proves that Hypothesis 6.1 implies the Riemann hypothesis. The hypothesis asks for an upper bound at one shift per mesh point, together with two character estimates for the primes chosen on each window. Lean checks the implication in Theorem 6.2.
+
+[Read Paper 1](Paper_1_Arithmetic_Criterion/Paper_1_Arithmetic_Criterion.pdf) · [LaTeX source](Paper_1_Arithmetic_Criterion/main.tex) · [Lean proof of Theorem 6.2](https://github.com/jimjamzola/JustRH-Lean/blob/ad5dc2502970c8f975fcf810e81f529eb9f27319/JustRHLean/ArithmeticBound.lean#L314)
+
 ## A human-readable proof: *On Alpöge's Proof of the Riemann Hypothesis*
 
 **Working manuscript, 28 November 2026.** The [`JustRH/`](JustRH/) directory contains *On Alpöge's Proof of the Riemann Hypothesis*, a 79-page readable account of Alpöge's proof for the Riemann zeta function. The manuscript does not prove every step. It states each step it leaves out precisely and marks it as a landmine, a statement that experts would expect to hold but that would take a great deal of specialized work to prove. Lean certification of the manuscript has begun in a separate repository, [JustRH-Lean](https://github.com/jimjamzola/JustRH-Lean). It started with the analytic criterion of Section 2, and the manuscript names the Lean declaration of each statement that has one. Each landmine will enter the final Lean theorem as an explicit hypothesis, and the certification will then discharge the landmines one at a time. Until then the manuscript is conditional on its landmines, and it has not been independently verified.

@@ -1,0 +1,51 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small J. Adriazola}
+\fancyhead[R]{\small An Arithmetic Criterion for the Riemann Hypothesis}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\lean}[2][Criterion]{\texttt{\detokenize{#2}}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={An Arithmetic Criterion for the Riemann Hypothesis: Exposition and Formal Verification},pdfauthor={Jimmie Adriazola}}
+\title{\bfseries An Arithmetic Criterion for the Riemann Hypothesis\\[4pt]\large Exposition and Formal Verification}
+\author{Jimmie Adriazola$^{1,2}$\thanks{\texttt{jimmie.adriazola@asu.edu}}\\[6pt]
+\small $^1$School of Mathematical and Statistical Sciences, Arizona State University,\\[-2pt]
+\small Tempe, AZ 85287, USA\\[3pt]
+\small $^2$Simon A. Levin Mathematical, Computational and Modeling Sciences Center,\\[-2pt]
+\small Arizona State University, Tempe, AZ 85287, USA}
+
+\date{\small Working draft, December 6, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We specialize the argument of Alp\"oge and Claude to the Riemann zeta function and give a sufficient condition for the Riemann hypothesis. The condition bounds the excess of a weighted sum over prime powers above its main term at selected points of arbitrarily large intervals $[Y,Y^{3/2}]$. We choose the weight indices to meet every translate of a given set nearly equally often. With two estimates for Dirichlet characters, a bound on the excess at one translate then gives an upper bound for a smoothed prime sum at the sample point. If the gap after $x$ is at most $Kx^{1-\kappa}$ for fixed $K,\kappa>0$, a bound of order $x^\theta$ for the smoothed sum at those points forces every nontrivial zero to have real part at most $\theta$. Letting $\theta$ decrease to $1/2$ gives the Riemann hypothesis. We verify the implication from the stated arithmetic condition in Lean.
+\end{abstract}
+\input{sec1_intro}
+\input{sec2_criterion}
+\input{sec3_accounting}
+\input{sec4_auxiliary_field}
+\input{sec5_weights}
+\input{sec6_arithmetic_bound}
+\input{verification}
+\input{acknowledgments}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

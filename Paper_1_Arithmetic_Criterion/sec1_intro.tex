@@ -1,0 +1,26 @@
+\section{Introduction}\label{sec:intro}
+
+In their argument for Dirichlet $L$-functions, Alp\"oge and Claude~\citep{alpoge-archive} connect the location of zeros to an upper bound for a smoothed sum over prime powers on whole intervals. The zeta-function account prepared at Michael Rubinstein's direction~\citep{rubinstein-zeta} explains how an inequality for a weighted prime sum, together with two estimates for Dirichlet characters, gives such a bound. In that account, inequality (M) bounds the average, over translates of a set in a finite cyclic group, of the difference between the weighted sum and its main term. The underlying arithmetic estimate holds at every translate \citep[Part~II, \S4.3, (II.18)]{rubinstein-zeta}.
+
+We show that the arithmetic construction need only supply an excess bound at one translate for each of a sparse set of sample points. We choose the weight indices so that every translate contains nearly the same number of them. After normalization, the excess at any one translate recovers the same combination of four character sums, up to an error tending to zero. A bound for the prime sum at the sample points then suffices to locate the zeros, even when the gaps between samples grow. Hypothesis~\ref{hyp:one-shift-arithmetic} specifies the required arithmetic data. We prove in Theorem~\ref{thm:arithmetic-rh} that this hypothesis implies the Riemann hypothesis and verify that implication in Lean.
+
+To describe the analytic step, write $\Lambda(p^j)=\log p$ for primes $p$ and integers $j\ge1$, and $\Lambda(n)=0$ at all other positive integers. With $\gamma$ denoting Euler's constant, put
+\[
+ G(x)=\sum_{n\le x}\Lambda(n)\left(\frac{x}{n}-1\right)
+             -x\log x+(1+\gamma)x .
+\]
+The factor $x/n-1$ vanishes when $n$ first enters the sum, so $G$ is continuous. Each nontrivial zero of $\zeta$ gives a pole of the Mellin transform of $G$, the integral $\int_1^\infty G(x)x^{-s-1}\,dx$ continued from $\operatorname{Re}s>1$. Such poles force oscillations on intervals $[Y,Y^\lambda]$ of any fixed exponent $\lambda>1$, as in the work of Kaczorowski and Pintz~\citep[(1.7)--(1.8)]{kaczorowski-pintz}. We give a proof for this particular $G$. If a zero has real part greater than $\theta\ge0$, then $G(x)>Cx^\theta$ somewhere in every sufficiently large interval $[Y,Y^{3/2}]$, for any fixed $C>0$.
+
+Lemma~\ref{lem:sparse-sampling} lets us use this oscillation even if we know an upper bound for $G$ only at mesh points. After a point $x$, the theorem allows a gap to the next point of up to $Kx^{1-\kappa}$ for any fixed $0<\kappa<1$. Let $\Theta$ be the supremum of the real parts of the nontrivial zeros. Integrating the error in the prime number theorem across a gap contributes at most a constant times $x^{\Theta-\kappa}\log^2(2x)$. If $\Theta>\theta$, both exponents $\theta$ and $\Theta-\kappa$ lie below $\Theta$. The whole-window criterion would then exclude zeros whose real parts approach $\Theta$, contradicting the definition of the supremum.
+
+On the arithmetic side, choose one pair of primes $q,d$ for the whole window. At a mesh point $x$, let $D_{u_0}$ denote the excess of the weighted prime-power sum above its main term when $u_0$ shifts the set of indices that carry the larger nodes (the set $T_2$ in \S\ref{sec:weights}). With the positive factor $Q$ of Proposition~\ref{prop:one-shift}, counting the weight indices in translates gives
+\[
+ \frac{D_{u_0}}{Q}
+ =G(x)+G_{\chi_{-q}}(x)-G_{\chi_{-d}}(x)
+              -G_{\chi_{-q}\chi_{-d}}(x)+o(1).
+\]
+Here $G_\eta$ is the smoothed sum in which the Dirichlet character $\eta$ weights each prime power and we subtract the corresponding linear main term. Each of the three quadratic character sums has absolute value at most $x^{1/2+\varepsilon}$ by the choice of $q,d$. Thus an upper bound on $D_{u_0}/Q$ at one shift controls $G(x)$ there. The shift may change at the next mesh point.
+
+Hypothesis~\ref{hyp:one-shift-arithmetic} specifies the weights, the mesh and the bound on the excess. Section~\ref{sec:arithmetic-bound} deduces $G(x)\ll_\varepsilon x^{1/2+8\varepsilon}$ at the mesh points. Since the hypothesis allows arbitrarily small positive $\varepsilon$, the sparse-sampling lemma and the functional equation put every nontrivial zero on the critical line. Proving the arithmetic hypothesis requires constructing the data with the stated bounds.
+
+Earlier drafts of the author's reconstruction~\citep{adriazola-justrh} give two stages of the reduction. The \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/474014578accd25258b4497906dc08beadd38aaa/RH_Route_Notes.tex}{November 21 notes} pass from estimates at every shift to a bound for the prime sum by averaging. The November 27 manuscript~\citep[\S6]{adriazola-mesh} uses one shift at each mesh point and controls gaps of order $x^{3/4}$ by convexity. For the selection of primes and the arithmetic construction of the weights we use the longer reconstruction~\citep{adriazola-grh}. Sernau~\citep{sernau-grh} gives a condensed Lean account of the Dirichlet-character argument.

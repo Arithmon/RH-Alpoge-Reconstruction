@@ -1,0 +1,10 @@
+\section*{Formal verification}
+The \href{https://github.com/jimjamzola/JustRH-Lean/blob/ad5dc2502970c8f975fcf810e81f529eb9f27319/JustRHLean/ArithmeticBound.lean#L314}{Lean proof of Theorem~\ref{thm:arithmetic-rh}} appears in revision \texttt{ad5dc250} of the formalization~\citep{justrh-lean}. The declaration \lean{JustRH.arithmetic_rh} has type
+\[
+  \texttt{JustRH.OneShiftArithmetic}\ \longrightarrow\ \texttt{RiemannHypothesis}.
+\]
+The premise fixes the window constants before choosing arbitrarily large windows. On each window it requires both estimates of Proposition~\ref{prop:field-window} for one pair of primes. At each mesh point it requires one choice of shift, weights and nodes satisfying \eqref{eq:weight-ranges} and \eqref{eq:arithmetic-bound}. The conclusion is Mathlib's statement about the nontrivial zeros of $\zeta$.
+
+For the sparse-sampling lemma, the formal proof specializes two theorems of Alp\"oge and Claude~\citep{alpoge-archive} to the trivial character modulo one. The theorem \lean{zerosWindow_closed} counts zeros in an interval of bounded length, and \lean{explicitFormula_closed} gives the truncated explicit formula. Their proofs come from revision \texttt{40e56bab} of the original archive. The specialization and the half-integer argument give \eqref{eq:sampling-psi}.
+
+We checked \lean{JustRH.arithmetic_rh} with Lean~4.37.0-rc2 and Mathlib revision \texttt{0c200c9b} \citep{lean4,mathlib}. Lean reports three axioms for this implication (propositional extensionality, classical choice and quotient soundness). Hypothesis~\ref{hyp:one-shift-arithmetic} supplies the two estimates for the chosen primes. The separate Lean proof that such primes exist (Proposition~\ref{prop:field-window}) remains open. Lean also verifies the size and translate bounds of Lemma~\ref{lem:weight-count}.
