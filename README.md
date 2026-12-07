@@ -10,7 +10,7 @@ Given how quickly this has all developed and how I am not a number theorist, I c
 
 Paper 1 proves that Hypothesis 6.1 implies the Riemann hypothesis. The hypothesis asks for an upper bound at one shift per mesh point, together with two character estimates for the primes chosen on each window. Lean checks the implication in Theorem 6.2.
 
-[Read Paper 1](Paper_1_Arithmetic_Criterion/Paper_1_Arithmetic_Criterion.pdf) · [LaTeX source](Paper_1_Arithmetic_Criterion/main.tex) · [Lean proof of Theorem 6.2](https://github.com/jimjamzola/JustRH-Lean/blob/ad5dc2502970c8f975fcf810e81f529eb9f27319/JustRHLean/ArithmeticBound.lean#L314)
+[Read Paper 1](Paper_1_Arithmetic_Criterion/Paper_1_Arithmetic_Criterion.pdf) · [LaTeX source](Paper_1_Arithmetic_Criterion/main.tex) · [Lean proof of Theorem 6.2](https://github.com/jimjamzola/JustRH-Lean/blob/1657e7847ca0589c52f3449be3ca7ca314811145/JustRHLean/ArithmeticBound.lean#L309)
 
 ## A human-readable proof: *On Alpöge's Proof of the Riemann Hypothesis*
 
