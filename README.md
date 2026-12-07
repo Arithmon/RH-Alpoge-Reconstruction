@@ -8,9 +8,9 @@ Given how quickly this has all developed and how I am not a number theorist, I c
 
 ## An Arithmetic Criterion for the Riemann Hypothesis
 
-Paper 1 proves that Hypothesis 6.1 implies the Riemann hypothesis. The hypothesis asks for an upper bound at one shift per mesh point, together with two character estimates for the primes chosen on each window. Lean checks the implication in Theorem 6.2.
+Paper 1 proves that Hypothesis 6.1 implies the Riemann hypothesis. The hypothesis asks for an upper bound at one shift per mesh point, together with two character estimates for the primes chosen on each window. Lean checks all 13 numbered results, including the existence of the window primes in Proposition 4.2.
 
-[Read Paper 1](Paper_1_Arithmetic_Criterion/Paper_1_Arithmetic_Criterion.pdf) · [LaTeX source](Paper_1_Arithmetic_Criterion/main.tex) · [Lean proof of Theorem 6.2](https://github.com/jimjamzola/JustRH-Lean/blob/1657e7847ca0589c52f3449be3ca7ca314811145/JustRHLean/ArithmeticBound.lean#L309)
+[Read Paper 1](Paper_1_Arithmetic_Criterion/Paper_1_Arithmetic_Criterion.pdf) · [LaTeX source](Paper_1_Arithmetic_Criterion/main.tex) · [Lean proof of Theorem 6.2](https://github.com/jimjamzola/JustRH-Lean/blob/a2961ca27047a5af607afc42a85296b28f3496ce/JustRHLean/ArithmeticBound.lean#L309) · [Checks for all 13 results](https://github.com/jimjamzola/JustRH-Lean/blob/a2961ca27047a5af607afc42a85296b28f3496ce/CheckPaper1.lean)
 
 ## A human-readable proof: *On Alpöge's Proof of the Riemann Hypothesis*
 

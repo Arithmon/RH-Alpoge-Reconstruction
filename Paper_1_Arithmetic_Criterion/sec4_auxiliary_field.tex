@@ -121,20 +121,51 @@ $x^{2+8\varepsilon}$, and form $E$ with these same primes. Then
 \end{proposition}
 
 \begin{proof}
-Put $z=U^{\varepsilon/5}$ and $z'=z\log^2 U$. Apply the two
-prime-selection theorems \citep[Theorems~5.10 and~5.12]{adriazola-grh}
-with $N_0=8$, $K=J$ and $\tau=\varepsilon$. The first selects $q$,
-and the second selects $d$ for that $q$, with
+Put $z=U^{\varepsilon/5}$, $z'=z\log^2 U$ and $X=U^J$.
+We use the two prime families of the selection argument
+\citep[\S5]{adriazola-grh}, with the following choices of primes.
 \[
-  z/2<\log q\le z,\qquad z'/2<\log d\le z',\qquad
-  d\equiv-1\pmod p\quad\text{for every odd prime }p\le z.
+  \frac{z}{2J^2}<\log q\le\frac{z}{J^2},\quad q\equiv3\pmod8,
+  \qquad
+  \frac{z'}2<\log d\le z',\quad d\equiv8q-1\pmod{16q}.
 \]
-Thus all primes $p\le z$ split in $\mathbb Q(\sqrt{-d})$.
-Taking the trivial character modulo one as the initial twist gives
-\eqref{eq:field-window-bound} and $|\lambda_1|\ll J\log U$. The same
-theorems exclude real zeros in $(1-1/400,1)$ for each of the three
-characters twisted by a real primitive character of conductor dividing
-$8$.
+The second congruence gives $d\equiv7\pmod{16}$ and $d\equiv-1\pmod q$.
+To apply the mean-square and twist estimates at $X$ in the second
+family we need $\tfrac14\log^2 X\,\log(16q)\le z'$.
+Since $\log X=J\log U$ and $\log(16q)\le\log16+z/J^2$,
+the inequality holds for sufficiently large $U$.
+
+We recall how the selection works over the whole window. For a character
+$\eta$ write $\Theta_\eta(n)=\sum_{r\le n}\Lambda(r)\eta(r)$ and put
+\[
+  W_\eta=\sum_{\lfloor U\rfloor\le n\le\lfloor X\rfloor}
+               \frac{|\Theta_\eta(n)|^2}{n^2}.
+\]
+Between consecutive integers the derivative of $G_\eta(y)/y$ is
+$\Theta_\eta(\lfloor y\rfloor)/y^2$. Integration from $y$ to $X$
+and Cauchy--Schwarz bound the variation by
+$W_\eta^{1/2}(\sum_{n\ge\lfloor y\rfloor}n^{-2})^{1/2}$.
+Thus $W_\eta\le U^{2\varepsilon}/64$ and
+$|G_\eta(X)|\le X^{1/2+\varepsilon}/4$ imply
+\eqref{eq:field-window-bound} for that character at every $y$.
+
+First select $q$ for $\chi_{-q}$. With this $q$ fixed, select $d$
+for both $\chi_{-d}$ and $\chi_{-q}\chi_{-d}$.
+In each family apply the character-sum estimates of Alp\"oge and
+Claude~\citep{alpoge-archive} at $X$ with exponent $\varepsilon/J$.
+The mean-square estimate for the smoothed sum at $X$, together with the
+tail estimate on the zero-free box, bounds $|G_\eta(X)|$.
+Applying the mean-square argument to the coefficients
+$\Lambda(r)\mathbf 1_{r\le n}$ and summing with weights $n^{-2}$
+bounds the family mean of $W_\eta$. In the second family, Markov's
+inequality excludes at most one eighth of the primes for each of the
+two sums and each of the two characters. The zero-density estimate
+excludes fewer than half of the primes for the required real twists.
+Hence some $d$ satisfies all the bounds. In the first family the two
+mean-square bounds each exclude at most one quarter of the primes,
+and the zero-density estimate again excludes fewer than half.
+For each of the three quadratic characters, its twists by real primitive
+characters of conductor dividing $8$ have no real zero in $(1-1/400,1)$.
 
 Every real character of $H$ factors through reduction modulo $8$,
 since $[5]$ generates $H$ and its image modulo $8$ has order two.
