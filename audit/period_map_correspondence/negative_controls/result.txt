@@ -1,41 +1,59 @@
 identity (source, row, exponent, native image): expected (True, True, True, True); observed (True, True, True, True)
 identity (printed evaluation at generators): expected 1; observed 1
 identity (printed integral): expected True; observed True
+identity (certificate implies integrality): expected True; observed True
 terminal scalar 1/p, same nonzero rational image (source, row, exponent, native image): expected (True, True, True, False); observed (True, True, True, False)
 terminal scalar 1/p, same nonzero rational image (printed evaluation at generators): expected 1/3; observed 1/3
 terminal scalar 1/p, same nonzero rational image (printed integral): expected False; observed False
+terminal scalar 1/p, same nonzero rational image (certificate implies integrality): expected True; observed True
 terminal normalization on (1,1): expected 1; observed 1
 terminal sign undetected by squared norm: expected 1; observed 1
 terminal sign detected by evaluation: expected -1; observed -1
 raise source floor by one (source, row, exponent, native image): expected (True, True, False, True); observed (True, True, False, True)
 raise source floor by one (printed evaluation at generators): expected 1/3; observed 1/3
 raise source floor by one (printed integral): expected False; observed False
+raise source floor by one (certificate implies integrality): expected True; observed True
+divisible map with original source floor (source, row, exponent, native image): expected (True, True, True, True); observed (True, True, True, True)
+divisible map with original source floor (printed evaluation at generators): expected 3; observed 3
+divisible map with original source floor (printed integral): expected True; observed True
+divisible map with original source floor (certificate implies integrality): expected True; observed True
+raise source floor with a divisible map (source, row, exponent, native image): expected (True, True, False, True); observed (True, True, False, True)
+raise source floor with a divisible map (printed evaluation at generators): expected 1; observed 1
+raise source floor with a divisible map (printed integral): expected True; observed True
+raise source floor with a divisible map (certificate implies integrality): expected True; observed True
 equal floors for unequal real exponents: expected (0, 0); observed (0, 0)
 negative floor, not truncation: expected -1; observed -1
 row enlargement makes dual smaller (source, row, exponent, native image): expected (True, False, True, True); observed (True, False, True, True)
 row enlargement makes dual smaller (printed evaluation at generators): expected 1/3; observed 1/3
 row enlargement makes dual smaller (printed integral): expected False; observed False
+row enlargement makes dual smaller (certificate implies integrality): expected True; observed True
 row p^-1 gives dual p: expected 1; observed 1
 joint lattice certificate with neither equality (source, row, exponent, native image): expected (True, True, True, True); observed (True, True, True, True)
 joint lattice certificate with neither equality (printed evaluation at generators): expected 1; observed 1
 joint lattice certificate with neither equality (printed integral): expected True; observed True
+joint lattice certificate with neither equality (certificate implies integrality): expected True; observed True
 lose a unit of joint headroom (source, row, exponent, native image): expected (True, True, False, True); observed (True, True, False, True)
 lose a unit of joint headroom (printed evaluation at generators): expected 1/3; observed 1/3
 lose a unit of joint headroom (printed integral): expected False; observed False
+lose a unit of joint headroom (certificate implies integrality): expected True; observed True
 type branch cancels unequal Fock terms: expected (Fraction(-11, 2), Fraction(-23, 4)); observed (Fraction(-11, 2), Fraction(-23, 4))
 type branch at ramification index two: expected (-11, -12); observed (-11, -12)
 type transfer with extra printed allowance (source, row, exponent, native image): expected (True, True, True, True); observed (True, True, True, True)
 type transfer with extra printed allowance (printed evaluation at generators): expected 3; observed 3
 type transfer with extra printed allowance (printed integral): expected True; observed True
+type transfer with extra printed allowance (certificate implies integrality): expected True; observed True
 type allowance reversed (source, row, exponent, native image): expected (True, True, False, True); observed (True, True, False, True)
 type allowance reversed (printed evaluation at generators): expected 1/3; observed 1/3
 type allowance reversed (printed integral): expected False; observed False
+type allowance reversed (certificate implies integrality): expected True; observed True
 auxiliary generator on the active half (source, row, exponent, native image): expected (True, True, True, True); observed (True, True, True, True)
 auxiliary generator on the active half (printed evaluation at generators): expected 1; observed 1
 auxiliary generator on the active half (printed integral): expected True; observed True
+auxiliary generator on the active half (certificate implies integrality): expected True; observed True
 auxiliary generator swapped to the other half (source, row, exponent, native image): expected (True, True, False, True); observed (True, True, False, True)
 auxiliary generator swapped to the other half (printed evaluation at generators): expected 1/9; observed 1/9
 auxiliary generator swapped to the other half (printed integral): expected False; observed False
+auxiliary generator swapped to the other half (certificate implies integrality): expected True; observed True
 scale source and target equally, squared norm ratio: expected 1; observed 1
 scale target only, squared norm ratio: expected 4; observed 4
 common row factor in height plus dual slope, ratio: expected 1; observed 1

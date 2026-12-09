@@ -62,10 +62,21 @@ class LocalComparison:
         return self.coefficient * power(self.source_print - self.a + self.row_print)
 
 
-def local_control(name: str, datum: LocalComparison, tests: tuple, value: Fraction) -> None:
-    check(name + " (source, row, exponent, native image)", tests, datum.obligations())
-    check(name + " (printed evaluation at generators)", value, datum.printed_value())
-    check(name + " (printed integral)", all(tests), integral(datum.printed_value()))
+def local_control(
+    name: str,
+    datum: LocalComparison,
+    tests: tuple[bool, bool, bool, bool],
+    value: Fraction,
+    *,
+    expected_integral: bool,
+) -> None:
+    obligations = datum.obligations()
+    observed_value = datum.printed_value()
+    observed_integral = integral(observed_value)
+    check(name + " (source, row, exponent, native image)", tests, obligations)
+    check(name + " (printed evaluation at generators)", value, observed_value)
+    check(name + " (printed integral)", expected_integral, observed_integral)
+    check(name + " (certificate implies integrality)", True, not all(obligations) or observed_integral)
 
 
 def type_exponent(gain: int, fock_half: Fraction, v_den: int, allowance: Fraction, row_degree: int) -> Fraction:
@@ -89,23 +100,27 @@ def guarded_bound(word: int, scales: tuple[Fraction, ...], squared_bounds: tuple
 def main() -> None:
     yes = (True, True, True, True)
     base = LocalComparison()
-    local_control("identity", base, yes, Fraction(1))
+    local_control("identity", base, yes, Fraction(1), expected_integral=True)
     local_control("terminal scalar 1/p, same nonzero rational image", replace(base, coefficient=1 / power(1)),
-                  (True, True, True, False), Fraction(1, 3))
+                  (True, True, True, False), Fraction(1, 3), expected_integral=False)
     check("terminal normalization on (1,1)", 1, base.printed_value() / base.printed_value())
     check("terminal sign undetected by squared norm", 1, (-base.printed_value()) ** 2)
     check("terminal sign detected by evaluation", -1, -base.printed_value() / base.printed_value())
 
-    local_control("raise source floor by one", replace(base, a=1), (True, True, False, True), Fraction(1, 3))
+    local_control("raise source floor by one", replace(base, a=1), (True, True, False, True), Fraction(1, 3), expected_integral=False)
+    divisible_map = replace(base, coefficient=power(1))
+    local_control("divisible map with original source floor", divisible_map, yes, power(1), expected_integral=True)
+    local_control("raise source floor with a divisible map", replace(divisible_map, a=1),
+                  (True, True, False, True), Fraction(1), expected_integral=True)
     check("equal floors for unequal real exponents", (0, 0), (floor(Fraction(1, 6)), floor(Fraction(5, 6))))
     check("negative floor, not truncation", -1, floor(Fraction(-1, 3)))
     local_control("row enlargement makes dual smaller", replace(base, row_print=-1),
-                  (True, False, True, True), Fraction(1, 3))
+                  (True, False, True, True), Fraction(1, 3), expected_integral=False)
     check("row p^-1 gives dual p", 1, -valuation(power(-1)))
     compensated = replace(base, source_print=1, s=-1, row_print=-1, t=1)
-    local_control("joint lattice certificate with neither equality", compensated, yes, Fraction(1))
+    local_control("joint lattice certificate with neither equality", compensated, yes, Fraction(1), expected_integral=True)
     local_control("lose a unit of joint headroom", replace(compensated, a=1),
-                  (True, True, False, True), Fraction(1, 3))
+                  (True, True, False, True), Fraction(1, 3), expected_integral=False)
 
     native = type_exponent(0, Fraction(9, 2), 1, Fraction(1, 2), 4)
     printed = type_exponent(0, Fraction(3, 2), 1, Fraction(3, 4), 4)
@@ -113,19 +128,19 @@ def main() -> None:
     check("type branch at ramification index two", (-11, -12), (floor(2 * native), floor(2 * printed)))
     local_control("type transfer with extra printed allowance",
                   replace(base, a=floor(2 * printed), b=floor(2 * native), coefficient=power(-11)),
-                  yes, Fraction(3))
+                  yes, Fraction(3), expected_integral=True)
     reduced_allowance = type_exponent(0, Fraction(3, 2), 1, Fraction(0), 4)
     local_control("type allowance reversed",
                   replace(base, a=floor(2 * reduced_allowance), b=floor(2 * native), coefficient=power(-11)),
-                  (True, True, False, True), Fraction(1, 3))
+                  (True, True, False, True), Fraction(1, 3), expected_integral=False)
 
     # At the active half of a split auxiliary prime the native correction contributes two.
     # Swapping the printed generator to the other half removes that correction here.
     local_control("auxiliary generator on the active half",
-                  replace(base, a=-2, b=-2, coefficient=power(-2)), yes, Fraction(1))
+                  replace(base, a=-2, b=-2, coefficient=power(-2)), yes, Fraction(1), expected_integral=True)
     local_control("auxiliary generator swapped to the other half",
                   replace(base, a=0, b=-2, coefficient=power(-2)),
-                  (True, True, False, True), Fraction(1, 9))
+                  (True, True, False, True), Fraction(1, 9), expected_integral=False)
 
     check("scale source and target equally, squared norm ratio", 1, (Fraction(2) / 2) ** 2)
     check("scale target only, squared norm ratio", 4, (Fraction(2) / 1) ** 2)
