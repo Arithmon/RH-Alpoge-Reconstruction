@@ -28,16 +28,16 @@ The following is a paper proof. Fix $D=Fm.D(x,i)$ and $L=Fm.L(x,i)$ as above. Wr
 
 Let $A=O_w$ be the localization at the nonzero prime corresponding to $w$, and $\pi$ its uniformizer. Write $\Lambda^p,\Lambda^n$ for the localized printed pre-rescaling lattice and $(L.\mathrm{NuLat} u)_w$. Use
 $$
- a=\lfloor e_w z_{uw}\rfloor,qquad
- b=\lfloor e_w L.\mathrm{sg}(u,w)\rfloor,qquad
- N^p_w=\pi^{-a}\Lambda^p,qquad N^n_w=\pi^{-b}\Lambda^n .
+ a=\lfloor e_w z_{uw}\rfloor,\qquad
+ b=\lfloor e_w L.\mathrm{sg}(u,w)\rfloor,\qquad
+ N^p_w=\pi^{-a}\Lambda^p,\qquad N^n_w=\pi^{-b}\Lambda^n .
 $$
 The last formula follows from `Fm.nprimeDef`. Localizing its span of products gives the product of the localized fractional ideal and lattice. Every other prime in `DV.Iu` becomes a unit ideal, leaving $\pi^{-b}A$. Off $L.\mathrm{supp}$, all three summands in `sg` are zero by their support fields. Completion gives the same test for finite lattices: $A\to\widehat A$ is faithfully flat, hence membership in a submodule is detected on the quotient after completion. The valuation on $K$ is the same in both. [Printed rescaling][source] · [Archive rescaling][divdefs]
 
 **Sufficient local certificate.** Let $R^p_w,R^n_w$ be the transported and native line lattices. If integers $s,t$ satisfy
 $$
- \pi^s\Lambda^p\subseteq\Lambda^n,qquad
- \pi^t R^p_w\subseteq R^n_w,qquad a+s+t\le b,
+ \pi^s\Lambda^p\subseteq\Lambda^n,\qquad
+ \pi^t R^p_w\subseteq R^n_w,\qquad a+s+t\le b,
  \tag{1}
 $$
 then $B_u(N^p_w)\subseteq(R^p_w)^\vee$. In fact `OneMapIntoCC` says $B_u(N^n)\subseteq (R^n)^\vee$. It localizes by $O$-linearity. The native dual localizes to the local dual. Choose finite generators of $R^n$, multiply any locally integral functional by the product of the finitely many denominators outside the prime needed on those generators, and obtain an element of the global dual. The reverse inclusion follows by evaluation. `RRFull` gives finite generation on the same large point through clause 5 of `LinkDIV_at`. Printed line lattices are taken to be finitely generated $O$-lattices in the identified rational line space. The same proof applies to them. Given $x\in\Lambda^p,r\in R^p_w$, the native integral pairing of $\pi^{s-b}x$ with $\pi^t r$ lies in $A$. Multiply it by $\pi^{b-a-s-t}$ to obtain the printed evaluation $B_u(\pi^{-a}x)(r)$ in $A$.
