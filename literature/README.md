@@ -40,6 +40,8 @@ The [S6-02 follow-up](S6-02-shortnorm.md) verifies the short-interval ray class 
 
 [Weyl branching and the final period scalar](S1-S2-weyl-branching.md) traces the finite-family multiplicity-one input in PCVB-Fth-4 and the additional class data used in the period formula.
 
+The [S1 pointer corrections](S1-pointer-corrections.md) give corrected citations and page references for `PUB:BesselUniquenessReal` and for members of the bundle PCVB-C-11, and record the differing statuses inside PCVB-C-16. They change no status.
+
 ## Where help would matter most
 
 The rows of importance A that are still open are the ones the argument leans on hardest.
