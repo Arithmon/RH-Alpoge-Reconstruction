@@ -38,15 +38,6 @@ $C_s$ and $N_T\delta_2$ lie in $[(1-\kappa)\mu,(1+\kappa)\mu]$.
 Since $\mu=pn\delta_2$, the bounds on $N_T\delta_2$ give $pn/2\le N_T\le 2pn$. The two quantities in the interval differ by at most $2\kappa\mu$. Dividing by $N_T\delta_2\ge(1-\kappa)\mu$ gives Equation~\eqref{eq:weight-count} for every shift $s$.
 \end{proof}
 
-Write $\Delta$ for the maximum over $s\in H$ on the left of Equation~\eqref{eq:weight-count}. Figure~\ref{fig:translates} tests Equation~\eqref{eq:weight-count} on $H=\mathbb Z/n$ for $n=2^{13},\dots,2^{24}$, with $p=\delta_2=1/4$ in place of the values above so that both densities stay fixed as $n$ grows. For each $n$ we fix $T_2$, draw $T$ as in the proof, and compute all $n$ counts $C_s$ at once as a cyclic cross-correlation with a fast Fourier transform. At every $n$ the bound $4\kappa$ is between $13$ and $16$ times larger than $\Delta$, and both decay at the same rate.
-
-\begin{figure}[t]
-\centering
-\includegraphics{figures/translates.pdf}
-\caption{The deviation $\Delta$ on the left of Equation~\eqref{eq:weight-count} (markers) and the bound $4\kappa$ (curve) on the cyclic group $H=\mathbb Z/n$, with $p=\delta_2=1/4$ and one random choice of $T$ for each $n$.}
-\label{fig:translates}
-\end{figure}
-
 \subsection{The excess at one shift}
 
 Put $b=\exp(x^\varepsilon)$, $Z=\exp(x^{\varepsilon/3})$ and
@@ -61,8 +52,7 @@ $1\le j\le m$. Assume
     w_j(\rho)\le 2xb/Z & \text{at thin places}.
   \end{cases}
 \end{equation}
-These inequalities follow from the numerical ranges in
-\citep[Theorem~A(i) and Proposition~5.16]{adriazola-grh}.
+The numerical ranges in \citep[Theorem~A(i) and Proposition~5.16]{adriazola-grh} give Equation~\eqref{eq:weight-ranges}.
 
 \begin{proposition}\label{prop:one-shift}
 Take $T$ as in Lemma~\ref{lem:weight-count} and put
@@ -88,10 +78,10 @@ where $c_g$ collects the terms independent of $y$. Conjugate
 characters pair in $F_y$, so $K_y$ is real. Put
 $\|K_y\|_1=\sum_{g\in\mathcal G}|K_y(g)|$. Between consecutive
 integers, $\sum_g\mu_r(g)=1$ and Chebyshev's bound give
-\[
+\begin{equation}\label{eq:K-derivative}
   \|K'_y\|_1\le\frac1y+\frac1{y^2}\sum_{r\le y}\Lambda(r)
     \ll \frac1y.
-\]
+\end{equation}
 Each summand is continuous at $y=r$. Integration from $x$ to $Z$
 with Equation~\eqref{eq:field-large-arguments} at $Z$ gives
 \begin{equation}\label{eq:weight-variation}
@@ -118,7 +108,7 @@ Equation~\eqref{eq:account-main}.
 At a thin place $y_{jtg}\ge Z/3$ and hence
 $|K_{y_{jtg}}(g)|\le\omega$ by Equation~\eqref{eq:field-large-arguments}.
 At a thick place $y_{jtg}$ lies in $I=[x-2/x,x+2/x]$ by
-Equation~\eqref{eq:weight-ranges}. For fixed $j,t$ the derivative estimate gives
+Equation~\eqref{eq:weight-ranges}. For fixed $j,t$, Equation~\eqref{eq:K-derivative} gives
 \[
  \sum_{p_tg\ \mathrm{thick}}
    |K_{y_{jtg}}(g)-K_x(g)|
@@ -150,5 +140,5 @@ and~\eqref{eq:one-shift} give
   G(x)\le \frac{D_{u_0}}{Q}+3x^{1/2+\varepsilon}+o(1).
 \]
 To bound $D_{u_0}$ by Proposition~\ref{prop:accounting}, the arithmetic
-construction must establish all seven inequalities of that proposition for this $T$ and one
+construction must establish all seven inequalities of Proposition~\ref{prop:accounting} for this $T$ and one
 shift $u_0$ with the weights and nodes in Equation~\eqref{eq:weight-ranges}.

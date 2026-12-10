@@ -1,6 +1,6 @@
 \section{The arithmetic bound and the Riemann hypothesis}\label{sec:arithmetic-bound}
 
-Proposition~\ref{prop:one-shift} gives an upper bound for $G(x)$ once we divide the arithmetic excess by $Q$ and apply the three character estimates. We now specify how large an excess the sparse-sampling lemma allows at each mesh point.
+Proposition~\ref{prop:one-shift} gives an upper bound for the smoothed prime sum $G$ of Equation~\eqref{eq:prime-sum} once we divide the excess $D_{u_0}$ by $Q$ and apply the three estimates in Equation~\eqref{eq:field-window-bound}. We now specify how large an excess Lemma~\ref{lem:sparse-sampling} allows at each mesh point.
 
 At a point $x$ put $a=xb$ and keep $Q=N_Tmb\delta_2/2$ from
 \S\ref{sec:weights}. Let $m$ and $k$ be positive integers. In the arithmetic construction, $m$ counts the theta lifts in a chain and $k$ is the positive index of the first Hermitian space in the chain, the dimension of a maximal subspace on which its form is positive definite. The rank choices in
@@ -45,7 +45,7 @@ Hypothesis~\ref{hyp:one-shift-arithmetic} implies the Riemann hypothesis.
 \end{theorem}
 
 \begin{proof}
-Fix an $\varepsilon$ from the hypothesis and write
+Fix an $\varepsilon$ from Hypothesis~\ref{hyp:one-shift-arithmetic} and write
 $\theta=1/2+8\varepsilon<1$. At a mesh point, division by $Q$ gives
 \[
   \frac{\mathcal B}{Q}
@@ -66,18 +66,18 @@ By Equations~\eqref{eq:one-shift}, \eqref{eq:field-projection} and~\eqref{eq:fie
 Here Equation~\eqref{eq:arithmetic-bound} bounds $D_{u_0}/Q$ after division by $Q$, and
 Proposition~\ref{prop:one-shift} bounds the error uniformly on the mesh.
 
-The bound at the mesh points has one constant for all the chosen
+The bound on $G(x)$ at the mesh points has one implied constant for all the chosen
 windows. Lemma~\ref{lem:sparse-sampling}, with $\lambda=3/2$ and
 $\kappa=\kappa_\varepsilon$, now excludes zeros of $\zeta$ in
-$\operatorname{Re}s>1/2+8\varepsilon$. The hypothesis admits
+$\operatorname{Re}s>1/2+8\varepsilon$. Hypothesis~\ref{hyp:one-shift-arithmetic} admits
 arbitrarily small $\varepsilon$, so every nontrivial zero $\rho$
 satisfies $\operatorname{Re}\rho\le1/2$. The functional equation gives
 the same inequality for $1-\rho$, hence $\operatorname{Re}\rho=1/2$.
 \end{proof}
 
 Alternatively, for any fixed integer $h\ge2$, it suffices to impose
-the same arithmetic conditions only at the perfect $h$th powers in
-each window. The pointwise calculation above and
+the conditions of Hypothesis~\ref{hyp:one-shift-arithmetic} at the perfect $h$th powers in
+each window. The calculation in the proof of Theorem~\ref{thm:arithmetic-rh} and
 Corollary~\ref{cor:power-sampling} give the same zero exclusion.
 In particular, one may use perfect hundredth powers. Realizing the
-simultaneous arithmetic conditions at those points remains open.
+conditions of Hypothesis~\ref{hyp:one-shift-arithmetic} simultaneously at those points remains open.

@@ -9,13 +9,24 @@ quadratic field. Put $\lambda_1=L'(1,\chi)/L(1,\chi)$ and
 \]
 Write $r_+=\max\{r,0\}$. At $y=a/w$, the definition of $G$ in
 Equation~\eqref{eq:prime-sum} gives
-\begin{align*}
+\begin{equation}\label{eq:accounting-identity}
+\begin{aligned}
   \sum_{n\ge1}\Lambda(n)(1-\chi(n))(a/n-w)_+
     &=a\bigl(\log(a/w)-1-\gamma+\lambda_1\bigr)\\
     &\quad+w\bigl(G(a/w)-G_\chi(a/w)\bigr).
-\end{align*}
+\end{aligned}
+\end{equation}
 For a prime $p$ that stays prime in the quadratic field (an inert prime), the factor $1-\chi(p^i)$ equals two for odd $i$
 and zero for even $i$. At split primes the factor vanishes, and at ramified primes it equals one.
+
+Figure~\ref{fig:accounting} shows the terms on the left of Equation~\eqref{eq:accounting-identity} for the character $\chi$ of $\mathbb Q(\sqrt{-23})$, with $a=100$ and $w=1$. Each inert prime $p\le a/w$ contributes $2\log p\,(a/p-w)$, the ramified prime $23$ contributes $\log 23\,(a/23-w)$, and the split primes and the squares of inert primes drop out. The terms sum to $259.168$, which is also the value of the right side of Equation~\eqref{eq:accounting-identity} with $\lambda_1=L'(1,\chi)/L(1,\chi)\approx-0.4221$.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/accounting.pdf}
+\caption{The terms on the left of Equation~\eqref{eq:accounting-identity} for the character of $\mathbb Q(\sqrt{-23})$, with $a=100$ and $w=1$, at the inert primes (blue) and the ramified prime $23$ (red). Open circles mark the prime powers that do not contribute. The solid curve is the height of the term of an inert prime at each $n$, and the dashed curve is half of it.}
+\label{fig:accounting}
+\end{figure}
 
 Let $T$ and $\Phi$ be nonempty finite sets, put $f=|\Phi|$, and let
 $m\ge1$ be an integer. For each $t\in T$ fix a weight $a_t>0$.
@@ -91,7 +102,7 @@ so that
 Equation~\eqref{eq:acct-gain} now gives Equation~\eqref{eq:account-excess}.
 \end{proof}
 
-In the construction of \citet[\S15.1]{adriazola-grh}, $j$ numbers the successive theta lifts and $t$ indexes the weights at the top of the chain. Fix a shift $u_0$ of the nodes. For this shift the construction supplies a finite family of period maps $B_u\colon N_u\to R^\vee$ and corresponding primes $T_u$. For the accounting inequality, $u$ simply labels a member of that family and $R^\vee$ denotes the dual of the lattice $R$. Take
+In the construction of \citet[\S15.1]{adriazola-grh}, $j$ numbers the successive theta lifts and $t$ indexes the weights at the top of the chain. Fix a shift $u_0$ of the nodes. For this shift the construction supplies a finite family of period maps $B_u\colon N_u\to R^\vee$ and corresponding primes $T_u$. In Proposition~\ref{prop:accounting}, $u$ labels a member of that family and $R^\vee$ denotes the dual of the lattice $R$. Take
 \[
   d_u=\operatorname{rk}N_u,\qquad
   \mu^N_u=\mu(N_u),\qquad
@@ -113,5 +124,5 @@ sum over prime powers for $u_0$, then $S=\sum_{j,t}S_{jt}$ and Equation~\eqref{e
 \]
 The nodes in $S_{jt}$ and in $\bar w_j$ must come from the same shift
 and the same chain. To use Equation~\eqref{eq:account-excess} on a window, the
-arithmetic construction must realize the seven inequalities together
+arithmetic construction must realize the seven inequalities of Proposition~\ref{prop:accounting} together
 and bound their total error uniformly throughout the window.

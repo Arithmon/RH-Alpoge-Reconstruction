@@ -4,14 +4,7 @@ Suppose that a nontrivial zero of $\zeta$ has real part greater than $\theta$. T
 
 \subsection{The smoothed prime sum}\label{subsec:smoothed-prime-sum}
 
-Let $\Lambda$ denote the von Mangoldt function and let $\gamma$ be Euler's constant. For $x\geq 1$, put
-\begin{equation}\label{eq:prime-sum}
-G(x)
-=
-\sum_{n\leq x}\Lambda(n)\left(\frac{x}{n}-1\right)
--x\log x+(1+\gamma)x.
-\end{equation}
-The terms $-x\log x+(1+\gamma)x$ cancel the singularity at $s=1$ in the Mellin transform. The remaining poles in $\operatorname{Re}s>0$ occur precisely at the nontrivial zeros of $\zeta$. The Lean formalization of this manuscript \citep{justrh-lean} defines $G$ as \lean{JustRH.G}.
+Throughout, $G$ denotes the smoothed prime sum of Equation~\eqref{eq:prime-sum}, where $\Lambda$ is the von Mangoldt function and $\gamma$ is Euler's constant. The terms $-x\log x+(1+\gamma)x$ cancel the singularity at $s=1$ in the Mellin transform. The remaining poles in $\operatorname{Re}s>0$ occur precisely at the nontrivial zeros of $\zeta$. The Lean formalization of this manuscript \citep{justrh-lean} defines $G$ as \lean{JustRH.G}.
 
 We first record the growth and regularity of $G$. Mertens' elementary estimate~\cite[Theorem~0.20]{vaughan-mertens} gives
 \[
@@ -355,7 +348,7 @@ Every point of $P$ has real part at most $1$, and $1\notin P$. Hence its distanc
 whose right side tends to $1$.
 \end{proof}
 
-The lemma starts from a pole to the right of the line $\operatorname{Re}s=\theta$, which the true zeros of $\zeta$ that we can compute do not provide. Figure~\ref{fig:nearest-poles} therefore adds a hypothetical zero $\rho_0=0.8+18i$ to the poles of $F$, together with its conjugate and the reflections of both in the critical line that the functional equation requires, and takes $\theta=1/2$. From $\sigma=2000$ the nearest poles are $\rho_0$ and $\overline\rho_0$, and the circle through them crosses the real axis at $0.719$, between $\theta'=0.65$ and $1$, which is what Equation~\eqref{eq:nearest-distance} requires.
+Lemma~\ref{thm:nearest-poles} starts from a pole to the right of the line $\operatorname{Re}s=\theta$, which the true zeros of $\zeta$ that we can compute do not provide. Figure~\ref{fig:nearest-poles} therefore adds a hypothetical zero $\rho_0=0.8+18i$ to the poles of $F$, together with its conjugate and the reflections of both in the critical line that the functional equation requires, and takes $\theta=1/2$. From $\sigma=2000$ the nearest poles are $\rho_0$ and $\overline\rho_0$, and the circle through them crosses the real axis at $0.719$, between $\theta'=0.65$ and $1$, which is what Equation~\eqref{eq:nearest-distance} requires.
 
 \begin{figure}[t]
 \centering
@@ -491,7 +484,7 @@ T_{n-1}
 \frac{|R_\rho|}{2}\,r^{-n}.
 \end{equation}
 
-\emph{The coefficients from a window.} Let $Y>1$ be one of the values in the hypothesis, and put $L=\log Y$. Consider integers $n$ in the interval
+\emph{The coefficients from a window.} Let $Y>1$ be one of the values for which Equation~\eqref{eq:window-bound} holds, and put $L=\log Y$. Consider integers $n$ in the interval
 \begin{equation}\label{eq:index-window}
 c_1aL\leq n\leq c_2aL.
 \end{equation}
@@ -561,7 +554,7 @@ r^{-n}\left(2Be^{-dn/2}+Cq^n\right)
 \[
 (c_2-c_1)a\log Y \xrightarrow{Y\to\infty} \infty.
 \]
-For every sufficiently large $Y$ satisfying the window bound, the interval of indices therefore contains $N_\varphi$ consecutive integers, all at least $n_0$. Choose a good integer $n$ among them. Comparing Equations~\eqref{eq:coefficient-lower-bound} and~\eqref{eq:coefficient-upper-bound} gives
+For every sufficiently large $Y$ satisfying Equation~\eqref{eq:window-bound}, the interval of indices therefore contains $N_\varphi$ consecutive integers, all at least $n_0$. Choose a good integer $n$ among them. Comparing Equations~\eqref{eq:coefficient-lower-bound} and~\eqref{eq:coefficient-upper-bound} gives
 \[
 \frac{|R_\rho|}{2}
 \leq
@@ -586,7 +579,7 @@ Figure~\ref{fig:kernels} shows why one window suffices in the proof. It plots th
 
 \subsection{The estimate sufficient for the Riemann hypothesis}\label{subsec:rh-estimate}
 
-The arithmetic estimate in \S\ref{sec:arithmetic-bound} has exponent $1/2+c\varepsilon$. A fixed $c$ suffices because we can take $\varepsilon$ arbitrarily small.
+The bound for $G$ that \S\ref{sec:arithmetic-bound} derives from Hypothesis~\ref{hyp:one-shift-arithmetic} has exponent $1/2+8\varepsilon$. A fixed $c$ suffices because we can take $\varepsilon$ arbitrarily small.
 
 \begin{corollary}[\lean{JustRH.rh_criterion}]\label{thm:rh-criterion}
 Fix $c>0$. Suppose that, for every sufficiently small $\varepsilon>0$, there are constants
@@ -611,7 +604,7 @@ Suppose that $\zeta$ has a zero $\rho$ with
 \[
 \operatorname{Re}\rho>\frac12.
 \]
-Choose $\varepsilon>0$ small enough that the hypothesis applies and
+Choose $\varepsilon>0$ small enough that Equation~\eqref{eq:rh-window-bound} holds and
 \[
 \frac12+c\varepsilon
 <
@@ -716,7 +709,7 @@ Then every nontrivial zero of $\zeta$ has real part at most $\theta$.
 
 \begin{proof}
 Let $\Theta$ be the supremum of the real parts of the nontrivial
-zeros, as in the preceding proof.
+zeros, as in the proof of Lemma~\ref{lem:sparse-sampling}.
 Choose $1<\lambda'<\lambda$ and put $Z=2Y$.
 For large $Y$, $[Z,Z^{\lambda'}]\subset[Y,Y^\lambda]$.
 Consecutive $k$th powers have gaps at most $K_k u^{1-1/k}$ after a
@@ -728,7 +721,7 @@ holds throughout $[Z,Z^{\lambda'}]$ with $\kappa=1/k$.
 If $\Theta>\theta$, choose
 $\max\{\theta,\Theta-1/k\}<\theta'<\Theta$.
 The resulting bound $G(y)\le C'y^{\theta'}$ on these arbitrarily large
-windows contradicts Theorem~\ref{thm:window-criterion} as before.
+windows contradicts Theorem~\ref{thm:window-criterion}, as in the proof of Lemma~\ref{lem:sparse-sampling}.
 Passing to $[Z,Z^{\lambda'}]$ allows both endpoints of the original window to fall between perfect powers.
 \end{proof}
 

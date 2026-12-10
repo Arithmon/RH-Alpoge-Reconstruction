@@ -46,13 +46,13 @@ real and has index two in $E$.
 Fix an embedding of $E$ in $\mathbb C$ and identify its embeddings with
 $\mathcal G$. Exactly one of $g,c+g$ fixes $\sqrt{-d}$. The embeddings
 that fix $\sqrt{-d}$ therefore form a \emph{CM type}, a choice of one embedding from each conjugate pair,
-\[
+\begin{equation}\label{eq:cm-type}
   \Phi=\{(0,j,h)\},\qquad f=|\Phi|=2n.
-\]
+\end{equation}
 We write the group law additively. For $t\in H$, the translation
-\[
+\begin{equation}\label{eq:translation}
   p_t(1,j,h)=(0,j+1,h+t)
-\]
+\end{equation}
 matches the complementary type with $\Phi$. In
 Proposition~\ref{prop:accounting} the nodes run over this $\Phi$,
 $v=\tfrac12|\operatorname{disc}(E)|^{1/(4n)}$, and
@@ -79,6 +79,15 @@ $\mathbb Q(\sqrt{-d})$ ramifies among the three defining factors of
 $E$, so $I_d=\{0,(1,0,0)\}$. Each coset $k\sigma_d+I_d$ has one
 element outside $\Phi$, of mass $1/2$ in Equation~\eqref{eq:field-frobenius}.
 
+Figure~\ref{fig:galois} draws $\mathcal G$ for $q=3$, $d=23$ and $n=16$, the smallest primes with these congruences and the case $e=4$. Each element of $\mathcal G$ carries the least prime whose Frobenius is that element. The primes on the two rings outside $\Phi$ are inert in $\mathbb Q(\sqrt{-23})$, since a Frobenius $(i,j,[p])$ has $(-1)^i=\chi_{-23}(p)$, and the arrows show $p_t$ carrying each ring outside $\Phi$ onto a ring of $\Phi$.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/galois.pdf}
+\caption{The Galois group $\mathcal G$ of Proposition~\ref{prop:aux-field} for $q=3$, $d=23$ and $n=16$. Each ring holds the elements $(i,j,h)$ with $i,j$ fixed, and $h$ runs counterclockwise through the powers of $[5]$ from $0$. The shaded rings form the CM type $\Phi$ of Equation~\eqref{eq:cm-type}, the number at each element is the least prime with that Frobenius, and the arrows show the translation of Equation~\eqref{eq:translation} for $t=[5^{7}]$.}
+\label{fig:galois}
+\end{figure}
+
 \subsection{The four characters}
 
 For each nonprincipal primitive character $\eta$ put
@@ -86,7 +95,7 @@ For each nonprincipal primitive character $\eta$ put
   G_\eta(y)=\sum_{r\le y}\Lambda(r)\eta(r)(y/r-1)
                +y\,\frac{L'(1,\eta)}{L(1,\eta)},\qquad y\ge1.
 \]
-Set $G_1=G$ and take the inverse Fourier transform
+Set $G_1=G$, the smoothed prime sum of Equation~\eqref{eq:prime-sum}, and take the inverse Fourier transform
 \[
   F_y(g)=\frac{1}{4n}\sum_{\psi\in\widehat{\mathcal G}}
                    \overline{\psi(g)}\,G_{\chi_\psi}(y).
@@ -106,7 +115,7 @@ $(1,0,0)$ are $(-1)^a$. The sum over $H$ contributes $n$ in each case.
 
 \begin{proposition}\label{prop:field-window}
 Fix $0<\varepsilon<1/52$ and $J>1$. For every sufficiently large
-$U$, one can choose $q,d$ as above so that
+$U$, one can choose distinct primes $q,d$ with $q\equiv3\pmod 8$, $d\equiv7\pmod{16}$ and $d\equiv-1\pmod q$ so that
 \begin{equation}\label{eq:field-window-bound}
   |G_\eta(y)|\le y^{1/2+\varepsilon}\quad(U\le y\le U^J),\qquad
   \eta\in\{\chi_{-q},\chi_{-d},\chi_{-q}\chi_{-d}\}.
@@ -200,3 +209,13 @@ At the scale $x$, Equations~\eqref{eq:field-projection} and~\eqref{eq:field-wind
      \le 3x^{1/2+\varepsilon}.
 \]
 The weights must recover this sum over $h$ from the excess of one shift.
+
+Figure~\ref{fig:characters} shows the four sums on the right of Equation~\eqref{eq:field-projection} for $q=3$ and $d=23$ on the window $10^{5}\le y\le10^{15/2}$. The sum for $\chi_{-3}\chi_{-23}$ reaches $0.98\sqrt y$, close to the bound in Equation~\eqref{eq:field-window-bound} with $\varepsilon=1/60$, while $G$ stays within $0.023\sqrt y$. These small primes illustrate Equation~\eqref{eq:field-window-bound}, and Proposition~\ref{prop:field-window} takes $q$ and $d$ far larger.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/characters.pdf}
+\caption{The four sums on the right of Equation~\eqref{eq:field-projection}, divided by $\sqrt y$, for $q=3$ and $d=23$ on the window $U\le y\le U^{3/2}$ with $U=10^{5}$. Each curve carries the character $\eta$ of $G_\eta$ at its right end, with $G_1=G$, and the dashed curves are the bound $\pm y^{\varepsilon}$ of Equation~\eqref{eq:field-window-bound} with $\varepsilon=1/60$.}
+\label{fig:characters}
+\end{figure}
+
