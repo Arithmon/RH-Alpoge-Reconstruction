@@ -1,6 +1,6 @@
 \section{Choosing the weights for one shift}\label{sec:weights}
 
-For a subset $T_2$ of the cyclic group $H$, a shift $s$ gives the translate $T_2+s=\{h+s:h\in T_2\}$. Our choice of weight indices $T$ makes the counts $|T\cap(T_2+s)|$ nearly equal for all $s$. We use these counts to recover the sum over $h$ in \eqref{eq:field-projection} from the excess at any one shift.
+For a subset $T_2$ of the cyclic group $H$, a shift $s$ gives the translate $T_2+s=\{h+s:h\in T_2\}$. Our choice of weight indices $T$ makes the counts $|T\cap(T_2+s)|$ nearly equal for all $s$. We use these counts to recover the sum over $h$ in Equation~\eqref{eq:field-projection} from the excess at any one shift.
 
 \subsection{Counts on translates}
 
@@ -35,8 +35,17 @@ large $x$. The Chernoff bound gives
 Each $t\in T$ occurs in $N_2$ translates, so
 $n^{-1}\sum_s C_s=N_T\delta_2$. On the complementary event both
 $C_s$ and $N_T\delta_2$ lie in $[(1-\kappa)\mu,(1+\kappa)\mu]$.
-Since $\mu=pn\delta_2$, the bounds on $N_T\delta_2$ give $pn/2\le N_T\le 2pn$. The two quantities in the interval differ by at most $2\kappa\mu$. Dividing by $N_T\delta_2\ge(1-\kappa)\mu$ gives \eqref{eq:weight-count}.
+Since $\mu=pn\delta_2$, the bounds on $N_T\delta_2$ give $pn/2\le N_T\le 2pn$. The two quantities in the interval differ by at most $2\kappa\mu$. Dividing by $N_T\delta_2\ge(1-\kappa)\mu$ gives Equation~\eqref{eq:weight-count} for every shift $s$.
 \end{proof}
+
+Write $\Delta$ for the maximum over $s\in H$ on the left of Equation~\eqref{eq:weight-count}. Figure~\ref{fig:translates} tests Equation~\eqref{eq:weight-count} on $H=\mathbb Z/n$ for $n=2^{13},\dots,2^{24}$, with $p=\delta_2=1/4$ in place of the values above so that both densities stay fixed as $n$ grows. For each $n$ we fix $T_2$, draw $T$ as in the proof, and compute all $n$ counts $C_s$ at once as a cyclic cross-correlation with a fast Fourier transform. At every $n$ the bound $4\kappa$ is between $13$ and $16$ times larger than $\Delta$, and both decay at the same rate.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/translates.pdf}
+\caption{The deviation $\Delta$ on the left of Equation~\eqref{eq:weight-count} (markers) and the bound $4\kappa$ (curve) on the cyclic group $H=\mathbb Z/n$, with $p=\delta_2=1/4$ and one random choice of $T$ for each $n$.}
+\label{fig:translates}
+\end{figure}
 
 \subsection{The excess at one shift}
 
@@ -58,7 +67,7 @@ These inequalities follow from the numerical ranges in
 \begin{proposition}\label{prop:one-shift}
 Take $T$ as in Lemma~\ref{lem:weight-count} and put
 $Q=N_Tmb\delta_2/2$. For any shift $u_0$ and weights and nodes
-satisfying \eqref{eq:weight-ranges}, the excess of
+satisfying Equation~\eqref{eq:weight-ranges}, the excess of
 \S\ref{sec:accounting} satisfies
 \begin{equation}\label{eq:one-shift}
   \frac{D_{u_0}}{Q}=4\sum_{h\in H}F_x(1,0,h)+o(1).
@@ -68,7 +77,7 @@ zero uniformly in these choices as $x\to\infty$.
 \end{proposition}
 
 \begin{proof}
-Write $K_y(g)=F_y(g)/y$. For $r=p^k$, let $\mu_r(g)$ be the mass at $g$ of the uniform distribution on $k\sigma_p+I_p$, as in \eqref{eq:field-frobenius}. From the
+Write $K_y(g)=F_y(g)/y$. For $r=p^k$, let $\mu_r(g)$ be the mass at $g$ of the uniform distribution on $k\sigma_p+I_p$, as in Equation~\eqref{eq:field-frobenius}. From the
 definition of $F_y$,
 \[
   K_y(g)=c_g-\frac{\log y}{4n}
@@ -83,8 +92,8 @@ integers, $\sum_g\mu_r(g)=1$ and Chebyshev's bound give
   \|K'_y\|_1\le\frac1y+\frac1{y^2}\sum_{r\le y}\Lambda(r)
     \ll \frac1y.
 \]
-Each summand is continuous at $y=r$. Integrating from $x$ to $Z$
-and applying \eqref{eq:field-large-arguments} at $Z$ gives
+Each summand is continuous at $y=r$. Integration from $x$ to $Z$
+with Equation~\eqref{eq:field-large-arguments} at $Z$ gives
 \begin{equation}\label{eq:weight-variation}
   \|K_x\|_1\ll 4n\omega+\log(Z/x)\ll 1+\log Z.
 \end{equation}
@@ -104,25 +113,25 @@ so the logarithms contribute $-a_t\log(a_t/\bar w_j)$ for each $j,t$.
 Summing the characters over that complement gives $f$ for the trivial
 character, $-f$ for $\chi_{-d}$ and zero for the others.
 Thus $2\sum_{g\notin\Phi}c_g=1+\gamma-\lambda_1$, as in
-\eqref{eq:account-main}.
+Equation~\eqref{eq:account-main}.
 
 At a thin place $y_{jtg}\ge Z/3$ and hence
-$|K_{y_{jtg}}(g)|\le\omega$ by \eqref{eq:field-large-arguments}.
+$|K_{y_{jtg}}(g)|\le\omega$ by Equation~\eqref{eq:field-large-arguments}.
 At a thick place $y_{jtg}$ lies in $I=[x-2/x,x+2/x]$ by
-\eqref{eq:weight-ranges}. For fixed $j,t$ the derivative estimate gives
+Equation~\eqref{eq:weight-ranges}. For fixed $j,t$ the derivative estimate gives
 \[
  \sum_{p_tg\ \mathrm{thick}}
    |K_{y_{jtg}}(g)-K_x(g)|
  \le \int_I\|K'_v\|_1\,dv\ll x^{-2}.
 \]
-Discard the thin terms in \eqref{eq:weight-excess} and replace
+Discard the thin terms in Equation~\eqref{eq:weight-excess} and replace
 $a_t K_{y_{jtg}}(g)$ at the thick places by $bxK_x(g)=bF_x(g)$.
 After division by $Q$, the total error is
 \[
   \ll \delta_2^{-1}\bigl(fx\omega+x^{-1}
                       +x^{-1}\|K_x\|_1\bigr)=o(1)
 \]
-by \eqref{eq:weight-variation} and $\delta_2\ge x^{-\varepsilon}$.
+by Equation~\eqref{eq:weight-variation} and $\delta_2\ge x^{-\varepsilon}$.
 
 Now $p_t(1,i,h)=(0,i+1,h+t)$ is thick just when $i=0$ and
 $t\in T_2+u_0-h$. The thick terms therefore give
@@ -132,14 +141,14 @@ $t\in T_2+u_0-h$. The thick terms therefore give
 \]
 Replacing each ratio by $1$ costs at most $16\kappa x\|K_x\|_1$.
 Since $pN_2\ge x^{2+55\varepsilon/8}$ and $\log Z=x^{\varepsilon/3}$,
-\eqref{eq:weight-variation} gives $\kappa x\|K_x\|_1=o(1)$.
+Equation~\eqref{eq:weight-variation} gives $\kappa x\|K_x\|_1=o(1)$.
 \end{proof}
 
-Equations \eqref{eq:field-projection}, \eqref{eq:field-window-bound}
-and \eqref{eq:one-shift} give
+Equations~\eqref{eq:field-projection}, \eqref{eq:field-window-bound}
+and~\eqref{eq:one-shift} give
 \[
   G(x)\le \frac{D_{u_0}}{Q}+3x^{1/2+\varepsilon}+o(1).
 \]
 To bound $D_{u_0}$ by Proposition~\ref{prop:accounting}, the arithmetic
 construction must establish all seven inequalities of that proposition for this $T$ and one
-shift $u_0$ with the weights and nodes in \eqref{eq:weight-ranges}.
+shift $u_0$ with the weights and nodes in Equation~\eqref{eq:weight-ranges}.

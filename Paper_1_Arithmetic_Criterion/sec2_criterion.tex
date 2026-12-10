@@ -92,7 +92,7 @@ Since
 =
 \frac{1}{s-1}-1+O(s-1),
 \]
-the first term on the right of \eqref{eq:mellin-transform} has principal part
+the first term on the right of Equation~\eqref{eq:mellin-transform} has principal part
 \[
 \frac{1}{(s-1)^2}-\frac{1+\gamma}{s-1}.
 \]
@@ -125,6 +125,68 @@ Since $1-2^{1-t}<0$, the alternating series gives $\zeta(t)<0$. The point $s=1$ 
 F(\overline{s})=\overline{F(s)}.
 \]
 The poles of $F$ therefore occur in conjugate pairs, with conjugate residues.
+
+The poles of $F$ also give an exact formula for $G$. The proofs below do not use it, but it shows what the criteria of this section measure. Since
+\[
+\sum_{n\le x}\Lambda(n)\left(\frac xn-1\right)=x\int_1^x\frac{\psi(t)}{t^{2}}\,dt,
+\qquad
+\psi(t)=\sum_{n\le t}\Lambda(n),
+\]
+integrating von Mangoldt's explicit formula for $\psi$~\cite[Ch.~17]{davenport} term by term gives, for $x>1$,
+\begin{equation}\label{eq:explicit-G}
+G(x)
+=
+\log 2\pi
++\sum_{\rho}\frac{x^{\rho}}{\rho(1-\rho)}
+-\sum_{k\geq1}\frac{x^{-2k}}{2k(2k+1)},
+\end{equation}
+where $\rho$ runs over the nontrivial zeros of $\zeta$ counted with multiplicity. Each nontrivial zero contributes $x^\rho$ times its residue in Equation~\eqref{eq:pole-residue}, the constant $\log 2\pi$ is the residue of $F$ at $s=0$, and the last sum comes from the trivial zeros. The number of zeros with imaginary part between $0$ and $T$ grows like $T\log T$~\cite[Ch.~15]{davenport}, so the sum over $\rho$ converges absolutely. Davenport's evaluation of the sum of $1/\rho$ over the nontrivial zeros~\cite[Ch.~12]{davenport} gives
+\begin{equation}\label{eq:c0}
+c_0
+=
+\sum_{\rho}\frac{1}{\rho(1-\rho)}
+=
+2+\gamma-\log 4\pi
+\approx 0.0462 .
+\end{equation}
+
+A simple zero $\rho=1/2+i\tau$ with $\tau>0$ has $\rho(1-\rho)=1/4+\tau^{2}$, and the two terms of Equation~\eqref{eq:explicit-G} that belong to $\rho$ and its conjugate combine to
+\begin{equation}\label{eq:explicit-pair}
+\frac{x^{\rho}}{\rho(1-\rho)}+\frac{x^{\overline\rho}}{\overline\rho(1-\overline\rho)}
+=
+\frac{2\sqrt x\,\cos(\tau\log x)}{1/4+\tau^{2}}
+\end{equation}
+Under the Riemann hypothesis every nontrivial zero gives a term of this form, with its multiplicity as a factor, and Equation~\eqref{eq:explicit-G} gives
+\begin{equation}\label{eq:G-RH-bound}
+G(x)\le\log2\pi+c_0\sqrt x
+\qquad(x>1).
+\end{equation}
+Thus the Riemann hypothesis implies the window bound in Equation~\eqref{eq:window-bound} with $\theta=1/2$, and Theorem~\ref{thm:window-criterion} below proves the converse of this implication.
+
+To compare Equation~\eqref{eq:explicit-G} with the primes, put
+\begin{equation}\label{eq:G-log-scale}
+g(u)=\bigl(G(e^{u})-\log 2\pi\bigr)e^{-u/2}.
+\end{equation}
+By Equation~\eqref{eq:explicit-pair}, a simple zero $1/2+i\tau$ adds the cosine $2\cos(\tau u)/(1/4+\tau^{2})$ to $g$. Figure~\ref{fig:explicit-formula} shows $g$ computed from the primes up to $10^{8}$ beside the same function computed from Equation~\eqref{eq:explicit-G} with the first $3000$ zeros, and the two agree to within $10^{-5}$. To recover the zeros from the primes alone, we compute the amplitude spectrum $\lvert\widehat g(\omega)\rvert$ of $g$ on $\log 20\le u\le\log 10^{8}$ with a fast Fourier transform and a Hann window, normalized so that a cosine $A\cos(\tau u)$ gives a peak of height $A$ at $\omega=\tau$. Each simple zero on the critical line then gives a peak of height one at $\omega=\tau$ in
+\begin{equation}\label{eq:normalized-spectrum}
+S(\omega)=\frac12\left(\frac14+\omega^{2}\right)\lvert\widehat g(\omega)\rvert .
+\end{equation}
+Figure~\ref{fig:spectrum} shows these peaks at the first fourteen zeros, each with height within $0.008$ of one.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/explicit_formula.pdf}
+\caption{The function $g$ of Equation~\eqref{eq:G-log-scale} for $10^{5}\le x\le10^{8}$, computed from the primes (curve) and from Equation~\eqref{eq:explicit-G} with the first $3000$ zeros of $\zeta$ (markers).}
+\label{fig:explicit-formula}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/spectrum.pdf}
+\caption{The normalized spectrum $S$ of $g$ in Equation~\eqref{eq:normalized-spectrum}, computed from the primes up to $10^{8}$. The ticks at the top mark the imaginary parts of the first fourteen zeros of $\zeta$.}
+\label{fig:spectrum}
+\end{figure}
+
 
 \subsection{Integral tails, cosine phases and nearest poles}\label{subsec:lemmas}
 
@@ -220,6 +282,15 @@ If all $N_\varphi$ angles had cosine less than $1/2$, they would therefore lie i
 The span exceeds the length of a single interval on which the cosine is less than $1/2$.
 \end{proof}
 
+Figure~\ref{fig:cosine-blocks} shows Lemma~\ref{thm:cosine-blocks} for $\varphi=0.9$, where $N_\varphi=7$. The block starts just past the arc on which the cosine is at least $1/2$, so the angles must travel almost a full turn before they return to it. Steps of length $\varphi<\pi/2$ cannot pass over an arc of length $2\pi/3$, and the last two angles of the block land on it.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/cosine_blocks.pdf}
+\caption{The angles $\alpha+j\varphi$ of Lemma~\ref{thm:cosine-blocks} on the unit circle, for $\varphi=0.9$ and the $N_\varphi=7$ consecutive integers $j$ from $n$ to $n+6$. The thick arc is where the cosine is at least $1/2$, and the angles on it are drawn in red.}
+\label{fig:cosine-blocks}
+\end{figure}
+
 Starting from any pole to the right of $\operatorname{Re}s=\theta$, we choose a real center whose nearest poles form exactly one conjugate pair. The residues of this pair determine the leading term in the Taylor coefficients.
 
 \begin{lemma}\label{thm:nearest-poles}
@@ -237,9 +308,9 @@ Put
 \theta'=\frac{\theta+\beta_0}{2}.
 \]
 For arbitrarily large real $\sigma>1$, the points of $P$ nearest to $\sigma$ form one conjugate pair $\rho,\overline{\rho}$, with $\operatorname{Im}\rho>0$. Their common distance $r$ satisfies
-\[
+\begin{equation}\label{eq:nearest-distance}
 \sigma-1<r<\sigma-\theta'.
-\]
+\end{equation}
 In particular, $r/(\sigma-1)$ tends to $1$ as $\sigma$ tends to infinity through these choices.
 \end{lemma}
 
@@ -284,6 +355,15 @@ Every point of $P$ has real part at most $1$, and $1\notin P$. Hence its distanc
 whose right side tends to $1$.
 \end{proof}
 
+The lemma starts from a pole to the right of the line $\operatorname{Re}s=\theta$, which the true zeros of $\zeta$ that we can compute do not provide. Figure~\ref{fig:nearest-poles} therefore adds a hypothetical zero $\rho_0=0.8+18i$ to the poles of $F$, together with its conjugate and the reflections of both in the critical line that the functional equation requires, and takes $\theta=1/2$. From $\sigma=2000$ the nearest poles are $\rho_0$ and $\overline\rho_0$, and the circle through them crosses the real axis at $0.719$, between $\theta'=0.65$ and $1$, which is what Equation~\eqref{eq:nearest-distance} requires.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/nearest_poles.pdf}
+\caption{Lemma~\ref{thm:nearest-poles} with $\theta=1/2$ and $\sigma=2000$, with the horizontal axis magnified. Filled points are poles of $F$, namely $s=0$ and the zeros of $\zeta$ with $\lvert\operatorname{Im}s\rvert\le42$. Open points are the hypothetical zero $\rho_0=0.8+18i$, its conjugate, and their reflections in the line $\operatorname{Re}s=1/2$. The curve is the circle about $\sigma$ through $\rho_0$ and $\overline\rho_0$ and bounds the shaded disc. The dashed line is $\operatorname{Re}s=\theta'$, and the circle stays to the right of it, as Equation~\eqref{eq:nearest-distance} requires.}
+\label{fig:nearest-poles}
+\end{figure}
+
 \subsection{The window criterion}\label{subsec:window-criterion}
 
 \begin{theorem}[\lean{JustRH.window_criterion}]\label{thm:window-criterion}
@@ -297,7 +377,7 @@ Then $\zeta$ does not have zeros in the half-plane $\operatorname{Re}s>\theta$.
 
 The same $C$ and $\lambda$ work on all the chosen windows. The gaps between windows may grow arbitrarily large.
 
-The proof compares two expressions for the Taylor coefficients of $F$ at a fixed real point $\sigma>1$. The nearest conjugate pair of poles makes some of these coefficients positive and large. To bound the same coefficients from above, we split their integral representations at $\log Y$ and $\lambda\log Y$. After applying \eqref{eq:linear-growth}, the outer integrals have kernel
+The proof compares two expressions for the Taylor coefficients of $F$ at a fixed real point $\sigma>1$. The nearest conjugate pair of poles makes some of these coefficients positive and large. To bound the same coefficients from above, we split their integral representations at $\log Y$ and $\lambda\log Y$. After applying Equation~\eqref{eq:linear-growth}, the outer integrals have kernel
 \[
 e^{-(\sigma-1)u}\frac{u^{n-1}}{(n-1)!}.
 \]
@@ -355,7 +435,7 @@ T_{n-1}
 G(e^u)e^{-\sigma u}
 \frac{u^{n-1}}{(n-1)!}\,du.
 \end{equation}
-The bound \eqref{eq:linear-growth} justifies differentiation under the integral.
+The bound in Equation~\eqref{eq:linear-growth} justifies differentiation under the integral.
 
 Let $R_\rho\ne 0$ be the residue of $F$ at $\rho$. Subtracting the two principal parts gives
 \[
@@ -383,7 +463,7 @@ Write
 \qquad
 R_\rho=|R_\rho|e^{i\alpha},
 \]
-where $0<\varphi<\pi/2$. Differentiating the principal parts in \eqref{eq:coefficient-integral}, we obtain
+where $0<\varphi<\pi/2$. Differentiating the principal parts in Equation~\eqref{eq:coefficient-integral}, we obtain
 \begin{equation}\label{eq:coefficient-poles}
 T_{n-1}
 =
@@ -404,7 +484,7 @@ Call an integer $n$ good if
 \[
 \cos(\alpha+n\varphi)\geq \frac12.
 \]
-Lemma~\ref{thm:cosine-blocks} gives a fixed integer $N_\varphi$ such that every block of $N_\varphi$ consecutive integers contains a good integer. It follows from \eqref{eq:coefficient-poles} that there is an $n_0$ such that every good $n\geq n_0$ satisfies
+Lemma~\ref{thm:cosine-blocks} gives a fixed integer $N_\varphi$ such that every block of $N_\varphi$ consecutive integers contains a good integer. By Equation~\eqref{eq:coefficient-poles}, there is an $n_0$ such that every good $n\geq n_0$ satisfies
 \begin{equation}\label{eq:coefficient-lower-bound}
 T_{n-1}
 \geq
@@ -442,12 +522,12 @@ e^{-au}\frac{u^{n-1}}{(n-1)!}\,du\\
 2r^{-n}e^{-dn/2}.
 \end{aligned}
 \end{equation}
-On these outer intervals, \eqref{eq:linear-growth} gives
+On these outer intervals, Equation~\eqref{eq:linear-growth} gives
 \[
 |G(e^u)|e^{-\sigma u}\leq Be^{-au}.
 \]
 
-On the middle interval, \eqref{eq:window-bound} gives
+On the middle interval, Equation~\eqref{eq:window-bound} gives
 \[
 G(e^u)e^{-\sigma u}
 \leq
@@ -469,7 +549,7 @@ C(\sigma-\theta)^{-n}
 Cq^n r^{-n}.
 \end{aligned}
 \]
-Together with \eqref{eq:tail-estimate}, this proves the upper bound
+Together with Equation~\eqref{eq:tail-estimate}, this proves the upper bound
 \begin{equation}\label{eq:coefficient-upper-bound}
 T_{n-1}
 \leq
@@ -477,11 +557,11 @@ r^{-n}\left(2Be^{-dn/2}+Cq^n\right)
 \qquad(c_1aL\leq n\leq c_2aL).
 \end{equation}
 
-\emph{The contradiction.} The length of the interval in \eqref{eq:index-window} satisfies
+\emph{The contradiction.} The length of the interval in Equation~\eqref{eq:index-window} satisfies
 \[
 (c_2-c_1)a\log Y \xrightarrow{Y\to\infty} \infty.
 \]
-For every sufficiently large $Y$ satisfying the window bound, the interval of indices therefore contains $N_\varphi$ consecutive integers, all at least $n_0$. Choose a good integer $n$ among them. Comparing \eqref{eq:coefficient-lower-bound} and \eqref{eq:coefficient-upper-bound} gives
+For every sufficiently large $Y$ satisfying the window bound, the interval of indices therefore contains $N_\varphi$ consecutive integers, all at least $n_0$. Choose a good integer $n$ among them. Comparing Equations~\eqref{eq:coefficient-lower-bound} and~\eqref{eq:coefficient-upper-bound} gives
 \[
 \frac{|R_\rho|}{2}
 \leq
@@ -494,6 +574,15 @@ In contrapositive form, Theorem~\ref{thm:window-criterion} says that a zero with
 \[
 G(x)>Cx^\theta.
 \]
+
+Figure~\ref{fig:kernels} shows why one window suffices in the proof. It plots the integrands of Equation~\eqref{eq:tail-estimate}, normalized to total integral one, for five integers $n$ in the range in Equation~\eqref{eq:index-window}. Each integrand peaks near $n/a$, between $c_1L$ and $c_2L$, and the window $L\le u\le\lambda L$ holds all of its integral except the two tails that Equation~\eqref{eq:tail-estimate} bounds, which here amount to at most $4.3\times10^{-5}$ of the total.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/kernels.pdf}
+\caption{The integrands of Equation~\eqref{eq:tail-estimate}, normalized to total integral one, for five integers $n$ in the range in Equation~\eqref{eq:index-window}, with $aL=1600$, $\lambda=3/2$, $c_1=1.1$ and $c_2=1.35$. The shaded band marks the window $L\le u\le\lambda L$ of the proof of Theorem~\ref{thm:window-criterion}.}
+\label{fig:kernels}
+\end{figure}
 
 \subsection{The estimate sufficient for the Riemann hypothesis}\label{subsec:rh-estimate}
 
@@ -547,7 +636,7 @@ The functional equation~\cite[Eqs.~(25.4.3)--(25.4.4)]{dlmf-zeta}
 reflects every nontrivial zero to a nontrivial zero on the other side of the line $\operatorname{Re}s=1/2$. Hence every nontrivial zero has real part at least $1/2$, and all nontrivial zeros lie on that line.
 \end{proof}
 
-For each fixed $\varepsilon$, the constants in \eqref{eq:rh-window-bound} must work throughout an unbounded family of windows. The constants, the starting threshold, and the windows themselves may depend on $\varepsilon$. We fix the coefficient $c$ before choosing $\varepsilon$.
+For each fixed $\varepsilon$, the constants in Equation~\eqref{eq:rh-window-bound} must work throughout an unbounded family of windows. The constants, the starting threshold, and the windows themselves may depend on $\varepsilon$. We fix the coefficient $c$ before choosing $\varepsilon$.
 
 It therefore suffices to construct, for every sufficiently small $\varepsilon>0$, arbitrarily large windows $[Y,Y^{3/2}]$ on which
 \[
@@ -582,9 +671,9 @@ Unconditionally $1/2\le\Theta\le1$, and
  |\psi(t)-t|\le A t^\Theta\log^2(2t)\qquad(t\ge2)
 \end{equation}
 for an absolute constant $A>0$.
-For $t\ge2$, put $x=\lfloor t\rfloor+1/2$. Then $\psi(t)=\psi(x)$ and $|x-t|\le1/2$. Apply von Mangoldt's explicit formula at the half-integer $x$ with a truncation height $T$ comparable to $x$ \citep[Theorem~1]{kedlaya-von-mangoldt}. The truncation error is $O(\log^2(2x))$. Counting zeros with multiplicities, the unit-interval zero estimate \citep[Lemma~4]{kedlaya-von-mangoldt} gives $\sum_{|\operatorname{Im}\rho|\le T}1/|\rho|\ll\log^2(2T)$. Since $|x^\rho|\le x^\Theta$ and $x\asymp t$, the formula implies \eqref{eq:sampling-psi}, including the case $\Theta=1$.
+For $t\ge2$, put $x=\lfloor t\rfloor+1/2$. Then $\psi(t)=\psi(x)$ and $|x-t|\le1/2$. Apply von Mangoldt's explicit formula at the half-integer $x$ with a truncation height $T$ comparable to $x$ \citep[Theorem~1]{kedlaya-von-mangoldt}. The truncation error is $O(\log^2(2x))$. Counting zeros with multiplicities, the unit-interval zero estimate \citep[Lemma~4]{kedlaya-von-mangoldt} gives $\sum_{|\operatorname{Im}\rho|\le T}1/|\rho|\ll\log^2(2T)$. Since $|x^\rho|\le x^\Theta$ and $x\asymp t$, the formula implies Equation~\eqref{eq:sampling-psi}, including the case $\Theta=1$.
 
-Away from the integers, \eqref{eq:prime-sum} gives
+Away from the integers, Equation~\eqref{eq:prime-sum} gives
 $tG'(t)-G(t)=\psi(t)-t$. Integrate the derivative of $G(t)/t$ between successive integers. Continuity at the endpoints lets us add the integrals to obtain, for $2\le u\le y$,
 \begin{equation}\label{eq:sampling-identity}
  G(y)=\frac yuG(u)+y\int_u^y\frac{\psi(t)-t}{t^2}\,dt.
@@ -593,13 +682,13 @@ For $y$ in the window let $u$ be the largest mesh point at most $y$. Then
 $0\le y-u\le Ku^{1-\kappa}$ and $y/u\le1+Ku^{-\kappa}\le2$
 for all sufficiently large windows. The multiplier $y/u$ is positive,
 so the one-sided bound at $u$ suffices. By
-\eqref{eq:sampling-psi}--\eqref{eq:sampling-identity}, there are
+Equations~\eqref{eq:sampling-psi}--\eqref{eq:sampling-identity}, there are
 constants $C_1,C_2>0$, independent of the window, such that
 \begin{equation}\label{eq:sampling-propagation}
  G(y)\le C_1 y^\theta+C_2 y^{\Theta-\kappa}\log^2(2y)
  \qquad(Y\le y\le Y^\lambda).
 \end{equation}
-Since $t^{\Theta-2}\le u^{\Theta-2}$ for $t\ge u$, the gap bound controls the integral term in \eqref{eq:sampling-identity} by
+Since $t^{\Theta-2}\le u^{\Theta-2}$ for $t\ge u$, the gap bound controls the integral term in Equation~\eqref{eq:sampling-identity} by
 $AKy u^{\Theta-1-\kappa}\log^2(2y)
 \le4AKy^{\Theta-\kappa}\log^2(2y)$.
 
@@ -607,7 +696,7 @@ If $\Theta>\theta$, choose
 \[
  \max\{\theta,\Theta-\kappa\}<\theta'<\Theta.
 \]
-Then \eqref{eq:sampling-propagation} gives
+Then Equation~\eqref{eq:sampling-propagation} gives
 $G(y)\le C' y^{\theta'}$ on arbitrarily large full windows, with one
 constant $C'>0$. Since $0\le\theta'<1$,
 Theorem~\ref{thm:window-criterion} excludes all zeros with real part
@@ -634,7 +723,7 @@ Consecutive $k$th powers have gaps at most $K_k u^{1-1/k}$ after a
 node $u$, for a constant $K_k$ depending only on $k$.
 For each $y\in[Z,Z^{\lambda'}]$ the preceding $k$th power
 $u=\lfloor y^{1/k}\rfloor^k$ belongs to $[Y,Y^\lambda]$ once $Y$
-is large. The comparison \eqref{eq:sampling-propagation} therefore
+is large. The comparison in Equation~\eqref{eq:sampling-propagation} therefore
 holds throughout $[Z,Z^{\lambda'}]$ with $\kappa=1/k$.
 If $\Theta>\theta$, choose
 $\max\{\theta,\Theta-1/k\}<\theta'<\Theta$.
@@ -642,3 +731,12 @@ The resulting bound $G(y)\le C'y^{\theta'}$ on these arbitrarily large
 windows contradicts Theorem~\ref{thm:window-criterion} as before.
 Passing to $[Z,Z^{\lambda'}]$ allows both endpoints of the original window to fall between perfect powers.
 \end{proof}
+
+Figure~\ref{fig:sampling} shows the identity in Equation~\eqref{eq:sampling-identity} on the window $10^{5}\le y\le10^{15/2}$ with the perfect squares as the mesh, the case $k=2$ of Corollary~\ref{cor:power-sampling}. For each $y$ we take $u$ to be the largest square at most $y$, so the band shows how far $G(y)$ moves from $(y/u)G(u)$ between samples. Its half-width falls from $2.1\times10^{-3}\sqrt y$ near $10^{5}$ to $2.4\times10^{-4}\sqrt y$ near $10^{15/2}$, about a tenth of the oscillation of $G$ at the start of the window and a hundredth at its end.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/sampling.pdf}
+\caption{The function $G(y)/\sqrt y$ (curve) and the integral term of Equation~\eqref{eq:sampling-identity} divided by $\sqrt y$ (band), with $u$ the largest perfect square at most $y$, on the window $Y\le y\le Y^{3/2}$ for $Y=10^{5}$.}
+\label{fig:sampling}
+\end{figure}

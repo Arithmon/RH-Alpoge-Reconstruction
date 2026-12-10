@@ -8,7 +8,7 @@ quadratic field. Put $\lambda_1=L'(1,\chi)/L(1,\chi)$ and
   \qquad(y\ge1).
 \]
 Write $r_+=\max\{r,0\}$. At $y=a/w$, the definition of $G$ in
-\eqref{eq:prime-sum} gives
+Equation~\eqref{eq:prime-sum} gives
 \begin{align*}
   \sum_{n\ge1}\Lambda(n)(1-\chi(n))(a/n-w)_+
     &=a\bigl(\log(a/w)-1-\gamma+\lambda_1\bigr)\\
@@ -63,21 +63,21 @@ Then the excess $D=S-\mathcal M$ satisfies
 \end{proposition}
 
 \begin{proof}
-Average \eqref{eq:acct-source} and use \eqref{eq:acct-base}. Splitting
+Average Equation~\eqref{eq:acct-source} and use Equation~\eqref{eq:acct-base}. Splitting
 $\mu^N_u=(\mu^N_u-h_u)+h_u$ gives
 \begin{align*}
   \Gamma
   &\le \langle\mu^N-h\rangle+\langle h+E\rangle-\mathcal L+e_2+e_7\\
   &\le \mu^C+\langle h\rangle-\mathcal L+\langle E\rangle+e_2+e_3+e_7
 \end{align*}
-by \eqref{eq:acct-mean}. The first three terms on the last line form
-the mean of the left side of \eqref{eq:acct-height}. Hence
+by Equation~\eqref{eq:acct-mean}. The first three terms on the last line form
+the mean of the left side of Equation~\eqref{eq:acct-height}, and averaging Equation~\eqref{eq:acct-height} over $u$ gives
 \[
   \Gamma\le H_\Omega+\big\langle E_u-A\log T_u\big\rangle_u
     +e_2+e_3+e_4+e_7.
 \]
 Since $A>0$, subtracting $A$ times the lower bound
-\eqref{eq:acct-prime} from the upper bound \eqref{eq:acct-local} cancels
+in Equation~\eqref{eq:acct-prime} from the upper bound in Equation~\eqref{eq:acct-local} cancels
 $mAg$ for each $u$ and gives
 \[
   E_u-A\log T_u
@@ -88,7 +88,7 @@ so that
 \[
   H_\Omega-A\sum_{j=1}^m\log(\bar w_j v/\pi)=\mathcal M.
 \]
-Inequality~\eqref{eq:acct-gain} now gives \eqref{eq:account-excess}.
+Equation~\eqref{eq:acct-gain} now gives Equation~\eqref{eq:account-excess}.
 \end{proof}
 
 In the construction of \citet[\S15.1]{adriazola-grh}, $j$ numbers the successive theta lifts and $t$ indexes the weights at the top of the chain. Fix a shift $u_0$ of the nodes. For this shift the construction supplies a finite family of period maps $B_u\colon N_u\to R^\vee$ and corresponding primes $T_u$. For the accounting inequality, $u$ simply labels a member of that family and $R^\vee$ denotes the dual of the lattice $R$. Take
@@ -99,19 +99,19 @@ In the construction of \citet[\S15.1]{adriazola-grh}, $j$ numbers the successive
   \mu^C=\mu(R^\vee).
 \]
 Here $M_u$ is the base lattice for index $u$. For each lattice $L$, $\mu(L)$ denotes its slope, twice its normalized Arakelov degree divided by its rank in the convention of \citet[\S15.1]{adriazola-grh}. The height bound $h_u$ for $B_u$ occurs in
-both \eqref{eq:acct-mean} and \eqref{eq:acct-height}.
+both Equations~\eqref{eq:acct-mean} and~\eqref{eq:acct-height}.
 The number $\Gamma$ sums the net divisibility gains at inert primes.
 
 Take $\chi=\chi_{-d}$ for the auxiliary quadratic field of discriminant
-$-d$, and use its $\lambda_1$ in \eqref{eq:account-main}.
+$-d$, and use its $\lambda_1$ in Equation~\eqref{eq:account-main}.
 If $S_{jt}$ denotes the contribution of the pair $(j,t)$ to the
-sum over prime powers for $u_0$, then $S=\sum_{j,t}S_{jt}$ and \eqref{eq:account-excess} bounds the excess
+sum over prime powers for $u_0$, then $S=\sum_{j,t}S_{jt}$ and Equation~\eqref{eq:account-excess} bounds the excess
 \[
   D_{u_0}=\sum_{j,t}\left[
     S_{jt}-a_t\bigl(\log(a_t/\bar w_j)-1-\gamma+\lambda_1\bigr)
   \right].
 \]
 The nodes in $S_{jt}$ and in $\bar w_j$ must come from the same shift
-and the same chain. To use \eqref{eq:account-excess} on a window, the
+and the same chain. To use Equation~\eqref{eq:account-excess} on a window, the
 arithmetic construction must realize the seven inequalities together
 and bound their total error uniformly throughout the window.

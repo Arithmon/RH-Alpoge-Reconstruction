@@ -3,8 +3,7 @@
 Proposition~\ref{prop:one-shift} gives an upper bound for $G(x)$ once we divide the arithmetic excess by $Q$ and apply the three character estimates. We now specify how large an excess the sparse-sampling lemma allows at each mesh point.
 
 At a point $x$ put $a=xb$ and keep $Q=N_Tmb\delta_2/2$ from
-\S\ref{sec:weights}. Let $m$ be the number of lifts and $k$ the
-positive index of the first Hermitian space in the chain, the dimension of a maximal subspace on which the form is positive definite. The rank choices in
+\S\ref{sec:weights}. Let $m$ and $k$ be positive integers. In the arithmetic construction, $m$ counts the theta lifts in a chain and $k$ is the positive index of the first Hermitian space in the chain, the dimension of a maximal subspace on which its form is positive definite. The rank choices in
 \citep[Proposition~5.15]{adriazola-grh} satisfy
 \begin{equation}\label{eq:arithmetic-ranks}
   x^{1/2-\varepsilon}\le m\le x^{1/2+\varepsilon/2},
@@ -18,24 +17,24 @@ Write
 \begin{hypothesis}[One-shift arithmetic]\label{hyp:one-shift-arithmetic}
 For arbitrarily small $0<\varepsilon<1/52$ there are constants
 $J\ge3/2$, $K>0$ and $0<\kappa_\varepsilon<1$ with the following property for arbitrarily
-large $Y$. There is a window $[U,U^J]$ containing $[Y,Y^{3/2}]$ and a pair of distinct primes $q,d$ with $q\equiv3\pmod8$, $d\equiv7\pmod{16}$ and $d\equiv-1\pmod q$. For this pair, estimates \eqref{eq:field-window-bound} and \eqref{eq:field-large-arguments} hold in their stated ranges on the window. There is a finite mesh
+large $Y$. There is a window $[U,U^J]$ containing $[Y,Y^{3/2}]$ and a pair of distinct primes $q,d$ with $q\equiv3\pmod8$, $d\equiv7\pmod{16}$ and $d\equiv-1\pmod q$. For this pair, the estimates in Equations~\eqref{eq:field-window-bound} and~\eqref{eq:field-large-arguments} hold in their stated ranges on the window. There is a finite mesh
 \[
   Y=x_0<\cdots<x_\nu=Y^{3/2},\qquad
   x_{i+1}-x_i\le Kx_i^{1-\kappa_\varepsilon}\quad(0\le i<\nu).
 \]
-At each mesh point $x$, take $n$ to be the least power of two at least $x^{2+8\varepsilon}$, as in Proposition~\ref{prop:field-window}. There are ranks satisfying
-\eqref{eq:arithmetic-ranks}, a set $T_2$ with $N_2\ge nx^{-\varepsilon}$,
+At each mesh point $x$, take $n$ to be the least power of two at least $x^{2+8\varepsilon}$, as in Proposition~\ref{prop:field-window}. There are positive integers $m,k$ satisfying
+Equation~\eqref{eq:arithmetic-ranks}, a set $T_2$ with $N_2\ge nx^{-\varepsilon}$,
 and a weight set $T$ satisfying the size and translate bounds of
 Lemma~\ref{lem:weight-count}. For this $T$ there are a shift $u_0\in H$,
-weights $(a_t)_{t\in T}$ and nodes satisfying \eqref{eq:weight-ranges}
+weights $(a_t)_{t\in T}$ and nodes satisfying Equation~\eqref{eq:weight-ranges}
 such that
 \begin{equation}\label{eq:arithmetic-bound}
   D_{u_0}\le x^{5\varepsilon}\mathcal B .
 \end{equation}
-Here $D_{u_0}=\sum_{j,t} S_{jt}-\mathcal M$, where \S\ref{sec:weights} defines each $S_{jt}$ by the \hyperlink{paper-one-sjt}{sum over prime powers} and \eqref{eq:account-main} defines $\mathcal M$.
+Here $D_{u_0}=\sum_{j,t} S_{jt}-\mathcal M$, where \S\ref{sec:weights} defines each $S_{jt}$ by the \hyperlink{paper-one-sjt}{sum over prime powers} and Equation~\eqref{eq:account-main} defines $\mathcal M$.
 \end{hypothesis}
 
-For each $\varepsilon$ we choose $J,K,\kappa_\varepsilon$ before choosing any windows. We choose $q,d$ once per window and may choose the sets, ranks and shift separately at each mesh point. Proposition~\ref{prop:accounting} gives one way to prove \eqref{eq:arithmetic-bound}. On a single chain with the chosen weights and nodes, establish \eqref{eq:acct-gain}--\eqref{eq:acct-base} with errors satisfying
+For each $\varepsilon$ we choose $J,K,\kappa_\varepsilon$ before choosing any windows. We choose $q,d$ once per window and may choose the sets, the integers $m,k$ and the shift separately at each mesh point. The arithmetic construction proves Equation~\eqref{eq:arithmetic-bound} through Proposition~\ref{prop:accounting}, by establishing Equations~\eqref{eq:acct-gain}--\eqref{eq:acct-base} on a single chain of theta lifts with the chosen weights and nodes, with errors $e_1,\dots,e_7$ that satisfy
 \[
   e_1+e_2+e_3+e_4+e_5+A e_6+e_7\le x^{5\varepsilon}\mathcal B,
   \qquad A=\sum_{t\in T}a_t .
@@ -54,18 +53,17 @@ $\theta=1/2+8\varepsilon<1$. At a mesh point, division by $Q$ gives
      +\frac{4nm x^\varepsilon}{N_T\delta_2}.
 \]
 Since $\delta_2\ge x^{-\varepsilon}$ and $n/N_T\le2x^{\varepsilon/8}$,
-\eqref{eq:arithmetic-ranks} bounds the right side by
+Equation~\eqref{eq:arithmetic-ranks} bounds the right side by
 \[
   2x^{1/2+2\varepsilon}+2x^\varepsilon
   +8x^{1/2+21\varepsilon/8}\ll x^{1/2+3\varepsilon}.
 \]
-By \eqref{eq:one-shift}, \eqref{eq:field-projection} and
-\eqref{eq:field-window-bound}, the chosen shift therefore gives
+By Equations~\eqref{eq:one-shift}, \eqref{eq:field-projection} and~\eqref{eq:field-window-bound}, the chosen shift therefore gives
 \[
   G(x)\le\frac{D_{u_0}}{Q}+3x^{1/2+\varepsilon}+o(1)
        \ll_{\varepsilon} x^\theta .
 \]
-Here \eqref{eq:arithmetic-bound} bounds $D_{u_0}/Q$ after division by $Q$, and
+Here Equation~\eqref{eq:arithmetic-bound} bounds $D_{u_0}/Q$ after division by $Q$, and
 Proposition~\ref{prop:one-shift} bounds the error uniformly on the mesh.
 
 The bound at the mesh points has one constant for all the chosen

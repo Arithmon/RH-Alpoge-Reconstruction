@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo,microtype}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage{graphicx}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -25,7 +26,7 @@
 \setlength{\emergencystretch}{1.5em}
 \allowdisplaybreaks[2]
 \hypersetup{pdftitle={An Arithmetic Criterion for the Riemann Hypothesis: Exposition and Formal Verification},pdfauthor={Jimmie Adriazola}}
-\title{\bfseries An Arithmetic Criterion for the Riemann Hypothesis\\[4pt]\large Exposition and Formal Verification}
+\title{\bfseries An Arithmetic Criterion for the Riemann Hypothesis}
 \author{Jimmie Adriazola$^{1,2}$\thanks{\texttt{jimmie.adriazola@asu.edu}}\\[6pt]
 \small $^1$School of Mathematical and Statistical Sciences, Arizona State University,\\[-2pt]
 \small Tempe, AZ 85287, USA\\[3pt]
@@ -33,10 +34,11 @@
 \small Arizona State University, Tempe, AZ 85287, USA}
 
 \date{\small December 7, 2026}
+\hyphenation{Equation Equations}
 \begin{document}
 \maketitle
 \begin{abstract}
-We specialize the argument of Alp\"oge and Claude to the Riemann zeta function and give a sufficient condition for the Riemann hypothesis. The condition bounds the excess of a weighted sum over prime powers above its main term at selected points of arbitrarily large intervals $[Y,Y^{3/2}]$. We choose the weight indices to meet every translate of a given set nearly equally often. With two estimates for Dirichlet characters, a bound on the excess at one translate then gives an upper bound for a smoothed prime sum at the sample point. If the gap after $x$ is at most $Kx^{1-\kappa}$ for fixed $K,\kappa>0$, a bound of order $x^\theta$ for the smoothed sum at those points forces every nontrivial zero to have real part at most $\theta$. Letting $\theta$ decrease to $1/2$ gives the Riemann hypothesis. We verify all 13 numbered results in Lean.
+The Riemann hypothesis asserts that every nontrivial zero of the Riemann zeta function has real part one half. The explicit formula of Riemann and von Mangoldt shows that a zero with larger real part forces large oscillations in a weighted average of the error term in the prime number theorem, and upper bounds for that average on every long interval rule such zeros out. Levent Alp\"oge proves the Riemann hypothesis for Dirichlet $L$-functions by bounding the analogous averages with the excess of a weighted sum over prime powers above its expected size. The account of Alp\"oge's argument for the zeta function given by Michael Rubinstein bounds this excess on average over all cyclic shifts of the weights, and we show that a bound at a single shift, at points whose gaps grow more slowly than the points themselves, already implies the Riemann hypothesis. We verify every numbered result of this paper in Lean, leaving the bound on the excess at one shift as the next step on Alp\"oge's route toward a natural language proof of the Riemann hypothesis.
 \end{abstract}
 \input{sec1_intro}
 \input{sec2_criterion}
