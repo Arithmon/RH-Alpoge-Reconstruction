@@ -1,12 +1,17 @@
 \section{An analytic criterion for the Riemann hypothesis}\label{sec:criterion}
 
-Suppose that a nontrivial zero of $\zeta$ has real part greater than $\theta$. The corresponding pole of the Mellin transform forces large positive Taylor coefficients at indices separated by bounded gaps. An upper bound $G(x)\le Cx^\theta$ throughout a sufficiently large window would make every coefficient in a long block too small. We first prove this incompatibility, then treat bounds at sparse sample points.
+This section shows that an upper bound $G(x)\le Cx^\theta$ on long intervals rules out zeros of $\zeta$ with real part greater than $\theta$. If $\zeta$ had a zero with real part greater than $\theta$, then $G$ would exceed $Cx^\theta$ somewhere in every long interval $[Y,Y^\lambda]$, for every constant $C$ (Theorem~\ref{thm:window-criterion}). Lemma~\ref{lem:sparse-sampling} then shows that the bound on $G$ is needed only at points spaced at most $Kx^{1-\kappa}$ apart. The arguments go back to Landau~\citep{landau1905} and to Kaczorowski and Pintz~\citep{kaczorowski-pintz}, and we write them out for $G$ so that the paper is self-contained and each step matches our Lean proof.
 
 \subsection{The smoothed prime sum}\label{subsec:smoothed-prime-sum}
 
-Throughout, $G$ denotes the smoothed prime sum of Equation~\eqref{eq:prime-sum}, where $\Lambda$ is the von Mangoldt function and $\gamma$ is Euler's constant. The terms $-x\log x+(1+\gamma)x$ cancel the singularity at $s=1$ in the Mellin transform. The remaining poles in $\operatorname{Re}s>0$ occur precisely at the nontrivial zeros of $\zeta$. The Lean formalization of this manuscript \citep{justrh-lean} defines $G$ as \lean{JustRH.G}.
+Throughout, $G$ denotes the smoothed prime sum of Equation~\eqref{eq:prime-sum}, where $\Lambda$ is the von Mangoldt function and $\gamma$ is Euler's constant. The Mellin transform of $G$ is given by
+\begin{equation}\label{eq:mellin-def}
+F(s)=\int_1^\infty G(x)x^{-s-1}\,dx
+\qquad(\operatorname{Re}s>1).
+\end{equation}
+The prime-power sum in Equation~\eqref{eq:prime-sum} gives $F$ a double pole at $s=1$, and the terms $-x\log x+(1+\gamma)x$ cancel that pole, so the poles of $F$ in $\operatorname{Re}s>0$ occur precisely at the nontrivial zeros of $\zeta$. The Lean formalization of this manuscript \citep{justrh-lean} defines $G$ as \lean{JustRH.G}.
 
-We first record the growth and regularity of $G$. Mertens' elementary estimate~\cite[Theorem~0.20]{vaughan-mertens} gives
+We first record the growth and regularity of $G$. Mertens' elementary estimate~\cite{mertens1874}, \cite[Theorem~0.20]{vaughan-mertens} gives
 \[
 \sum_{n\leq x}\frac{\Lambda(n)}{n}
 =
@@ -64,7 +69,6 @@ Consequently
 \begin{equation}\label{eq:mellin-transform}
 \begin{aligned}
 F(s)
-&:=\int_1^\infty G(x)x^{-s-1}\,dx\\
 &=
 -\frac{\zeta'(s)}{\zeta(s)}\frac{1}{s(s-1)}
 -\frac{1}{(s-1)^2}
@@ -73,7 +77,7 @@ F(s)
 \end{aligned}
 \end{equation}
 
-The meromorphic continuation and Laurent expansion of $\zeta$~\cite[Eq.~(25.2.4)]{dlmf-zeta} give
+The meromorphic continuation~\cite{riemann1859} and Laurent expansion of $\zeta$~\cite[Eq.~(25.2.4)]{dlmf-zeta} give
 \[
 -\frac{\zeta'(s)}{\zeta(s)}
 =
@@ -113,7 +117,7 @@ The function $F$ does not have positive real poles. For real $0<t<1$, the altern
 \sum_{j\geq 1}
 \left((2j-1)^{-t}-(2j)^{-t}\right)>0.
 \]
-Since $1-2^{1-t}<0$, the alternating series gives $\zeta(t)<0$. The point $s=1$ is removable for $F$, and $F$ is holomorphic in $\operatorname{Re}s>1$ by its integral representation. Finally, because $G$ is real,
+Since $1-2^{1-t}<0$, the alternating series gives $\zeta(t)<0$. The point $s=1$ is removable for $F$, and $F$ is holomorphic in $\operatorname{Re}s>1$ by Equation~\eqref{eq:mellin-def}. Finally, because $G$ is real,
 \[
 F(\overline{s})=\overline{F(s)}.
 \]
@@ -125,7 +129,7 @@ The poles of $F$ also give an exact formula for $G$. The proofs below do not use
 \qquad
 \psi(t)=\sum_{n\le t}\Lambda(n),
 \]
-integrating von Mangoldt's explicit formula for $\psi$~\cite[Ch.~17]{davenport} term by term gives, for $x>1$,
+integrating von Mangoldt's explicit formula for $\psi$~\cite{vonmangoldt1895}, \cite[Ch.~17]{davenport} term by term gives, for $x>1$,
 \begin{equation}\label{eq:explicit-G}
 G(x)
 =
@@ -133,7 +137,7 @@ G(x)
 +\sum_{\rho}\frac{x^{\rho}}{\rho(1-\rho)}
 -\sum_{k\geq1}\frac{x^{-2k}}{2k(2k+1)},
 \end{equation}
-where $\rho$ runs over the nontrivial zeros of $\zeta$ counted with multiplicity. Each nontrivial zero contributes $x^\rho$ times its residue in Equation~\eqref{eq:pole-residue}, the constant $\log 2\pi$ is the residue of $F$ at $s=0$, and the last sum comes from the trivial zeros. The number of zeros with imaginary part between $0$ and $T$ grows like $T\log T$~\cite[Ch.~15]{davenport}, so the sum over $\rho$ converges absolutely. Davenport's evaluation of the sum of $1/\rho$ over the nontrivial zeros~\cite[Ch.~12]{davenport} gives
+where $\rho$ runs over the nontrivial zeros of $\zeta$ counted with multiplicity. Each nontrivial zero contributes $x^\rho$ times its residue in Equation~\eqref{eq:pole-residue}, the constant $\log 2\pi$ is the residue of $F$ at $s=0$, and the last sum comes from the trivial zeros. The number of zeros with imaginary part between $0$ and $T$ grows like $T\log T$~\cite{vonmangoldt1905}, \cite[Ch.~15]{davenport}, so the sum over $\rho$ converges absolutely. Davenport's evaluation of the sum of $1/\rho$ over the nontrivial zeros~\cite[Ch.~12]{davenport} gives
 \begin{equation}\label{eq:c0}
 c_0
 =
@@ -169,7 +173,7 @@ Figure~\ref{fig:spectrum} shows these peaks at the first fourteen zeros, each wi
 \begin{figure}[t]
 \centering
 \includegraphics{figures/explicit_formula.pdf}
-\caption{The function $g$ of Equation~\eqref{eq:G-log-scale} for $10^{5}\le x\le10^{8}$, computed from the primes (curve) and from Equation~\eqref{eq:explicit-G} with the first $3000$ zeros of $\zeta$ (markers).}
+\caption{Shown here is the function $g$ of Equation~\eqref{eq:G-log-scale} for $10^{5}\le x\le10^{8}$, computed from the primes (solid blue) and from the first $3000$ zeros of $\zeta$ (circles), to illustrate the explicit formula, Equation~\eqref{eq:explicit-G}, which writes $G$ as a sum over the zeros of $\zeta$.}
 \label{fig:explicit-formula}
 \end{figure}
 
@@ -280,7 +284,7 @@ Figure~\ref{fig:cosine-blocks} shows Lemma~\ref{thm:cosine-blocks} for $\varphi=
 \begin{figure}[t]
 \centering
 \includegraphics{figures/cosine_blocks.pdf}
-\caption{The angles $\alpha+j\varphi$ of Lemma~\ref{thm:cosine-blocks} on the unit circle, for $\varphi=0.9$ and the $N_\varphi=7$ consecutive integers $j$ from $n$ to $n+6$. The thick arc is where the cosine is at least $1/2$, and the angles on it are drawn in red.}
+\caption{The angles $\alpha+j\varphi$ of Lemma~\ref{thm:cosine-blocks} on the unit circle, for $\varphi=0.9$ and the $N_\varphi=7$ consecutive integers $j$ from $n$ to $n+6$. The thick arc is where the cosine is at least $1/2$, and the angles on it are drawn in orange.}
 \label{fig:cosine-blocks}
 \end{figure}
 
@@ -359,22 +363,16 @@ Lemma~\ref{thm:nearest-poles} starts from a pole to the right of the line $\oper
 
 \subsection{The window criterion}\label{subsec:window-criterion}
 
+A zero of $\zeta$ with real part $\beta_0>\theta$ gives $F$ a pole, and for a large real point $\sigma$ the pair of poles nearest to $\sigma$ makes some Taylor coefficients of $F$ at $\sigma$ positive and large. Differentiating Equation~\eqref{eq:mellin-def} under the integral sign writes the same coefficients as integrals of $G(e^u)e^{-u}$ against the kernel $e^{-(\sigma-1)u}u^{n-1}/(n-1)!$, and Lemma~\ref{thm:exponential-tails} makes the parts of these integrals with $u$ outside $[\log Y,\lambda\log Y]$ exponentially small when $n/(\sigma-1)$ lies strictly inside that interval. An upper bound for $G$ on $[Y,Y^\lambda]$ then bounds the remaining part, and the two estimates for the same coefficients contradict each other.
+
 \begin{theorem}[\lean{JustRH.window_criterion}]\label{thm:window-criterion}
-Let $0\leq\theta<1$. Suppose that there are constants $\lambda>1$ and $C>0$ such that, for arbitrarily large $Y$,
+Let $0\leq\theta<1$. Suppose that there are constants $\lambda>1$ and $C>0$ such that, for arbitrarily large real $Y$,
 \begin{equation}\label{eq:window-bound}
 G(x)\leq Cx^\theta
 \qquad(Y\leq x\leq Y^\lambda).
 \end{equation}
 Then $\zeta$ does not have zeros in the half-plane $\operatorname{Re}s>\theta$.
 \end{theorem}
-
-The same $C$ and $\lambda$ work on all the chosen windows. The gaps between windows may grow arbitrarily large.
-
-The proof compares two expressions for the Taylor coefficients of $F$ at a fixed real point $\sigma>1$. The nearest conjugate pair of poles makes some of these coefficients positive and large. To bound the same coefficients from above, we split their integral representations at $\log Y$ and $\lambda\log Y$. After applying Equation~\eqref{eq:linear-growth}, the outer integrals have kernel
-\[
-e^{-(\sigma-1)u}\frac{u^{n-1}}{(n-1)!}.
-\]
-Lemma~\ref{thm:exponential-tails} makes both outer integrals exponentially small when $n/(\sigma-1)$ lies strictly inside the logarithmic window. The upper bound for $G$ controls the middle integral.
 
 \begin{proof}
 Suppose that $\zeta$ has a zero $\rho_0$ with
@@ -570,7 +568,7 @@ G(x)>Cx^\theta.
 
 Figure~\ref{fig:kernels} shows why one window suffices in the proof. It plots the integrands of Equation~\eqref{eq:tail-estimate}, normalized to total integral one, for five integers $n$ in the range in Equation~\eqref{eq:index-window}. Each integrand peaks near $n/a$, between $c_1L$ and $c_2L$, and the window $L\le u\le\lambda L$ holds all of its integral except the two tails that Equation~\eqref{eq:tail-estimate} bounds, which here amount to at most $4.3\times10^{-5}$ of the total.
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics{figures/kernels.pdf}
 \caption{The integrands of Equation~\eqref{eq:tail-estimate}, normalized to total integral one, for five integers $n$ in the range in Equation~\eqref{eq:index-window}, with $aL=1600$, $\lambda=3/2$, $c_1=1.1$ and $c_2=1.35$. The shaded band marks the window $L\le u\le\lambda L$ of the proof of Theorem~\ref{thm:window-criterion}.}
@@ -588,7 +586,7 @@ Fix $c>0$. Suppose that, for every sufficiently small $\varepsilon>0$, there are
 \qquad
 C_\varepsilon>0
 \]
-such that, for arbitrarily large $Y$,
+such that, for arbitrarily large real $Y$,
 \begin{equation}\label{eq:rh-window-bound}
 G(x)
 \leq
@@ -620,7 +618,7 @@ C=C_\varepsilon,
 \]
 excludes this zero. Thus $\zeta$ does not have zeros with real part greater than $1/2$.
 
-The functional equation~\cite[Eqs.~(25.4.3)--(25.4.4)]{dlmf-zeta}
+The functional equation~\cite{riemann1859}, \cite[Eqs.~(25.4.3)--(25.4.4)]{dlmf-zeta}
 \[
 \xi(s)=\xi(1-s),
 \qquad
@@ -638,7 +636,7 @@ G(x)\ll_\varepsilon x^{1/2+c\varepsilon}
 with one fixed $c$. Sections~\ref{sec:weights} and~\ref{sec:arithmetic-bound} derive the mesh estimate from a bound for the excess at one shift.
 
 \begin{remark}[Comparison with the original archive]\label{rem:source-trace}
-A separate \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/0333315e5efabdc646621d3cf7a276682e99214e/audit/source_trace_window}{Lean calculation} specializes a window estimate of Alp\"oge and Claude~\citep{alpoge-archive} to the character of conductor one. With the hypotheses of the archive's window estimate, the calculation gives $G(x)\le x^{1/2+\delta}$ throughout arbitrarily large windows $[Y,Y^{3/2}]$, for each $\delta>0$. Corollary~\ref{thm:rh-criterion} applies with $c=1$. Theorem~\ref{thm:arithmetic-rh} derives its estimate from Hypothesis~\ref{hyp:one-shift-arithmetic}.
+A separate \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/0333315e5efabdc646621d3cf7a276682e99214e/audit/source_trace_window}{Lean calculation} specializes a window estimate of Alp\"oge~\citep{alpoge-archive} to the character of conductor one. With the hypotheses of the archive's window estimate, the calculation gives $G(x)\le x^{1/2+\delta}$ throughout arbitrarily large windows $[Y,Y^{3/2}]$, for each $\delta>0$. Corollary~\ref{thm:rh-criterion} applies with $c=1$. Theorem~\ref{thm:arithmetic-rh} derives its estimate from Hypothesis~\ref{hyp:one-shift-arithmetic}.
 \end{remark}
 
 \subsection{Sampling on sparse meshes}\label{subsec:sparse-sampling}
@@ -647,7 +645,7 @@ A gap of length $O(x^{1-\kappa})$ after $x$ saves a factor of $x^\kappa$ compare
 
 \begin{lemma}[sparse sampling, \lean{JustRH.sparse_sampling}]\label{lem:sparse-sampling}
 Fix $0\le\theta<1$, $\lambda>1$, $0<\kappa<1$ and $C,K>0$.
-Suppose that for arbitrarily large $Y$ there is a finite mesh
+Suppose that for arbitrarily large real $Y$ there is a finite mesh
 \[
  Y=x_0<\cdots<x_\nu=Y^\lambda
 \]
@@ -664,7 +662,7 @@ Unconditionally $1/2\le\Theta\le1$, and
  |\psi(t)-t|\le A t^\Theta\log^2(2t)\qquad(t\ge2)
 \end{equation}
 for an absolute constant $A>0$.
-For $t\ge2$, put $x=\lfloor t\rfloor+1/2$. Then $\psi(t)=\psi(x)$ and $|x-t|\le1/2$. Apply von Mangoldt's explicit formula at the half-integer $x$ with a truncation height $T$ comparable to $x$ \citep[Theorem~1]{kedlaya-von-mangoldt}. The truncation error is $O(\log^2(2x))$. Counting zeros with multiplicities, the unit-interval zero estimate \citep[Lemma~4]{kedlaya-von-mangoldt} gives $\sum_{|\operatorname{Im}\rho|\le T}1/|\rho|\ll\log^2(2T)$. Since $|x^\rho|\le x^\Theta$ and $x\asymp t$, the formula implies Equation~\eqref{eq:sampling-psi}, including the case $\Theta=1$.
+For $t\ge2$, put $x=\lfloor t\rfloor+1/2$. Then $\psi(t)=\psi(x)$ and $|x-t|\le1/2$. Apply von Mangoldt's explicit formula~\citep{vonmangoldt1895} at the half-integer $x$ with a truncation height $T$ comparable to $x$ \citep[Theorem~1]{kedlaya-von-mangoldt}. The truncation error is $O(\log^2(2x))$. Counting zeros with multiplicities, the unit-interval zero estimate \citep[Lemma~4]{kedlaya-von-mangoldt} gives $\sum_{|\operatorname{Im}\rho|\le T}1/|\rho|\ll\log^2(2T)$. Since $|x^\rho|\le x^\Theta$ and $x\asymp t$, the formula implies Equation~\eqref{eq:sampling-psi}, including the case $\Theta=1$.
 
 Away from the integers, Equation~\eqref{eq:prime-sum} gives
 $tG'(t)-G(t)=\psi(t)-t$. Integrate the derivative of $G(t)/t$ between successive integers. Continuity at the endpoints lets us add the integrals to obtain, for $2\le u\le y$,
@@ -699,7 +697,7 @@ Thus $\Theta\le\theta$.
 
 \begin{corollary}[samples at perfect powers]\label{cor:power-sampling}
 Fix an integer $k\ge2$, $0\le\theta<1$, $\lambda>1$ and $C>0$.
-Suppose that for arbitrarily large $Y$,
+Suppose that for arbitrarily large real $Y$,
 \[
  G(n^k)\le C(n^k)^\theta
  \qquad\text{whenever }n\in\mathbb Z_{\ge1},\quad Y\le n^k\le Y^\lambda.

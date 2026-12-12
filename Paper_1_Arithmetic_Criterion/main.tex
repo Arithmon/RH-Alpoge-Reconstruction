@@ -5,6 +5,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks,pdfencoding=auto]{hyperref}
 \usepackage{graphicx}
+\usepackage{framed}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -33,12 +34,12 @@
 \small $^2$Simon A. Levin Mathematical, Computational and Modeling Sciences Center,\\[-2pt]
 \small Arizona State University, Tempe, AZ 85287, USA}
 
-\date{\small December 7, 2026}
+\date{\small December 11, 2026}
 \hyphenation{Equation Equations}
 \begin{document}
 \maketitle
 \begin{abstract}
-The Riemann hypothesis asserts that every nontrivial zero of the Riemann zeta function has real part one half. The explicit formula of Riemann and von Mangoldt shows that a zero with larger real part forces large oscillations in a weighted average of the error term in the prime number theorem, and upper bounds for that average on every long interval rule such zeros out. Levent Alp\"oge proves the Riemann hypothesis for Dirichlet $L$-functions by bounding the analogous averages with the excess of a weighted sum over prime powers above its expected size. The account of Alp\"oge's argument for the zeta function given by Michael Rubinstein bounds this excess on average over all cyclic shifts of the weights, and we show that a bound at a single shift, at points whose gaps grow more slowly than the points themselves, already implies the Riemann hypothesis. We verify every numbered result of this paper in Lean, leaving the bound on the excess at one shift as the next step on Alp\"oge's route toward a natural language proof of the Riemann hypothesis.
+The Riemann hypothesis states that every nontrivial zero of the Riemann zeta function has real part one half. Von Koch showed in 1901 that the hypothesis holds exactly when the count of primes stays within about a square root of its expected value, and in 1905 Landau showed that a one-sided bound on a smoothed version of that count suffices. Levent Alp\"oge, along these lines, proved the hypothesis for Dirichlet $L$-functions entirely in Lean, and Michael Rubinstein's account of his argument for the zeta function derives the one-sided bound from a weighted sum over prime powers, averaged over all cyclic shifts of its weights on whole intervals. We show that a bound on the weighted sum at a single shift, at sample points whose gaps grow more slowly than the points themselves, already proves the Riemann hypothesis. We check every numbered result of the paper in Lean, leaving the verification of the bound on the weighted sum at one shift as the next step toward understanding Alp\"oge's proof of the Riemann hypothesis.
 \end{abstract}
 \input{sec1_intro}
 \input{sec2_criterion}
@@ -46,8 +47,9 @@ The Riemann hypothesis asserts that every nontrivial zero of the Riemann zeta fu
 \input{sec4_auxiliary_field}
 \input{sec5_weights}
 \input{sec6_arithmetic_bound}
-\input{verification}
 \input{acknowledgments}
 \bibliographystyle{plainnat}
 \bibliography{references}
+\appendix
+\input{verification}
 \end{document}

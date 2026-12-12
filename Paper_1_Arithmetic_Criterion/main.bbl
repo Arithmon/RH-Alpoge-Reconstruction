@@ -1,4 +1,4 @@
-\begin{thebibliography}{15}
+\begin{thebibliography}{39}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -39,12 +39,13 @@ Jimmie Adriazola.
   \href{https://github.com/jimjamzola/JustRH-Lean/tree/a2961ca27047a5af607afc42a85296b28f3496ce}{revision
   \texttt{a2961ca2}}.
 
-\bibitem[Alp{\"o}ge and {Claude}(2026)]{alpoge-archive}
-Levent Alp{\"o}ge and {Claude}.
+\bibitem[Alp{\"o}ge(2026)]{alpoge-archive}
+Levent Alp{\"o}ge.
 \newblock Lean source for the {Riemann} hypothesis.
 \newblock
   \href{https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005}{Original
   archive, revision \texttt{40e56bab}}, 2026.
+\newblock Written with Claude.
 
 \bibitem[Apostol(2026{\natexlab{a}})]{dlmf-number-theory}
 T.~M. Apostol.
@@ -62,16 +63,23 @@ T.~M. Apostol.
 \newblock URL \url{https://dlmf.nist.gov/25}.
 \newblock Release 1.2.8.
 
-\bibitem[{Claude Fable 5.2} et~al.(2026){Claude Fable 5.2}, {Codex Astra 6.2},
-  and {Gemini Carbon}]{rubinstein-zeta}
-{Claude Fable 5.2}, {Codex Astra 6.2}, and {Gemini Carbon}.
-\newblock The {Alp{\"o}ge}--{Claude} proof of the {Riemann} hypothesis
-  explained for the {Riemann} zeta function, 2026.
-\newblock Prepared at the behest of Michael O. Rubinstein.
-  \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf}{November
-  21 draft} and
-  \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf}{November
-  22 revision cited here}.
+\bibitem[Bombieri(1974)]{bombieri}
+Enrico Bombieri.
+\newblock Counting points on curves over finite fields (d'apr{\`e}s {S}. {A}.
+  {S}tepanov).
+\newblock In \emph{S{\'e}minaire Bourbaki 1972/73, Exp. 430}, volume 383 of
+  \emph{Lecture Notes in Math.}, pages 234--241. Springer, 1974.
+
+\bibitem[Brox(2026)]{brox-distill}
+Jos{\'e} Brox.
+\newblock Distilling the generalized {Riemann} hypothesis.
+\newblock \url{https://github.com/JoseBrox/GRH_distillation}, 2026.
+
+\bibitem[Chebyshev(1852)]{chebyshev}
+Pafnuty~L. Chebyshev.
+\newblock M{\'e}moire sur les nombres premiers.
+\newblock \emph{Journal de Math{\'e}matiques Pures et Appliqu{\'e}es},
+  17:\penalty0 366--390, 1852.
 
 \bibitem[Davenport(2000)]{davenport}
 Harold Davenport.
@@ -80,12 +88,50 @@ Harold Davenport.
 \newblock Springer-Verlag, New York, third edition, 2000.
 \newblock Revised and with a preface by Hugh L. Montgomery.
 
+\bibitem[de~la Vall{\'e}e~Poussin(1896)]{delavalleepoussin1896}
+Charles-Jean de~la Vall{\'e}e~Poussin.
+\newblock Recherches analytiques sur la th{\'e}orie des nombres premiers.
+\newblock \emph{Annales de la Soci{\'e}t{\'e} Scientifique de Bruxelles},
+  20:\penalty0 183--256, 1896.
+
+\bibitem[de~la Vall{\'e}e~Poussin(1899)]{delavalleepoussin1899}
+Charles-Jean de~la Vall{\'e}e~Poussin.
+\newblock Sur la fonction $\zeta(s)$ de {Riemann} et le nombre des nombres
+  premiers inf{\'e}rieurs {\`a} une limite donn{\'e}e.
+\newblock \emph{M{\'e}moires couronn{\'e}s et autres m{\'e}moires publi{\'e}s
+  par l'Acad{\'e}mie royale des sciences, des lettres et des beaux-arts de
+  Belgique}, 59:\penalty0 1--74, 1899.
+
 \bibitem[de~Moura and Ullrich(2021)]{lean4}
 Leonardo de~Moura and Sebastian Ullrich.
 \newblock The {Lean} 4 theorem prover and programming language.
 \newblock In \emph{Automated Deduction -- {CADE} 28}, volume 12699 of
   \emph{Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
 \newblock \doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem[Epstein(2026)]{epstein-blueprint}
+Jonathan Epstein.
+\newblock Human-readable blueprint of the {Alp{\"o}ge} {RH} {Lean}
+  formalization.
+\newblock \url{https://github.com/jae-63/rh-alpoge-blueprint}, 2026.
+
+\bibitem[Gallagher(1970)]{gallagher}
+Patrick~X. Gallagher.
+\newblock A large sieve density estimate near $\sigma=1$.
+\newblock \emph{Inventiones Mathematicae}, 11:\penalty0 329--339, 1970.
+
+\bibitem[Hadamard(1896)]{hadamard1896}
+Jacques Hadamard.
+\newblock Sur la distribution des z{\'e}ros de la fonction $\zeta(s)$ et ses
+  cons{\'e}quences arithm{\'e}tiques.
+\newblock \emph{Bulletin de la Soci{\'e}t{\'e} Math{\'e}matique de France},
+  24:\penalty0 199--220, 1896.
+
+\bibitem[Iwaniec and Kowalski(2004)]{ik}
+Henryk Iwaniec and Emmanuel Kowalski.
+\newblock \emph{Analytic Number Theory}, volume~53 of \emph{American
+  Mathematical Society Colloquium Publications}.
+\newblock American Mathematical Society, Providence, RI, 2004.
 
 \bibitem[Kaczorowski and Pintz(1987)]{kaczorowski-pintz}
 Jerzy Kaczorowski and J{\'a}nos Pintz.
@@ -102,6 +148,60 @@ Kiran~S. Kedlaya.
 \newblock URL \url{https://kskedlaya.org/18.785/von-mangoldt.pdf}.
 \newblock Theorem 1 and Lemma 4.
 
+\bibitem[Landau(1905)]{landau1905}
+Edmund Landau.
+\newblock {\"U}ber einen {S}atz von {T}schebyschef.
+\newblock \emph{Math. Ann.}, 61:\penalty0 527--550, 1905.
+
+\bibitem[{Lean FRO and Mathlib Initiative}(2026)]{lean-fro-rh}
+{Lean FRO and Mathlib Initiative}.
+\newblock Lean verification of the {Riemann} hypothesis.
+\newblock
+  \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean
+  community blog}, 2026.
+\newblock Joint statement, 21 November 2026.
+
+\bibitem[Mertens(1874)]{mertens1874}
+Franz Mertens.
+\newblock Ein {Beitrag} zur analytischen {Zahlentheorie}.
+\newblock \emph{Journal f{\"u}r die reine und angewandte Mathematik},
+  78:\penalty0 46--62, 1874.
+
+\bibitem[Montgomery(1971)]{montgomerytopics}
+Hugh~L. Montgomery.
+\newblock \emph{Topics in Multiplicative Number Theory}, volume 227 of
+  \emph{Lecture Notes in Mathematics}.
+\newblock Springer-Verlag, Berlin, 1971.
+
+\bibitem[Naskr{\k{e}}cki(2026)]{naskrecki-atlas}
+Bartosz Naskr{\k{e}}cki.
+\newblock The announced proof of the {Riemann} hypothesis: map, guide and
+  record of checks ({\texttt{riemann-rev}}), with the atlas of the proof.
+\newblock \url{https://github.com/nasqret/riemann-rev}, 2026.
+
+\bibitem[Page(1935)]{page}
+Arthur Page.
+\newblock On the number of primes in an arithmetic progression.
+\newblock \emph{Proceedings of the London Mathematical Society}, 39:\penalty0
+  116--141, 1935.
+
+\bibitem[Riemann(1859)]{riemann1859}
+Bernhard Riemann.
+\newblock Ueber die {Anzahl} der {Primzahlen} unter einer gegebenen
+  {Gr{\"o}sse}.
+\newblock \emph{Monatsberichte der K{\"o}niglich Preu{\ss}ischen Akademie der
+  Wissenschaften zu Berlin}, pages 671--680, 1859.
+
+\bibitem[Rubinstein(2026)]{rubinstein-zeta}
+Michael~O. Rubinstein.
+\newblock The {Alp{\"o}ge}--{Claude} proof of the {Riemann} hypothesis
+  explained for the {Riemann} zeta function, 2026.
+\newblock Written with Claude Fable 5.2, Codex Astra 6.2 and Gemini Carbon.
+  \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf}{November
+  21 draft} and
+  \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf}{November
+  22 revision cited here}.
+
 \bibitem[Sernau(2026)]{sernau-grh}
 Luke Sernau.
 \newblock {GRH} for {Dirichlet} {$L$}-functions, in {Lean} 4.
@@ -109,6 +209,23 @@ Luke Sernau.
   \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}{\texttt{lsernau/grh-lean},
   commit \texttt{72fead1}}, 2026.
 \newblock Readable edition, 25 November 2026.
+
+\bibitem[Siegel(1935)]{siegel1935}
+Carl~Ludwig Siegel.
+\newblock {\"U}ber die {Classenzahl} quadratischer {Zahlk{\"o}rper}.
+\newblock \emph{Acta Arithmetica}, 1:\penalty0 83--86, 1935.
+
+\bibitem[Slijep{\v{c}}evi{\'c}(2026)]{slijepcevic-outline}
+Sini{\v{s}}a Slijep{\v{c}}evi{\'c}.
+\newblock Outline of {Alp{\"o}ge}'s proof of the generalised {Riemann}
+  hypothesis.
+\newblock \texttt{hexagon:2611.00812v1}, 2026.
+
+\bibitem[Stepanov(1969)]{stepanov}
+Sergei~A. Stepanov.
+\newblock On the number of points of a hyperelliptic curve over a finite prime
+  field.
+\newblock \emph{Izv. Akad. Nauk SSSR Ser. Mat.}, 33:\penalty0 1171--1181, 1969.
 
 \bibitem[{The mathlib Community}(2020)]{mathlib}
 {The mathlib Community}.
@@ -123,5 +240,36 @@ Robert~C. Vaughan.
 \newblock Pennsylvania State University lecture notes, n.d.
 \newblock URL
   \url{https://personal.science.psu.edu/rcv4/568s20/568chapter00.pdf}.
+
+\bibitem[von Koch(1901)]{vonkoch1901}
+Helge von Koch.
+\newblock Sur la distribution des nombres premiers.
+\newblock \emph{Acta Mathematica}, 24:\penalty0 159--182, 1901.
+
+\bibitem[von Mangoldt(1895)]{vonmangoldt1895}
+Hans von Mangoldt.
+\newblock Zu {Riemanns} {Abhandlung} ``{Ueber} die {Anzahl} der {Primzahlen}
+  unter einer gegebenen {Gr{\"o}sse}''.
+\newblock \emph{Journal f{\"u}r die reine und angewandte Mathematik},
+  114:\penalty0 255--305, 1895.
+
+\bibitem[von Mangoldt(1905)]{vonmangoldt1905}
+Hans von Mangoldt.
+\newblock Zur {Verteilung} der {Nullstellen} der {Riemannschen} {Funktion}
+  $\xi(t)$.
+\newblock \emph{Mathematische Annalen}, 60:\penalty0 1--19, 1905.
+
+\bibitem[Weil(1948)]{weil1948}
+Andr{\'e} Weil.
+\newblock \emph{Sur les courbes alg{\'e}briques et les vari{\'e}t{\'e}s qui
+  s'en d{\'e}duisent}.
+\newblock Number 1041 in Actualit{\'e}s Scientifiques et Industrielles.
+  Hermann, Paris, 1948.
+
+\bibitem[Zhang(2026)]{zhang-note}
+Robin Zhang.
+\newblock A preliminary note on {Alp{\"o}ge}'s proposed proof of the
+  generalized {Riemann} hypothesis.
+\newblock \texttt{hexagon:2611.00809v2}, 2026.
 
 \end{thebibliography}

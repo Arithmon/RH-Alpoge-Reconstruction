@@ -1,6 +1,6 @@
 \section{The auxiliary field}\label{sec:auxiliary-field}
 
-We choose two imaginary quadratic fields for a whole interval $[U,U^J]$. At each point $x$ a third field supplies a cyclic group $H$ whose order depends on $x$. Summing over $H$ leaves four character sums. The two quadratic fields determine three of them, and the trivial character gives $G$.
+We choose two imaginary quadratic fields for a whole interval $[U,U^J]$. At each point $x$ a third field gives a cyclic group $H$ whose order depends on $x$. Summing over $H$ leaves four character sums. The two quadratic fields determine three of them, and the trivial character gives $G$.
 
 \subsection{The field and its primes}
 
@@ -79,7 +79,7 @@ $\mathbb Q(\sqrt{-d})$ ramifies among the three defining factors of
 $E$, so $I_d=\{0,(1,0,0)\}$. Each coset $k\sigma_d+I_d$ has one
 element outside $\Phi$, of mass $1/2$ in Equation~\eqref{eq:field-frobenius}.
 
-Figure~\ref{fig:galois} draws $\mathcal G$ for $q=3$, $d=23$ and $n=16$, the smallest primes with these congruences and the case $e=4$. Each element of $\mathcal G$ carries the least prime whose Frobenius is that element. The primes on the two rings outside $\Phi$ are inert in $\mathbb Q(\sqrt{-23})$, since a Frobenius $(i,j,[p])$ has $(-1)^i=\chi_{-23}(p)$, and the arrows show $p_t$ carrying each ring outside $\Phi$ onto a ring of $\Phi$.
+Figure~\ref{fig:galois} draws $\mathcal G$ for $q=3$, $d=23$ and $n=16$, the smallest primes with these congruences and the case $e=4$. We label each element of $\mathcal G$ with the least prime whose Frobenius is that element. The primes on the two rings outside $\Phi$ are inert in $\mathbb Q(\sqrt{-23})$, since a Frobenius $(i,j,[p])$ has $(-1)^i=\chi_{-23}(p)$, and the arrows show $p_t$ sending each ring outside $\Phi$ onto a ring of $\Phi$.
 
 \begin{figure}[t]
 \centering
@@ -133,6 +133,11 @@ $x^{2+8\varepsilon}$, and form $E$ with these same primes. Then
 Put $z=U^{\varepsilon/5}$, $z'=z\log^2 U$ and $X=U^J$.
 We use the two prime families of the selection argument
 \citep[\S5]{adriazola-grh}, with the following choices of primes.
+That argument rests on the prime number theorem for Dirichlet characters
+with the zero-free region of de la Vall\'ee Poussin~\citep{delavalleepoussin1899},
+\citep[Theorem~5.27]{ik}, on Page's theorem on exceptional zeros~\citep{page},
+and on Gallagher's estimate for primes in progressions to large
+moduli~\citep[Theorem~7]{gallagher}, which uses Siegel's theorem~\citep{siegel1935}.
 \[
   \frac{z}{2J^2}<\log q\le\frac{z}{J^2},\quad q\equiv3\pmod8,
   \qquad
@@ -168,7 +173,7 @@ Applying the mean-square argument to the coefficients
 $\Lambda(r)\mathbf 1_{r\le n}$ and summing with weights $n^{-2}$
 bounds the family mean of $W_\eta$. In the second family, Markov's
 inequality excludes at most one eighth of the primes for each of the
-two sums and each of the two characters. The zero-density estimate
+two sums and each of the two characters. Montgomery's zero-density estimate~\citep[Theorem~12.2]{montgomerytopics}
 excludes fewer than half of the primes for the required real twists.
 Hence some $d$ satisfies all the bounds. In the first family the two
 mean-square bounds each exclude at most one quarter of the primes,
@@ -208,14 +213,12 @@ At the scale $x$, Equations~\eqref{eq:field-projection} and~\eqref{eq:field-wind
   \left|4\sum_{h\in H}F_x(1,0,h)-G(x)\right|
      \le 3x^{1/2+\varepsilon}.
 \]
-The weights must recover this sum over $h$ from the excess of one shift.
-
-Figure~\ref{fig:characters} shows the four sums on the right of Equation~\eqref{eq:field-projection} for $q=3$ and $d=23$ on the window $10^{5}\le y\le10^{15/2}$. The sum for $\chi_{-3}\chi_{-23}$ reaches $0.98\sqrt y$, close to the bound in Equation~\eqref{eq:field-window-bound} with $\varepsilon=1/60$, while $G$ stays within $0.023\sqrt y$. These small primes illustrate Equation~\eqref{eq:field-window-bound}, and Proposition~\ref{prop:field-window} takes $q$ and $d$ far larger.
+We use this inequality to bound $G(x)$ through the sum over $h\in H$, with an error of the size that the Riemann hypothesis allows. Figure~\ref{fig:characters} shows the four sums of Equation~\eqref{eq:field-projection} for the smallest primes with our congruences, $q=3$ and $d=23$, where the three character sums stay inside the bound of Equation~\eqref{eq:field-window-bound} and $G$ stays far below it. Proposition~\ref{prop:field-window} works with much larger primes, and in Section~\ref{sec:weights} we choose weights for which the excess at a single shift equals the sum over $h\in H$ up to $o(1)$.
 
 \begin{figure}[t]
 \centering
 \includegraphics{figures/characters.pdf}
-\caption{The four sums on the right of Equation~\eqref{eq:field-projection}, divided by $\sqrt y$, for $q=3$ and $d=23$ on the window $U\le y\le U^{3/2}$ with $U=10^{5}$. Each curve carries the character $\eta$ of $G_\eta$ at its right end, with $G_1=G$, and the dashed curves are the bound $\pm y^{\varepsilon}$ of Equation~\eqref{eq:field-window-bound} with $\varepsilon=1/60$.}
+\caption{The four sums on the right of Equation~\eqref{eq:field-projection}, divided by $\sqrt y$, for $q=3$ and $d=23$ on the window $U\le y\le U^{3/2}$ with $U=10^{5}$. The legend gives the character $\eta$ of each sum $G_\eta$, with $G_1=G$, and the dashed curves are the bound $\pm y^{\varepsilon}$ of Equation~\eqref{eq:field-window-bound} with $\varepsilon=1/60$.}
 \label{fig:characters}
 \end{figure}
 
