@@ -1,6 +1,6 @@
-# JustRH 13.1 — Descent of the prescribed period map up to a unit
+# JustRH 13.1 — Descent of the prescribed period map up to a scalar
 
-**Verdict as of 12 December 2026.** The archive gives an exact, normalized native class sum on the word chain and its projected base rows. The printed composite is specified by §7 and long Eq. (15.5). Its evaluation after the scaled branching map in long Theorem 15.51 remains unspecified on those inputs. The findings below concern missing comparisons. There is no counterexample for a selected word. [JustRH §7][chain] · [Long Eq. (15.5)][longchain] · [Long Theorem 15.51][longend] · [Issue #16][i16]
+**Verdict as of 12 December 2026.** This audit gives a conditional reduction of Hypothesis 13.1. The archive gives an exact, normalized native class sum on the word chain and its projected base rows. The printed composite is specified by §7 and long Eq. (15.5). Its evaluation after the scaled branching map in long Theorem 15.51 remains unspecified on those inputs. The findings below concern missing comparisons. There is no counterexample for a selected word. [JustRH §7][chain] · [Long Eq. (15.5)][longchain] · [Long Theorem 15.51][longend] · [Issue #16][i16]
 
 | Claim | Scope and verdict | Strongest evidence and remaining premise |
 | --- | --- | --- |
@@ -204,4 +204,4 @@ Evidence checked includes #16's `NativeComposite.lean`, `family-sources/OpusHeav
 [cj]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/MiStar2AtRealisation.lean#L126-L147
 [zeta]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/IndefiniteReal/IsometricPeriodsOfHypotheses.lean#L118-L119
 
-**Question for the manuscript authors.** In Theorem 15.51, what is the exact evaluation of the lowered components $\mathbf{br}^p_u(K^p_m\cdots K^p_1a_0^p(x))$ on the projected base row corresponding to $(D.\mathrm{eMt}\,u)^{-1}D.\mathrm{what}_2.\mathrm{sec}\,\mu_0(D.\mathrm{jEE}\,J_Rr)$, including its volume, inverse stabilizer weights and coefficient pairing relative to (3), that would let us evaluate a nonzero rational pivot and test the same ratio on all the other pairs for that word? [Long Theorem 15.51][longend] · [#16 native composite, lines 12–21][zip]
+**Question for the manuscript authors.** Is the $P_u$ of JustRH §7 the §14 `tail` of the long manuscript on the prescribed word-chain image and the same projected base rows at $\mu_0$, and which class weights and Haar volume normalization enter that evaluation? [JustRH §7][chain] · [Long §14, (D2) and base rows][longrows] · [#16 native composite][zip]
