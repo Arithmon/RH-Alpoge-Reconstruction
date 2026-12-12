@@ -1,7 +1,6 @@
 \section{The arithmetic bound and the Riemann hypothesis}\label{sec:arithmetic-bound}
 
 Proposition~\ref{prop:one-shift} gives an upper bound for the smoothed prime sum $G$ of Equation~\eqref{eq:prime-sum} once we divide the excess $D_{u_0}$ by $Q$ and apply the three estimates in Equation~\eqref{eq:field-window-bound}. We now specify how large an excess Lemma~\ref{lem:sparse-sampling} allows at each mesh point.
-
 At a point $x$ put $a=xb$ and keep $Q=N_Tmb\delta_2/2$ from
 \S\ref{sec:weights}. Let $m$ and $k$ be positive integers. In the arithmetic construction, $m$ counts the theta lifts in a chain and $k$ is the positive index of the first Hermitian space in the chain, the dimension of a maximal subspace on which its form is positive definite. The rank choices in
 \citep[Proposition~5.15]{adriazola-grh} satisfy
@@ -14,7 +13,9 @@ Write
   \mathcal B=N_Ta\left(1+\frac{m^2}{k}\right)+2nm^2bx^\varepsilon .
 \end{equation}
 
-We call a pair of distinct primes $q,d$ with $q\equiv3\pmod8$, $d\equiv7\pmod{16}$ and $d\equiv-1\pmod q$ \emph{admissible} on a window $[U,U^J]$ if the estimates in Equations~\eqref{eq:field-window-bound} and~\eqref{eq:field-large-arguments} hold in their stated ranges on that window. For such a pair and a point $x$ of the window, take $n$ to be the least power of two at least $x^{2+8\varepsilon}$, as in Proposition~\ref{prop:field-window}. We call \emph{admissible data at $x$} a choice of positive integers $m,k$ satisfying Equation~\eqref{eq:arithmetic-ranks}, a set $T_2$ with $N_2\ge nx^{-\varepsilon}$, a weight set $T$ satisfying the size and translate bounds of Lemma~\ref{lem:weight-count}, a shift $u_0\in H$, and weights $(a_t)_{t\in T}$ and nodes satisfying Equation~\eqref{eq:weight-ranges}. For such data the excess is $D_{u_0}=\sum_{j,t} S_{jt}-\mathcal M$, where \S\ref{sec:weights} defines each $S_{jt}$ by the \hyperlink{paper-one-sjt}{sum over prime powers} and Equation~\eqref{eq:account-main} defines $\mathcal M$. Finally, a \emph{mesh} on $[Y,Y^{3/2}]$ with constants $K>0$ and $0<\kappa<1$ is a finite set of points $Y=x_0<\cdots<x_\nu=Y^{3/2}$ with $x_{i+1}-x_i\le Kx_i^{1-\kappa}$ for $0\le i<\nu$.
+We call a pair of distinct primes $q,d$ with $q\equiv3\pmod8$, $d\equiv7\pmod{16}$ and $d\equiv-1\pmod q$ \emph{admissible} on a window $[U,U^J]$ if the estimates in Equations~\eqref{eq:field-window-bound} and~\eqref{eq:field-large-arguments} hold in their stated ranges on that window. A \emph{mesh} on $[Y,Y^{3/2}]$ with constants $K>0$ and $0<\kappa<1$ is a finite set of points $Y=x_0<\cdots<x_\nu=Y^{3/2}$ with $x_{i+1}-x_i\le Kx_i^{1-\kappa}$ for $0\le i<\nu$. We choose the pair of primes and the mesh once for each window.
+
+For an admissible pair and a point $x$ of its window, take $n$ to be the least power of two at least $x^{2+8\varepsilon}$, as in Proposition~\ref{prop:field-window}. We call \emph{admissible data at $x$} a choice of positive integers $m,k$ satisfying Equation~\eqref{eq:arithmetic-ranks}, a set $T_2$ with $N_2\ge nx^{-\varepsilon}$, a weight set $T$ satisfying the size and translate bounds of Lemma~\ref{lem:weight-count}, a shift $u_0\in H$, and weights $(a_t)_{t\in T}$ and nodes satisfying Equation~\eqref{eq:weight-ranges}. For such data the excess is $D_{u_0}=\sum_{j,t} S_{jt}-\mathcal M$, where \S\ref{sec:weights} defines each $S_{jt}$ by the \hyperlink{paper-one-sjt}{sum over prime powers} and Equation~\eqref{eq:account-main} defines $\mathcal M$.
 
 \begin{framed}
 \begin{hypothesis}[One-shift arithmetic]\label{hyp:one-shift-arithmetic}
@@ -55,7 +56,7 @@ By Equations~\eqref{eq:one-shift}, \eqref{eq:field-projection} and~\eqref{eq:fie
   G(x)\le\frac{D_{u_0}}{Q}+3x^{1/2+\varepsilon}+o(1)
        \ll_{\varepsilon} x^\theta .
 \]
-Here Equation~\eqref{eq:arithmetic-bound} bounds $D_{u_0}/Q$ after division by $Q$, and
+Here Equation~\eqref{eq:arithmetic-bound} and the bound on $\mathcal B/Q$ bound $D_{u_0}/Q$, and
 Proposition~\ref{prop:one-shift} bounds the error uniformly on the mesh.
 
 The bound on $G(x)$ at the mesh points has one implied constant for all the chosen
@@ -63,13 +64,6 @@ windows. Lemma~\ref{lem:sparse-sampling}, with $\lambda=3/2$ and
 $\kappa=\kappa_\varepsilon$, now excludes zeros of $\zeta$ in
 $\operatorname{Re}s>1/2+8\varepsilon$. Hypothesis~\ref{hyp:one-shift-arithmetic} admits
 arbitrarily small $\varepsilon$, so every nontrivial zero $\rho$
-satisfies $\operatorname{Re}\rho\le1/2$. The functional equation gives
-the same inequality for $1-\rho$, hence $\operatorname{Re}\rho=1/2$.
+satisfies $\operatorname{Re}\rho\le1/2$. The functional equation makes $1-\rho$ a nontrivial zero as well, so
+$\operatorname{Re}(1-\rho)\le1/2$, that is, $\operatorname{Re}\rho\ge1/2$, and hence $\operatorname{Re}\rho=1/2$.
 \end{proof}
-
-Alternatively, for any fixed integer $h\ge2$, it suffices to impose
-the conditions of Hypothesis~\ref{hyp:one-shift-arithmetic} at the perfect $h$th powers in
-each window. The calculation in the proof of Theorem~\ref{thm:arithmetic-rh} and
-Corollary~\ref{cor:power-sampling} give the same zero exclusion.
-In particular, one may use perfect hundredth powers. Realizing the
-conditions of Hypothesis~\ref{hyp:one-shift-arithmetic} simultaneously at those points remains open.

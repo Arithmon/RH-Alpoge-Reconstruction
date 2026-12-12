@@ -6,6 +6,7 @@
 \usepackage[hidelinks,pdfencoding=auto]{hyperref}
 \usepackage{graphicx}
 \usepackage{framed}
+\setlength{\FrameSep}{6pt}
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -18,7 +19,8 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
+\newtheoremstyle{boxedhyp}{0pt}{0pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{boxedhyp}
 \newtheorem{hypothesis}[theorem]{Hypothesis}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -26,7 +28,7 @@
 \newcommand{\lean}[2][Criterion]{\texttt{\detokenize{#2}}}
 \setlength{\emergencystretch}{1.5em}
 \allowdisplaybreaks[2]
-\hypersetup{pdftitle={An Arithmetic Criterion for the Riemann Hypothesis: Exposition and Formal Verification},pdfauthor={Jimmie Adriazola}}
+\hypersetup{pdftitle={An Arithmetic Criterion for the Riemann Hypothesis},pdfauthor={Jimmie Adriazola}}
 \title{\bfseries An Arithmetic Criterion for the Riemann Hypothesis}
 \author{Jimmie Adriazola$^{1,2}$\thanks{\texttt{jimmie.adriazola@asu.edu}}\\[6pt]
 \small $^1$School of Mathematical and Statistical Sciences, Arizona State University,\\[-2pt]

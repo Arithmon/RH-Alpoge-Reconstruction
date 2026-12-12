@@ -1,6 +1,6 @@
 \section{An analytic criterion for the Riemann hypothesis}\label{sec:criterion}
 
-This section shows that an upper bound $G(x)\le Cx^\theta$ on long intervals rules out zeros of $\zeta$ with real part greater than $\theta$. If $\zeta$ had a zero with real part greater than $\theta$, then $G$ would exceed $Cx^\theta$ somewhere in every long interval $[Y,Y^\lambda]$, for every constant $C$ (Theorem~\ref{thm:window-criterion}). Lemma~\ref{lem:sparse-sampling} then shows that the bound on $G$ is needed only at points spaced at most $Kx^{1-\kappa}$ apart. The arguments go back to Landau~\citep{landau1905} and to Kaczorowski and Pintz~\citep{kaczorowski-pintz}, and we write them out for $G$ so that the paper is self-contained and each step matches our Lean proof.
+This section shows that an upper bound $G(x)\le Cx^\theta$ on long intervals rules out zeros of $\zeta$ with real part greater than $\theta$. If $\zeta$ had a zero with real part greater than $\theta$, then $G$ would exceed $Cx^\theta$ somewhere in every long interval $[Y,Y^\lambda]$, for every constant $C$ (Theorem~\ref{thm:window-criterion}). Lemma~\ref{lem:sparse-sampling} then shows that a bound on $G$ at points spaced at most $Kx^{1-\kappa}$ apart suffices. The arguments go back to Landau~\citep{landau1905} and to Kaczorowski and Pintz~\citep{kaczorowski-pintz}, and we write them out for $G$ so that the paper is self-contained and each step matches our Lean proof.
 
 \subsection{The smoothed prime sum}\label{subsec:smoothed-prime-sum}
 
@@ -164,7 +164,7 @@ To compare Equation~\eqref{eq:explicit-G} with the primes, put
 \begin{equation}\label{eq:G-log-scale}
 g(u)=\bigl(G(e^{u})-\log 2\pi\bigr)e^{-u/2}.
 \end{equation}
-By Equation~\eqref{eq:explicit-pair}, a simple zero $1/2+i\tau$ adds the cosine $2\cos(\tau u)/(1/4+\tau^{2})$ to $g$. Figure~\ref{fig:explicit-formula} shows $g$ computed from the primes up to $10^{8}$ beside the same function computed from Equation~\eqref{eq:explicit-G} with the first $3000$ zeros, and the two agree to within $10^{-5}$. To recover the zeros from the primes alone, we compute the amplitude spectrum $\lvert\widehat g(\omega)\rvert$ of $g$ on $\log 20\le u\le\log 10^{8}$ with a fast Fourier transform and a Hann window, normalized so that a cosine $A\cos(\tau u)$ gives a peak of height $A$ at $\omega=\tau$. Each simple zero on the critical line then gives a peak of height one at $\omega=\tau$ in
+By Equation~\eqref{eq:explicit-pair}, a simple zero $1/2+i\tau$ adds the cosine $2\cos(\tau u)/(1/4+\tau^{2})$ to $g$. Figure~\ref{fig:explicit-formula} shows $g$ computed from the primes up to $10^{8}$ beside the same function computed from Equation~\eqref{eq:explicit-G} with the first $3000$ zeros, and the two agree to within $10^{-5}$. To read the zeros off the primes, we compute the amplitude spectrum $\lvert\widehat g(\omega)\rvert$ of $g$ on $\log 20\le u\le\log 10^{8}$ with a fast Fourier transform and a Hann window, normalized so that a cosine $A\cos(\tau u)$ gives a peak of height $A$ at $\omega=\tau$. Each simple zero on the critical line then gives a peak of height one at $\omega=\tau$ in
 \begin{equation}\label{eq:normalized-spectrum}
 S(\omega)=\frac12\left(\frac14+\omega^{2}\right)\lvert\widehat g(\omega)\rvert .
 \end{equation}
@@ -173,7 +173,7 @@ Figure~\ref{fig:spectrum} shows these peaks at the first fourteen zeros, each wi
 \begin{figure}[t]
 \centering
 \includegraphics{figures/explicit_formula.pdf}
-\caption{Shown here is the function $g$ of Equation~\eqref{eq:G-log-scale} for $10^{5}\le x\le10^{8}$, computed from the primes (solid blue) and from the first $3000$ zeros of $\zeta$ (circles), to illustrate the explicit formula, Equation~\eqref{eq:explicit-G}, which writes $G$ as a sum over the zeros of $\zeta$.}
+\caption{The function $g$ of Equation~\eqref{eq:G-log-scale} for $10^{5}\le x\le10^{8}$, computed from the primes (solid blue) and from the explicit formula, Equation~\eqref{eq:explicit-G}, with the first $3000$ zeros of $\zeta$ (circles).}
 \label{fig:explicit-formula}
 \end{figure}
 
@@ -238,7 +238,7 @@ a^{-n}\exp\!\bigl(n(1-z+\log z)\bigr)
 a^{-n}e^{-nI(z)}.
 \]
 
-When $z\geq 1$, we have $b\leq a$, and the same comparison holds for $u\geq U$:
+When $z\geq 1$, we have $b\leq a$, and the same comparison holds for $u\geq U$,
 \[
 e^{-au}
 =
@@ -249,7 +249,15 @@ e^{(b-a)U}e^{-bu}.
 Integration over $[U,\infty)$ gives the second inequality.
 \end{proof}
 
-The contribution of a conjugate pair of poles contains a cosine factor. We need a positive lower bound for that factor at least once in each block of indices of a fixed length.
+The contribution of a conjugate pair of poles contains a cosine factor. We need a positive lower bound for that factor at least once in each block of indices of a fixed length. Figure~\ref{fig:cosine-blocks} shows the worst case, a block that starts just past the arc on which the cosine is at least $1/2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/cosine_blocks.pdf}
+\caption{The angles $\alpha+j\varphi$ of Lemma~\ref{thm:cosine-blocks} on the unit circle, for $\varphi=0.9$ and the $N_\varphi=7$ consecutive integers $j$ from $n$ to $n+6$. The thick arc is where the cosine is at least $1/2$, and the angles on it are drawn in orange.}
+\label{fig:cosine-blocks}
+\end{figure}
+
 
 \begin{lemma}\label{thm:cosine-blocks}
 Let $0<\varphi<\pi/2$, and let $\alpha\in\mathbb R$. Every block of
@@ -279,16 +287,7 @@ If all $N_\varphi$ angles had cosine less than $1/2$, they would therefore lie i
 The span exceeds the length of a single interval on which the cosine is less than $1/2$.
 \end{proof}
 
-Figure~\ref{fig:cosine-blocks} shows Lemma~\ref{thm:cosine-blocks} for $\varphi=0.9$, where $N_\varphi=7$. The block starts just past the arc on which the cosine is at least $1/2$, so the angles must travel almost a full turn before they return to it. Steps of length $\varphi<\pi/2$ cannot pass over an arc of length $2\pi/3$, and the last two angles of the block land on it.
-
-\begin{figure}[t]
-\centering
-\includegraphics{figures/cosine_blocks.pdf}
-\caption{The angles $\alpha+j\varphi$ of Lemma~\ref{thm:cosine-blocks} on the unit circle, for $\varphi=0.9$ and the $N_\varphi=7$ consecutive integers $j$ from $n$ to $n+6$. The thick arc is where the cosine is at least $1/2$, and the angles on it are drawn in orange.}
-\label{fig:cosine-blocks}
-\end{figure}
-
-Starting from any pole to the right of $\operatorname{Re}s=\theta$, we choose a real center whose nearest poles form exactly one conjugate pair. The residues of this pair determine the leading term in the Taylor coefficients.
+The proof of Theorem~\ref{thm:window-criterion} expands the Mellin transform $F$ in a Taylor series about a large real point $\sigma$. Starting from any pole of $F$ to the right of the line $\operatorname{Re}s=\theta$, Lemma~\ref{thm:nearest-poles} chooses $\sigma$ so that the poles of $F$ nearest to $\sigma$ form exactly one conjugate pair. The residues of $F$ at that pair give the leading term of the Taylor coefficients of $F$ at $\sigma$.
 
 \begin{lemma}\label{thm:nearest-poles}
 Let
@@ -352,7 +351,7 @@ Every point of $P$ has real part at most $1$, and $1\notin P$. Hence its distanc
 whose right side tends to $1$.
 \end{proof}
 
-Lemma~\ref{thm:nearest-poles} starts from a pole to the right of the line $\operatorname{Re}s=\theta$, which the true zeros of $\zeta$ that we can compute do not provide. Figure~\ref{fig:nearest-poles} therefore adds a hypothetical zero $\rho_0=0.8+18i$ to the poles of $F$, together with its conjugate and the reflections of both in the critical line that the functional equation requires, and takes $\theta=1/2$. From $\sigma=2000$ the nearest poles are $\rho_0$ and $\overline\rho_0$, and the circle through them crosses the real axis at $0.719$, between $\theta'=0.65$ and $1$, which is what Equation~\eqref{eq:nearest-distance} requires.
+Lemma~\ref{thm:nearest-poles} starts from a pole to the right of the line $\operatorname{Re}s=\theta$, and the zeros of $\zeta$ that we can compute do not give one. Figure~\ref{fig:nearest-poles} therefore adds a hypothetical zero $\rho_0=0.8+18i$, with the poles that conjugation and the functional equation pair with it, and takes $\theta=1/2$. From $\sigma=2000$ the circle through $\rho_0$ and $\overline\rho_0$ crosses the real axis between $\theta'=0.65$ and $1$, as Equation~\eqref{eq:nearest-distance} requires.
 
 \begin{figure}[t]
 \centering
@@ -384,7 +383,7 @@ Equation~\eqref{eq:pole-residue} gives a pole of $F$ at $\rho_0$. Let $P$ be the
 \theta'=\frac{\theta+\beta_0}{2}.
 \]
 
-\emph{The base point.} Choose real numbers
+Choose real numbers
 \[
 1<c_1<c_2<\lambda,
 \]
@@ -416,7 +415,7 @@ q=\frac{r}{\sigma-\theta}.
 \]
 Then $0<q<1$. All these quantities remain fixed as $Y$ varies.
 
-\emph{The coefficients from the poles.} For an integer $n\geq 1$, define
+For an integer $n\geq 1$, define
 \begin{equation}\label{eq:coefficient-integral}
 T_{n-1}
 =
@@ -482,7 +481,7 @@ T_{n-1}
 \frac{|R_\rho|}{2}\,r^{-n}.
 \end{equation}
 
-\emph{The coefficients from a window.} Let $Y>1$ be one of the values for which Equation~\eqref{eq:window-bound} holds, and put $L=\log Y$. Consider integers $n$ in the interval
+Let $Y>1$ be one of the values for which Equation~\eqref{eq:window-bound} holds, and put $L=\log Y$. Consider integers $n$ in the interval
 \begin{equation}\label{eq:index-window}
 c_1aL\leq n\leq c_2aL.
 \end{equation}
@@ -548,7 +547,7 @@ r^{-n}\left(2Be^{-dn/2}+Cq^n\right)
 \qquad(c_1aL\leq n\leq c_2aL).
 \end{equation}
 
-\emph{The contradiction.} The length of the interval in Equation~\eqref{eq:index-window} satisfies
+The length of the interval in Equation~\eqref{eq:index-window} satisfies
 \[
 (c_2-c_1)a\log Y \xrightarrow{Y\to\infty} \infty.
 \]
@@ -566,7 +565,7 @@ In contrapositive form, Theorem~\ref{thm:window-criterion} says that a zero with
 G(x)>Cx^\theta.
 \]
 
-Figure~\ref{fig:kernels} shows why one window suffices in the proof. It plots the integrands of Equation~\eqref{eq:tail-estimate}, normalized to total integral one, for five integers $n$ in the range in Equation~\eqref{eq:index-window}. Each integrand peaks near $n/a$, between $c_1L$ and $c_2L$, and the window $L\le u\le\lambda L$ holds all of its integral except the two tails that Equation~\eqref{eq:tail-estimate} bounds, which here amount to at most $4.3\times10^{-5}$ of the total.
+Figure~\ref{fig:kernels} shows why one window suffices in the proof. Each integrand of Equation~\eqref{eq:tail-estimate} peaks near $n/a$, between $c_1L$ and $c_2L$, and the window $L\le u\le\lambda L$ holds all of its integral except the two tails. After normalization to total integral one, Lemma~\ref{thm:exponential-tails} bounds the two tails together by $2e^{-dn}$.
 
 \begin{figure}[!htb]
 \centering
@@ -577,7 +576,7 @@ Figure~\ref{fig:kernels} shows why one window suffices in the proof. It plots th
 
 \subsection{The estimate sufficient for the Riemann hypothesis}\label{subsec:rh-estimate}
 
-The bound for $G$ that \S\ref{sec:arithmetic-bound} derives from Hypothesis~\ref{hyp:one-shift-arithmetic} has exponent $1/2+8\varepsilon$. A fixed $c$ suffices because we can take $\varepsilon$ arbitrarily small.
+The bound for $G$ that \S\ref{sec:arithmetic-bound} derives from Hypothesis~\ref{hyp:one-shift-arithmetic} has exponent $1/2+8\varepsilon$. Since Hypothesis~\ref{hyp:one-shift-arithmetic} allows arbitrarily small $\varepsilon$, any fixed coefficient $c$ in an exponent $1/2+c\varepsilon$ suffices. Corollary~\ref{thm:rh-criterion} states the criterion in this form.
 
 \begin{corollary}[\lean{JustRH.rh_criterion}]\label{thm:rh-criterion}
 Fix $c>0$. Suppose that, for every sufficiently small $\varepsilon>0$, there are constants
@@ -627,21 +626,19 @@ The functional equation~\cite{riemann1859}, \cite[Eqs.~(25.4.3)--(25.4.4)]{dlmf-
 reflects every nontrivial zero to a nontrivial zero on the other side of the line $\operatorname{Re}s=1/2$. Hence every nontrivial zero has real part at least $1/2$, and all nontrivial zeros lie on that line.
 \end{proof}
 
-For each fixed $\varepsilon$, the constants in Equation~\eqref{eq:rh-window-bound} must work throughout an unbounded family of windows. The constants, the starting threshold, and the windows themselves may depend on $\varepsilon$. We fix the coefficient $c$ before choosing $\varepsilon$.
-
-It therefore suffices to construct, for every sufficiently small $\varepsilon>0$, arbitrarily large windows $[Y,Y^{3/2}]$ on which
+For each fixed $\varepsilon$, the constants in Equation~\eqref{eq:rh-window-bound} must work throughout an unbounded family of windows. The constants, the starting threshold, and the windows themselves may depend on $\varepsilon$. We fix the coefficient $c$ before choosing $\varepsilon$. It therefore suffices to construct, for every sufficiently small $\varepsilon>0$, arbitrarily large windows $[Y,Y^{3/2}]$ on which
 \[
 G(x)\ll_\varepsilon x^{1/2+c\varepsilon}
 \]
 with one fixed $c$. Sections~\ref{sec:weights} and~\ref{sec:arithmetic-bound} derive the mesh estimate from a bound for the excess at one shift.
 
-\begin{remark}[Comparison with the original archive]\label{rem:source-trace}
-A separate \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/0333315e5efabdc646621d3cf7a276682e99214e/audit/source_trace_window}{Lean calculation} specializes a window estimate of Alp\"oge~\citep{alpoge-archive} to the character of conductor one. With the hypotheses of the archive's window estimate, the calculation gives $G(x)\le x^{1/2+\delta}$ throughout arbitrarily large windows $[Y,Y^{3/2}]$, for each $\delta>0$. Corollary~\ref{thm:rh-criterion} applies with $c=1$. Theorem~\ref{thm:arithmetic-rh} derives its estimate from Hypothesis~\ref{hyp:one-shift-arithmetic}.
+\begin{remark}[Comparison with Alp\"oge's formal proof]\label{rem:source-trace}
+A separate \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/0333315e5efabdc646621d3cf7a276682e99214e/audit/source_trace_window}{Lean calculation} specializes a window estimate of Alp\"oge~\citep{alpoge-archive} to the character of conductor one. With the hypotheses of Alp\"oge's window estimate, the calculation gives $G(x)\le x^{1/2+\delta}$ throughout arbitrarily large windows $[Y,Y^{3/2}]$, for each $\delta>0$. Corollary~\ref{thm:rh-criterion} applies with $c=1$. Theorem~\ref{thm:arithmetic-rh} derives its estimate from Hypothesis~\ref{hyp:one-shift-arithmetic}.
 \end{remark}
 
 \subsection{Sampling on sparse meshes}\label{subsec:sparse-sampling}
 
-A gap of length $O(x^{1-\kappa})$ after $x$ saves a factor of $x^\kappa$ compared with a gap of length $x$. We use that saving to bound the change in $G$ from one sample to the next.
+Theorem~\ref{thm:window-criterion} asks for the window bound at every point of a window. A gap of length $O(x^{1-\kappa})$ after $x$ makes the change in $G$ across the gap smaller by a factor $x^{\kappa}$ than across a gap of length $x$. Lemma~\ref{lem:sparse-sampling} uses this to pass from a bound at the points of a mesh to the window bound. GitHub user \texttt{erythrofr} proposed this argument in \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/30}{issue~30 of the author's public repository} for the reconstruction~\citep{adriazola-justrh}, and it resembles the way Polak~\citep{polak-tent} uses the supremum of the real parts of the zeros to bound the variation of a prime statistic between samples.
 
 \begin{lemma}[sparse sampling, \lean{JustRH.sparse_sampling}]\label{lem:sparse-sampling}
 Fix $0\le\theta<1$, $\lambda>1$, $0<\kappa<1$ and $C,K>0$.
@@ -723,7 +720,7 @@ windows contradicts Theorem~\ref{thm:window-criterion}, as in the proof of Lemma
 Passing to $[Z,Z^{\lambda'}]$ allows both endpoints of the original window to fall between perfect powers.
 \end{proof}
 
-Figure~\ref{fig:sampling} shows the identity in Equation~\eqref{eq:sampling-identity} on the window $10^{5}\le y\le10^{15/2}$ with the perfect squares as the mesh, the case $k=2$ of Corollary~\ref{cor:power-sampling}. For each $y$ we take $u$ to be the largest square at most $y$, so the band shows how far $G(y)$ moves from $(y/u)G(u)$ between samples. Its half-width falls from $2.1\times10^{-3}\sqrt y$ near $10^{5}$ to $2.4\times10^{-4}\sqrt y$ near $10^{15/2}$, about a tenth of the oscillation of $G$ at the start of the window and a hundredth at its end.
+Figure~\ref{fig:sampling} shows the identity in Equation~\eqref{eq:sampling-identity} with the perfect squares as the mesh, the case $k=2$ of Corollary~\ref{cor:power-sampling}. The band shows how far $G(y)$ moves from $(y/u)G(u)$ between consecutive squares, and relative to the oscillation of $G$ it narrows across the window, from about a tenth at its start to about a hundredth at its end. This narrowing reflects the factor $x^{-\kappa}$, with $\kappa=1/2$, in the proof of Lemma~\ref{lem:sparse-sampling}.
 
 \begin{figure}[t]
 \centering

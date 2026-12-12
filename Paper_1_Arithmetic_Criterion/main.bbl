@@ -1,4 +1,4 @@
-\begin{thebibliography}{39}
+\begin{thebibliography}{40}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -9,8 +9,12 @@
 Jimmie Adriazola.
 \newblock {The Alp{\"o}ge Proof of the Riemann Hypothesis}.
 \newblock
-  \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/b50dae1aa964142b04c11f791812ca7d4962e133/manuscript/main.pdf}{297-page
-  manuscript}, 2026{\natexlab{a}}.
+  \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/b50dae1aa964142b04c11f791812ca7d4962e133/manuscript/main.pdf}{\texttt{manuscript/main.pdf}}
+  at revision \texttt{b50dae1} of \texttt{jimjamzola/RH-Alpoge-Reconstruction},
+  2026{\natexlab{a}}.
+\newblock 297 pages, November 26, 2026.
+  \href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/b50dae1aa964142b04c11f791812ca7d4962e133/manuscript}{LaTeX
+  source at the same revision}.
 
 \bibitem[Adriazola(2026{\natexlab{b}})]{adriazola-justrh}
 Jimmie Adriazola.
@@ -184,6 +188,15 @@ Arthur Page.
 \newblock On the number of primes in an arithmetic progression.
 \newblock \emph{Proceedings of the London Mathematical Society}, 39:\penalty0
   116--141, 1935.
+
+\bibitem[Polak(2026)]{polak-tent}
+Robert Polak.
+\newblock Testing an ordinary-prime criterion at the first primes above fourth
+  powers.
+\newblock
+  \url{https://github.com/robopol/Riemann-hypothesis/blob/f7bb4e098849f68d22458932418805ed6d4a9efe/papers/ordinary_prime_tent_windows.tex},
+  2026.
+\newblock Research note, version 1.1, November 22, 2026.
 
 \bibitem[Riemann(1859)]{riemann1859}
 Bernhard Riemann.
