@@ -97,7 +97,7 @@ def main():
                                           (Fraction(3, 5), Fraction(-4, 5))), (ratio, inverse))
     check("Gaussian generators do not divide each other", (False, False),
           tuple(integral_gaussian(q) for q in (ratio, inverse)))
-    check("Gaussian factor norm", (1, 0), quadratic_product(ratio, inverse, -1))
+    check("Gaussian factor norm", 1, ratio[0] ** 2 + ratio[1] ** 2)
     # Each generator has norm 5, so its square cannot divide an element of norm 5.
     check("Gaussian principal ideal valuations at plus and minus", (1, -1),
           tuple(gaussian_valuation(plus, p) - gaussian_valuation(minus, p)

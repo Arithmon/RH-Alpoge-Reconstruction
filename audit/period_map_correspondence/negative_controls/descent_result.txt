@@ -15,7 +15,7 @@ product of squared multipliers: expected (1, 0); observed (1, 0)
 Gaussian generator norms: expected (5, 5); observed (5, 5)
 Gaussian factor and inverse: expected ((Fraction(3, 5), Fraction(4, 5)), (Fraction(3, 5), Fraction(-4, 5))); observed ((Fraction(3, 5), Fraction(4, 5)), (Fraction(3, 5), Fraction(-4, 5)))
 Gaussian generators do not divide each other: expected (False, False); observed (False, False)
-Gaussian factor norm: expected (1, 0); observed (Fraction(1, 1), Fraction(0, 1))
+Gaussian factor norm: expected 1; observed 1
 Gaussian principal ideal valuations at plus and minus: expected (1, -1); observed (1, -1)
 Gaussian factor fails the standard lattice on generator 1: expected False; observed False
 source inclusion at shift 0: expected True; observed True
