@@ -190,6 +190,39 @@ Theorem~\ref{thm:arithmetic-rh}, using
 Lemma~\ref{lem:sparse-sampling}, now gives the Riemann hypothesis.
 \end{proof}
 
+\paragraph{A smaller sufficient budget.}
+With all the hypotheses of Proposition~\ref{prop:assembly-excess}
+retained, one may replace the left side of \eqref{eq:assembly-budget}
+by $e_1+2\bar e_2$ in Theorem~\ref{thm:assembly-rh}.
+For the normalized source index alternative above, retain the original
+rational maps, heights, frame and cutoff and all other accounting
+hypotheses, and use $e_1+2\bar e_2+2\overline\ell^{\mathrm{int}}$
+instead. In both cases keep the same fixed positive margin.
+
+To see this, take $\ell$ as in \eqref{eq:period-full} and put
+$P=U+\ell$. The proof of Corollary~\ref{cor:bessel-mean} gives
+$v=o(\sigma)$, $\eta=O(\sigma)$ and $H\le b/\sigma$ uniformly.
+Since $M\le P$ and $\sqrt{LM}\le L$, we have
+\[
+ B\le(1+o(1))P+O(b),\qquad \eta L\ll \sigma P+b .
+\]
+The squared expression in \eqref{eq:period-full} is at most
+$B+\eta L+\sqrt{\eta LB}$. Since $a\ge1/2$, we can therefore take
+\[
+ e_3\le U+2\ell+o(P)+O(b+\sqrt{bP}).
+\]
+Here the term denoted by $o(P)$ is bounded by a uniform vanishing
+factor times $P$. On the proposed budget, nonnegativity,
+Lemma~\ref{lem:assembly-spread} and the bounds for $V_M,e_5$ give
+$P=O_{\varepsilon,c_\Delta}(y^5\mathcal B)$. As $b\le\mathcal B$,
+substitution in the proof of Proposition~\ref{prop:assembly-excess} gives
+\[
+ D_{u_0}\le e_1+2\bar e_2+2\ell+o(y^5\mathcal B).
+\]
+For sufficiently large $Y$ the margin absorbs the last term at every
+mesh point. The rest of the proof is unchanged. This supplies neither
+the windows nor a uniform estimate for the source indices.
+
 \rev{The introduction states the following theorem in words.
 
 \begin{theoremA}
