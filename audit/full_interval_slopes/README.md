@@ -46,3 +46,39 @@ right-endpoint count with a strict threshold exact on each unit interval.
 
 These are finite controls. The uniform frame, endpoint, height and
 window hypotheses remain necessary, as does control of any index cost.
+
+## Lean check of the finite inequality
+
+[FullInterval.lean](FullInterval.lean) uses Lean 4.37.0-rc2 and Mathlib
+`0c200c9b54fe785fbaeea52be8f47c60245788bc`, the versions used by
+[JustRH-Lean](https://github.com/jimjamzola/JustRH-Lean/tree/a2961ca27047a5af607afc42a85296b28f3496ce).
+From a Lake project with that Mathlib available, run
+
+```sh
+lake env lean -DwarningAsError=true /absolute/path/to/FullInterval.lean
+```
+
+The file needs no archive modules. Both printed axiom lists contain only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+In `FullInterval.fullInterval`, use the partition from $s-H$ to $s+U$
+cut at the interior source and target slopes. The lists $r,t$ have
+normalized masses $m,b$ (one over the respective rank per direction).
+For a slope $r_j$, the difference of positive parts at the endpoints of
+a cell is the length of its portion above $r_j$. Summing cells telescopes,
+including when slopes tie, fall outside the interval or the interval
+degenerates. The theorem derives both aggregate counting bounds from
+the source mean, upper endpoint and target cutoff.
+
+In a cell of width $w$, the Lean inputs $p,z$ to the projector estimate
+are **width times** the manuscript fractions. Thus multiplying the
+centered estimate by $w$ replaces the two radicals by
+$\sqrt{w}\sqrt p$ and $\sqrt{\eta}\sqrt z\sqrt{w-z}$.
+The proof applies finite Cauchy–Schwarz, bounding the sum of residual
+widths by the interval length, and solves the quadratic.
+`FullInterval.zeroDefect` specializes the resulting allowance to
+zero Gram errors and a retained fraction of at least one half.
+
+The pointwise frame and filtration comparisons are hypotheses. This
+check does not formalize their arithmetic realization, the asymptotic
+argument of §18 or any implication for zeta zeros.
