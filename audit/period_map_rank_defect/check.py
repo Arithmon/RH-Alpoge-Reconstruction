@@ -119,7 +119,9 @@ def examples():
     r = (E[0][0]+E[1][1])/2
     e = sum((G[i][j]-int(i == j))**2 for i, j in product(range(2), repeat=2))/2
     assert e == r == h and compare(r, e, F(0))
-    print("rotated kernel:", 0, r, e, 0, 0, 1, 1, 1, 0, 0)
+    m = (G[0][0] + G[1][1]) / 2
+    assert m == h
+    print("rotated kernel:", 0, r, e, 0, 0, m, 1, 1, 0, 0)
     print("9 fixtures including broken containment, lost normalization rejected")
 
 

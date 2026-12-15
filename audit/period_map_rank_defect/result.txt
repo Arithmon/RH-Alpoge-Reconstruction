@@ -7,7 +7,7 @@ same image: 0 0 0 1 1 1 9 1 0 0
 zero scalar: 0 0 0 0 1/2 1 2 1 0 1
 q=1 killed: 1 1 0 1 1 1 0 0 1 1
 broken: 1 1 0 1 0 1 0 0 1 0
-rotated kernel: 0 1/2 1/2 0 0 1 1 1 0 0
+rotated kernel: 0 1/2 1/2 0 0 1/2 1 1 0 0
 9 fixtures including broken containment, lost normalization rejected
 native upper envelope for 1+eta: 22517/9300
 1554 coordinate frames passed
