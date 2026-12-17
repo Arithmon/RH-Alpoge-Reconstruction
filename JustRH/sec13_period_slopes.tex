@@ -321,3 +321,44 @@ $H(s+U-z)/(H+U)$, as follows on the intervals separated by $s-H$ and
 $s$. Averaging gives $M_{\mathrm{int}}$ as an upper bound. The target
 cutoff and integration now give \eqref{eq:period-index-mean}, with
 $H=0$ following directly from the cutoff.
+
+\paragraph{Counting above and below the mean.}
+The full interval suggested by
+\href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/34}{\texttt{erythrofr} (issue \#34)}
+also gives a bound with source indices. Keep the hypotheses used for
+\eqref{eq:period-index-mean}, including the original cutoff and Gram
+bounds. Put $\ell=\overline\ell^{\mathrm{int}}$ (zero for integral
+maps), $a=D/D'$, $v=\sqrt e$, and
+\[
+ L=H+U,\qquad M=\min\{L,U+\ell\},\qquad
+ B=\frac{M+v\sqrt{LM}}{1-v}.
+\]
+Then
+\begin{equation}\label{eq:period-full}
+ s-\mu(C)\le
+ \frac{1}{a}\left(\frac{\sqrt{\eta L}+
+          \sqrt{\eta L+4B}}{2}\right)^2-U .
+\end{equation}
+In particular, for $e=\eta=0$ the right side is at most
+$(a^{-1}-1)U+a^{-1}\ell$.
+
+Indeed, for $t\in I=[s-H,s+U]$ let $p(t)$ be the fraction of shifted
+source slopes strictly below $t$ on the auxiliary lattices. Write
+$z(t)$ for the codimension in $\mathbb C^{D'}$, divided by $D'$,
+of the combined frame image of their shifted filtrations at or above
+$t$. The same filtration comparison as for \eqref{eq:period-index-mean}
+bounds the fraction of target slopes below $t$ by $z(t)/a$, also for
+scalar rows. Write $Z=\int_I z(t)\,dt$. Each shifted source slope
+$\lambda$ contributes at most $s+U-\lambda$ to the counting integral
+before averaging. Thus $\int_I p(t)\,dt\le M$. Every target slope
+$\lambda$ contributes exactly $(s+U-\lambda)_+$, since it is at least
+$s-H$. Hence
+\[
+ s+U-\mu(C)\le D^{-1}\sum_i(s+U-\lambda_i(C))_+\le Z/a .
+\]
+Before the last relaxation in Lemma~\ref{lem:period-rank} we have
+$z\le(p+v\sqrt p)/(1-v)+\sqrt{\eta z(1-z)}$.
+Integration and Cauchy--Schwarz give
+$Z\le B+\sqrt{\eta Z(L-Z)}\le B+\sqrt{\eta LZ}$.
+Solving the quadratic inequality in $\sqrt Z$ proves
+\eqref{eq:period-full}, including $L=0$.
