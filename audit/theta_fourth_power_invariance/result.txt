@@ -1,0 +1,3 @@
+PASS pairs=1296 equal_tensors=108 products=26310
+PASS sharpness, diagonal trap, independent phases, wrong exponent
+PASS unit table, Gaussian square, zero tensor, shapes=4 steps=4
