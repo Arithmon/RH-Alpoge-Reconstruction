@@ -1,0 +1,111 @@
+\section{The covolume budget}\label{sec:covolume-budget}
+
+Fix \(d\in\Dset_0\) and \(0<\varepsilon<1/100\), and take the parameters
+of Section~\ref{sec:parameters} at a sufficiently large integer \(x\).
+Lemma~\ref{lem:main-identity} gives \(\Main\ge0\). Put \(L=\log b\) and
+\(E_x=faL^4\).
+
+\begin{proposition}[Covolume budget]\label{prop:covolume-budget}
+Let \(D\ge n>0\). Suppose real numbers \(c,\delta,C,b_v,U,H\) satisfy
+\[
+ 0\le c+2\delta+C+b_v,\qquad
+ c\le n(\Main-m\R+U),\qquad b_v\le H-D\Main.
+\]
+Then
+\begin{equation}\label{eq:covolume-budget}
+ m\R\le U+\frac{2\delta+C+H-(D-n)\Main}{n}
+       \le U+\frac{2\delta+C+H}{n}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Substitute the two upper bounds into the first inequality:
+\[
+ 0\le n(\Main-m\R+U)+2\delta+C+H-D\Main.
+\]
+Rearranging and dividing by \(n>0\) gives the first bound. The second
+uses \(D-n\ge0\) and \(\Main\ge0\).
+\end{proof}
+
+For the paired completion of Section~\ref{sec:twisted-lattices},
+Theorem~\ref{thm:twisted-determinant} gives the first hypothesis with
+\(C=(D-n)b_s+b_{\rm comp}\). Thus the same inequality treats both paired
+and scalar completions.
+
+\subsection{The canonical estimates}
+
+Use the Hermitian spaces, injective maps \(\Theta_\xi\), allowed twists,
+paired integral modules and rational Gram matrix of
+Section~\ref{sec:twisted-lattices}. Let \(y=(y_1,\ldots,y_n)\) be one
+independent list in \(V\), where \(D=\dim V>0\), with logarithmic squared
+covolume at most \(c\) and denominator bound \(\delta\). Suppose
+\begin{equation}\label{crit:eq:target-selection}
+ \begin{aligned}
+ D/2\le n&\le D,\\
+ c&\le n(\Main-m\R+E_x),\\
+ \delta&\le30DE_x.
+ \end{aligned}
+\end{equation}
+Choose a completion \(z\), selected twists \(\xi_\iota\), and matrices
+as in Equation~\eqref{eq:paired-completion-matrices}. Assume the conjugate
+norm and height bounds of Theorem~\ref{thm:twisted-determinant}, with
+\begin{align}
+ (D-n)b_s+b_{\rm comp}&\le Db,\label{crit:eq:target-auxiliary}\\
+ b_v&\le D(b+E_x-\Main).\label{crit:eq:target-chain-height}
+\end{align}
+All bounds concern the same list, completion, Hermitian forms, local
+modules and selected twists.
+
+\begin{proposition}[Lower covolume estimate]\label{prop:covolume-lower}
+Under these assumptions,
+\begin{equation}\label{crit:eq:target-lower}
+ D(\Main-3E_x)\le c+2\delta.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:twisted-determinant} gives
+\[
+ 0\le c+2\delta+(D-n)b_s+b_{\rm comp}+b_v
+   \le c+2\delta+D(2b+E_x-\Main).
+\]
+Since \(a=xb\) and \(L\to\infty\), we have \(b\le E_x\) for large
+\(x\). Rearranging proves the assertion.
+\end{proof}
+
+\begin{theorem}[Arithmetic comparison]\label{crit:thm:arithmetic-comparison}
+If Equations~\eqref{crit:eq:target-selection} and~\eqref{crit:eq:target-lower}
+hold for one independent list with \(D>0\), then
+\begin{equation}\label{eq:arithmetic-target}
+ m\R\le128faL^4.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply Proposition~\ref{prop:covolume-budget} with
+\(U=E_x\), \(C=0\), \(H=3DE_x\), and the auxiliary real number
+\(b_v=D(3E_x-\Main)\).
+Equation~\eqref{crit:eq:target-lower} gives its first hypothesis. Therefore
+\[
+ m\R\le E_x+\frac{2\delta+3DE_x}{n}
+       \le E_x+\frac{63DE_x}{n}
+       \le127E_x\le128E_x.
+\]
+\end{proof}
+
+\begin{theorem}[Covolume criterion]\label{thm:covolume-rh}
+Suppose that for every \(d\in\Dset_0\) and every
+\(0<\varepsilon<1/100\), the parameters of Section~\ref{sec:parameters}
+admit data satisfying the assumptions of
+Proposition~\ref{prop:covolume-lower} and
+Equation~\eqref{crit:eq:target-selection} for all sufficiently large integers
+\(x\). Then the Riemann hypothesis holds. It also suffices to assume
+Equations~\eqref{crit:eq:target-selection} and~\eqref{crit:eq:target-lower} for the
+same list, without assuming how the lower estimate arises.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:covolume-lower} supplies the lower estimate, and
+Theorem~\ref{crit:thm:arithmetic-comparison} gives
+Equation~\eqref{eq:arithmetic-target}. Lemma~\ref{lem:scale-bounds} and
+Proposition~\ref{prop:sparse-existence} verify
+Equation~\eqref{eq:parameter-bounds}. Theorem~\ref{thm:arithmetic-criterion}
+then gives the Riemann hypothesis. All thresholds on \(x\) may depend on
+the fixed \(d\) and \(\varepsilon\).
+\end{proof}

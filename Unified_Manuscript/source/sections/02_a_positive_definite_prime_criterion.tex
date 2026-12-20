@@ -1,0 +1,518 @@
+\section{A positive-definite prime criterion}\label{sec:analytic}
+
+We fix a residue modulus and vary the quadratic discriminant. Fourier positivity controls the residues of a Mellin transform. A mean-square estimate for quadratic twists supplies a discriminant for which the residue at a prescribed zero cannot cancel.
+
+\subsection{Weighted prime remainders}\label{sec:remainders}
+
+Let $N\ge1$ be an integer and $G=(\Z/N)^\times$. Write $\widehat G$ for the group of Dirichlet characters modulo $N$. For $g:G\to\C$ and $\psi\in\widehat G$, define
+\[
+ \widehat g(\psi)=\frac1{\varphi(N)}\sum_{c\in G}g(c)\overline{\psi(c)}.
+\]
+Character orthogonality gives, for $c\in G$,
+\[
+ \sum_{\psi\in\widehat G}\widehat g(\psi)\psi(c)
+ =\frac1{|G|}\sum_{a\in G}g(a)\sum_{\psi\in\widehat G}\psi(ca^{-1})=g(c).
+\] We call $g$ a \emph{positive-definite weight} if $g$ takes nonnegative real values, $g\ne0$, and $\widehat g(\psi)\ge0$ for every $\psi$. The principal character then satisfies $\widehat g(1)>0$. For a subgroup $H\le G$, the weight $g_H:=[G:H]\one_H$ satisfies
+\[
+ \widehat g_H(\psi)=\frac1{|H|}\sum_{a\in H}\overline{\psi(a)}
+ =\begin{cases}1&\psi|_H=1,\\0&\psi|_H\ne1.\end{cases}
+\]
+In the second case, multiplying the index $a$ by an element of $H$ on which $\psi$ is nontrivial forces the sum to vanish.
+
+For the definitions and estimates below, let $g:G\to[0,\infty)$ be nonzero. We require Fourier positivity only in the analytic criterion. Let $d\equiv7\pmod8$ be a prime with $d\nmid N$. The Kronecker symbol $\chi_{-d}=(-d/\cdot)$ defines a primitive quadratic character of conductor $d$, with $\chi_{-d}(2)=1$. Extend $g$ to the integers by zero on integers not coprime to $N$, and put
+\[
+ \lambda_{g,d}(n)=g(n)\Lambda(n)(1-\chi_{-d}(n)),
+ \qquad \Psi_{g,d}(t)=\sum_{n\le t}\lambda_{g,d}(n).
+\]
+In particular, $0\le\lambda_{g,d}(n)\le2\|g\|_\infty\Lambda(n)$. Write $\mu_g=\widehat g(1)$ and $E_{g,d}(t)=\Psi_{g,d}(t)-\mu_g t$.
+
+Define the centering constant and the weighted remainder by
+\begin{align*}
+ c_{g,d}&=\int_1^\infty E_{g,d}(t)\frac{dt}{t^2},\\
+ R_{g,d}(y)&=\sum_{n\le y}\lambda_{g,d}(n)\left(\frac1n-\frac1y\right)-\mu_g\log y-c_{g,d}\qquad(y\ge1).
+\end{align*}
+\begin{lemma}\label{lem:centering}
+The integral for $c_{g,d}$ converges absolutely, and $|R_{g,d}(y)|\ll_{\nu,N,g,d}(\log y)^{-\nu}$ as $y\to\infty$ for every $\nu>0$.
+\end{lemma}
+\begin{proof}
+Fourier inversion gives
+\[
+ \Psi_{g,d}(t)=\sum_{\psi\bmod N}\widehat g(\psi)
+ \left(\sum_{n\le t}\Lambda(n)\psi(n)-\sum_{n\le t}\Lambda(n)\psi(n)\chi_{-d}(n)\right).
+\]
+The Chinese remainder isomorphism $(\Z/Nd)^\times\cong G\times(\Z/d)^\times$ identifies $\psi\chi_{-d}$ with $(a,b)\mapsto\psi(a)\chi_{-d}(b)$. Its restriction to $\{1\}\times(\Z/d)^\times$ is nontrivial. The prime number theorem for arithmetic progressions to the fixed moduli $N$ and $Nd$ \citep{MV} therefore gives
+\[
+ E_{g,d}(t)\ll_{A,N,g,d}t(\log t)^{-A}\qquad(t\ge2)
+\]
+for every $A>0$. For $n\le y$ we have $1/n-1/y=\int_n^y t^{-2}\,dt$. Consequently
+\begin{align*}
+ \sum_{1\le n\le y}\lambda_{g,d}(n)\left(\frac1n-\frac1y\right)
+ &=\int_1^y\sum_{1\le n\le t}\lambda_{g,d}(n)\frac{dt}{t^2}\\
+ &=\mu_g\log y+\int_1^y\frac{E_{g,d}(t)}{t^2}\,dt.
+\end{align*}
+Taking $A>\nu+1$ proves absolute convergence of $c_{g,d}$ and gives
+\begin{equation}\label{eq:remainder-tail}
+ R_{g,d}(y)=-\int_y^\infty E_{g,d}(t)\frac{dt}{t^2}
+ \ll_{\nu,N,g,d}(\log y)^{-\nu}.
+\end{equation}
+\end{proof}
+
+Write $R_{1,d}$ and $c_{1,d}$ for $N=1$ and $g=1$.
+
+\subsection{The Mellin transform and its residues}\label{sec:mellin}
+
+For a Dirichlet character $\xi$ modulo any integer, let $L(s,\xi)$ denote its Dirichlet $L$-function, with the Euler factors appropriate to that modulus. Write $n_\xi(s)$ for the order of a zero of $L(s,\xi)$ at $s$, using $n_\xi(s)=0$ if $L(s,\xi)$ has no zero there. For a principal character and $s=1$, use instead the order of $(s-1)L(s,\xi)$ at $1$. In $\Rea s>0$, a character and its primitive inducer have the same zeros: each omitted Euler factor $1-\xi^*(p)p^{-s}$ has no zeros in that half-plane.
+
+For $\Rea s>1$ define
+\[
+ F_{g,d}(s)=\int_1^\infty R_{g,d}(y)y^{-s}\,dy.
+\]
+\begin{lemma}\label{lem:mellin}
+The function $F_{g,d}$ extends meromorphically to $\Rea s>0$. It is holomorphic at $1$ and has at most simple poles elsewhere. At $s\ne1$ in this half-plane its residue equals
+\begin{equation}\label{eq:residue}
+ \frac1{s(1-s)}\sum_{\psi\bmod N}\widehat g(\psi)\bigl(n_\psi(s)-n_{\psi\chi_{-d}}(s)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\Rea s>1$ and $n\ge1$,
+\[
+ \int_n^\infty\left(\frac1n-\frac1y\right)y^{-s}\,dy
+ =\frac{n^{-s}}{s-1}-\frac{n^{-s}}s
+ =\frac{n^{-s}}{s(s-1)}.
+\]
+The bound $\lambda_{g,d}(n)\ll_g\log(2n)$ justifies termwise integration by absolute convergence. The Euler products give
+\[
+ \sum_{n\ge1}\frac{\lambda_{g,d}(n)}{n^s}
+ =\sum_{\psi\bmod N}\widehat g(\psi)\left(-\frac{L'}{L}(s,\psi)+\frac{L'}{L}(s,\psi\chi_{-d})\right).
+\]
+Integrating the logarithmic and constant terms of $R_{g,d}$ gives
+\begin{equation}\label{eq:mellin}
+ \begin{aligned}
+ F_{g,d}(s)={}&\frac1{s(s-1)}\sum_{\psi\bmod N}\widehat g(\psi)
+ \left(-\frac{L'}{L}(s,\psi)+\frac{L'}{L}(s,\psi\chi_{-d})\right)\\
+ &-\frac{\mu_g}{(s-1)^2}-\frac{c_{g,d}}{s-1}.
+ \end{aligned}
+\end{equation}
+The logarithmic derivatives give a meromorphic continuation and at most simple poles except at $1$. As $\sigma\downarrow1$ on the real axis, Lemma~\ref{lem:centering} gives
+\[
+ |F_{g,d}(\sigma)|\le\int_1^\infty |R_{g,d}(y)|\frac{dy}{y}<\infty.
+\]
+Thus the meromorphic function has no pole at $1$. A logarithmic derivative has residue equal to the multiplicity of the corresponding zero. Applying this fact to \eqref{eq:mellin} gives \eqref{eq:residue}.
+\end{proof}
+
+\subsection{A one-sided consequence of Landau's theorem}\label{sec:landau}
+
+For a real number $u$ write $u_+=\max(u,0)$ and $u_-=\max(-u,0)$. Let $R$ be a real, locally integrable function on $[1,\infty)$. Assume that its Mellin transform
+\[
+ F(s)=\int_1^\infty R(y)y^{-s}\,dy
+\]
+converges absolutely for all sufficiently large real $s$ and extends meromorphically to $\Rea s>\beta$, with only simple poles and positive residues at all real poles. We need the following consequence of Landau's theorem \citep{landau1905}.
+
+\begin{lemma}\label{lem:landau}
+If
+\[
+ \int_1^\infty R(y)_+y^{-\sigma}\,dy<\infty\qquad(\sigma>\beta),
+\]
+then $F$ is holomorphic in $\Rea s>\beta$.
+\end{lemma}
+\begin{proof}
+Let $F_+$ and $F_-$ denote the Mellin transforms of $R_+$ and $R_-$, respectively. The integrability assumption makes $F_+$ holomorphic in $\Rea s>\beta$. The identity $F_-=F_+-F$ extends $F_-$ meromorphically to the same half-plane. Every real pole of $F_-$ in that half-plane has negative residue.
+
+Let $\sigma_c$ be the abscissa of convergence of $F_-$. Suppose $\sigma_c>\beta$. Landau's theorem for the Mellin transform of a nonnegative function forces a singularity at $\sigma_c$. For completeness, if $F_-$ were holomorphic at $\sigma_c$, choose a real $s_0>\sigma_c$ sufficiently close to $\sigma_c$ that the Taylor series of $F_-(s_0-z)$ converges in a disc of radius greater than $s_0-\sigma_c$. Its coefficients are
+\[
+ \frac1{j!}\int_1^\infty R(y)_-y^{-s_0}(\log y)^j\,dy\ge0.
+\]
+For a real $z>s_0-\sigma_c$ inside the disc, monotone convergence would give
+\begin{align*}
+ F_-(s_0-z)
+ &=\sum_{j\ge0}\frac{z^j}{j!}\int_1^\infty R(y)_-y^{-s_0}(\log y)^j\,dy\\
+ &=\int_1^\infty R(y)_-y^{-s_0}e^{z\log y}\,dy
+ =\int_1^\infty R(y)_-y^{-(s_0-z)}\,dy<\infty.
+\end{align*}
+The last integral contradicts the definition of $\sigma_c$.
+
+Hence $F_-$ has a simple pole at $\sigma_c$ with negative residue. Along the real axis, $F_-(\sigma)$ would tend to $-\infty$ as $\sigma\downarrow\sigma_c$, although the defining integral is nonnegative for $\sigma>\sigma_c$. The contradiction gives $\sigma_c\le\beta$. Absolute convergence now makes both $F_+$ and $F_-$ holomorphic in $\Rea s>\beta$, and so is their difference $F$.
+\end{proof}
+
+\subsection{Zeros of quadratic twists}\label{sec:density}
+
+Fix $1/2<\beta<1$ and $H>0$. We must find primes $d$ for which none of the twists $L(s,\psi\chi_{-d})$, with $\psi$ modulo $N$, has a zero in the rectangle
+\begin{equation}\label{eq:zero-box}
+ \beta\le\Rea s\le1,\qquad |\Ima s|\le H.
+\end{equation}
+The counting estimate follows from averages of Gaussian sums over integer parameters and three-lines interpolation.
+
+For $j\in\{0,1\}$, a sequence $c=(c(n))_{n\ge1}$ with $|c(n)|\le1$, and $u>0$, define
+\[
+ w_j(t)=t^je^{-\pi t^2},\qquad
+ \vartheta_{j,c}(u)=u^{1/2}\sum_{n\ge1}c(n)w_j(nu).
+\]
+Let $\mu$ denote the M\"obius function, and for $T\ge2$ put
+\[
+ J_j(c,T)=\int_{1/T}^\infty\bigl(|\vartheta_{j,c}(u)|+|\vartheta_{j,\mu c}(u)|\bigr)\frac{du}{u}.
+\]
+The inequality $|w_j(t)|\ll e^{-2t}$ for $t\ge0$ gives the uniform bound
+\begin{equation}\label{eq:theta-decay}
+ |\vartheta_{j,c}(u)|\ll u^{-1/2}e^{-u}.
+\end{equation}
+
+For an integer $n\ge1$ write $n_{\mathrm{odd}}$ for its largest odd divisor. Fix a sequence $\alpha=(\alpha_n)$ with $|\alpha_n|\le1$, and for every positive integer $v$ set
+\[
+ c_v(n)=\alpha_n\left(\frac{-v}{n_{\mathrm{odd}}}\right),
+\]
+where the symbol denotes the Jacobi symbol, including the value one for denominator one.
+
+\begin{lemma}\label{lem:theta-mean}
+For every $\delta>0$, every $T\ge2$, and $u\ge1/T$,
+\begin{align}
+ \sum_{v\le T^2}|\vartheta_{j,c_v}(u)|^2&\ll_\delta T^2u^{-2\delta},\label{eq:theta-mean}\\
+ \sum_{v\le T^2}J_j(c_v,T)^2&\ll_\delta T^{2+2\delta}.\label{eq:J-mean}
+\end{align}
+\end{lemma}
+\begin{proof}
+The P\'olya--Vinogradov inequality for a primitive nonprincipal character $\xi$ modulo $q$ gives \citep{MV}
+\begin{equation}\label{eq:PV}
+ \left|\sum_{n\le V}\xi(n)\right|\ll\sqrt q\log(2q)\qquad(V\ge1).
+\end{equation}
+Write $e_q(t)=e^{2\pi it/q}$ and $\tau(\xi)=\sum_{a\bmod q}\xi(a)e_q(a)$.
+
+Let $b$ be an odd nonsquare and write $b=ab_1^2$ with $a>1$ odd and squarefree. Since
+\[
+ \left(\frac{-v}{b}\right)=\left(\frac{-v}{a}\right)\sum_{k\mid(v,b_1)}\mu(k),
+\]
+we may write
+\[
+ \sum_{v\le V}\left(\frac{-v}{b}\right)
+ =\sum_{k\mid b_1}\mu(k)\left(\frac{-k}{a}\right)
+      \sum_{w\le V/k}\left(\frac{w}{a}\right).
+\]
+The factor $(-k/a)$ vanishes when $(k,a)>1$. Since $a>1$ is squarefree, $w\mapsto(w/a)$ is primitive and nonprincipal modulo $a$. Apply \eqref{eq:PV}:
+\begin{equation}\label{eq:jacobi-sum}
+ \left|\sum_{v\le V}\left(\frac{-v}{b}\right)\right|
+ \ll b_1\sqrt a\log(2a)\ll_\delta b^{1/2+\delta/2}.
+\end{equation}
+
+Expand the square in \eqref{eq:theta-mean}:
+\begin{align*}
+ \sum_{v\le T^2}|\vartheta_{j,c_v}(u)|^2
+ &=u\sum_{n,m\ge1}\alpha_n\overline{\alpha_m}w_j(nu)w_j(mu)\\
+ &\qquad\cdot\sum_{v\le T^2}\left(\frac{-v}{(nm)_{\mathrm{odd}}}\right).
+\end{align*}
+If $(nm)_{\mathrm{odd}}$ is a square, the inner sum has absolute value at most $T^2$. The estimate $|w_j(t)|\ll_\delta t^{-1/2-\delta}$ gives a total contribution of at most
+\[
+ C_\delta T^2u^{-2\delta}
+ \sum_{\substack{n,m\ge1\\(nm)_{\mathrm{odd}}\text{ square}}}(nm)^{-1/2-\delta}.
+\]
+To see convergence, put $s_*=1/2+\delta$. The condition on $(nm)_{\mathrm{odd}}$ gives the unique decompositions $n=2^ra b^2$, $m=2^ta c^2$, with $a$ odd and squarefree and $b,c$ odd positive integers. Thus
+\begin{align*}
+ \sum_{\substack{n,m\ge1\\(nm)_{\rm odd}\text{ square}}}(nm)^{-s_*}
+ &=\left(\sum_{r\ge0}2^{-rs_*}\right)^2
+   \sum_{\substack{a\ge1\text{ odd}\\ a\text{ squarefree}}}a^{-2s_*}
+   \left(\sum_{\substack{b\ge1\\b\text{ odd}}}b^{-2s_*}\right)^2\\
+ &\le (1-2^{-s_*})^{-2}\zeta(2s_*)^3<\infty.
+\end{align*}
+
+For the nonsquare terms use \eqref{eq:jacobi-sum} and $|w_j(t)|\ll_\delta t^{-3/2-\delta}$. Their total absolute contribution is at most
+\[
+ C_\delta u^{-2-2\delta}\sum_{n,m\ge1}(nm)^{-1-\delta/2}
+ \ll_\delta T^2u^{-2\delta},
+\]
+since $u\ge1/T$. This proves \eqref{eq:theta-mean}. The same estimate applies to $\mu c_v$, because $|\mu(n)\alpha_n|\le1$. Minkowski's integral inequality gives
+\[
+ \left(\sum_{v\le T^2}J_j(c_v,T)^2\right)^{1/2}
+ \ll_\delta T\int_{1/T}^\infty u^{-\delta}\frac{du}{u}
+ \ll_\delta T^{1+\delta}.
+\]
+Squaring proves \eqref{eq:J-mean}.
+\end{proof}
+
+We next relate the integral $J_j$ to zeros of a primitive Dirichlet $L$-function. Let $\xi$ be primitive and nonprincipal of conductor $q$, and let $j\in\{0,1\}$ satisfy $\xi(-1)=(-1)^j$. Put
+\[
+ \Gamma_j(s)=\tfrac12\pi^{-(s+j)/2}\Gamma((s+j)/2).
+\]
+With Fourier transform $\widehat w(t)=\int_{\mathbb R}w(x)e^{-2\pi ixt}\,dx$, the Gaussian satisfies $\widehat w_j=(-i)^jw_j$. The Gauss sum identity and Poisson summation on the residue classes modulo $q$ give
+\begin{equation}\label{eq:theta-reflection}
+ \vartheta_{j,\xi}(u)=\frac{\tau(\xi)}{i^j\sqrt q}\vartheta_{j,\overline\xi}\!\left(\frac1{qu}\right).
+\end{equation}
+Indeed, Poisson summation on each residue class gives
+\begin{align*}
+ \sum_{n\in\Z}\xi(n)w_j(nu)
+ &=\sum_{a\bmod q}\xi(a)\sum_{k\in\Z}w_j((a+kq)u)\\
+ &=\frac{1}{qu}\sum_{h\in\Z}\widehat w_j\!\left(\frac{h}{qu}\right)
+           \sum_{a\bmod q}\xi(a)e_q(ha)\\
+ &=\frac{\tau(\xi)}{i^jqu}\sum_{h\in\Z}\overline{\xi(h)}w_j\!\left(\frac{h}{qu}\right).
+\end{align*}
+On both sides the parity condition pairs the terms at opposite indices; the terms at zero vanish. Multiplication by $u^{1/2}/2$ gives \eqref{eq:theta-reflection}.
+
+For $\Rea s>1$, absolute convergence permits termwise integration. With $v=nu$ and $t=\pi v^2$,
+\begin{align*}
+ \int_0^\infty w_j(nu)u^s\frac{du}{u}
+ &=n^{-s}\int_0^\infty v^{s+j}e^{-\pi v^2}\frac{dv}{v}\\
+ &=\frac{n^{-s}}{2\pi^{(s+j)/2}}\int_0^\infty t^{(s+j)/2-1}e^{-t}\,dt
+ =n^{-s}\Gamma_j(s).
+\end{align*}
+Summing with coefficients $\xi(n)$ gives
+\begin{equation}\label{eq:theta-mellin}
+ \Gamma_j(s)L(s,\xi)=\int_0^\infty\vartheta_{j,\xi}(u)u^{s-1/2}\frac{du}{u}.
+\end{equation}
+Equations \eqref{eq:theta-decay} and \eqref{eq:theta-reflection} give exponential decay at both ends of the integral for fixed $q$ and imply that the integral defines an entire function. Also $|\vartheta_{j,\overline\xi}(u)|=|\vartheta_{j,\xi}(u)|$. Substitute $v=1/(qu)$ on $0<u<q^{-1/2}$; the absolute value of the multiplier in \eqref{eq:theta-reflection} equals one. Thus
+\begin{equation}\label{eq:theta-l1}
+ \int_0^\infty |\vartheta_{j,\xi}(u)|\frac{du}{u}
+ =2\int_{q^{-1/2}}^\infty |\vartheta_{j,\xi}(u)|\frac{du}{u}.
+\end{equation}
+
+Fix a real $B_0>1$ and put
+\[
+ a_{B_0}=\frac{(B_0-1)(\beta-1/2)}{2(B_0-\beta)}.
+\]
+\begin{lemma}\label{lem:detect}
+If $q\le T^2$ and $L(s,\xi)$ has a zero in \eqref{eq:zero-box}, then
+\[
+ J_j(\xi,T)\gg_{\beta,H,B_0}T^{a_{B_0}}
+\]
+for all sufficiently large $T$.
+\end{lemma}
+\begin{proof}
+Write $J=J_j(\xi,T)$ and define
+\[
+ M_\xi(s)=\int_{1/T}^\infty\vartheta_{j,\mu\xi}(u)u^{s-1/2}\frac{du}{u},
+ \qquad Q_\xi(s)=\Gamma_j(s)L(s,\xi)M_\xi(s)-\Gamma_j(s)^2.
+\]
+For each fixed $\xi,T$, the integrals for $\Gamma_j L$ and $M_\xi$ converge uniformly in absolute value on the strip $1/2\le\Rea s\le B_0$, by the endpoint decay estimates. The Euler integral for $\Gamma_j$ gives a uniform bound on the same strip. Hence $Q_\xi$ is holomorphic in the strip and bounded on its closure.
+
+On the left boundary, $q^{-1/2}\ge1/T$ and \eqref{eq:theta-l1} give
+\[
+ |\Gamma_j(s)L(s,\xi)|\le2J,\qquad |M_\xi(s)|\le J,
+ \qquad |Q_\xi(s)|\ll(1+J)^2.
+\]
+On the right boundary, the absolutely convergent series $1/L(s,\xi)=\sum_{n\ge1}\mu(n)\xi(n)n^{-s}$ gives
+\[
+ \frac{\Gamma_j(s)}{L(s,\xi)}-M_\xi(s)
+ =\int_0^{1/T}\vartheta_{j,\mu\xi}(u)u^{s-1/2}\frac{du}{u}
+ \ll_{B_0}T^{1-B_0},
+\]
+Indeed, the integrand in absolute value is $O(u^{B_0-2})\,du$, so its integral is $O_{B_0}(T^{1-B_0})$. On this boundary $|L(s,\xi)|\le\zeta(B_0)$, and
+\[
+ Q_\xi(s)=-\Gamma_j(s)L(s,\xi)\int_0^{1/T}\vartheta_{j,\mu\xi}(u)u^{s-1/2}\frac{du}{u}.
+\]
+It follows that $|Q_\xi(s)|\ll_{B_0}T^{1-B_0}$.
+
+Let $\rho$ be a zero in \eqref{eq:zero-box} and write $t=(\Rea\rho-1/2)/(B_0-1/2)$. The three-lines theorem gives
+\[
+ |\Gamma_j(\rho)|^2=|Q_\xi(\rho)|\ll_{B_0}(1+J)^{2(1-t)}T^{-(B_0-1)t}.
+\]
+The gamma factor has a positive minimum in absolute value on the compact rectangle \eqref{eq:zero-box}. Since $t<1$ and
+\[
+ \frac{(B_0-1)t}{2(1-t)}\ge a_{B_0}>0,
+\]
+we obtain $1+J\gg_{\beta,H,B_0}T^{a_{B_0}}$. Increasing the lower threshold on $T$ gives the assertion for $J$.
+\end{proof}
+
+For $X\ge2$, let $\mathcal E_N(X;\beta,H)$ count primes $d\le X$ with $d\equiv7\pmod8$, $d\nmid N$, for which some character $\psi$ modulo $N$ has a twist $L(s,\psi\chi_{-d})$ with a zero in \eqref{eq:zero-box}.
+
+\begin{proposition}\label{prop:exceptional}
+For every $\eta>0$,
+\[
+ \mathcal E_N(X;\beta,H)\ll_{N,\beta,H,\eta}X^{1-(\beta-1/2)/2+\eta}.
+\]
+\end{proposition}
+\begin{proof}
+Fix a primitive character $\psi^*$ of conductor $M\mid N$ that induces a character $\psi$ modulo $N$. Since $d\nmid N$, the character $\xi=\psi^*\chi_{-d}$ is primitive of conductor $Md$ and is nonprincipal. Its parity does not vary with $d$, because every $d$ in the family satisfies $\chi_{-d}(-1)=-1$. In addition, $\chi_{-d}(2)=1$ gives
+\[
+ \xi(n)=\psi^*(n)\left(\frac{-d}{n_{\mathrm{odd}}}\right).
+\]
+Thus the coefficients of $\xi$ occur among the sequences $c_v$ of Lemma~\ref{lem:theta-mean}, with $\alpha_n=\psi^*(n)$ and $v=d$.
+
+Take $T=(NX)^{1/2}$. Lemmas~\ref{lem:theta-mean} and \ref{lem:detect} bound the number of exceptional $d\le X$ for this $\psi^*$ by
+\[
+ \ll_{N,\beta,H,B_0,\delta} T^{2+2\delta-2a_{B_0}}
+ \ll_{N,\beta,H,B_0,\delta}X^{1+\delta-a_{B_0}}.
+\]
+As $B_0\to\infty$, the exponent $a_{B_0}$ tends to $(\beta-1/2)/2$. Choose $B_0$ large and then $\delta>0$ small so that $1+\delta-a_{B_0}<1-(\beta-1/2)/2+\eta$. Both choices precede the limit $X\to\infty$. The primitive and imprimitive twists have the same zeros in \eqref{eq:zero-box}. Summing over the finitely many characters modulo $N$ proves the estimate.
+\end{proof}
+
+\subsection{The analytic criterion}\label{sec:positive-analytic-criterion}
+
+Let $\Dset$ be a set of primes $d\equiv7\pmod8$ with $d\nmid N$. Assume that its counting function has logarithmic exponent
+\begin{equation}\label{eq:family-density}
+ \limsup_{X\to\infty}\frac{\log(1+\#\{d\in\Dset:d\le X\})}{\log X}
+ >1-\frac{\beta-1/2}{2}.
+\end{equation}
+Proposition~\ref{prop:exceptional} shows that, for every $H>0$, some $d\in\Dset$ has no exceptional twist in the rectangle \eqref{eq:zero-box}. Indeed, choose $\eta>0$ such that the exponent in \eqref{eq:family-density} exceeds $1-(\beta-1/2)/2+\eta$. Along a sequence of $X$ tending to infinity, the family then contains more primes than the exceptional set of Proposition~\ref{prop:exceptional}.
+
+\begin{theorem}[Positive-definite criterion]\label{thm:positive-criterion}
+Suppose $g$ is a positive-definite weight and, for every $d\in\Dset$,
+\begin{equation}\label{eq:integrated-bound}
+ \int_1^\infty R_{g,d}(y)_+y^{-\sigma}\,dy<\infty\qquad(\sigma>\beta).
+\end{equation}
+Then $L(s,\psi)\ne0$ for $\Rea s>\beta$, $s\ne1$, and every $\psi$ with $\widehat g(\psi)>0$.
+\end{theorem}
+\begin{proof}
+Fix $\rho$ with $\beta<\Rea\rho<1$ and choose $d\in\Dset$ so that none of the twists has a zero in \eqref{eq:zero-box} with $H=1+|\Ima\rho|$. The classical nonvanishing theorem for Dirichlet $L$-functions on $\Rea s\ge1$ handles all other points except the principal pole \citep{MV}.
+
+At each real point $\sigma\in(\beta,1)$, Lemma~\ref{lem:mellin} gives the residue
+\[
+ \frac1{\sigma(1-\sigma)}\sum_{\psi\bmod N}\widehat g(\psi)n_\psi(\sigma)\ge0,
+\]
+because the twists have no zeros at $\sigma$. Every real pole therefore has strictly positive residue. The Mellin transform has no pole on the real axis at or to the right of $1$. By \eqref{eq:integrated-bound}, Lemma~\ref{lem:landau} makes $F_{g,d}$ holomorphic in $\Rea s>\beta$. In particular its residue at $\rho$ vanishes. The twists have no zeros at $\rho$, so \eqref{eq:residue} yields
+\[
+ \sum_{\psi\bmod N}\widehat g(\psi)n_\psi(\rho)=0.
+\]
+Each summand is nonnegative. Thus $n_\psi(\rho)=0$ whenever $\widehat g(\psi)>0$.
+\end{proof}
+
+Theorem~\ref{thm:positive-criterion} applies to the principal character because $\widehat g(1)>0$. Its $L$-function satisfies $L(s,1_N)=\zeta(s)\prod_{p\mid N}(1-p^{-s})$, and the extra factors have no zeros in $\Rea s>0$. Fourier positivity therefore excludes both a negative residue from an untwisted real zero and cancellation between different untwisted characters at a complex zero.
+
+For $2\le y'\le y$, subtraction of the definitions gives
+\begin{align*}
+ R_{g,d}(y)-R_{g,d}(y')
+ &=\left(\frac1{y'}-\frac1y\right)\sum_{n\le y'}\lambda_{g,d}(n)\\
+ &\quad+\sum_{y'<n\le y}\lambda_{g,d}(n)\left(\frac1n-\frac1y\right)-\mu_g\log(y/y').
+\end{align*}
+As $0\le\lambda_{g,d}\le2\|g\|_\infty\Lambda$ and $\sum_{n\le t}\Lambda(n)\ll t$, we obtain
+\begin{equation}\label{eq:mesh}
+ R_{g,d}(y)-R_{g,d}(y')\le\left(\frac1{y'}-\frac1y\right)\sum_{n\le y}\lambda_{g,d}(n)
+ \ll\|g\|_\infty\frac{y-y'}{y'}.
+\end{equation}
+
+\begin{corollary}\label{cor:mesh}
+Let $y_i\to\infty$ be an increasing sequence with $y_{i+1}-y_i\ll y_i^\beta$. If $R_{g,d}(y_i)\le Cy_i^{\beta-1}$ for all large $i$, then \eqref{eq:integrated-bound} holds for this $d$.
+\end{corollary}
+\begin{proof}
+For $y_i\le y\le y_{i+1}$, inequality \eqref{eq:mesh} bounds $R_{g,d}(y)$ above by a constant times $y_i^{\beta-1}$. Since $\beta<1$, we have $y/y_i\le2$ for all sufficiently large $i$. Thus $R_{g,d}(y)_+\ll y^{\beta-1}$, and integration gives \eqref{eq:integrated-bound} for every $\sigma>\beta$.
+\end{proof}
+
+Return to $q_0$, $g_0$ and $\Dset_0$ from Section~\ref{sec:intro}. Since $\gcd(9239,18480)=1$, the prime number theorem for arithmetic progressions gives
+\[
+ \#\{d\in\Dset_0:d\le X\}\sim\frac{X}{\varphi(q_0)\log X}.
+\]
+Every $d\in\Dset_0$ satisfies $d\equiv7\pmod8$ and $d\nmid q_0$. The logarithmic counting exponent in \eqref{eq:family-density} equals one, and $\widehat g_0(\psi)=1$ for every character modulo $q_0$.
+
+\begin{corollary}\label{cor:RH}
+If for every $d\in\Dset_0$ and every $\eta>0$ there is a constant $C_{d,\eta}$ such that
+\[
+ R_{g_0,d}(x)\le C_{d,\eta}x^{-1/2+\eta}
+\]
+for all sufficiently large integers $x$, then the Riemann hypothesis holds.
+\end{corollary}
+\begin{proof}
+Fix $1/2<\beta<1$ and use the hypothesis with $\eta=\beta-1/2$. The integers satisfy the gap condition in Corollary~\ref{cor:mesh}. Theorem~\ref{thm:positive-criterion} now excludes zeros of $\zeta$ in $\Rea s>\beta$. Letting $\beta\downarrow1/2$ excludes every zero to the right of the critical line. The functional equation then places every nontrivial zero on $\Rea s=1/2$.
+\end{proof}
+
+\subsection{The arithmetic prime-power sums}\label{sec:arithmetic-sums}
+
+We now express the total remainder $\R$ of the arithmetic construction in terms of the remainders of Lemma~\ref{lem:centering}. Throughout this subsection fix $d\in\Dset_0$, put $K=\Q(\sqrt{-d})$, and let $q_1=q_0\,2^s3^j$ with nonnegative integers $s,j$. Set
+\[
+ \Phi=(\Z/q_1)^\times,\qquad f=|\Phi|,\qquad \lambda_{1,d}(n)=\Lambda(n)(1-\chi_{-d}(n)).
+\]
+Every prime dividing $q_1$ splits in $K$. Indeed, $-d\equiv1\pmod8$ and $-d\equiv1\pmod p$ for $p=3,5,7,11$. Consequently $\lambda_{1,d}(n)=0$ whenever $(n,q_1)>1$: if $\Lambda(n)\ne0$, then $n$ is a power of a split prime. Moreover $K$ and $\Q(\zeta_{q_1})$ have intersection $\Q$, since $K$ ramifies at $d$ and the cyclotomic field does not. Fixing one embedding of $K$ into $\C$ identifies $\Phi$ with the embeddings of $K(\zeta_{q_1})$ that extend it. These embeddings form a CM type of size $f$.
+
+Let $A,B\subseteq\Phi$ be nonempty sets of embeddings. Choose positive integers $x,x_1,b$ with $1\le x<x_1\le a=xb$, and put
+\[
+ \kappa_\sigma=\begin{cases}b,&\sigma\in B,\\ a/x_1,&\sigma\notin B.\end{cases}
+\]
+For an integer $n$ coprime to $q_1$, let $[-n]$ denote the class of $-n$ in $\Phi$. Define the prime sum at $\tau\in A$ and its main term by
+\begin{align}
+ s(\tau)&=\sum_{\substack{n\ge1\\(n,q_1)=1}}\lambda_{1,d}(n)\left(\frac an-\kappa_{[-n]\tau}\right)_+,\label{eq:prime-at-place}\\
+ s_{\mathrm{main}}&=a\left(\log a-\frac1f\sum_{\sigma\in\Phi}\log\kappa_\sigma+c_{1,d}\right).\label{eq:s-main}
+\end{align}
+The total remainder equals
+\begin{equation}\label{eq:total-remainder}
+ \R=\sum_{\tau\in A}(s(\tau)-s_{\mathrm{main}}).
+\end{equation}
+
+For $n$ coprime to $q_1$ let $\gamma(n)=\#\{\tau\in A:[-n]\tau\in B\}$. Suppose $N\mid q_1$ and $g$ is a weight on $(\Z/N)^\times$ with $\widehat g(1)=1$ such that
+\begin{equation}\label{eq:correlation}
+ \gamma(n)=\frac{|A||B|}{f}g(n\bmod N)\qquad((n,q_1)=1).
+\end{equation}
+
+\begin{proposition}\label{prop:total-remainder}
+Under \eqref{eq:correlation},
+\begin{equation}\label{eq:remainder-identity}
+ \R=a\frac{|A||B|}{f}\bigl(R_{g,d}(x)-R_{g,d}(x_1)\bigr)+a|A|R_{1,d}(x_1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $n$ coprime to $q_1$, the definition of $\kappa_\sigma$ gives
+\[
+ \left(\frac an-\kappa_\sigma\right)_+=\left(\frac an-\frac a{x_1}\right)_+
+ +\one_B(\sigma)\left[\left(\frac an-\frac ax\right)_+-\left(\frac an-\frac a{x_1}\right)_+\right].
+\]
+First sum over $\tau\in A$, using \eqref{eq:correlation}. Multiplication by $\lambda_{1,d}(n)$ and summation give
+\begin{align*}
+ \sum_{\tau\in A}s(\tau)
+ &=a|A|\sum_{1\le n\le x_1}\lambda_{1,d}(n)(n^{-1}-x_1^{-1})\\
+ &\quad+a\frac{|A||B|}{f}
+ \left(\sum_{1\le n\le x}\lambda_{g,d}(n)(n^{-1}-x^{-1})
+       -\sum_{1\le n\le x_1}\lambda_{g,d}(n)(n^{-1}-x_1^{-1})\right).
+\end{align*}
+We extend the sums to all integers in the respective cutoff intervals because $\lambda_{1,d}(n)=0$ whenever $(n,q_1)>1$. Substitution of the weighted remainders gives
+\begin{align*}
+ \sum_{\tau\in A}s(\tau)
+ ={}&a|A|\bigl(\log x_1+c_{1,d}+R_{1,d}(x_1)\bigr)\\
+ &+a\frac{|A||B|}{f}\bigl(\log x-\log x_1+R_{g,d}(x)-R_{g,d}(x_1)\bigr).
+\end{align*}
+The constant $c_{g,d}$ cancels between the two sums with cutoffs $x$ and $x_1$. On the other hand,
+\[
+ \sum_{\sigma\in\Phi}\log\kappa_\sigma=f(\log a-\log x_1)-|B|(\log x-\log x_1).
+\]
+Substituting in \eqref{eq:s-main} and subtracting $|A|s_{\mathrm{main}}$ gives \eqref{eq:remainder-identity}.
+\end{proof}
+
+The correlation \eqref{eq:correlation} has a simple form when $A$ is a subgroup. Let $\overline A$ be a subgroup of $(\Z/N)^\times$ of index $h_A$, let $A$ be its full preimage in $\Phi$, and suppose $B$ lies in the preimage of $c_0\overline A$ for a residue $c_0\in(\Z/N)^\times$.
+
+\begin{proposition}\label{prop:subgroup}
+Equation \eqref{eq:correlation} holds for $g=h_A\one_{-c_0\overline A}$. This weight is positive definite if and only if $-c_0\in\overline A$.
+\end{proposition}
+\begin{proof}
+Multiplication by $[-n]$ takes $A$ bijectively onto the full preimage of $-n\overline A$. Hence
+\[
+ \sum_{\tau\in A}\one_B([-n]\tau)=|B|\one_{-c_0\overline A}(n)
+ =\frac{|A||B|}{f}g(n),
+\]
+where $|A|=f/h_A$. This proves \eqref{eq:correlation}. For the Fourier coefficients,
+\begin{align*}
+ \widehat g(\psi)
+ &=\frac{h_A}{\varphi(N)}\sum_{t\in\overline A}\overline{\psi(-c_0t)}\\
+ &=\overline{\psi(-c_0)}\frac1{|\overline A|}\sum_{t\in\overline A}\overline{\psi(t)}
+ =\begin{cases}\overline{\psi(-c_0)},&\psi|_{\overline A}=1,\\0,&\text{otherwise}.\end{cases}
+\end{align*}
+Every nonzero coefficient is a root of unity. Such a coefficient is nonnegative precisely when it equals one. The characters of the quotient $(\Z/N)^\times/\overline A$ separate its elements, so all coefficients are nonnegative exactly when $-c_0\in\overline A$.
+\end{proof}
+
+For the fixed-modulus construction we use $N=q_0$, $\overline A=\{1\}$ and $c_0=-1$. Thus $A$ consists of the embeddings $\tau\equiv1\pmod{q_0}$ and $B$ consists of a nonempty subset of the embeddings $\sigma\equiv-1\pmod{q_0}$. We have $|A|=f/h$ and $g=g_0$. In Section~\ref{sec:parameters}, $N$ denotes a level prime rather than the residue modulus.
+
+\subsection{The sufficient arithmetic inequality}\label{sec:final-criterion}
+
+Fix $d\in\Dset_0$ and $0<\varepsilon<1/100$. For each sufficiently large integer $x$, suppose the arithmetic construction chooses $q_1,A,B,x_1,b,a$ as in Section~\ref{sec:arithmetic-sums}, and a positive integer $m$, with
+\begin{equation}\label{eq:parameter-bounds}
+ m\ge\sqrt x,\qquad L=\log b\le2x^\varepsilon,\qquad
+ \log x_1\ge x^{\varepsilon/12},\qquad f\le h|B|L.
+\end{equation}
+The choices may depend on $d,\varepsilon,x$. No estimate in this subsection requires uniformity in $d$ or $\varepsilon$.
+
+\begin{theorem}[Fixed-modulus arithmetic criterion]\label{thm:arithmetic-criterion}
+If, for every $d\in\Dset_0$ and every $0<\varepsilon<1/100$, the choices above satisfy
+\[
+ m\R\le128faL^4
+\]
+for all sufficiently large integers $x$, then the Riemann hypothesis holds.
+\end{theorem}
+\begin{proof}
+Equation \eqref{eq:remainder-identity} and $|A|=f/h$ give
+\[
+ R_{g_0,d}(x)=\frac{h\R}{a|B|}+R_{g_0,d}(x_1)-\frac f{|B|}R_{1,d}(x_1).
+\]
+The hypothesized arithmetic inequality therefore gives
+\begin{equation}\label{eq:arith-analytic}
+ R_{g_0,d}(x)\le\frac{128hfL^4}{m|B|}+|R_{g_0,d}(x_1)|+\frac f{|B|}|R_{1,d}(x_1)|.
+\end{equation}
+Choose $\nu>24/\varepsilon$ in Lemma~\ref{lem:centering}. Since $\log x_1\ge x^{\varepsilon/12}$, both remainders at $x_1$ have absolute value at most $x^{-2}$ for all sufficiently large $x$ with $d,\varepsilon$ fixed. Now \eqref{eq:parameter-bounds} and \eqref{eq:arith-analytic} give
+\begin{align*}
+ R_{g_0,d}(x)&\le128h^2L^5x^{-1/2}+(1+hL)x^{-2}\\
+ &\le C_{d,\varepsilon} x^{-1/2+5\varepsilon}.
+\end{align*}
+For a given $\eta>0$, choose $0<\varepsilon<\min(1/100,\eta/5)$. Corollary~\ref{cor:RH} gives the Riemann hypothesis.
+\end{proof}
+
+Section~\ref{sec:parameters} constructs parameters satisfying \eqref{eq:parameter-bounds}.

@@ -1,0 +1,1695 @@
+\section{The common integral seesaw}\label{sec:seesaw}
+Write $X_{\mathrm{ram}}$ for the ramified subspace of the definite source in
+Section~\ref{sec:ramified-source}.  The Poincar\'e map $\mathcal P$ is
+the cut-series map of Section~\ref{sec:bessel-poincare}; its seeds,
+quotient measures and source level are retained.  Lemma~\ref{ss:poincare-identification}
+identifies it with the period map $\mathcal P_{g_0,t_{\mathcal P}}$
+at its actual stationary real point and an explicitly fixed coefficient
+functional.  Put
+$P_s=|H|e_0s\mathcal P$.  The growing lower row is
+$Y_0,\ldots,Y_m$, with $\dim Y_j=r+jt_0$; it is the boundary row of the
+theta diagram defining $\Theta_\vartheta$.  On full principal
+forms we use the same symbol for this row composite before restriction
+to the good subspace; its restriction is the determinant map already
+defined above.  The definite upper row is
+$X_0,\ldots,X_m$, and $n_j=\dim X_j$.  In particular $Y_m$ has rank
+$n_m-1$.  Identifying their maps includes the terminal conversion between
+automorphic and algebraic forms; it does not identify their two metrics.
+Fix the initial graded frame of Section~\ref{f3:sec:graded-frame}
+with the standing scale $u=(a_{\rm fr}/\overline{a_{\rm fr}})^{m/2}$, where
+$a_{\rm fr}=\alpha/\bar a_M$ and $a_M$ generates the chosen modulus.
+Use the finite frames extending this choice throughout the growing row.
+Its string
+scale at length $s$ is $(a_{\rm fr}/\overline{a_{\rm fr}})^{\lfloor(s+2)/2\rfloor}$, where
+$a_{\rm fr}$ is expressed in the self-dual Hom coordinates.
+Thus the idele $u$ in Section~\ref{sec:chain-spaces} is this
+fixed initial scale.
+The displayed standard string bases in Lemma~\ref{ss:support} and
+the paired inclusions in Lemma~\ref{ss:finite-evaluation} use these
+same frames.  The upper vacuum is $s^{n_jn_{j+1}}V_0$, for the fixed
+$s$ of Proposition~\ref{prop:cm-integral-vacuum}.
+
+For a tame twist $\vartheta$ put $q=\operatorname{Nm}Q_\vartheta$ and
+$B=M^{fn_m^2}$.  Write $\mathcal T$ for the tuples of finite translation
+matrices on the $m$ upper arrows.  A tuple $t$ is admissible if
+$\bar\pi_Mt_j$ is integral away from $q$ for every $j$; it is supported
+at $Mq$ if its components vanish at all finite places not over $Mq$.
+The operator $\mathcal G(t)$ is the tensor of the $m/2$ prescribed paired
+vacua, including the unnormalized level-$N$ gluing on each pair.
+For a finitely supported function $\Psi$ on $\mathcal T$, set
+\[
+ \mathcal G(\Psi)=\sum_t\Psi(t)\mathcal G(t),\qquad
+ \mathcal U_{\vartheta,\Psi}
+ =\operatorname{Res}_{Y_m}\circ
+       \operatorname{Upper}_{\vartheta,\mathcal G(\Psi)}.
+\]
+The restriction in this formula is the original branching map divided
+by $c_N=\prod_{\tau\in\Phi}\tau(\bar\pi_N)^{n_\tau}$, with
+$b_\tau=n_\tau$ as in \eqref{eq:terminal-weight-conditions}.
+Thus its multiplier is exactly $c_N^{-1}$ in \eqref{eq:terminal-restriction}.
+
+\begin{theorem}[Common integral seesaw]\label{hyp:seesaw}
+There is one $c_{\rm ss}\in\C^\times$, chosen before every tame twist,
+and a finitely supported function $\Psi_\vartheta$ for every allowed
+$\vartheta$, such that
+\begin{equation}\label{ss:eq:final}
+ \Theta_\vartheta\mathcal P(c_{\rm ss}^{-1}\phi)
+       =\mathcal U_{\vartheta,\Psi_\vartheta}\phi
+       \qquad(\phi\in X_{\mathrm{ram}}).
+\end{equation}
+Its support consists of admissible tuples supported at $Mq$, and its
+coefficients are integral at every prime not dividing $q$.
+The tensor $\mathcal G(\Psi_\vartheta)$ is invariant under the joint
+action of the original upper levels, with last component equal to one.
+For the trivial twist it satisfies
+\begin{equation}\label{ss:eq:coefficient-bound}
+ \sum_t|\sigma\Psi_1(t)|\le B^{3m}
+                  =M^{3fmn_m^2}
+       \qquad(\sigma\in\operatorname{Aut}(\C)).
+\end{equation}
+The chosen-place covariance of this identity is exact: if $s\in H$ and
+$k_j(s)=\operatorname{diag}(k_0(s),1_{jt_0})$ is a coherent integral
+lift on the growing row, then
+\[
+ \Theta_\vartheta(sz)=R(k_m(s))\Theta_\vartheta z.
+\]
+Consequently the same $c_{\rm ss}$ applies to every $P_s$.
+\end{theorem}
+\begin{proof}
+The supporting construction below produces the actual cut tensor
+$V_\vartheta$, a constant $c_0$ independent of $\vartheta$, and one
+constant $C$ independent also of the cut representatives, with
+\[
+ \Theta_\vartheta\mathcal P\phi
+  =c_0\operatorname{Res}_{Y_m}
+           \operatorname{Upper}_{\vartheta,V_\vartheta}\phi,
+ \qquad
+ V_\vartheta=C\sum_ta_\vartheta(t)\mathcal G(t).
+\]
+Here $B^{2m}a_\vartheta(t)$ is integral away from $q$, and
+$\sum_t|\sigma a_1(t)|\le B^m$.  These are the conclusions of
+Lemmas~\ref{ss:finite-assembly} and~\ref{ss:global-descent};
+Lemma~\ref{ss:cut-invariance} gives the joint invariance.
+Put $d=B^{2m}$.  If $c_0C\ne0$, take
+$c_{\rm ss}=c_0C/d$ and initially $\Psi_\vartheta=da_\vartheta$.
+If $c_0C=0$, the displayed identities make the lower composite zero
+on $X_{\mathrm{ram}}$; take $c_{\rm ss}=1$ and
+$\Psi_\vartheta=0$.  This is the allowed zero-datum branch.
+It asserts no positive rank for the Poincar\'e image.
+
+Every admissible translation can be truncated outside $Mq$ without
+altering its glued vacuum.  The discarded component is integral and
+fixes the corrected finite vacuum; its support is disjoint from that
+of the retained component, so their Heisenberg phase is one.  Push the
+coefficients forward under this truncation.  Grouping finite sums
+preserves integrality and cannot increase their conjugate absolute
+sum.  This proves the support assertion and
+$dB^m=B^{3m}$.  Scalar multiplication preserves joint invariance,
+and linearity proves \eqref{ss:eq:final}.
+
+At a chosen split place, the lower finite datum is exactly the
+indicator of the integral inclusion $i_j:Y_j\hookrightarrow Y_{j+1}$
+modulo $\pi_MQ_\vartheta$, in the integral matrix lattice.  The
+coherent lifts satisfy $k_{j+1}(s)i_j=i_jk_j(s)$ and
+$\det k_{j+1}(s)=\det k_j(s)$.  In the full signed pair action the
+two determinant characters have the same tame part; their other
+finite splitting factors are one on these integral units.  Hence
+their quotient is one.  The inclusion indicator and all remaining
+vacua are fixed.  In the convergent theta integral, substitution
+$g=vk_j(s)$ gives
+$R(k_{j+1}(s))L_{j,\vartheta}=L_{j,\vartheta}R(k_j(s))$ with
+the same source index on both sides.  Iteration and terminal algebraic
+conversion prove covariance.  Applying the fixed finite sum
+$|H|e_0s$ introduces no new choice of scalar.
+\end{proof}
+
+The proof uses ramification precisely to eliminate splitting lattices
+at the auxiliary primes of $N$, as explained in Lemma~\ref{ss:support}.
+It therefore does not assert \eqref{ss:eq:final} on the whole
+unramified definite source.  The support restriction at $Mq$ concerns
+the translation labels; the fixed level-$N$ poles remain inside
+$\mathcal G$.
+
+\begingroup
+\subsection{Finite cuts and proof of the common seesaw}
+\label{ss:section}
+\begingroup
+
+\subsubsection{The common model and absolute convergence}
+Let $G_j=U(Y_j)(\mathbb A)$, $A_j$ its standard finite lattice
+stabilizer, and $J_{j,\vartheta}\subset A_j$ the lower level.  The
+finite Haar gives $A_j$ volume one.  Set
+$I_{j,\vartheta}=[A_j:J_{j,\vartheta}]$.  If $F_{j,\vartheta}$ is
+the prescribed joint harmonic tensored with its inclusion-point
+datum, write
+\[
+ K_{j,\vartheta}(g,h)
+       =\mathcal T_j(\omega_j(g,h)F_{j,\vartheta}),\qquad
+ L_{j,\vartheta}y(h)=I_{j,\vartheta}
+             \int_{[G_j]}K_{j,\vartheta}(g,h)y(g)\,dg.
+\]
+The full pair character is the rank twist of the original chain
+character at stage $j+1$.  A swapped kernel uses the same functional
+and the action $(h,g)\mapsto\omega_j(g,h)$.
+
+We use the vacuum-profile completion in Lemma~\ref{c9:local-moments}.
+An element of this space has a reproducing representation
+$F=\int c_F(z)\rho(z)v_0\,dz$ with
+$\int|c_F(z)|dz\le C\|F\|_{\mathrm{vp}}$.  The symbol $v_0$ here
+includes the finite compact vacuum and real Gaussian.  This is a
+normed completion of the common oscillator model, with its fixed
+Heisenberg and theta phases; no new normalization of a theta
+functional is made.
+
+\begin{lemma}[Rapid decay of all intermediate types]\label{ss:rapid}
+Every bounded continuous automorphic form reproduced by the actual
+type kernel on $Y_j$, and every form of its conjugate type, is
+cuspidal and rapidly decreasing.  If $H_j(g)$ is the reciprocal
+of the first minimum of its hermitian lattice, cut off below by one,
+then for each integer $a\ge0$ it satisfies
+$|y(g)|H_j(g)^a\le C_{a,y}$.  At a fixed finite level the constant
+is a fixed multiple of $\|y\|_\infty$, and that level's space
+of bounded forms of the type is finite dimensional.
+\end{lemma}
+\begin{proof}
+Use the actual doubled parameter on the boundary node $(0,j)$ of
+the growing grid, including its prescribed central stem and its
+inserted blocks of length $t_0$.  Lemma~\ref{c9:grid-matching}
+checks the signed correspondence and the large-gap bound for
+these parameters at every stage and for their conjugates.
+Lemmas~\ref{c9:minimal-kernel}, \ref{c9:local-projectors}
+and~\ref{c9:local-moments} give a self-adjoint convolution
+idempotent $e_j$, a compact smooth reproducer $\alpha_j$, and
+\[
+ e_j*e_j=e_j,\quad \alpha_j*e_j=e_j,\qquad
+ \int|e_j(g)|\ell(g)\,dg<\infty,
+ \quad \ell(g)=\prod_{\tau}\|g_\tau\|_{\mathrm{op}}.
+\]
+The same properties hold for $\bar e_j$. The coefficient is that
+of the actual discrete series and selected highest line, including
+its determinant shift.
+
+Here is the radical exclusion.  For a nonzero isotropic subspace
+$A$ at each real place, let $N$ fix $A$ pointwise and act trivially
+on $A^\perp/A$.  Right convolution $T$ by $e_j$ is a bounded
+idempotent on bounded continuous functions.  Let $V$ be its fixed
+space among functions left invariant under $N$.  Choose a matrix
+whose columns span $A$ at one place and put
+$h(x)=\log\|x^{-1}A\|$.  If $a$ scales $A$ by $c>1$ and acts
+trivially on the orthogonal quotient, then
+\[
+ h(ax)=h(x)-\log c,\qquad
+ |h(xg)-h(x)|\le\log\|g\|\le\ell(g).
+\]
+Such a dilation can be made uniformly small in every conjugate
+frame: if $P$ is the Euclidean projection to $x^{-1}A$ and $J$
+is the sign matrix, then
+$b_x=cP+c^{-1}JPJ+(1-P-JPJ)$ is unitary, since $PJP=0$, and
+$xb_xx^{-1}$ has the required action on $A$.
+Thus left translation $U\phi(x)=\phi(ax)$ on $V$ satisfies
+$\|1-U\|\le1/2$ for sufficiently small $c-1$, by $L^1$
+translation continuity of $e_j$ and $\phi(ax)=\phi(xb_x)$.
+
+Let $L=\int|e_j|\ell$ and choose an integer
+$n>\pi L/|\log c|$.  On $V$ the operator
+$S\phi=T(\exp(-i\pi h/(n\log c))\phi)$ satisfies
+$US=e^{i\pi/n}SU$, whence $US^n=-S^nU$.  An operator $X$
+with $UX=-XU$ satisfies
+$2X=(1-U)X+X(1-U)$, and hence $X=0$; therefore $S^n=0$.
+On the other hand, $S\phi=0$ and $T\phi=\phi$ imply
+$\|\phi\|_\infty\le\pi L(n|\log c|)^{-1}\|\phi\|_\infty$.
+Thus $S$ is injective and $V=0$.  Taking the mean of an
+automorphic $y$ along a rational unipotent radical gives a bounded
+left $N$-invariant function reproduced by $e_j$.  Its quotient
+is compact, since its successive additive quotients are adelic
+vector spaces modulo rational vectors.  Boundedness and $e_j\in L^1$
+justify commuting this mean with $T$.  The mean consequently
+vanishes.  This proves cuspidality without assuming it initially.
+
+We give the lattice estimate needed for rapid decay.  For a fixed
+field and rank $n$ there is $\kappa\ge1$ such that a pointed
+unimodular hermitian lattice of first minimum $\lambda$ satisfies
+\begin{equation}\label{ss:eq:small-radical}
+ \lambda<\bigl(\delta/(M_1\kappa^2)\bigr)^n
+ \quad\Longrightarrow\quad
+ N_A(\mathbb A)\subset N_A(E)Z_\delta K(M_1)
+\end{equation}
+for some nonzero rational isotropic $A$; $Z_\delta$ is the real
+matrix ball of radius $\delta\le1$.  To see this, Minkowski's
+second theorem supplies independent lattice vectors of ordered
+lengths $a_0,\ldots,a_{n-1}$ with $\prod a_i\le\kappa^n$.
+A nonzero short vector pairs nontrivially with one of them, so
+$1\le\lambda a_{n-1}$.  For
+$\eta=\delta/(M_1\kappa^2)$ this gives
+$\prod_{i<n-1}a_i<(\eta\kappa)^n$.  Pairing the factors from
+the two ends gives an $i$ with
+$a_i\le a_{n-2-i}$ and $a_i a_{n-2-i}<\eta\kappa$.
+The first $i+1$ vectors span an isotropic $A$ and the first
+$n-i-1$ span $A^\perp$: their pairings are algebraic integers
+of absolute value less than one at every embedding, hence zero.
+
+Write these column matrices as $X,Y$, their length bounds as
+$x\le y$, and choose rational $E,B_1$ with
+$YE+2M_1B_1X^*J=1$.  The radical is parametrized by
+\[
+ R_J(T)=1+2(T-T^*-T^*JT)J,
+ \qquad T=PX^*,\quad X^*JP=X^*JX=0.
+\]
+After multiplication by a rational radical point, its remaining
+parameter has the form
+$M_1(Y(c-\lfloor c\rfloor)-X(d-\lfloor d\rfloor))X^*$.
+This follows by expanding the displayed splitting and the identity
+\[
+ R_J(wX^*)R_J(zX^*)
+  =R_J((w+z-Xw^*Jz)X^*).
+\]
+For explicit parameters one may take
+$c=E(u-1-X(M_1B_1)^*Ju)B_1$ and
+$d=-(Y\lfloor c\rfloor M_1)^*JYc$; substitution uses
+$uX=X$ and $u|_{A^\perp/A}=1$.
+Adelic additive reduction chooses the remainders finite-integral
+and bounded by a field constant $B_E$ at every real place.
+Choose $\kappa\ge12n^6B_E+1$.  The residual $T$ has
+$\|T\|\le2n^6B_Exy\le\delta/(6M_1)$, so
+$\|R_J(M_1T)-1\|\le4M_1\|T\|+2M_1^2\|T\|^2\le\delta$.
+It is congruent to one modulo $M_1$ at finite places.  This
+proves \eqref{ss:eq:small-radical}.
+
+Fix $M_1$ with $K(M_1)$ in the level of $y$.
+The compact reproducing function $\alpha_j$ implies the following
+oscillation bound for each integer $b$: for some $\delta_0>0$,
+\[
+ |y(gv)|\le C\ell(v)^{2b}\ (v\in G_\infty),\quad
+ \|u-1\|\le\delta_0
+ \quad\Longrightarrow\quad |y(gu)-y(g)|\le C/2.
+\]
+Indeed use $y=R(\alpha_j)y$, the boundedness of $\ell$ on a
+compact neighborhood of $\operatorname{supp}\alpha_j$, and its
+$L^1$ translation continuity.  If \eqref{ss:eq:small-radical}
+holds at $g$, the zero radical mean and finite level invariance
+give this oscillation bound at $gz$ whenever
+$\delta\ell(z)^2\le\delta_0$.  Put
+$C_* =\sup_z|y(gz)|/\ell(z)^{2b}$.  On the complementary region
+the same quotient is at most
+$(\delta/\delta_0)^b\|y\|_\infty$.  Thus
+$C_*\le\max(C_*/2,(\delta/\delta_0)^b\|y\|_\infty)$.
+Take $\delta^n=2(M_1\kappa^2)^n/H_j(g)$ and $b=na$.
+When $\delta\le1$ this proves the asserted rapid bound; when
+$\delta>1$ boundedness suffices.  Conjugating the kernels proves
+the assertion for conjugate types too.
+
+For the last assertion, the compact reproducing function makes
+the supremum-norm unit ball of the fixed-level type space
+equicontinuous on every compact subset of the automorphic
+quotient.  Mahler compactness makes every bounded-height region
+compact at that level.  The uniform rapid bound makes the whole
+unit ball uniformly small outside such a region.  Arzel\`a--Ascoli
+on the compact region, followed by this tail bound, therefore
+makes the unit ball totally bounded in the supremum norm.
+The type and automorphic conditions are closed under uniform
+limits, so that unit ball is compact.  A normed vector space
+with compact unit ball is finite dimensional.
+\end{proof}
+
+\begin{lemma}[Theta continuity and polynomial growth]\label{ss:theta-growth}
+The original theta functional is continuous in the vacuum-profile
+norm.  For each fixed kernel there are $C,A$ with
+\[
+ |\mathcal T(\omega(g,h)F)|
+   \le C\|F\|_{\mathrm{vp}}H_j(g)^AH_{j+1}(h)^A.
+\]
+The constants need not be uniform in the tame twist.
+\end{lemma}
+\begin{proof}
+In rational Schr\"odinger coordinates the Gaussian and finite
+vacuum are Schwartz--Bruhat.  The periodization of their absolute
+value is uniformly bounded on the compact additive adelic quotient:
+finite support leaves finitely many lattice classes and real rapid
+decay makes the remaining lattice sum locally uniformly convergent.
+A Heisenberg modulation has absolute value one; translation merely
+translates this periodization.  Thus
+$\sup_z|\mathcal T(\rho(z)v_0)|<\infty$.
+The reproducing integral and Tonelli prove continuity, with the
+original fixed theta phase, on the completion.
+
+We recall the height reduction used for the operator bound.  Vectors
+of length less than one in a unimodular hermitian lattice span an
+isotropic subspace, by the integral pairing argument in the preceding
+proof.  A real unitary dilation, formed from its Euclidean projection
+and its $J$-image, doubles this subspace and shrinks its complement
+by at most two.  Moving the frame in the inverse direction makes
+the new height at most $\max(H/2,2)$.  Iteration and Mahler
+compactness therefore give
+$\gamma g=z(y_1,1)\cdots(y_k,1)$, where $z$ is in a fixed
+compact set, $\|y_{i,\tau}\|\le2$ and $2^k\le H_j(g)$.
+Strong continuity and the uniform boundedness principle bound
+operator norms on these two compact sets.  Choosing $A$ with
+their bounds at most $2^A$ gives
+$\|\omega(\gamma g,1)\|\le2^AH_j(g)^A$.
+Apply the same reduction on the other group.  Rational invariance
+of $\mathcal T$ removes the two rational factors, and continuity
+of $\mathcal T$ proves the estimate.
+\end{proof}
+
+\begin{lemma}[Continuity of the theta integral against a form]
+\label{ss:theta-pairing-continuity}
+For a rapidly decreasing source form $y$ and fixed target point
+$h$, the functional
+\[
+ F\longmapsto \int_{[G_j]}
+       \mathcal T(\omega(g,h)F)y(g)\,dg
+\]
+is continuous in the vacuum-profile norm.  For the same exponent
+$A$ as in Lemma~\ref{ss:theta-growth} it is bounded in absolute
+value by $C_yH_{j+1}(h)^A\|F\|_{\mathrm{vp}}$.
+Its integrand, in absolute value, is bounded by the same
+expression up to a fixed quotient-volume factor.  Pairing also
+with a rapidly decreasing target form gives a continuous
+functional of $F$ on the product quotient.
+\end{lemma}
+\begin{proof}
+Rapid decay gives $|y(g)|H_j(g)^A\le C'_y$.  Multiply this
+by the estimate in Lemma~\ref{ss:theta-growth} and integrate
+over the finite-volume source quotient.  This proves both
+absolute convergence and the displayed norm bound.  The same
+estimate after multiplication by
+$|z(h)|H_{j+1}(h)^A\le C'_z$ proves the product assertion.
+It also gives continuity of the lift in $h$: move the target
+point into $F$ and use strong continuity of the oscillator
+action and the continuous functional at a fixed target point.
+\end{proof}
+
+\begin{lemma}[The exact integral transpose]\label{ss:absolute-transpose}
+For a form $y$ of the source type and a form $z$ of the conjugate
+target type, the two theta integrals and their bilinear pairing
+converge absolutely, and
+\[
+ \int_{[G_{j+1}]}z(h)L_{j,\vartheta}y(h)\,dh
+       =\int_{[G_j]}D_{j,\vartheta}z(g)y(g)\,dg,
+ \qquad
+ D_{j,\vartheta}z(g)=I_{j,\vartheta}
+       \int_{[G_{j+1}]}K_{j,\vartheta}(g,h)z(h)\,dh.
+\]
+Both maps use the source index $I_{j,\vartheta}$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{ss:rapid} makes both forms rapidly decreasing, so
+Lemma~\ref{ss:theta-pairing-continuity} gives pointwise and product
+absolute convergence. Fubini gives the equality with the displayed
+common source index.
+The local projector identities of Lemma~\ref{c9:local-projectors}
+and their bounded action in Lemma~\ref{c9:local-moments} identify
+these integral maps with the actual lower lift and swapped lift:
+insert the reproducing source convolution and move its variable
+from the form into the datum.  Lemma~\ref{ss:theta-pairing-continuity}
+and the integrable operator-norm moments of
+Lemma~\ref{c9:local-moments} justify this interchange, and the
+commuting partner projector then reproduces the resulting lift.
+The finite datum is fixed by a product of open compact groups;
+thus the lift has one fixed target level.  It is continuous by
+the preceding lemma and is automorphic by rational invariance.
+
+To verify boundedness, let $F$ denote this continuous target
+function and $e$ its target type kernel.  We have proved
+$R(e)F=F$, with the convolution absolutely convergent at every
+point.  Set $F_T=1_{\{|F|\le T\}}F$.  The functions
+$R(e)F_T$ are bounded and continuous, have the same finite
+level, and are fixed by $R(e)$; these facts follow from
+$e\in L^1$, translation continuity in $L^1$, and idempotence.
+They belong to the finite-dimensional space proved in
+Lemma~\ref{ss:rapid}.  Dominated convergence in the absolutely
+convergent convolution gives $R(e)F_T\to F$ pointwise.
+A finite-dimensional subspace of the space of functions,
+with its product topology, is closed, so $F$ belongs to this
+bounded type space.  This argument also applies to the swapped
+lift and hence makes Lemma~\ref{ss:rapid} applicable at every
+successive stage.
+The swapped integrand is identical, without an additional conjugate
+or separately chosen scalar.  For the Hermitian pairing the
+adjoint is $z\mapsto\overline{D_{j,\vartheta}(\bar z)}$.
+\end{proof}
+
+\subsubsection{One Bessel step and its Fourier coefficients}
+Use the fixed rational grading of $Y_j$ into its definite part and
+a string of length $s_j=(m-1-j)_+$, whose weights are
+$s_j-1,s_j-3,\ldots,1-s_j$.  Gram matrices pair reversed indices.
+The terminal grading of $Y_m$ has no string and definite part
+$Y_m$ itself.  Between consecutive gradings let $T_j$ be the
+prescribed degree $-1$ string map, zero on the definite part and
+last string vector.  Its nonzero entries give
+\begin{equation}\label{ss:eq:string-moments}
+ T_j^\dagger T_j=\mathsf e_j,
+ \qquad T_jT_j^\dagger=\mathsf e_{j+1},
+\end{equation}
+where the shift entries are the original $c,-Nc,-Nc^2$.
+They follow by multiplying the unique nonzero entry in each
+string column.  At a string of length zero the identities read zero.
+The Bessel subgroup $R_j$ is the unitary group of the definite
+part extended by the upper grading unipotent group.  Its quotient
+$[R_j]$ is compact: the Levi is definite and the radical has
+successive additive adelic quotients modulo rational points.
+Its generic character on elements raising weights by at least two is
+$\psi_j(u)=\psi_E((\jmath/2)\operatorname{tr}(T_j^\dagger T_ju))$,
+with the original $\bar\jmath=-\jmath$.
+
+For a target grading $d$, let $C_d(F,w)$ be the probability mean
+of $\mathcal T(\rho(w+u)F)$, with its Heisenberg phase, over the
+positive-degree hom coordinates $d(b)>h(a)$ modulo rational
+coordinates.  Equivalently it is the theta constant term of
+$\rho(w)F$.  It is indexed by
+$w\in\operatorname{Hom}(Y,Y')(E)/\operatorname{Hom}^{\ge0}_d(E)$.
+
+\begin{lemma}[Absolute constant-term expansion]\label{ss:absolute-Fourier}
+For every vector in the vacuum-profile space,
+\[
+ \mathcal T(F)=\sum_{[w]}C_d(F,w),\qquad
+ \sum_{[w]}|C_d(F,w)|\le A_d\|F\|_{\mathrm{vp}}.
+\]
+The commutator character in this expansion is the full pairing,
+the square of the half-form bicharacter.
+\end{lemma}
+\begin{proof}
+The positive-degree coordinates are isotropic, since the Gram
+matrix pairs only opposite degrees.  Their rational dual is exactly
+the quotient of rational maps by the nonnegative-degree maps; the
+reversed Gram basis gives this identification without an index.
+The coefficients are therefore the Fourier coefficients on the
+compact additive quotient, with the full commutator character.
+For a Heisenberg translate of the vacuum their absolute sum is
+bounded by the same uniformly bounded Schwartz periodization used
+in Lemma~\ref{ss:theta-growth}, now grouped into slices in these
+coordinates.  The reproducing integral and Tonelli give the
+displayed uniform $\ell^1$ bound.  Fourier inversion for
+Schwartz--Bruhat vectors is absolute.  Density and the bound extend
+it to the vacuum-profile completion.  Translation of the compact
+mean also gives the exact phase identity
+$C_d(F,w')=\beta(w,w')C_d(F,w)$ whenever $w-w'$ has positive
+degree, where $\rho(v)\rho(w)=\beta(v,w)\rho(v+w)$.
+\end{proof}
+
+\begin{lemma}[The surviving orbit and one-step unfolding]\label{ss:bessel-step}
+Let $W$ be continuous, rational Bessel invariant, and satisfy
+$W(ur)=\psi_j(u)W(r)$ on the indicated unipotent subgroup.  Put
+\[
+ W'(h)=\int_{[R_j]}W(r)C_{h'}(\omega(r,h)F,T_j)\,dr.
+\]
+For a conjugate target form $z$ one has the absolutely convergent
+identity
+\begin{equation}\label{ss:eq:one-step}
+ \int_{[R_j]}W(r)\int_{[G_{j+1}]}
+          \mathcal T(\omega(r,h)F)z(h)\,dh\,dr
+       =\int_{R_{j+1}(E)\backslash G_{j+1}}W'(h)z(h)\,dh.
+\end{equation}
+There is no scalar or index in this identity.  The resulting $W'$
+has the Bessel equivariance of the next grading.
+\end{lemma}
+\begin{proof}
+We describe the orbit calculation to fix its multiplicity.  With
+the source grading denoted by $h$, call a rational map $w$
+agreeing when
+$w_{ba}=T_{ba}$ for $h(a)>0$ and $h'(b)<h(a)$.
+If $u-1$ raises weights by at least two and $w(u-1)$ has positive
+degree, the integrand of its constant term acquires the phase
+\begin{equation}\label{ss:eq:survival-phase}
+ \beta(Tu,T)/\beta(wu,w).
+\end{equation}
+The numerator is the generic character by
+\eqref{ss:eq:string-moments}; determinant twists are trivial on
+these unipotents.  Call $w$ surviving if every such phase is one.
+
+The needed moment test is elementary.  For a vector $v$ and source
+index $k$, suppose
+\[
+\begin{aligned}
+ v_a&=0 &&\text{for }h(a)<\max(1,2+h(k)),\\
+ (wv)_b&=0 &&\text{for }d(b)\le\max(h(k),-1),\\
+ w_{b,k^\vee}v_a&=0 &&\text{for }d(b)+h(a)\le0.
+\end{aligned}
+\]
+Choose $x_t$ supported at $k^\vee$, with entry
+$\overline{\jmath^{-1}(J^{-1})_{k,k^\vee}t}$, and set
+$u_t=1+vx_t^*J-x_tv^*J-\tfrac12(x_t^*Jx_t)vv^*J$.
+The support conditions give $v^*Jv=v^*Jx_t=0$ and verify that
+$u_t$ is unitary and is an allowed unipotent in
+\eqref{ss:eq:survival-phase}.  For a map $y$, direct expansion
+of $\operatorname{tr}(J^{-1}y^*J'yu_t)$ gives its original trace
+plus $A-\bar A-\tfrac12(x_t^*Jx_t)(v^*y^*J'yv)$, where
+$A=x_t^*y^*J'yv$.  The first and last terms are hermitian and
+disappear under the trace character multiplied by $\jmath/2$.
+Thus the phase is $\psi_E(\jmath A)$.  Nondegeneracy of the
+adelic additive character proves
+\begin{equation}\label{ss:eq:moment-test}
+ (T^\dagger Tv)_k=(w^\dagger wv)_k
+\end{equation}
+for every surviving $w$.
+
+For $d=0$, apply this test to the last nonzero coordinate of a
+vector in the positive string killed by $w$, using the next string
+index for $k$.  The left side is that coordinate times one of
+$c,-Nc,-Nc^2$, while the right side is zero.  Thus $w$ is injective
+on the positive string.  Applying the test to two positive string
+coordinates shows that its Gram matrix there equals that of $T$.
+Rational Witt extension consequently makes $w$ agree with $T$ by
+a target unitary transformation.  For an agreeing survivor with
+$d=h'$, induction on the target row weight removes every
+negative-degree entry of $w-T$: for a putative entry $(b,a)$
+with $h'(b)<h(a)\le0$, choose the positive source index $i$
+mapping under $T$ to $b^\vee$ and apply
+\eqref{ss:eq:moment-test} with $v=e_i,k=a^\vee$.
+Lower rows are already settled; all other contributions vanish
+by agreement.  The nonzero string coefficient cancels, giving
+$w_{ba}=T_{ba}$.  Finally the target transforms preserving
+agreement are exactly $R_{j+1}$: descending through its string
+columns, the same nonzero coefficient forces the entries of
+$\delta-1$ to have the defining Bessel zeros.  The definite
+block remains unrestricted.  Thus surviving blocks occur with
+the single coset multiplicity
+$R_{j+1}(E)\backslash G_{j+1}(E)$.
+
+The agreeing Fourier sum is the same for $d=0$ and $d=h'$.
+Indeed average the translated theta function against the character
+of $T$ on the coordinates $h(a)>\max(0,h'(b))$.
+Commuting these translations with a rational $w$ multiplies the
+coefficient by $\psi_E(\jmath\operatorname{tr}(yw))$.
+Character orthogonality keeps exactly the agreeing entries, for
+either grading.  Lemma~\ref{ss:absolute-Fourier} justifies the
+averaging, so this argument requires no nesting of the two
+positive-coordinate subspaces.
+
+For clarity, the cancellation of a nonsurviving orbit does not
+assume its stabilizer is normalized by the testing unipotent.
+If an integrable left $\Gamma$-invariant function $F$ on a group
+satisfies $F(ug)=zF(g)$ with $|z|=1,z\ne1$, form the closed
+subgroup $H$ preserving
+$D(s,t)=|F(sut)-zF(st)|$ under left translation of $s$.
+It contains $\Gamma$ and $u$, and $F(sut)=zF(st)$ for $s\in H$.
+A Bruhat cutoff for $H\backslash G$ and cutoffs for the discrete
+$\Gamma$ actions disintegrate the absolutely convergent integral
+through $\Gamma\backslash H$.  Right translation by $u$ on this
+inner quotient scales Haar by a positive number $a$, whereas the
+function scales by $z$; therefore $(a-z)I=0$ and $I=0$.
+The cutoff formula follows by inserting
+$\int_H\beta(s^{-1}x)ds=1$ and
+$\sum_{\gamma\in\Gamma}a_H(\gamma s)=1$; Tonelli first applies
+to $|F|$.  No invariant measure on $H\backslash G$ is required.
+
+Expand first at $d=0$, unfold each rational Bessel orbit and
+discard the nonsurvivors by this cancellation.  Pass each agreeing
+block to $d=h'$ by the preceding character average; the moment
+test leaves exactly the class of $T$.  This proves
+$\int_{[R_j]}W(r)\mathcal T(\omega(r,h)F)dr
+=\sum_{R_{j+1}(E)\backslash G_{j+1}(E)}W'(\gamma h)$.
+Absolute summability holds uniformly on compact Bessel
+representatives by Lemma~\ref{ss:absolute-Fourier}.  Rational
+height reduction as in Lemma~\ref{ss:theta-growth} bounds this
+absolute sum by a power of $H_{j+1}(h)$.  Multiplication by the
+rapid $z$ makes it bounded on the finite-measure target quotient.
+Tonelli and Fubini now give \eqref{ss:eq:one-step}.
+Changing the target by a next unipotent gives the phase
+$\beta(u'T,T)=\psi_E((\jmath/2)\operatorname{tr}(TT^\dagger u'))$;
+\eqref{ss:eq:string-moments} identifies it with the next generic
+character.  Rational invariance and continuity follow directly
+from the compact mean.  This proves the last assertion.
+\end{proof}
+
+\subsubsection{The evaluated tensor and its finite arithmetic}
+For a consecutive pair starting with odd string length, form
+$Y^-\oplus Y''$ and stack the string maps as
+$S=(T^\dagger,T')^{\mathsf T}$.  Removing positive weights and
+then the isotropic halves of the remaining hyperbolic planes gives
+the prescribed rational splitting into $X^-\oplus X''$.
+For the last pair the last string line supplies the additional
+definite vector $z/\pi_N$, of norm one.  Its endpoint embedding
+fixes this line.  Let $Z$ be the corresponding zero-term map and
+$f\boxtimes_a f'$ the fixed arrow-product coordinate map.  Define
+the finite evaluator to be the finite component of
+\begin{equation}\label{ss:eq:evaluator}
+                  Z\rho(S)(f\boxtimes_a f').
+\end{equation}
+This definition retains the semicharacter-corrected finite
+Heisenberg operator and the adapted vacuum used in the common
+model.  For finite outer points $y=(y_0,\ldots,y_m)$, $y_m=1$,
+let $v_\vartheta(y)$ be the tensor of these $m/2$ evaluations of
+the moved lower data.
+
+\begin{lemma}[Finite evaluation in the actual lattice]\label{ss:finite-evaluation}
+One scalar $C$, chosen before every twist and every outer tuple
+integral away from $q$, gives a finite expansion
+\begin{equation}\label{ss:eq:finite-expansion}
+ v_\vartheta(y)=C\sum_t a_{\vartheta,y}(t)\mathcal G(t).
+\end{equation}
+The translations are admissible,
+$B^{2m}a_{\vartheta,y}(t)$ is integral away from $q$, and for the
+trivial twist
+$\sum_t|\sigma a_{1,y}(t)|\le1$ for every complex automorphism.
+\end{lemma}
+\begin{proof}
+Write $\beta=\pi_M$, $R=\widehat{\mathcal O}_E$, and let $T_x$
+denote the corrected finite Heisenberg action.  A residue inclusion
+indicator on a lower Hom space of rank $e_j=(\dim Y_j)(\dim Y_{j+1})$
+has the exact Fourier expansion
+\begin{equation}\label{ss:eq:residue-expansion}
+ \Phi_{j,\vartheta}
+  =\frac1{J_j}\sum_D\psi_{\mathfrak m}(-i_j\cdot D)T_{t_D}v_j,
+ \quad J_j=(M^fq)^{e_j},\quad
+ t_D=\overline{1_{\operatorname{supp}\mathfrak m}
+                       a_{\mathfrak m}^{-1}\widetilde D},
+ \quad\mathfrak m=(\beta)Q_\vartheta.
+\end{equation}
+The perfect pairing includes the fixed different factor.  For an
+integral matrix $X$, character orthogonality makes the sum equal
+to $J_j$ exactly when $X=i_j$ modulo $\mathfrak m$, and to zero
+otherwise.  Thus $\bar\beta t_D$ is integral away from $q$,
+and the coefficients have denominator $M^{fe_j}$ there and
+conjugate absolute sum one.
+
+For the outer action use the finite vacuum formula
+\[
+ \omega(g)T_xv=
+  \frac{\Delta(g)}{I_g}
+      \sum_{u\in L/(L\cap g^{-1}L)}\zeta_{g,x,u}T_{g(x+u)}v,
+ \qquad I_g=[L:L\cap g^{-1}L],\quad |\Delta(g)|^2=I_g.
+\]
+All $\zeta$ are roots of unity, with the prescribed quadratic
+correction.  If $g$ is integral away from $q$, $I_g$ has prime
+factors only over $q$ and its determinant-character multipliers
+are units elsewhere.  For the latter assertion, a power of any
+idele which is a unit at a given prime is a principal idele
+times a compact unit.  Its algebraic character value is a product
+of units at that prime, while the compact factor is of finite
+order.  For $q=1$ this action has one term and a finite-order
+multiplier.  Thus the same denominator and the absolute-sum
+bound survive the outer action.  The arrow product sends two
+translation matrices to $-\eta\bar t_1^{\mathsf T}$ on the
+source block and $t_2$ on the target block, for the fixed finite
+unit $\eta\bar\eta=-1$.  Their row denominators are respectively
+$\beta$ and $\bar\beta$.
+
+We verify the integral lattice needed by \eqref{ss:eq:evaluator}.
+Put $\pi=\pi_N$, let $P$ be its selected split places, and let
+$j_P$ be their characteristic idempotent.  Set
+$a=\alpha/\bar c$ and $s=\bar\eta\bar\alpha/\alpha$, where
+$\alpha$ is the self-dual Hom-coordinate idele and $c$ is the
+chosen-place idele with the valuations of $\beta$, equal to one
+off the chosen places.  Then $s\bar s=-1$, and the row scales
+obey $su_{2i}=\bar\eta\delta_Mu_{2i+2}$, with
+$\delta_M=c/\bar c$.  In an odd row the two relevant basis
+vectors are $e/\bar\pi+uz/N$ and $uz$; hence
+$(x_{A_0},x_e;uhz)$ is integral exactly when
+$x_{A_0},\bar\pi x_e,h-\pi^{-1}x_e$ are integral.
+
+Let $A,C$ be the reduced definite index sets, with last vectors
+$e,e''$, and $D$ the middle definite index set.  On $A\oplus C$
+put
+\[
+ \rho=e+\bar\eta\bar j_Pe'',\quad
+ A_0=j_P(\pi-1)+\bar j_P(\bar\pi^{-1}-1),\quad
+ \gamma=1+A_0\rho\rho^*,\quad
+ U_0=(\operatorname{diag}(\kappa)\gamma)\otimes1_D.
+\]
+The diagonal $\kappa$ is one except at the final $e''$, where
+it is $\delta_M$.  Since $\rho^*\rho=1$ and $1+A_0$ has norm
+one, $U_0$ is unitary.  Its distinguished blocks at $P$ and
+$\bar P$ are
+\[
+ \begin{pmatrix}\pi&\eta(\pi-1)\\0&1\end{pmatrix},\qquad
+ \begin{pmatrix}\bar\pi^{-1}&0\\
+        \bar\eta(\bar\pi^{-1}-1)&1\end{pmatrix}.
+\]
+For $x_b=\gamma e_b$ set
+$c_e=A_0\pi^{-1}\bar j_P$,
+$c_{e''}=A_0\pi^{-1}\eta j_P$, and $c_b=0$ otherwise.
+The two row tests
+$c_b-\pi^{-1}(x_b)_e$ and
+$\bar\eta c_b-\pi^{-1}(x_b)_{e''}$ are integral: their column
+values are $(-1,0),(0,-1)$ at $P$ and
+$(-\pi^{-1},0),(0,-\pi^{-1})$ at $\bar P$.
+
+If $i,k$ are respectively the reduced and isotropic inclusion
+matrices in the fixed splitting, this constructs an integral
+matrix $B_L$ with
+\begin{equation}\label{ss:eq:integral-inclusion}
+ B_L=iU_0+kH,\quad i^*i=1,\quad i^*k=k^*k=0,
+ \quad H\text{ supported above }N.
+\end{equation}
+Explicitly the columns before applying the finite row frames are
+\[
+ (s(x_b)_A,suc_bz)\oplus((x_b)_C,suc_bz'')
+\]
+in a middle pair; in the last pair they are
+\[
+ (s(x_b)_A,\delta_M\pi^{-1}(x_b)_{e''}z)
+             \oplus(x_b)_{C\setminus\{e''\}}.
+\]
+The preceding row tests prove their integrality.  Subtracting
+the reduced inclusion leaves only the isotropic column $z+z''$
+with coefficient $suc_b$, and leaves zero in the last pair.
+The middle definite inclusion is integral, so tensoring these
+columns with it proves \eqref{ss:eq:integral-inclusion} on the
+Hom space.  Orthogonality follows from the forms $N,-N$ on the
+two middle string lines and from the norm-one line $z/\pi_N$
+in the last pair.  It follows that the zero-term lattice is exactly
+\[
+ \{w:\text{some }t\text{ has }iw+kt\in L\}=U_0L_0.
+\]
+One inclusion is supplied by $B_L$.  Conversely, any integral
+lift pairs integrally with every column of $B_L$, so its reduced
+coordinate pairs integrally with the self-dual lattice $U_0L_0$;
+this gives the reverse inclusion.  The stacked string translation
+$\tau$ satisfies $B_L^*\tau=0$, because it kills the middle
+definite coordinates.  For $y$ vanishing above $N$,
+\begin{equation}\label{ss:eq:projection-weight}
+                         i^*y=U_0B_L^*y.
+\end{equation}
+Off $N$ the inclusion has the prescribed block incidence.  At
+the last pair the identity
+$\operatorname{ord}_w(\bar\beta\delta_M)
+ =\operatorname{ord}_w(\beta)$ gives precisely the required
+source and target row weights.  Thus \eqref{ss:eq:projection-weight}
+preserves the two translation denominators; it does not assert
+that the unweighted adjoint inclusion is integral.
+
+Let $\mathcal J$ be the finite zero term.  Its covariance is
+$\mathcal JT_{iw+kt}=T_w\mathcal J$.  Commuting with integral
+isotropic translations shows that a nonzero
+$\mathcal JT_yv$ requires $y\in L+(\operatorname{im}k)^\perp$.
+This annihilator equality follows by extending the integral
+pairing functional on the primitive module
+$L\cap\operatorname{im}k$ to $L$ and using self-duality.
+Consequently, for every $y$,
+\[
+ \mathcal JT_yv=\zeta_yT_{U_0B_L^*y}\mathcal Jv,
+                       \qquad\zeta_y\in\{0\}\cup\boldsymbol\mu_\infty.
+\]
+The $U_0L_0$-invariant subspace is the one-dimensional vacuum
+line: in split coordinates translations force constant values
+on its support and modulations force that support; conjugation
+by $U_0$ gives the assertion for this lattice.  Hence the finite
+vacuum formula writes $\mathcal Jv$ as one fixed scalar times
+the sum over $U_0L_0/(U_0L_0\cap L_0)$, with its prescribed
+finite phases.  This scalar may be zero; the displayed covariance
+then makes all the finite evaluations zero as well.
+
+At $\bar P$ this quotient has one residue parameter per middle
+coordinate, in direction $(1,\bar\eta)$; at $P$ it has none.
+Representatives may be chosen as
+\[
+ n(r)_e=\eta\overline{\widetilde r/N},\qquad
+ n(r)_{e''}=-\overline{\widetilde r/N}.
+\]
+The inverse arrow map gives exactly the prescribed level-$N$
+gluing: a source-column translation $-\widetilde r/N$ on its
+first edge and a target-row translation
+$-\overline{\widetilde r/N}$ on its second.  This is an
+unnormalized sum; no factor $N^{-1}$ is introduced.
+The remaining representatives vanish above $N$ and form a finite
+quotient of order $K_0$ dividing
+$M^{f(|A|+|C|)|D|}$.  Its lattice is contained in
+$\bar\beta^{-1}R^{(A\oplus C)\times D}$, with the paired row
+weights just checked.  Extract the fixed scalar $C_i=c_iK_0$
+from the resulting sum.  Its coefficients are zero or roots of
+unity divided by $K_0$, so their conjugate absolute sum is at
+most one.  The datum translations above $N$ may first be removed:
+they are integral there, since $q$ is prime to $N$, and change
+only the finite phase.
+
+Combining this calculation with the two expansions
+\eqref{ss:eq:residue-expansion}, the denominator on a pair divides
+\[
+ M^{f(e_{2i}+e_{2i+1}+(|A|+|C|)|D|)}\mid B^4,
+\]
+since all these ranks are at most $n_m$.  Tensoring the $m/2$
+pairs gives $B^{2m}$.  If the integral vacuum on arrow $j$ is
+$\kappa_j$ times its raw vacuum, use
+$C=\prod_i C_i/(\kappa_{2i}\kappa_{2i+1})$.
+These factors are fixed before the finite data and twists; no
+algebraicity or bound for $C$ is needed.  This proves all the
+assertions of \eqref{ss:eq:finite-expansion}.
+\end{proof}
+
+\begin{lemma}[The literal Schur jet coordinates]\label{ss:jet-coordinates}
+Let $\kappa_\tau(h)$ be the column counts of the upper row and let
+$e_{j,\tau}$ be its determinant exponent.  On the arrow of ranks
+$n_j<n_{j+1}$ one has
+\[
+ \kappa_\tau(h)=0\quad(n_j<h<n_{j+1}),\qquad
+ e_{j,\tau}=e_{b,j,\tau}+\kappa_\tau(n_j),
+\]
+where $e_{b,j}$ is the weight of the target-rank twist of the
+stage character.  In the integral Weyl value coordinates of
+Section~\ref{sec:branching}, expand the rectangular Schur matrix as
+\[
+ S_{\kappa}(Z)_{I,J}=\sum_\alpha s^\alpha_{I,J}Z^\alpha,
+ \qquad s^\alpha_{I,J}\in\Z.
+\]
+The actual upper kernel, evaluated at finite points $g,h$ with
+translation label $t_j$, has entries
+\begin{equation}\label{ss:eq:literal-jet}
+ k_{j,\vartheta}(g,h;t_j)_{I,J}
+ =\sum_\alpha s^\alpha_{I,J}\alpha!\,[Z^\alpha]
+ J\!\left(\pi_Mj_*,
+   \omega_{j,\vartheta,f}(g,h)
+       T_{t_j}(s^{n_jn_{j+1}}V_0)\right).
+\end{equation}
+Here $J(c,F)$ is the Taylor series from the common model of
+Section~\ref{sec:cm-kernels}, and $\omega_{j,\vartheta,f}$ uses the two rank twists
+of the same character $\nu_{j+1}\vartheta^{j+1}$.
+Every factor in this formula is fixed: in particular
+\[
+ j_* =\frac{s_{\rm vac}}{u_{\rm CS}}
+             \frac{(2\pi/\sqrt d)^{1/2}}{\Omega_0},
+ \qquad s_{\rm vac}^{f}=\chi_{\rm fin}(\alpha)^{-1},
+\]
+with the root, unit, marked curve and period already chosen in
+Section~\ref{sec:cm-kernels}.  Formula~\eqref{ss:eq:literal-jet} has no unspecified
+scalar and remains valid for a glued tensor by multilinearity.
+\end{lemma}
+\begin{proof}
+The column counts are constant in $j$ and their noninitial
+nonzero heights are precisely the permitted upper ranks.
+The formula for the last weight entry gives
+$e_{j,\tau}=\lfloor n_{j+1}/2\rfloor-w_{j+1,\tau}
++\kappa_\tau(n_j)$, whereas the character weight is
+$e_{b,j,\tau}=\lfloor n_{j+1}/2\rfloor-w_{j+1,\tau}$.
+These are the two displayed lift-weight identities, including
+the determinant columns at height $n_j$.
+
+The polynomial kernel of Lemma~\ref{lem:polynomial-kernel} defines $S_\kappa$ on the
+Weyl value lattice by Cauchy--Binet and integral straightening.
+Thus its matrix coefficients are the integer polynomials above.
+Applying the corresponding differential operator to a Taylor
+series $F(Z)$ at zero gives exactly
+\[
+ S_\kappa(\partial)_{I,J}F(0)
+       =\sum_\alpha s^\alpha_{I,J}\alpha!\,[Z^\alpha]F.
+\]
+The finite kernel is this differential matrix applied to the
+finite signed Weil translate of its datum.  Its datum is
+$T_{t_j}(s^{n_jn_{j+1}}V_0)$, and its derivative scale is
+$\pi_Mj_*$.  Substitution proves \eqref{ss:eq:literal-jet}.
+The metric $G_\lambda$ identifies a vector with a covector only
+when forming an inner product; it inserts no additional factor
+in this matrix acting on value coordinates.
+
+For an explicit comparison with the source notation, the period
+factor is $s_{\rm vac}/u_{\rm CS}$, the area scale is
+$(2\pi/\sqrt d)^{1/2}$, the CM period is $\Omega_0$, and the
+integer denoted there by $\operatorname{piMBar}$ is $\bar\pi_M$.
+Consequently its expression
+$\overline{\operatorname{piMBar}}\operatorname{jetScale}$
+is the very number $\pi_Mj_*$ in this formula.  This comparison
+uses the common chosen root and marked period, not merely an
+equality of their absolute values.  The integral vacuum uses the
+fixed $s$ of Proposition~\ref{prop:cm-integral-vacuum}; changing
+from a unit vacuum to this vector is already accounted for by
+the factors $\kappa_j=s^{n_jn_{j+1}}$ in
+Lemma~\ref{ss:finite-evaluation}.  No such factor is silently
+moved into a new upper map.  Finally, the signed pair action,
+the jet map and each lift are linear in the finite datum.
+Expanding the prescribed $N$-gluing and then a finite sum of
+translation labels proves the assertion for the actual glued
+tensor.
+\end{proof}
+
+\begin{lemma}[The even-stage coefficient is the prescribed upper lift]
+\label{ss:even-junction}
+Fix the initial coefficient functional and all real outer points.
+After every even number of Bessel steps, its restriction to the
+definite subgroup is a coefficient of the composite of the actual
+upper lifts with the finite data \eqref{ss:eq:evaluator}.  The
+coefficient functional is chosen before all finite outer points,
+twists and source forms.  At the last stage the subgroup embedding
+is the block embedding fixing the additional definite line.
+\end{lemma}
+\begin{proof}
+For two consecutive steps, \eqref{ss:eq:string-moments} gives
+$S^\dagger S=-TT^\dagger+T'^\dagger T'=0$.
+The product of the two constant terms equals
+$z_R^{-1}$ times the positive zero term of the arrow product
+translated by $S$.  Here $z_R\ne0$ is the single fixed phase
+in $\mathcal T(f\boxtimes_a f')=z_R\mathcal T(f)\mathcal T(f')$.
+Indeed the map between the two sets of positive coordinates is
+$(u,u')\mapsto(u^\dagger,u')$; it is a surjective rational
+map, and pushes their probability means to the probability mean.
+It introduces no volume or lattice index.
+
+For a middle unipotent $u$, the joined frequency is $Su$.
+The degree-zero part of $S(u-1)$ is
+$c\operatorname{row}_1(u-1)$ in the isotropic half of the
+remaining hyperbolic block.  This follows by checking the only
+possible degree-zero coordinate: the middle row has weight one
+and its string-map entry is $c$.  All other terms have positive
+degree.  The phase of this translation is one by $S^\dagger S=0$.
+Unitary elementary shears make the indicated row map surjective;
+their quadratic correction has degree at least two.  Its compact
+mean therefore removes precisely this isotropic half.  On the
+first group the string is odd, so all positive unipotent degrees
+are at least two.  Its character cancels the character of the
+first source coefficient.  Its remaining mean is over the
+definite subgroup.  The two Bessel integrals consequently equal
+a fixed nonzero scalar times
+\begin{equation}\label{ss:eq:compact-double}
+ \int_{[U(X)]}t(\phi(a))
+       \int_{[U(X')]}\mathcal T
+        \bigl(\omega^{(3)}(a,b,e_Rh)
+            Z\rho(S)(f\boxtimes_a f')\bigr)\,db\,da.
+\end{equation}
+That scalar is $\kappa_Y\kappa_{Y'}z_R^{-1}$, where
+$\kappa_Y=\operatorname{vol}[R_Y]/\operatorname{vol}[U(X)]$;
+the quotient measures have not been rescaled.
+
+For the splitting-character check, let $A,B_1,C_1$ be the
+three lower ranks and $A_0,B_0,C_0$ their reduced definite ranks.
+The exponents of the fixed splitting character on the three
+determinants are
+$(\lceil B_1/2\rceil,-\lceil A/2\rceil-\lfloor C_1/2\rfloor,
+\lfloor B_1/2\rfloor)$.
+The first zero term adds $(-s'/2,r_+, -s'/2)$, and removing
+the remaining hyperbolic planes adds $(0,p,0)$.
+Here $s'$ is even,
+$B_1=B_0+s'$ and $A+C_1=A_0+C_0+2r_++2p$.
+Substitution gives exactly the exponents for the reduced triple.
+The base determinant characters are unchanged, including on the
+extra fixed line.  Thus \eqref{ss:eq:compact-double} uses the
+actual full pair characters with no surviving finite multiplier.
+
+Real and finite parts of \eqref{ss:eq:evaluator} separate in the
+same adapted frame.  In that frame real zero term is Gaussian
+partial evaluation, bounded in the vacuum-profile norm by
+integrating its Gaussian reproducing kernel.  Its finite part is
+exactly the finite zero term used above.  Every tensor-coordinate
+phase remains in the real factor, which depends only on the real
+outer points, fixed weights and fixed maps; tame twists have
+weight zero.  This proves independence of the real vector from
+all finite variables.
+
+It remains to identify the compact integral with the stated
+algebraic lift, including its derivative normalization.  Let
+$W,W'$ be the source and target Weyl spaces on one upper edge,
+and let $c_{\rm jet}=\pi_Mj_*$ be its original derivative scalar,
+with its literal coordinates fixed in Lemma~\ref{ss:jet-coordinates}.
+For a polynomial of
+the corresponding Schur type write
+$P_{A,\xi}(Z)=A(S_\lambda(Z)\xi)$.
+The usual symmetric-power decomposition follows by decomposing
+the two tensor powers into Schur modules and Specht modules and
+taking diagonal symmetric-group invariants.  Distinct Specht
+modules have no invariant pairing, while equal ones have a
+one-dimensional pairing.  It identifies the source-type
+isotypic component with $(W')^*\otimes W$: the lift-weight
+identities of Lemma~\ref{ss:jet-coordinates} exclude intermediate
+column heights and include all full source determinant columns.
+For an arbitrary polynomial, first average over the compact
+source group to project to this component.  The other components
+pair to zero against the source form; this projection is chosen
+before all finite variables.  The signed determinant
+twists give
+\[
+ \omega(a,b)P_{A,\xi}
+           =P_{A\rho'(b^{-1}),\rho(a)\xi}.
+\]
+Differentiating the theta function gives the exact jet identity
+\[
+ c_{\rm jet}^{\deg P}\mathcal T
+       (\omega((a,g),(b,h))\operatorname{Int}(P_{A,\xi},f))
+     =A\rho'(b^{-1})J_{c_{\rm jet}}(g,h;f)\rho(a)\xi.
+\]
+It uses derivatives, not divided Taylor coefficients, in the
+rational Weyl metric.  Compact Schur orthogonality gives the
+source averaging factor $1/\dim W$; the finite class integral
+has the actual source-level factor $I_K$.  Thus for
+$P=\sum_\nu P_{A_\nu,\xi_\nu}$ the coefficient functional of
+the actual lift is
+\[
+       (\dim W\,I_K c_{\rm jet}^{\deg P})^{-1}
+                  \sum_\nu t(\xi_\nu)A_\nu.
+\]
+The powers and indices are independent of the tame twist.
+This verifies the compact identity for the very Schur-jet
+kernels used by the upper row, without replacing them by
+proportional kernels.  Applying it to each edge proves
+\eqref{ss:eq:compact-double} for a polynomial real vector.
+
+For an arbitrary real vector after zero term, put all tuples of
+twist, finite data, source form and target point into one index
+set $\mathcal I$.  Endpoint functionals give a linear map
+$(W'')^*\to\C^{\mathcal I}$ whose image is finite dimensional
+and therefore closed in the product topology.  The compact
+integral is continuous in the real vacuum-profile norm in
+each coordinate, by compactness and Lemma~\ref{ss:theta-growth}.
+Gaussian polynomials are dense there.  The polynomial result
+therefore places the whole family in that one closed image.
+Its representing endpoint functional works simultaneously for
+every finite variable.  Induction through the pairs proves the
+claim.  At the last pair the normalized vector $z/\pi_N$ is
+fixed, so the resulting coefficient uses exactly the claimed
+block embedding.  No nonzero branching component is required.
+\end{proof}
+
+\subsubsection{The ramified support and the finite cuts}
+Let $\mathcal W_0=W_\phi$ be the original Bessel source coefficient,
+and obtain $\mathcal W_j$ by successive applications of
+Lemma~\ref{ss:bessel-step}, inserting the prescribed real and finite
+outer points at each step.  In the following statements those
+earlier points may vary.  Put
+$\Lambda_x=F_jx\widehat{\mathcal O}_E^{\dim Y_j}$ in the rational
+graded frame, and denote its string intersection and projection
+by $\Lambda_x^-$ and $\Lambda_x^+$.
+Write $\mathfrak q$ for the twist idele and $q$ for its norm.
+
+\begin{lemma}[The ramified lattice support]\label{ss:support}
+If $\phi\in X_{\mathrm{ram}}$, $y_0$ is in the fixed chosen source
+level $J_M$, and $\mathcal W_j$ is nonzero at a finite outer point
+$x$, $1\le j<m$, then its Bessel orbit has a graded representative.
+Every such representative satisfies
+\begin{equation}\label{ss:eq:support-sandwich}
+ \bar{\mathfrak q}^{j}\Lambda_1^-
+           \subset\Lambda_{rx}^-,\qquad
+ \mathfrak q^{j}\Lambda_{rx}^-\subset\Lambda_1^-.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First a finite zero term along an isotropic subspace $U$ of a
+datum fixed by a compact open Heisenberg lattice $L$ can be
+nonzero at a translation $z$ only if
+$z\in L^\perp+U^\perp$.  Commutation with every $u\in U\cap L$
+forces the full pairing of $u$ and $z$ to be one.  Pontryagin
+duality gives $(U\cap L)^\perp=L^\perp+U^\perp$; the sum is
+closed since $L^\perp$ is open.  This uses the corrected finite
+operator, whose semicharacter is one on the isotropic subspace,
+also above two.
+
+The point datum is fixed by translations in
+$bR^{(\dim Y_{j+1})(\dim Y_j)}$, where $b$ generates
+$(\pi_M)Q_\vartheta$, by \eqref{ss:eq:residue-expansion} and
+the exact integral vacuum invariance.  In the rational Hom
+coordinates the preceding annihilator assertion says that there
+is a lattice-preserving map $A$ with
+\[
+ A-(\bar b/\alpha)T_j\text{ of degree at least zero}.
+\]
+Indeed $L^\perp=\bar b^{-1}gR^{\dim\operatorname{Hom}}$ for
+the moved datum, and orthogonality to the positive-coordinate
+frame selects exactly the negative-degree coordinates.  In the
+actual self-dual convention $\alpha=\bar a_Ma_{\rm fr}$ and
+$b=a_M\mathfrak q$, so $\bar b/\alpha=\bar{\mathfrak q}/a_{\rm fr}$.
+For graded lattices the degree $-1$ part of a lattice-preserving
+map preserves the lattice, by projection onto its homogeneous
+components.  Consequently
+\begin{equation}\label{ss:eq:frequency}
+ (\bar{\mathfrak q}/a_{\rm fr})T_j\Lambda_{rx}^+
+                           \subset\Lambda_{r'x'}^-.
+\end{equation}
+Finite Bessel conjugation changes $T_j$ only in nonnegative
+degree, so the assertion holds for every graded representative.
+
+We justify the two integral lattice facts used here.  In the
+actual field complex conjugation has no finite inertia, since
+$i$ detects it outside residue characteristic two and $\zeta_3$
+detects it at two.  Thus every local quadratic algebra is split
+or unramified.  Its unimodular hermitian lattices are orthonormal:
+over the residue field choose a vector of unit norm, lift and
+scale its norm using surjectivity of the norm on units, then
+split off the line.  Successive approximation uses the surjective
+residue trace, including at two.  An isometry of primitive
+submodules extends integrally.  Start with residue Witt extension;
+lift a unitary matrix by solving $Z+Z^*=C$ at each successive
+power.  For each off-diagonal pair choose one entry freely and solve for
+the other; the diagonal uses the trace map.  If a primitive frame is correct modulo
+$\varpi^k$ with error $D$, its Gram equality gives
+$P^*D+D^*P=0$.  Extend $P$ to a basis; this condition is exactly
+what is needed to complete its prescribed columns to a
+skew-adjoint endomorphism $Z$ with $ZP=D$.  Lift $1+\varpi^kZ$
+unitarily, preserving it modulo $\varpi^{k+1}$, and iterate.
+This also handles submodules whose restricted form is degenerate.
+For a split algebra the same argument chooses dual bases on its
+two factors.  Local matrices assemble adelically.
+
+Second, Hermite elimination along the grading flag supplies a
+basis $b$ of any lattice such that $b,b^{-1}$ preserve the
+filtration.  Put $G=b^*Jb$ and let $G_0$ retain only entries
+whose weights sum to zero.  Both $J^{-1}G$ and $G^{-1}J$
+preserve the filtration, so their degree-zero parts are inverse.
+Thus $G_0$ and $G_0^{-1}$ are integral.  The forms $G,G_0$
+agree on the primitive nonnegative-weight span.  Integral extension
+gives $n^*Gn=G_0$, fixing that span.  Moreover $n-1$ has positive
+degree.  For a negative column $j$, expand
+$n-1=G^{-1}(Gn-G)$; a possibly nonzero row $i$ with
+$h(i)\le h(j)$ forces a positive intermediate index $a$.
+Since $ne_a=e_a$, that row of $Gn$ equals the row of $G_0$,
+which equals the row of $G$ in the indicated columns.  It
+therefore vanishes.  If $b_0$ is the degree-zero part of $b$,
+then $bn b_0^{-1}$ is unitary and is one in degree zero.  Its
+inverse carries the original lattice to the graded lattice
+with basis $b_0$.  This lies in the required finite Bessel
+unipotent group and proves the existence of a graded representative.
+
+The standard string lines are generated by
+\[
+ \ell_b=u\begin{cases}
+ 1,&s\text{ odd},\\
+ a_{\rm fr}^{-1},&s\text{ even},\ 2b<s,\\
+ \overline{a_{\rm fr}},&s\text{ even},\ 2b\ge s,
+ \end{cases}
+ \qquad u=(a_{\rm fr}/\overline{a_{\rm fr}})^{\lfloor(s+2)/2\rfloor}.
+\]
+For odd $s$ the last definite vector is replaced by
+$e_0/\bar\pi_N+u e_{\rm mid}/N$.
+Solving for the coordinates gives
+\[
+ \Lambda_1^-=\bigoplus_b\ell_bRe_b,
+ \qquad
+ \Lambda_1^+=\bigoplus_b\ell_bN^{-1_{\{b=b^\vee\}}}Re_b,
+ \qquad T_j\Lambda_1^+=a_{\rm fr}\Lambda_{1,j+1}^-.
+\]
+The last equality follows line by line on the string-power
+basis: its ideal is generated by $a_{\rm fr}^{s-i}\overline{a_{\rm fr}}^{-1-i}$,
+with the displayed middle $N$ factor, and reducing $s$ by
+one removes exactly one $a_{\rm fr}$.  Since $N$ is split and squarefree,
+the quotient $\Lambda_1^+/\Lambda_1^-$ is zero for an even
+string and is one residue line at each place over $N$ for
+an odd string.
+
+Self-duality identifies the dual of a string intersection with
+its projection.  Thus a lower bound
+$\bar{\mathfrak q}^{j}\Lambda_1^-\subset\Lambda_x^-$ implies
+$\mathfrak q^{j}\Lambda_x^+\subset\Lambda_1^+$.
+If the corresponding upper bound in
+\eqref{ss:eq:support-sandwich} fails, a vector of $\Lambda_x^-$
+generates the one-dimensional residue defect at a place over
+$N$.  There $\mathfrak q$ is a unit, and the two inclusions
+force $\Lambda_x^- =\Lambda_x^+$.  The same holds at the
+conjugate place by duality: the lattice splits into definite
+and string parts there.  Any integral unitary scalar on the
+definite part supported at these two places preserves that
+lattice, by applying the string projection and its complement.
+
+This splitting possibility occurs at an even stage, because
+the standard string then has odd length.  By
+Lemma~\ref{ss:even-junction}, its value is a coefficient of
+the evaluated upper chain $T$.  The central scaling $z_w$
+used to impose ramification fixes its last datum when the
+outer lattice splits.  The upper chain's central covariance
+gives $TU_0(z_w)=U_j(z_w)T=T$, since the two determinant
+characters have their prescribed common central action.
+Hence $T(1-U_0(z_w))=0$.  Choose $z_w$ whose residue generates $C_w\cong\mathbb F_N^\times$.
+In a complex representation of this finite cyclic group,
+$\ker(\sum_{u\in C_w}R(u))=\operatorname{im}(1-R(z_w))$: on a
+character line the sum is either $|C_w|$ or zero, and $1-R(z_w)$
+is respectively zero or invertible.  This is the ramified source
+definition in Section~\ref{sec:ramified-source}; it therefore lies
+in the indicated image and the value is zero.
+This reasoning applies after any finite Bessel translation.
+
+Now induct on the stage.  The initial point $y_0\in J_M$
+has the standard lattice.  A nonzero next compact Bessel
+integral has a point where both the preceding coefficient
+and its constant term are nonzero.  The upper bound at the
+preceding stage, duality, \eqref{ss:eq:frequency} and
+$T_j\Lambda_1^+=a_{\rm fr}\Lambda_{1,j+1}^-$ give the lower bound
+at the next stage, with exponent $j+1$.  The sandwich argument
+gives its upper bound unless the lattice splits; ramification
+has just excluded that alternative.  Existence of graded
+representatives was proved above, and the frequency statement
+holds for all of them.  This completes the induction.
+\end{proof}
+
+\begin{lemma}[The actual cuts and their multiplicities]\label{ss:cuts}
+For $1\le j<m$ there is a finite subset
+$\Omega_{j,\vartheta}\subset G_{j,f}/J_{j,\vartheta}$,
+stable under $R_{j,f}\cap A_j$, integral away from $q$, which
+meets every Bessel orbit satisfying
+\eqref{ss:eq:support-sandwich}.  If
+\[
+ \nu_j(t)=\#\{r(R_{j,f}\cap A_j):r^{-1}t\in\Omega_{j,\vartheta}\},
+\]
+then $\nu_j$ is finite, constant on $R_{j,f}$-orbits, positive
+on the required support, and on the cut divides a power of $q$.
+For $q=1$, $\nu_j=1$ and $|\Omega_{j,1}|\le B$.
+At stage zero take $\Omega_{0,\vartheta}=J_M/J_{0,\vartheta}$
+and $\nu_0=1$; its trivial-twist cardinality also is at most $B$.
+\end{lemma}
+\begin{proof}
+There are finitely many lattices between the two bounds in
+\eqref{ss:eq:support-sandwich}, because their quotient is a
+finite group.  Two self-dual lattices with the same string
+intersection are carried to one another by the unitary group
+fixing the string.  Indeed their intersections are primitive;
+extend the identity isometry by the integral extension proved
+above, in their respective lattice bases.  This group is the
+definite Levi of $R_{j,f}$.  Outside $Q\cup\bar Q$ the
+intersection is the standard one; the representative may thus
+be chosen to be the identity there.
+
+Choose a finite set of such representatives $C$ modulo $A_j$.
+The compact set $CA_j$ has finite image modulo the open level
+$J=J_{j,\vartheta}$.  Choose one point in each Bessel orbit
+of that image and saturate it under $R_{j,f}\cap A_j$.
+The result is still finite (its preimage is contained modulo
+$J$ in $A_jCA_j$) and has the asserted coverage and integrality.
+At a selected point $t=xJ$, direct coset counting gives
+\begin{equation}\label{ss:eq:cover-index}
+ \nu_j(t)=[Z:Z\cap A_j],\qquad
+                      Z=R_{j,f}\cap xJx^{-1}.
+\end{equation}
+It is constant along the orbit by translating the counting
+variable.  The index is finite by compactness of $Z$.
+
+At a twist place every $u\in J$ is one modulo its maximal
+ideal.  Raising such a matrix to the integer $q$ increases
+its congruence depth: the linear binomial term gains one
+power, and each higher term has at least twice the old depth.
+Since $Q$ is finite, some common exponent $e$ makes
+$(xux^{-1})^{q^e}$ integral for every $u\in J$.
+At conjugate places use the unitary relation, and elsewhere
+$x,u$ are already integral.  Thus $z^{q^e}\in Z\cap A_j$
+for every $z\in Z$, and the same statement for every conjugate
+of $z$ puts this power in the normal core of $Z\cap A_j$.
+Every element of the resulting finite quotient has order
+dividing $q^e$.  Cauchy's theorem shows that its order, and
+hence \eqref{ss:eq:cover-index}, has only primes dividing $q$.
+For $q=1$ the index is one.  The cut then lies in $A_j/J$,
+and the principal $\pi_M$ level lies in $J$.  Reduction into
+the actual matrix residue ring bounds its cardinality by
+$M^{f(\dim Y_j)^2}\le B$.
+The initial cut is already the prescribed finite trace from
+$J_{0,\vartheta}$ to $J_M$, so its weights are one.
+\end{proof}
+
+Define, with representatives of the cut classes and $y_m=1$,
+\begin{equation}\label{ss:eq:cut-tensor}
+ V_\vartheta=
+ \sum_{y\in\prod_{j=0}^{m-1}\Omega_{j,\vartheta}}
+          \left(\prod_{j=0}^{m-1}\nu_j(y_j)^{-1}\right)v_\vartheta(y).
+\end{equation}
+These weights are finite covering multiplicities
+\eqref{ss:eq:cover-index}; they are not orders of rational
+stabilizers of definite classes.
+
+\begin{lemma}[Joint invariance of the actual cut tensor]
+\label{ss:cut-invariance}
+The tensor \eqref{ss:eq:cut-tensor} is independent of its
+representatives and invariant under the joint upper-level action.
+\end{lemma}
+\begin{proof}
+Changing a representative on the right by $J_{j,\vartheta}$
+does not change either adjacent point datum.  Its inclusion
+indicator is fixed and its determinant characters are one on
+that principal residue level.  This proves representative
+independence before performing the zero terms.
+
+An upper-level element $b_j$ embeds in the definite part of
+the lower grading and hence lies in $R_{j,f}$.  Its integrality
+in the original glued lattice is an exact row calculation.
+For an odd string its matrix minus one is
+\[
+ R^*D_{\pi_N}^{-1}(b_j-1)D_{\bar\pi_N}^{-1}R;
+\]
+for an even string it is $R^*(b_j-1)R$.
+Here, if $F_j$ is the fixed orthonormal finite frame and $p_X$
+is projection onto its definite coordinates, then
+$R=D_{\bar\pi_N}p_XF_j$ for an odd string and $R=p_XF_j$
+for an even string.  These matrices are integral by the displayed
+standard lattice basis.  The identity follows from
+$F_j^{-1}=F_j^*J$ and the fact that the definite Gram block is
+one.  The diagonal $D_\pi$ differs from one only at the last
+definite coordinate.  The upper level makes the
+last row of $b_j-1$ divisible by $\pi_N$.  Multiplying by
+$b_j^{-1}$ and taking the unitary adjoint makes the last
+column divisible by $\bar\pi_N$.  The two ideals have
+disjoint support, so both divisions, including the corner,
+are integral.  Thus the image lies in $R_{j,f}\cap A_j$.
+At the chosen places both diagonal factors are units, and
+the upper principal congruence implies the lower chosen
+congruence; at $j=0$ the image lies in $J_M$.
+
+The finite arrow-product and zero-term covariance, with the
+splitting exponents computed in Lemma~\ref{ss:even-junction},
+therefore gives
+\[
+ v_\vartheta((\iota_j(b_j)y_j)_j)
+          =\omega_{\rm upper}(b)v_\vartheta(y).
+\]
+The last upper component is one.  Left multiplication by
+the displayed images permutes the cuts and preserves
+$\nu_j$; at zero it permutes $J_M/J_{0,\vartheta}$.
+Reindexing \eqref{ss:eq:cut-tensor} proves invariance.
+\end{proof}
+
+\begin{lemma}[The normalized finite assembly]\label{ss:finite-assembly}
+For the same fixed $C$ as in Lemma~\ref{ss:finite-evaluation},
+there are finite coefficients $a_\vartheta(t)$ with
+\[
+ V_\vartheta=C\sum_ta_\vartheta(t)\mathcal G(t),\qquad
+ B^{2m}a_\vartheta(t)\in\overline{\mathbb Z}[1/q],\qquad
+ \sum_t|\sigma a_1(t)|\le B^m.
+\]
+Their translations are admissible.
+\end{lemma}
+\begin{proof}
+Every representative of each cut is integral away from $q$,
+so substitute \eqref{ss:eq:finite-expansion} into
+\eqref{ss:eq:cut-tensor} and collect its finitely many equal
+translations.  The inverse multiplicities are integral away
+from $q$ by Lemma~\ref{ss:cuts}, so introduce no additional
+denominator there.  For $q=1$ all multiplicities are one,
+each summand has conjugate absolute coefficient sum at most
+one, and the product of the $m$ cut cardinalities is at most
+$B^m$.  The triangle inequality proves the bound after
+collection.  This fixes the actual witness used in
+Theorem~\ref{hyp:seesaw}; no choice based on an upper norm
+estimate is involved.
+\end{proof}
+
+\subsubsection{The Poincar\'e map and one scalar before all twists}
+The first real point $g_0$ and source coefficient must correspond
+to the cut-series map actually used in the moment calculation.
+We record that correspondence, rather than replacing that map
+by an unspecified Riesz representative.
+
+\begin{lemma}[The cut-series map is the required period map]
+\label{ss:poincare-identification}
+Use the cut seeds and the normalized real Bessel vector of
+Section~\ref{sec:bessel-poincare}, with the actual initial type.
+There is a fixed linear functional $t_{\mathcal P}$ on the source Weyl
+space such that, for every source form $\phi$ and every
+conjugate-type form $z$ of level $J_M$,
+\begin{equation}\label{ss:eq:riesz}
+ \int_{[G_0]}z(g)\mathcal P\phi(g)\,dg
+       =\int_{[R_0]}W_{t_{\mathcal P},\phi}(r)z(r(g_0,1))\,dr.
+\end{equation}
+The finite class representatives on the right are
+$h_c=j_X(a_c)$, paired with the same source values $\phi(a_c)$
+as on the left.
+\end{lemma}
+\begin{proof}
+All coordinates and finite levels in this proof are the rational
+graded coordinates of Section~\ref{f3:sec:graded-frame}.  Thus
+$K_f=J_M$ is the principal subgroup in the lattice
+$\Lambda_{\rm gr}$, and
+$j_X^{-1}(K_f)=K_X$ by Proposition~\ref{f3:prop:bessel-level}.
+The finite Bessel level is $K_R=R_{0,f}\cap K_f$.
+Its unipotent character is trivial there, and its projection to
+the definite factor is $K_X$.  Strong approximation for the
+successive additive coordinates of the unipotent radical and
+the free source class decomposition give the disintegration
+\begin{equation}\label{ss:eq:bessel-class-disintegration}
+ \int_{[R_0]}F(r)\,dr
+   =\operatorname{vol}_{R_f}(K_R)
+        \sum_c\int_{U_c\backslash R_{0,\infty}}F(r,h_c)\,dr
+\end{equation}
+for a right $K_R$-invariant integrand.  There is no residual
+definite stabilizer because the source principal level is free.
+The unipotent Haar is unchanged by conjugation by a definite
+unitary point: its determinant on each real or finite additive
+coordinate has absolute value one.  Consequently the finite
+volume in \eqref{ss:eq:bessel-class-disintegration} is the same
+for every $c$.
+
+Let $\mathcal A^*\mathcal A$ be the source value Gram matrix,
+$e_0$ the tensor of the stationary unit vectors, and
+$\pi_R(uh)=\psi_\infty(u)\pi_X(h)$ the real Bessel
+representation in the coefficient coordinates.  The representation
+chosen in Section~\ref{f3:sec:real-bessel} satisfies
+$\pi_X(h)=\overline{\mathcal A\rho(h)\mathcal A^{-1}}$,
+where $\rho$ is the real action on algebraic form values.
+Unitarity therefore gives, by transposing the inverse matrix,
+\[
+ (\mathcal A\phi(a_c))^{\mathsf T}\pi_R(r)e_0
+       =\psi_\infty(u)\,e_0^{\mathsf T}\mathcal A
+                               \rho(h^{-1})\phi(a_c)
+       \quad(r=uh).
+\]
+This is the source coefficient $W_{t_*,\phi}(r,h_c)$ with
+$t_*=e_0^{\mathsf T}\mathcal A$.
+
+Write $d_\infty$ for the product of the actual formal degrees
+and $c_\infty$ for the product coefficient appearing in the
+Bessel average.  If $\gamma_\infty>0$ is the fixed
+normalization factor making its coordinates orthonormal, the
+real Bessel vector is
+\[
+ W(y)=\gamma_\infty\int_{R_{0,\infty}}
+       c_\infty(g_0^{-1}r y)\pi_R(r)^{-1}e_0\,dr.
+\]
+For a conjugate-type test form the reproducing identity, with
+its inverse-argument convention, reads
+\[
+ \int_{G_{0,\infty}}c_\infty(v)z(gv,h_c)\,dv
+                              =d_\infty^{-1}z(g,h_c).
+\]
+This uses the same actual type coefficient, rather than a
+coefficient merely having a nearby or isomorphic parameter.
+
+Unfold the absolutely convergent cut-series and sum its source
+coordinates.  The partition
+$\sum_{u\in U_c}\beta_c(uy)=1$ changes its real integral to
+the quotient by $U_c$, giving
+\[
+ \int_{[G_0]}z\mathcal P\phi
+  =\operatorname{vol}_{G_f}(K_f)
+     \sum_c\int_{U_c\backslash G_{0,\infty}}
+       z(y,h_c)(\mathcal A\phi(a_c))^{\mathsf T}W(y)\,dy.
+\]
+Insert the preceding formula for $W$ and put $r=s^{-1}$.
+Unfolding the simultaneous left $U_c$ action on $s,y$ turns
+the inner integral over $y$ into an integral over the full real
+group, while $s$ ranges over $U_c\backslash R_{0,\infty}$.
+That quotient is compact.  Boundedness of $z$, integrability
+of $c_\infty$, and the bounded source coefficient justify
+Tonelli for the absolute values and then Fubini.  Substitution
+$y=sg_0v$ and the reproducing identity yield
+\[
+ \int_{[G_0]}z\mathcal P\phi
+  =\frac{\operatorname{vol}_{G_f}(K_f)\gamma_\infty}{d_\infty}
+     \sum_c\int_{U_c\backslash R_{0,\infty}}
+           W_{t_*,\phi}(s,h_c)z(sg_0,h_c)\,ds.
+\]
+Compare with \eqref{ss:eq:bessel-class-disintegration}.  Taking
+\begin{equation}\label{ss:eq:initial-functional}
+ t_{\mathcal P}=\frac{\operatorname{vol}_{G_f}(K_f)\gamma_\infty}
+             {d_\infty\operatorname{vol}_{R_f}(K_R)}\,t_*
+\end{equation}
+proves \eqref{ss:eq:riesz}.  All factors are fixed, so this
+identifies the existing map without rescaling it afterward.
+
+The coordinate comparison does not conjugate the rational
+representatives by $j_X(\eta_0)$.  The finite frame is
+$x_f=L_{\rm gr}q_f$, and $x_f^{-1}j_X(a_c)x_f$ is its
+expression for the very same $h_c$.  Rewriting it using
+$B_{\rm gr}$ must retain this expression, or simultaneously
+replace the class labels and their source values.  No claim
+that $j_X(\eta_0)$ is central in $G_0$ is used.
+\end{proof}
+
+\begin{lemma}[Weighted quotient integration]\label{ss:cut-integration}
+Fix one Bessel pair $R\subset G$, the finite standard level
+$A$ of volume one, and a function $a:G_\infty\to\C$.
+There is a scalar $\kappa_R(a)$, chosen before every finite
+level, cut and datum, with this property.  Suppose $J\subset A$,
+$\Omega\subset G_f/J$ is a cut stable under $R_f\cap A$ with
+multiplicity $\nu$, and $f$ is continuous, left $R(E)$-invariant,
+absolutely integrable on $R(E)\backslash G$, and zero where
+$\nu=0$.  If
+\[
+ \int_{[R]}f(r(x,y))\,dr=[A:J]a(x)b(yJ)
+                         \qquad(yJ\in\Omega),
+\]
+then
+\begin{equation}\label{ss:eq:weighted-integral}
+ \int_{R(E)\backslash G}f(g)\,dg
+             =\kappa_R(a)\sum_{yJ\in\Omega}\frac{b(yJ)}{\nu(yJ)}.
+\end{equation}
+No nonvanishing or size bound for $\kappa_R(a)$ is required.
+\end{lemma}
+\begin{proof}
+Normalize finite Haar $d\eta$ on $R_f$ by
+$\eta(R_f\cap A)=1$ and choose the real factor $d\mu_\infty$
+so their product is the original Haar on $R$.  Choose a
+nonnegative real Bruhat function $\alpha$ satisfying
+$\int_{R_\infty}\alpha(rx)d\mu_\infty(r)=1$.
+A partition of unity on $R_\infty\backslash G_\infty$ and
+compactly supported probability functions on its local fibers
+constructs it using only the real groups and measures.
+Set $\psi(y)=1_\Omega(yJ)/\nu(yJ)$, with value zero off the
+covered orbits.  The definition of $\nu$ gives
+$\int_{R_f}\psi(u^{-1}y)d\eta(u)=1_{\{\nu\ne0\}}(y)$.
+All the groups here are unimodular; the unitary Levi acts
+with modulus one on the unipotent coordinates.
+
+Thus $w(x,y)=\alpha(x)\psi(y)$ has integral one along each
+$R$-orbit on the support of $f$.  Haar integration in stages
+gives
+\begin{equation}\label{ss:eq:disintegration}
+ \int_{R(E)\backslash G}f
+           =\int_Gw(t)\int_{[R]}f(rt)\,dr\,dt.
+\end{equation}
+Apply this first to $|f|$; its finite integral justifies all
+interchanges for $f$.  The finite coset $yJ$ has volume
+$[A:J]^{-1}$.  Substituting the assumed period identity
+cancels its source index exactly.  If
+$\int\alpha|a|<\infty$, take
+$\kappa_R(a)=\int\alpha a$ and obtain
+\eqref{ss:eq:weighted-integral}.
+
+For a possibly nonmeasurable $a$, or one not integrable for
+$\alpha dx$, define $\kappa_R(a)=0$.  In any admissible
+instance a nonzero $b(yJ)$ would make $a$ continuous by the
+period identity (the Bessel quotient is compact), and the
+absolute version of \eqref{ss:eq:disintegration} on that
+positive-measure coset would give $\int\alpha|a|<\infty$.
+Therefore all its $b$ vanish and both sides of
+\eqref{ss:eq:weighted-integral} are zero.  This verifies the
+claimed uniform order of quantifiers, also when the endpoint
+functional is selected only pointwise in the real variables.
+\end{proof}
+
+\begin{lemma}[The terminal restriction with its original scalar]
+\label{ss:top-restriction}
+Let $t$ be an endpoint coefficient functional on the upper
+value space.  There is a scalar $C_t$, depending only on $t$
+and the fixed real data, such that
+\[
+ \int_{[G_m]}\operatorname{Coeff}_t(\psi)(\operatorname{diag}(g,1))
+                       \overline{x(g)}\,dg
+          =C_t\langle x,\operatorname{Res}_{Y_m}\psi\rangle.
+\]
+If $D_m$ is the dimension of the lower Weyl space and
+$c_N=\prod_\tau\tau(\bar\pi_N)^{b_\tau}$, then
+$C_t=\lambda_tD_mc_N$ for the compact branching coefficient
+$\lambda_t$ below.  It may be zero.
+\end{lemma}
+\begin{proof}
+Let $B:W_{X_m}\to W_{Y_m}$ be the original rational branching
+map and $v_+$ the selected unit highest vector on $Y_m$.
+Compact averaging, with probability Haar at infinity, makes
+\[
+ J_t=\int_{U(Y_m)_\infty}
+          \rho_Y(h)(v_+\otimes t)
+                   \rho_X(\operatorname{diag}(h^{-1},1))\,dh
+\]
+an intertwiner.  The branching rule in Section~\ref{sec:branching}
+makes this intertwining line the line of $B$; hence
+$J_t=\lambda_tB$.  This is a finite-dimensional compact
+average, fixed before any finite character or form.
+The terminal real compact group has probability Haar, and its
+standard finite compact group has volume one, as in the definite
+class measure used throughout the paper.  More explicitly choose
+one compact open $K$ fixing both finite integrands.  With
+$\Gamma_h=G_m(E)\cap hKh^{-1}$ and $x_{\rm alg}$ the algebraic
+form associated to $x$, put
+\[
+ A(x,\psi)=\sum_{[h]}\frac{\operatorname{vol}_{G_f}(K)}{|\Gamma_h|}
+        \langle x_{\rm alg}(h),B\psi(\operatorname{diag}(h,1))\rangle.
+\]
+The sum is over the finite double classes at $K$.  Refining $K$
+repeats a term by exactly the index which divides its coset
+volume, so the average is independent of this common refinement.
+The displayed integral is $\lambda_tA(x,\psi)$.
+The definite automorphic-to-algebraic identity and compact
+Schur orthogonality give
+\[
+ \langle x,\operatorname{Res}_{Y_m}\psi\rangle
+                  =D_m^{-1}c_N^{-1}A(x,\psi).
+\]
+The finite class measures and stabilizer factors are identical
+in both averages; the final lower group is the standard
+definite group and its Bessel subgroup is the whole group.
+The restriction is $c_N^{-1}B$ by definition.
+Both $D_m$ and $c_N$ are nonzero.  Multiplication gives the
+stated $C_t$ with the indicated direction of its scalar.
+\end{proof}
+
+\begin{lemma}[The actual global descent]\label{ss:global-descent}
+There is one $c_0\in\C$, fixed before all tame twists and
+ramified source forms, such that
+\begin{equation}\label{ss:eq:global}
+ \Theta_\vartheta\mathcal P\phi
+       =c_0\operatorname{Res}_{Y_m}
+                        \operatorname{Upper}_{\vartheta,V_\vartheta}\phi
+                    \qquad(\phi\in X_{\mathrm{ram}}).
+\end{equation}
+Its tensor is exactly \eqref{ss:eq:cut-tensor}.
+\end{lemma}
+\begin{proof}
+For a conjugate form $z$ on $Y_j$, let
+\[
+ \Xi_j(z;\xi,y,\phi)=\int_{R_j(E)\backslash G_j}
+                 \mathcal W_j(h;\xi,y,\phi)z(h)\,dh.
+\]
+Lemma~\ref{ss:bessel-step} and its rapid-decay majorant prove
+absolute convergence at every step.  For $1\le j<m$,
+the definition of the transpose and the one-step identity give
+\begin{align}
+ &\int_{[R_j]}\mathcal W_j(rx;\xi,y,\phi)
+                              D_{j,\vartheta}z(rx)\,dr\nonumber\\
+ &\hspace{10mm}=I_{j,\vartheta}
+       \Xi_{j+1}(z;\xi[j\leftarrow x_\infty],
+                            y[j\leftarrow x_f],\phi).
+ \label{ss:eq:period-recursion}
+\end{align}
+There is no scalar at this step beyond its displayed source
+index.  Its integrand has support in the covered finite
+orbits by Lemmas~\ref{ss:support} and~\ref{ss:cuts}.
+
+At the endpoint Lemma~\ref{ss:even-junction} gives a functional
+$\ell_\xi$, fixed before all finite variables, such that
+$\mathcal W_m$ is the coefficient of the evaluated upper
+chain at the specified block embedding.  By
+Lemma~\ref{ss:top-restriction},
+\[
+ \Xi_m(\bar x;\xi,y,\phi)=a_m(\xi)
+       \langle x,\operatorname{Res}_{Y_m}
+                    \operatorname{Upper}_{\vartheta,v_\vartheta(y)}\phi\rangle,
+ \qquad a_m(\xi)=C_{\ell_\xi}.
+\]
+The function $a_m$ depends only on the real tuple.
+Suppose at stage $j+1$ the corresponding expression is
+$a_{j+1}(\xi)S(y)$.  Apply Lemma~\ref{ss:cut-integration}
+to $f=\mathcal W_jD_{j,\vartheta}z$ using
+\eqref{ss:eq:period-recursion}.  The result is
+\[
+ \Xi_j(D_{j,\vartheta}z;\xi,y,\phi)
+       =a_j(\xi)\sum_{c_j\in\Omega_{j,\vartheta}}
+              \frac{S(y[j\leftarrow c_j])}{\nu_j(c_j)},
+ \quad
+ a_j(\xi)=\kappa_{R_j}
+       \bigl(u\mapsto a_{j+1}(\xi[j\leftarrow u])\bigr).
+\]
+Every $a_j$ is chosen before the finite variables, twist and
+forms.  The zero case in the integration lemma covers any
+nonmeasurable endpoint choice without making a datum-dependent
+normalization.  Move each actual lower lift across its
+pairing by Lemma~\ref{ss:absolute-transpose}, and descend
+from $j=m-1$ to $1$.  This creates exactly the reciprocal
+weights in \eqref{ss:eq:cut-tensor}.
+
+At zero, trace a conjugate form from
+$J=J_{0,\vartheta}\subset J_M$ to $J_M$ and apply
+Lemma~\ref{ss:poincare-identification}.  Right translation
+preserves the quotient measure, so
+\[
+ [J_M:J]\int_{[G_0]}D_{0,\vartheta}z\,\mathcal P\phi
+   =\sum_{c_0\in J_M/J}\int_{[R_0]}
+       W_{t_{\mathcal P},\phi}(r)D_{0,\vartheta}z(r(g_0,c_0))\,dr.
+\]
+One-step unfolding replaces each period by
+$I_{0,\vartheta}\Xi_1(z;\xi_0,y[c_0],\phi)$.
+Since
+$I_{0,\vartheta}/[J_M:J]=[A_0:J_M]$,
+the remaining scalar is
+\begin{equation}\label{ss:eq:common-real-scalar}
+                         c_0=[A_0:J_M]a_1(\xi_0),
+ \qquad \xi_0=(g_0,1,\ldots).
+\end{equation}
+It is independent of the twist.  The finite sums commute
+with the linear upper lifts and restriction.  Pairing with
+every $x$ and using nondegeneracy gives \eqref{ss:eq:global},
+including the terminal automorphic-to-algebraic conversion.
+All interchanges have been justified by the absolute
+estimates above; the argument never assumes the intermediate
+real scalar in \eqref{ss:eq:common-real-scalar} is nonzero.
+\end{proof}
+
+\endgroup
+\endgroup

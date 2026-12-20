@@ -1,0 +1,89 @@
+\section{Introduction}\label{sec:intro}
+
+The Riemann hypothesis asserts that every nontrivial zero of
+\[
+ \zeta(s)=\sum_{n\ge1}n^{-s}=\prod_p(1-p^{-s})^{-1}
+ \qquad(\operatorname{Re}s>1)
+\]
+has real part one half. One-sided bounds for smoothed prime sums provide
+an analytic route to this assertion, following von Koch and Landau
+\citep{vonkoch1901,landau1905}. The arithmetic construction considered
+here follows Alp\"oge's approach, Sernau's organization of that approach,
+and Rubinstein's exposition for the zeta function
+\citep{alpoge-archive,sernau-grh,rubinstein-zeta}.
+
+Put \(q_0=18480\), \(h=\varphi(q_0)=3840\), and
+\begin{equation}\label{eq:discriminants}
+ \Dset_0=\{d\text{ prime}:d\equiv9239\pmod{q_0}\},
+ \qquad g_0=h\one_{\{1\}}
+ \quad\text{on }(\Z/q_0\Z)^\times.
+\end{equation}
+For \(d\in\Dset_0\), let \(\chi_{-d}=(-d/\cdot)\) denote the quadratic
+character of conductor \(d\). If \(\Lambda\) denotes the von Mangoldt
+function, define
+\begin{equation}\label{eq:intro-remainder}
+ \begin{aligned}
+ R_{g_0,d}(x)={}&h\sum_{\substack{n\le x\\n\equiv1\ (q_0)}}
+ \Lambda(n)(1-\chi_{-d}(n))\left(\frac1n-\frac1x\right)\\
+ &-\log x-c_{g_0,d},
+ \end{aligned}
+\end{equation}
+where the constant \(c_{g_0,d}\) makes the remainder tend to zero.
+Corollary~\ref{cor:RH} shows that the estimates
+\[
+ R_{g_0,d}(x)\le C_{d,\eta}x^{-1/2+\eta}
+\]
+for every \(d\in\Dset_0\), every \(\eta>0\), and all sufficiently large
+integers \(x\) imply the Riemann hypothesis. The proof uses the
+nonnegative Fourier coefficients of \(g_0\), a mean-square estimate for
+quadratic twists, and the residues of the Mellin transform. Theorem~
+\ref{thm:positive-criterion} gives the corresponding criterion for a
+general positive-definite weight.
+
+The parameters of Section~\ref{sec:parameters} convert this remainder into
+an arithmetic quantity \(\R\). Write \(2f\) for the degree of the CM
+field, \(m\) for the number of lifts, \(a=xb\), \(L=\log b\), and
+\(E_x=faL^4\). Theorem~\ref{thm:arithmetic-criterion} reduces the analytic
+problem to
+\[
+ m\R\le128E_x.
+\]
+Here \(d\) and \(0<\varepsilon<1/100\) remain fixed while \(x\) tends to
+infinity. In particular, \(m\ge\sqrt x\), \(L\le2x^\varepsilon\), and
+\(f\le h|B|L\). The remainder identity then gives an upper bound of
+order \(x^{-1/2+5\varepsilon}\), after the terms evaluated at the larger
+cutoff \(x_1\) have decayed.
+
+The covolume comparison supplies the arithmetic inequality. Let
+\(\Main\ge0\) denote the main amount in Equation~\eqref{eq:main-amount}.
+Take a common independent list of \(n\) vectors in a space of dimension
+\(D>0\), and let \(c\) and \(\delta\) bound its logarithmic squared
+covolume and the determinants of its integral carrying matrices. The
+estimates
+\begin{equation}\label{eq:intro-covolume}
+ \begin{gathered}
+ D/2\le n\le D,\qquad c\le n(\Main-m\R+E_x),\\
+ \delta\le30DE_x,\qquad
+ c+2\delta\ge D(\Main-3E_x)
+ \end{gathered}
+\end{equation}
+imply \(m\R\le128E_x\). The lower estimate comes from the determinant
+inequality
+\[
+ 0\le c+2\delta+(D-n)b_s+b_{\rm comp}+b_v.
+\]
+The terms \(b_s\) and \(b_{\rm comp}\) measure the archimedean and finite
+costs of completing the list, and \(b_v\) bounds the signed height of a
+ratio of Gram determinants. Proposition~\ref{prop:covolume-budget}
+collects these costs in one inequality. The same selected list, paired
+integral modules, rational Gram metric and allowed twists enter every
+term.
+
+The theta construction must realize this common family. Its integral
+representations and normalized kernels determine the local divisibility;
+exchange identities identify the composed lifts; regular twists control
+the signed height. The upper estimate additionally requires the orbit
+and near-isometry estimates that select the independent list. The lower
+estimate requires integral completion and comparison of the same chain
+maps. The final application states these hypotheses explicitly and applies
+Proposition~\ref{prop:covolume-budget} to the common construction.

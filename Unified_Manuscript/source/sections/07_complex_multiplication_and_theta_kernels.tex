@@ -1,0 +1,860 @@
+\section{Complex multiplication and theta kernels}\label{sec:cm-kernels}
+
+The finite estimates concern coefficients of the same theta kernels that enter the archimedean norm calculation. To compare them, we first construct an elliptic theta function with integral normalized torsion values and controlled derivatives. We then use the trace pairing on the CM field $E$ to express higher-dimensional theta sections as products of these elliptic sections. The choice of the marked point matters both for good reduction at two and for the semicharacter of the products.
+
+\subsection{The marked CM curve}\label{sec:cm-curve}
+At a finite embedding over $p$, write $\mathcal O_p$ for the valuation ring of $\C_p$, with $v(p)=1$. Let $\omega=(1+\sqrt{-d})/2$ and $\Lambda=\Omega_0\mathcal O_K$. Choose a point $t$ of order two on $\C/\Lambda$ such that $\omega t$ and $\bar\omega t$ are nonzero. Scale $\Lambda$ so that $\wp''(t)=2$. Choose $A_{\rm CM}$ with $A_{\rm CM}^2=12\wp(t)$ and write $A_c=A_{\rm CM}$ in this section. Put
+\[
+ X(z)=\wp(z+t)-\wp(t),\qquad
+ Y(z)=\tfrac12(\wp'(z+t)-A_c X(z)).
+\]
+Put $e_0=\wp(t)$ and write the Weierstrass equation as $\wp'^2=4\wp^3-g_2\wp-g_3$. Since $\wp'(t)=0$ and $\wp''(t)=2$,
+\[
+ 4e_0^3-g_2e_0-g_3=0,\qquad 6e_0^2-g_2/2=2.
+\]
+Substitute $\wp(z+t)=X+e_0$ and $\wp'(z+t)=2Y+A_c X$:
+\begin{align*}
+ (2Y+A_cX)^2
+ &=4(X+e_0)^3-g_2(X+e_0)-g_3\\
+ &=4X^3+12e_0X^2+4X.
+\end{align*}
+As $A_c^2=12e_0$, the equation becomes $Y^2+A_cXY=X^3+X$. Differentiation, using $X'=2Y+A_cX$ and $\wp''(z+t)=6(X+e_0)^2-g_2/2$, gives
+
+\begin{equation}\label{eq:marked-cubic}
+ Y^2+A_c XY=X^3+X,\qquad
+ X'=2Y+A_c X,\quad Y'=1+3X^2-A_c Y.
+\end{equation}
+In particular, $X=z^2+O(z^4)$ and $Y=z+O(z^2)$. The point $z=0$ corresponds to $(0,0)$, and the point $z=t$ corresponds to the origin of the elliptic curve at infinity.
+
+\begin{theorem}\label{thm:marked-good}
+The coefficient $A_c$ is an algebraic integer and $A_c^4-64$ is an algebraic unit.
+\end{theorem}
+\begin{proof}
+The invariants of \eqref{eq:marked-cubic} are $c_4=A_c^4-48$ and $\Delta=A_c^4-64$. The theorem on singular moduli gives an integral $j$-invariant \cite[Ch.~II]{SilvermanAdvanced}. Thus the monic equation
+\[
+ (A_c^4-48)^3-j(A_c^4-64)=0
+\]
+proves integrality of $A_c$.
+
+Fix a finite place of residue characteristic $p$. The potential good reduction criterion \cite[Ch.~VII, \S5]{SilvermanArithmetic} gives a good elliptic model over a finite extension. Enlarge the field to contain the two-torsion and the CM endomorphisms. The N\'eron mapping property extends these endomorphisms to the model. The formal endomorphism $[a]$, for $a\in\mathcal O_K$, has linear term $a$ at the chosen embedding. If $a$ is a local unit, the formal inverse function theorem excludes nonzero points of $\ker[a]$ from the kernel of reduction.
+
+For $p\ne2$, the multiplication-by-two series has unit linear term, so the kernel of reduction contains no nonzero point of order two. For $p=2$, use the isomorphism $\mathcal O_K/2\mathcal O_K\cong\mathbb F_2\times\mathbb F_2$. Since $d\equiv7\pmod8$, the polynomial $X^2-X+(1+d)/4$ of $\omega$ reduces to $X(X-1)$ modulo $2$. On the free rank-one $\mathcal O_K/2\mathcal O_K$-module of two-torsion points, $\omega$ and $\bar\omega=1-\omega$ act as the two complementary idempotents. The choice $\omega t\ne0$, $\bar\omega t\ne0$ therefore gives a nonzero component at each of the two places above $2$. Choose $a\in\mathcal O_K$ with residues $(1,0)$, the first component corresponding to the chosen local embedding. We have
+\[
+ (1-a)t\ne0,\qquad a(1-a)\in2\mathcal O_K,\qquad [a]((1-a)t)=0.
+\]
+The local unit $a$ gives an invertible formal series at the origin, so $\ker[a]\cap\ker(\mathrm{red})=\{0\}$. If $\mathrm{red}(t)=0$, then $\mathrm{red}((1-a)t)=0$, contradicting the first two displayed conditions. Thus $t$ has nonzero reduction at every place.
+
+Choose an integral Weierstrass equation with unit discriminant,
+\[
+ y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6.
+\]
+The point $t$ reduces to a point other than the origin at infinity, so it has integral affine coordinates $(x_t,y_t)$. Substitute $x=x_t+x_1$ and $y=y_t+y_1$ and use new coefficient names $b_i$ for the translated equation. Since $t$ lies on the curve, $b_6=0$. Since $t=-t$, the inverse formula
+\[
+ -(x_1,y_1)=(x_1,-y_1-b_1x_1-b_3)
+\]
+at $(0,0)$ gives $b_3=0$. The two partial derivatives of the translated equation at $(0,0)$ are $-b_4$ and $0$. Smoothness of the special fiber forces $b_4\in\mathcal O_p^\times$.
+
+Choose $v$ with $v^4=b_4$. The element $v$ is a unit in a finite extension. Substitution $x_1=v^2X$, $y_1=v^3Y_1$ gives
+\[
+ Y_1^2+v^{-1}b_1XY_1=X^3+v^{-2}b_2X^2+X.
+\]
+Put $a'_1=v^{-1}b_1$, $a'_2=v^{-2}b_2$. Choose an integral root $u$ of the monic polynomial $u^2+a'_1u-a'_2$, and substitute $Y_1=Y+uX$. Then
+\begin{align*}
+ Y^2+(2u+a'_1)XY+(u^2+a'_1u)X^2&=X^3+a'_2X^2+X,\\
+ Y^2+BXY&=X^3+X,\qquad B=2u+a'_1.
+\end{align*}
+Translation and shear preserve the discriminant, and scaling multiplies it by $v^{-12}$, a unit. Thus $B^4-64$ is a unit.
+
+Compare this equation with \eqref{eq:marked-cubic} over the algebraic closure. The admissible Weierstrass change that identifies the two curves preserves the origin and $t=(0,0)$, so it has the form
+\[
+ x=a_0^2X,\qquad y=a_0^3Y+a_0^2s_0X\qquad(a_0\ne0).
+\]
+Substitution into $y^2+Bxy=x^3+x$ gives
+\[
+ Y^2+\frac{2s_0+B}{a_0}XY
+  =X^3-\frac{s_0^2+Bs_0}{a_0^2}X^2+a_0^{-4}X.
+\]
+The coefficient of $X$ in \eqref{eq:marked-cubic} equals one, hence $a_0^4=1$. The discriminant transformation law now gives $A_c^4-64=a_0^{-12}(B^4-64)=B^4-64$. This proves the unit assertion at the chosen place; the argument applies at every finite place.
+\end{proof}
+
+Write $H_\Lambda(u,z)=\pi\bar u z/\operatorname{area}(\Lambda)$ and $R_\Lambda=\operatorname{Im}H_\Lambda/\pi$. Let $\sigma_0$ denote the modified sigma function with linear coefficient one and let $\theta$ denote its twisted translate by $t$, with $\theta(0)=1$. For a section $F$ of degree $n$, put
+\[
+ F[u]=e^{-nH_\Lambda(u,u)/2}F(u).
+\]
+The divisors of $\sigma_0$ and $\theta$ are $\Lambda$ and $t+\Lambda$, respectively. The sigma addition identity gives $X\theta^2=\sigma_0^2$. The even series $g:=-\log\theta$ at zero satisfies $g''(z)-g''(0)=\wp(z+t)-\wp(t)=X(z)$.
+
+\begin{lemma}\label{lem:cm-multiplier}
+The semicharacter of $\theta$ is $\chi(a)=\exp(\pi iR_\Lambda(\bar\omega a,a))$ for $a\in\Lambda$. For $\alpha\in\mathcal O_K$,
+$\chi(\alpha a)=\chi(a)^{\alpha\bar\alpha}$.
+\end{lemma}
+\begin{proof}
+Let $\chi_0$ be the semicharacter of $\sigma_0$. Its value is $1$ on $2\Lambda$ and $-1$ on each other class modulo $2\Lambda$. The twisted translation gives
+\[
+ \chi(a)=\chi_0(a)e^{2\pi iR_\Lambda(t,a)}.
+\]
+The reductions of $\omega,\bar\omega$ are complementary idempotents on $\Lambda/2\Lambda$. The alternating pairing $R_\Lambda\bmod2$ is nondegenerate there, and $2t$ has nonzero projection to both lines. Thus for a nonzero class $a$ in either line, $R_\Lambda(2t,a)\equiv1\pmod2$ and $\chi(a)=(-1)(-1)=1$. Writing $a=\omega a+\bar\omega a$, the semicharacter identity gives
+\begin{align*}
+ \chi(a)&=\chi(\omega a)\chi(\bar\omega a)e^{\pi iR_\Lambda(\omega a,\bar\omega a)}\\
+ &=e^{\pi iR_\Lambda(\bar\omega a,a)}.
+\end{align*}
+Here $R_\Lambda$ is integral on $\Lambda$, so the sign of its integer exponent does not affect the exponential. For $\alpha\in\mathcal O_K$ we therefore have
+\[
+ \chi(\alpha a)=e^{\pi iR_\Lambda(\alpha\bar\omega a,\alpha a)}
+ =e^{\pi i\alpha\bar\alpha R_\Lambda(\bar\omega a,a)}=\chi(a)^{\alpha\bar\alpha}.
+\]
+\end{proof}
+
+Let $G_0=Y\theta^3$ and $W(u)=(\theta[u]^2,\sigma_0[u]^2)$. For two variables define
+\[
+ D_c(U,V)=((U^2-V^2)^2,UV(4U^2+A_c^2UV+4V^2)).
+\]
+\begin{lemma}\label{lem:theta-duplication}
+For every $u\in\C$,
+\begin{align*}
+ W(2u)&=D_c(W(u)),\\
+ G_0[u]^2+A_c\theta[u]\sigma_0[u]^2G_0[u]
+ &=\sigma_0[u]^6+\theta[u]^4\sigma_0[u]^2.
+\end{align*}
+\end{lemma}
+\begin{proof}
+The sigma addition formula \cite[\S23.10]{DLMF} in the translated coordinates gives
+\[
+ \theta(z+w)\theta(z-w)=\theta(z)^2\theta(w)^2-\sigma_0(z)^2\sigma_0(w)^2.
+\]
+Setting $w=z$ gives $\theta(2z)=\theta(z)^4-\sigma_0(z)^4$. To compute the second coordinate, put $c=\sigma_0[t]\ne0$ and $E_t(z)=H_\Lambda(t,z)+H_\Lambda(t,t)/2$. The definition of the twisted translate and the semicharacter at $2t$ give
+\[
+ \sigma_0(z+t)=c e^{E_t(z)}\theta(z),\qquad
+ c\theta(z+t)=-e^{E_t(z)}\sigma_0(z).
+\]
+The half-period addition formula $X(z+t)=X(z)^{-1}$ and $X\theta^2=\sigma_0^2$ imply
+\[
+ X(z+t)=\frac{\sigma_0(z+t)^2}{\theta(z+t)^2}
+        =c^4\frac{\theta(z)^2}{\sigma_0(z)^2}=\frac{c^4}{X(z)},\qquad c^4=1.
+\]
+Apply $\sigma_0(2w)=-\wp'(w)\sigma_0(w)^4$ at $w=z+t$. The multiplier of $\sigma_0$ at $2t$ is $-1$, so
+\begin{align*}
+ \sigma_0(2z+2t)&=-X'(z)c^4e^{4E_t(z)}\theta(z)^4,\\
+ \sigma_0(2z+2t)&=-e^{H_\Lambda(2t,2z)+H_\Lambda(2t,2t)/2}\sigma_0(2z)\\
+ &=-e^{4E_t(z)}\sigma_0(2z).
+\end{align*}
+Division gives $\sigma_0(2z)=X'(z)\theta(z)^4$. From \eqref{eq:marked-cubic},
+\begin{align*}
+ \sigma_0(2z)^2&=(2Y+A_cX)^2\theta^8\\
+ &=X(4X^2+A_c^2X+4)\theta^8\\
+ &=\theta^2\sigma_0^2(4\theta^4+A_c^2\theta^2\sigma_0^2+4\sigma_0^4).
+\end{align*}
+The formula for $\theta(2z)$ and this identity give $D_c$. Multiplication of the cubic by $\theta^6$ gives the identity for $G_0=Y\theta^3$. Since $H_\Lambda(2u,2u)=4H_\Lambda(u,u)$, the normalization at $2u$ agrees with homogeneity of degree four in $W(u)$. Both identities thus hold for the normalized values, including at the zeros of $\theta$ by holomorphy.
+\end{proof}
+
+\begin{theorem}\label{thm:torsion-integral}
+For $u\in\Q\Lambda$, the values $\theta[u],\sigma_0[u],G_0[u]$ are algebraic integers. At every finite place $\|W(u)\|_\infty=1$. Their complex conjugates under all algebraic embeddings admit a bound depending only on the marked curve.
+\end{theorem}
+\begin{proof}
+The two coordinates of $D_c$ have no common nonzero zero over a field in which $A_c^4-64\ne0$. Indeed the first forces $V=\pm U$, and the second then forces $A_c^2=\pm8$ if $U\ne0$. This argument includes characteristic two.
+
+For torsion $u$, translation by a lattice point multiplies normalized values by roots of unity, with a common factor on the squared coordinates. Consequently some $j>i\ge0$ satisfy $D_c^j(W)=\zeta D_c^i(W)$ for a root of unity $\zeta$. The direction of $W$ is algebraic, since it equals $(1:X(u))$ or $(0:1)$ and $u+t$ is a torsion point on the algebraic curve. Write $W=c_1V$ for a nonzero algebraic pair $V$. Substitution in the iteration identity gives
+\[
+ c_1^{4^j}D_c^j(V)=\zeta c_1^{4^i}D_c^i(V).
+\]
+Choose a coordinate $a\in\{1,2\}$ with $(D_c^j(V))_a\ne0$. Then
+\[
+ c_1^{4^j-4^i}=\zeta\frac{(D_c^i(V))_a}{(D_c^j(V))_a}\in\overline\Q^\times.
+\] Thus $W$ and its square roots are algebraic.
+
+At a finite place, choose a coordinate $a$ with $|V_a|=\|V\|_\infty$ and put $V'=V/V_a$. Theorem~\ref{thm:marked-good} implies that the reduction of $D_c(V')$ is nonzero: $V'$ reduces to a nonzero pair and the two reduced polynomials have no common nonzero zero. Their integral coefficients also give $\|D_c(V')\|_\infty\le1$. Hence
+\[
+ \|D_c(V)\|_\infty=|V_a|^4\|D_c(V')\|_\infty=\|V\|_\infty^4.
+\]
+The iteration identity now reads $\|W\|_\infty^{4^j}=\|W\|_\infty^{4^i}$, and $W\ne0$ implies $\|W\|_\infty=1$. The monic quadratic of Lemma~\ref{lem:theta-duplication} proves integrality of $G_0[u]$.
+
+For a complex embedding $\eta$, compactness gives
+\[
+ c_\eta=\min_{\|V\|_\infty=1}\|\eta(D_c)(V)\|_\infty>0.
+\]
+The iterates of $\eta(W)$ remain bounded, because the iteration identity makes them periodic up to roots of unity after finitely many steps. For $D=\eta(D_c)$ and $V=\eta(W)$, homogeneity gives $\|D(V)\|_\infty\ge c_\eta\|V\|_\infty^4$. Induction yields
+\[
+ \|D^j(V)\|_\infty\ge c_\eta^{(4^j-1)/3}\|V\|_\infty^{4^j}
+ =c_\eta^{-1/3}(c_\eta^{1/3}\|V\|_\infty)^{4^j}.
+\]
+Boundedness of the iterates therefore forces $\|V\|_\infty\le c_\eta^{-1/3}$. Only finitely many conjugates of $A_c$ occur. The quadratic equation for $G_0[u]$ now gives a uniform bound for its conjugates as well.
+\end{proof}
+
+\begin{lemma}\label{lem:theta-interpolation}
+Suppose an entire section $F$ of degree $n$ for the marked multiplier has integral normalized torsion values at a finite place. Then
+\[
+ F=\theta^n(P_0(X)+YP_1(X)),\qquad P_0,P_1\in\mathcal O_p[X],
+\]
+where the pole orders $2i$ and $2i+3$ of the respective monomials do not exceed $n$.
+\end{lemma}
+\begin{proof}
+The elliptic function $F/\theta^n$ has at most a pole of order $n$ at infinity on \eqref{eq:marked-cubic}. The affine coordinate ring is free over $\C[X]$ on $1,Y$. The monomials $X^i$ and $YX^i$ have distinct pole orders $2i$ and $2i+3$, respectively. Thus
+\[
+ F/\theta^n=P_0(X)+YP_1(X),\qquad
+ \deg P_0\le\lfloor n/2\rfloor,\quad \deg P_1\le\lfloor(n-3)/2\rfloor.
+\]
+We take $P_1=0$ if $n<3$.
+
+Put $u_j=t/2^j$ for $j\ge1$. In projective coordinates, duplication gives
+\[
+ D_c^j[W(u_j)]=[0:1],\qquad
+ D_c^j[W(u_i)]=[1:0]\quad (i<j).
+\]
+Theorem~\ref{thm:marked-good} ensures good reduction for $D_c$. These identities show that the reduced projective pairs $[W(u_j)]$ are distinct and none equals $[0:1]$. Hence
+\[
+ |\theta[u_j]|_p=1,\qquad |X(u_i)-X(u_j)|_p=1\quad(i\ne j).
+\]
+Also $[W(2u_j)]$ cannot reduce to $[1:0]$, so $|\sigma_0[2u_j]|_p=1$. Duplication and the formulas for $Y$ give
+\[
+ |X'(u_j)|_p=1,\qquad Y(u_j)-Y(-u_j)=X'(u_j).
+\]
+The difference of ordinates is a unit even at $p=2$.
+
+Put $B_j^\pm=F(\pm u_j)/\theta(\pm u_j)^n$, which belongs to $\mathcal O_p$ by normalization of the evaluations. Then
+\begin{align*}
+ B_j^\pm&=P_0(X(u_j))+Y(\pm u_j)P_1(X(u_j)),\\
+ P_1(X(u_j))&=\frac{B_j^+-B_j^-}{Y(u_j)-Y(-u_j)},\\
+ P_0(X(u_j))&=B_j^+-Y(u_j)P_1(X(u_j)).
+\end{align*}
+Both polynomial values are integral. For a polynomial $P_r$ of degree $d_r\ge0$, use $d_r+1$ distinct nodes and write $P_r(X)=\sum_{i=0}^{d_r}a_{ri}X^i$. The system
+\[
+ (X(u_j)^i)_{1\le j\le d_r+1,\,0\le i\le d_r}(a_{ri})_i
+ =(P_r(X(u_j)))_j
+\]
+has Vandermonde determinant $\prod_{j<k}(X(u_k)-X(u_j))$, a unit. Thus every $a_{ri}$ is integral.
+\end{proof}
+
+\subsection{Local theta derivatives}\label{sec:local-derivatives}
+Fix a finite embedding and normalize $v(p)=1$. Put $q=p^2$ if $p$ is inert in $K$, and $q=p$ otherwise. Put $\pi_p=\sqrt{-d}$ at the ramified prime and $\pi_p=p$ otherwise. Write
+\[
+ \rho_p=\frac{v(\pi_p)}{q-1},\qquad \gamma_p=\frac1{p-1}-\rho_p.
+\]
+\begin{proposition}\label{prop:marked-series}
+For $\alpha\in\mathcal O_K$ the series $Y(\alpha z)$ and $\theta(\alpha z)/\theta(z)^{\alpha\bar\alpha}$ belong to $\mathcal O_p[[Y(z)]]$. Formal addition in $Y$ is integral.
+\end{proposition}
+\begin{proof}
+Take $\alpha\ne0$ and put $N_\alpha=\alpha\bar\alpha$. Lemma~\ref{lem:cm-multiplier} identifies $\theta(\alpha z)$ and $G_0(\alpha z)$ as sections of degrees $N_\alpha$ and $3N_\alpha$ with the requisite multipliers. Theorem~\ref{thm:torsion-integral} gives integral normalized torsion evaluations. Lemma~\ref{lem:theta-interpolation} gives polynomials over $\mathcal O_p$ such that
+\begin{align*}
+ A(Y)&=\frac{\theta(\alpha z)}{\theta(z)^{N_\alpha}}=P_0(X)+YP_1(X),\\
+ B(Y)&=\frac{G_0(\alpha z)}{\theta(z)^{3N_\alpha}}=Q_0(X)+YQ_1(X).
+\end{align*}
+The cubic reads $X=Y^2+A_cXY-X^3$. Its derivative with respect to $X$ at $(0,0)$ is a unit when we move all terms to one side. Equivalently, write $X=\sum_{j\ge1}x_jY^j$ and compare coefficients:
+\[
+ x_j=\one_{\{j=2\}}+A_c x_{j-1}
+         -\sum_{\substack{a,b,c\ge1\\a+b+c=j}}x_a x_b x_c,\qquad x_0=0.
+\]
+The right side uses only earlier coefficients. Hence $X\in\mathcal O_p[[Y]]$. Since $A(0)=1$,
+\[
+ Y(\alpha z)=\frac{B(Y)}{A(Y)^3}\in\mathcal O_p[[Y]].
+\]
+The case $\alpha=0$ gives $Y(0)=0$ and $\theta(0)=1$. The quotient $A$ is even in $z$. Because $X(-z)=X(z)$ and $Y(z)-Y(-z)=X'(z)\ne0$,
+\[
+ 0=A(Y(z))-A(Y(-z))=X'(z)P_1(X(z)),
+\]
+so $P_1=0$. At inert $p$, $N_p=p^2$ and the pole order bound gives $\deg P_0\le (p^2-1)/2$.
+
+Translation by $-t$ on the good elliptic model makes $Y$ a formal parameter at the group identity. The formal group law over $\mathcal O_p$ therefore has integral addition coefficients.
+\end{proof}
+
+Put
+\[
+ T(z)=\frac{1}{q-1}\sum_{\zeta^{q-1}=1}\zeta^{-1}Y(\zeta z),
+\]
+where the roots of unity belong to the local CM ring. The integral CM series of Proposition~\ref{prop:marked-series} extend to these local units by coefficientwise continuity, using density of $\mathcal O_K$. Since $Y(\zeta z)=\zeta z+O(z^2)$ and $q-1$ is a unit, $T$ has linear coefficient one in $Y$. Formal inversion gives $\mathcal O_p[[T]]=\mathcal O_p[[Y]]$. For a root of unity $\xi^{q-1}=1$, the substitution $\zeta'=\zeta\xi$ gives
+\[
+ T(\xi z)=\frac1{q-1}\sum_{\zeta'^{q-1}=1}\xi(\zeta')^{-1}Y(\zeta'z)=\xi T(z).
+\]
+\begin{lemma}\label{lem:cm-parameter}
+The reduced endomorphism $[\pi_p]$ has vanishing order $q$.
+\end{lemma}
+\begin{proof}
+Let $f=[\pi_p]$ on the good elliptic model, with reduction $\widetilde f$. In characteristic $p$, a nonzero isogeny factors as a purely inseparable map followed by a separable isogeny. The latter is \'{e}tale at the identity. Its pullback of a formal parameter has order one, so
+\[
+ \ord_T\widetilde f(T)=\deg_{\rm insep}(\widetilde f),\qquad
+ \deg_{\rm insep}(\widetilde f)\deg_{\rm sep}(\widetilde f)=\deg(f).
+\]
+For the isogeny on the good elliptic model, the degree of the special-fiber isogeny equals the degree on the generic fiber. Here both fibers are elliptic curves, and the map extends the nonzero CM endomorphism. At an inert or ramified prime $\deg(f)=\pi_p\bar\pi_p=q$, giving $\ord_T\widetilde f\le q$.
+
+At a split prime $\pi_p=p$ by definition, so $f=[p]$. Write $(p)=\mathfrak p\bar{\mathfrak p}$ and take the local component at $\mathfrak p$. The group of $p$-torsion points in characteristic zero is a free rank-one module over $\mathcal O_K/(p)\cong\mathbb F_p\times\mathbb F_p$. Choose $a\in\mathcal O_K$ with residues $(1,0)$ and put $H=E_{\rm ell}[p]\cap\ker[a]$, where $E_{\rm ell}=\C/\Lambda$ denotes the elliptic curve. Then $|H|=p$. Because $a$ is a local unit, $H\cap\ker(\mathrm{red})=\{0\}$. Reduction embeds $H$ into the geometric kernel of $\widetilde{[p]}$, whence
+\[
+ \deg_{\rm sep}(\widetilde{[p]})\ge p,\qquad
+ \deg_{\rm insep}(\widetilde{[p]})=\frac{p^2}{\deg_{\rm sep}(\widetilde{[p]})}\le p=q.
+\]
+Thus $\ord_T\widetilde f\le q$ in all three cases.
+
+To determine the vanishing order, write $f(T)=\sum_{j\ge1}b_jT^j$. CM commutativity and the scalar action in $T$ give
+\[
+ f(\xi T)=\xi f(T)\quad(\xi^{q-1}=1),\qquad
+ (\xi^j-\xi)b_j=0\quad(j\ge1).
+\]
+The reductions of the $q-1$ roots of unity form the multiplicative group of the residue field of the local CM ring. Therefore $b_j=0$ unless $j\equiv1\pmod{q-1}$. The linear coefficient $b_1=\pi_p$ reduces to zero. Put $s=\ord_T\widetilde f$. The degree bound and the coefficient relation give
+\[
+ 2\le s\le q,\qquad s\equiv1\pmod{q-1}.
+\]
+For $q>2$ the only such integer is $q$; for $q=2$ the inequalities give $s=2$. Thus $\ord_T\widetilde f=q$.
+\end{proof}
+
+Reindex the coefficients by writing $[\pi_p](T)=\pi_p T+\sum_{i\ge1}B_iT^{1+i(q-1)}$, with $B_1$ a unit. Choose $\varpi$ with $\varpi^{q-1}=-\pi_p/B_1$. For $U(z)=T(\varpi z)/\varpi$ the identity becomes
+\[
+ U(\pi_p z)/\pi_p=U-U^q+\sum_{i\ge2}c_iU^{1+i(q-1)},
+ \qquad v(c_i)\ge(i-1)v(\pi_p).
+\]
+Write $U=\sum_{h\ge1}a_hz^h$ with $a_1=1$. For $h\ge2$ the coefficient identity is
+\[
+ (\pi_p^{h-1}-1)a_h=-[z^h]U^q
+    +\sum_{i\ge2}c_i[z^h]U^{1+i(q-1)}.
+\]
+Every power on the right has exponent at least two, so its coefficient in degree $h$ uses only $a_1,\ldots,a_{h-1}$. The factor on the left is a unit. Induction proves $a_h\in\mathcal O_p$ for every $h$, and
+
+\begin{equation}\label{eq:cm-scaled-parameter}
+ U(z)\equiv\sum_{j\ge0}z^{q^j}\pmod{\pi_p\mathcal O_p[[z]]}.
+\end{equation}
+Indeed $c_i\in\pi_p\mathcal O_p$ and $p\in\pi_p\mathcal O_p$. In the quotient ring the recurrence reads $\overline U-\overline U^q=z$. Iterating gives $\overline U=\sum_{j=0}^{J}z^{q^j}+\overline U^{q^{J+1}}$ for every $J\ge0$, which proves the identity in the power-series topology. From $[z^{q^j}]U=\varpi^{q^j-1}[z^{q^j}]T$ and the fact that the left side is a unit we obtain
+\[
+ v([z^{q^j}]T)=-(q^j-1)v(\varpi)=-\rho_p(q^j-1).
+\]
+
+\begin{lemma}\label{lem:coefficient-rate}
+For each integer $h\ge0$ some $F\in\mathcal O_p[[Y]]$ satisfies
+\[
+ v(h![z^h]F(Y(z)))\le \gamma_p h.
+\]
+\end{lemma}
+\begin{proof}
+Let
+\[
+ d_h=\min_{0\le i\le h}v\bigl(h![z^h]Y(z)^i\bigr).
+\]
+The minimum over these monomials also equals the minimum over all integral series, since $Y$ has order one. Invariant differentiation preserves the ring by \eqref{eq:marked-cubic}; hence $d_h\ge0$.
+
+Write the integral formal addition law as $Y(z+w)=A(Y(z),Y(w))$. For any $F\in\mathcal O_p[[Y]]$, expand
+\[
+ F(A(Y_1,Y_2))=\sum_{i,j\ge0}c_{ij}Y_1^iY_2^j,
+ \qquad c_{ij}\in\mathcal O_p.
+\]
+Compare coefficients:
+\begin{align*}
+ (h+k)![t^{h+k}]F(Y(t))
+ &=h!k![z^hw^k]F(Y(z+w))\\
+ &=\sum_{i\le h,\,j\le k}c_{ij}
+ \bigl(h![z^h]Y(z)^i\bigr)\bigl(k![w^k]Y(w)^j\bigr).
+\end{align*}
+Each term has valuation at least $d_h+d_k$. Thus $d_{h+k}\ge d_h+d_k$.
+
+For $N_0=q^j$, \eqref{eq:cm-scaled-parameter} and Legendre's formula give
+\begin{align*}
+ d_{N_0}&\le v(N_0!)+v([z^{N_0}]T)\\
+ &=\frac{N_0-1}{p-1}-\rho_p(N_0-1)=(N_0-1)\gamma_p.
+\end{align*}
+For $h>0$, superadditivity and $d_r\ge0$ give
+\[
+ \lfloor N_0/h\rfloor d_h\le d_{N_0}\le (N_0-1)\gamma_p.
+\]
+Let $j\to\infty$ to obtain $d_h\le\gamma_p h$. For $h=0$, take $F=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:theta-hurwitz}
+All ordinary derivatives of $\theta(dz)$ and $Y(dz)$ at zero are integral at every finite embedding.
+\end{lemma}
+\begin{proof}
+Choose $\alpha\in\mathcal O_K$ with $\alpha-\bar\alpha=\sqrt{-d}$ and $\alpha$ a local unit. Put $g_2=[z^2]g$. Since $Y=z+O(z^2)$, the quadratic coefficient of the integral CM quotient of Proposition~\ref{prop:marked-series} satisfies
+\[
+ [z^2]\frac{\theta(\alpha z)}{\theta(z)^{\alpha\bar\alpha}}
+ =(\alpha\bar\alpha-\alpha^2)g_2=-\alpha\sqrt{-d}\,g_2\in\mathcal O_p.
+\]
+Thus $v(g_2)\ge-v(\sqrt{-d})$ and $2d^2g_2$ is integral. Equation~\eqref{eq:marked-cubic} gives $X',Y'\in\mathcal O_p[X,Y]$; repeated differentiation and evaluation at $(X,Y)=(0,0)$ give integral derivatives of $X,Y$. For $h\ge3$,
+\[
+ \left.\frac{d^h}{dz^h}g(dz)\right|_{z=0}=d^h X^{(h-2)}(0)\in\mathcal O_p.
+\]
+Evenness gives $g'(0)=0$. Write $G(z)=g(dz)$, $H(z)=\theta(dz)=\exp(-G(z))$. Differentiating $H'=-G'H$ gives
+\[
+ H^{(h+1)}(0)=-\sum_{j=0}^h\binom hj G^{(j+1)}(0)H^{(h-j)}(0).
+\]
+Since $H(0)=1$, induction proves integrality of every derivative, including at $p=2$. The derivatives of $Y(dz)$ are $d^hY^{(h)}(0)$ and are integral as well.
+\end{proof}
+
+\begin{proposition}\label{prop:scaled-log-derivative}
+Suppose $p$ is inert and $p\ge13$. Put $C_p=\varpi^{p+1}/p$. Then $v(C_p)=1/(p-1)-1$ and
+\[
+ C_p^{-1}\frac{d}{dz}\log\theta(\varpi z)\in\mathcal O_p[[z]],\qquad
+ \overline{C_p^{-1}\frac{d}{dz}\log\theta(\varpi z)}
+ =\lambda\sum_{e>0\ {
+m odd}}z^{p^e},\quad\lambda\ne0.
+\]
+\end{proposition}
+\begin{proof}
+Write $g_h=[z^h](-\log\theta)$. Choose a $p$-unit $\alpha\in\mathcal O_K$ with $\alpha-\bar\alpha=\sqrt{-d}$. The quadratic coefficient of the integral CM quotient gives $v(g_2)\ge0$, since $\alpha\bar\alpha-\alpha^2$ is a unit. As $T=z+O(z^q)$, $X$ has integral coefficients in degrees below $q$. From $g''=g''(0)+X$ one obtains $v(g_h)\ge-1$ for $2\le h<q$, and $v(g_h)\ge0$ for $h\le p$ (use evenness when $h=p$).
+
+The coefficients of $p^2g(z)-g(pz)$ below $q$ belong to $p\mathcal O_p$. Its exponential has the same divisibility away from its constant term in those degrees. Proposition~\ref{prop:marked-series} identifies that exponential as a polynomial in $X$ of degree at most $(q-1)/2$. Since $X=z^2+\cdots$, triangular comparison gives $1+pP(X)$ for an integral polynomial $P$ with zero constant term. Taking the logarithm yields
+\[
+ p^2g(z)-g(pz)=pH(T(z)),\qquad H\in\mathcal O_p[[T]],
+\]
+with coefficients in degrees at most $p$ divisible by $p$.
+
+To check the next coefficient, put $r_j=[z^{p-1}]X^j$. The identities for $X$ give
+\[
+ (X^jX')'=(4j+6)X^{j+2}+(j+1)A_c^2X^{j+1}+(4j+2)X^j.
+\]
+The degree-$p-1$ coefficient of a derivative is $p$ times the degree-$p$ coefficient of its primitive. The coefficients of $X^jX'$ in degree $p$ are integral because $p<q$. Hence
+\[
+ (4j+6)r_{j+2}+(j+1)A_c^2r_{j+1}+(4j+2)r_j\equiv0\pmod p.
+\]
+For $0\le j\le(p-5)/2$, the integer $4j+6$ is prime to $p$. If $r_1$ had positive valuation, $r_0=0$ and this recurrence would imply in succession $v(r_2)>0,\ldots,v(r_{(p-1)/2})>0$. But $X^{(p-1)/2}=z^{p-1}+O(z^{p+1})$. Thus $r_1$ is a unit. Taking the degree-$p-1$ coefficient of $g''=g''(0)+X$ gives $p(p+1)g_{p+1}=r_1$. At this degree $T=z+O(z^q)$, so
+\[
+ H_{p+1}=p^{-1}(p^2-p^{p+1})g_{p+1}=(1-p^{p-1})\frac{r_1}{p+1}\in\mathcal O_p^\times.
+\]
+
+Set $B(z)=-g(\varpi z)/C_p$. Then
+\[
+ B(z)-p^{-2}B(pz)=-\varpi^{-(p+1)}H(\varpi U(z)).
+\]
+The right side is integral and reduces to $\lambda\bar U^{p+1}$ with $\lambda=-\overline{H_{p+1}}$. For degrees below $p+1$ this follows from divisibility by $p$; for higher degrees it follows from the extra powers of $\varpi$. Coefficient comparison in degrees at least three divides by $1-p^{h-2}$, a unit. The coefficient in degree two has positive valuation because $g_2$ is integral. Thus $B$ is integral with reduction $\lambda\bar U^{p+1}$. Differentiate, using $\bar U'=1$ and $\bar U^p=\sum_{e>0\ {\rm odd}} z^{p^e}$.
+\end{proof}
+
+\subsection{Products of theta functions}\label{sec:theta-products}
+The product construction needs two properties of the linear forms in the CM coordinates. Their weighted Hermitian squares must sum to the ambient Hermitian form, so that the product has the correct theta multiplier. At each finite embedding we also need at least one linear form with unit coefficients, so that coefficient extraction loses no additional powers of the residue characteristic. We obtain both properties from a trace-dual basis and two frames of coprime weights.
+
+Put $\beta=(1+\sqrt{-d})/2$, $\zeta=\zeta_{q_1}$, and $P(T)=\Phi_{q_1}(T)$. The discriminants of $K$ and $\Q(\zeta)$ are coprime, so $\mathcal O_E=\mathcal O_K[\zeta]$ and $\mathfrak d_{E/K}=(P'(\zeta))$. At a finite place $w$ of $E$ put
+\[
+ \alpha_w=\begin{cases}P'(\zeta)^{-1}&w\mid q_1,\ \beta\in\mathfrak p_w,\\1&\text{otherwise},\end{cases}
+ \qquad \mathfrak a_0=E\cap\alpha\widehat{\mathcal O}_E.
+\]
+Every prime dividing $q_1$ divides $\beta\bar\beta=(d+1)/4$, and $\beta+\bar\beta=1$. At $w\mid q_1$ exactly one of $\beta$ and $\bar\beta$ belongs to $\mathfrak p_w$. Thus exactly one of the two local factors $\mathfrak a_{0,w}$ and $\overline{\mathfrak a_0}_w$ equals $P'(\zeta)^{-1}\mathcal O_{E_w}$ and the other equals $\mathcal O_{E_w}$. The different divides $(q_1)$, as follows from
+\[
+ T^{q_1}-1=P(T)Q_1(T),\qquad q_1\zeta^{q_1-1}=P'(\zeta)Q_1(\zeta),\quad Q_1\in\Z[T].
+\]
+At $w\nmid q_1$ the relative different is trivial. Multiplying the ideals locally and using the definition of the inverse different gives
+\[
+ \mathfrak a_0\bar{\mathfrak a}_0=\mathfrak d_{E/K}^{-1},\qquad
+ q_1\mathfrak a_0\subseteq\mathcal O_E\subseteq\mathfrak a_0,
+ \qquad \operatorname{Tr}_{E/K}(\mathfrak a_0\bar{\mathfrak a}_0)\subseteq\mathcal O_K.
+\]
+Let $F=E^+$ and let $\eta_{E/F}$ denote the quadratic idele class character of $F$ for $E/F$. Normalize the adelic absolute value on a complex completion by $|z|_{\C}=z\bar z$. We first establish the valuation of the finite character that enters the period normalization.
+
+\begin{lemma}[Unramified splitting character]\label{lem:unramified-splitting}
+There is a unitary Hecke character $\upsilon$ of $E$, unramified at every finite place, with infinite component $\prod_{\tau\in\Phi}z_\tau/|z_\tau|$ and restriction $\eta_{E/F}$ to the ideles of $F$. Every such character satisfies $\upsilon^c=\upsilon^{-1}$. For $\chi_{\rm fin}:=\upsilon_f|\cdot|_f^{-1/2}$ and any finite idele $t$,
+\[
+ \chi_{\rm fin}(t)\in\overline{\Q}^{\times},\qquad
+ |\iota\chi_{\rm fin}(t)|=\prod_{\tau\in\Phi}|t|_{\iota\bar\tau}.
+\]
+Here $|t|_{\iota\bar\tau}$ denotes the absolute value of the local component at the place induced by $\iota\bar\tau$, normalized by $|p|=p^{-1}$ if $\iota$ lies over $p$.
+\end{lemma}
+\begin{proof}
+At every rational prime the inertia group in $E/\Q$ acts trivially on either $K$ or $\Q(\zeta_{q_1})$, since the discriminants of the two fields are coprime. Complex conjugation is nontrivial on both. Thus $E/F$ is everywhere unramified at finite places. Also $E=F(\zeta_3)$, since $3\mid q_1$ and $\zeta_3\notin F$. If $\mathfrak b$ is a fractional ideal of $F$ prime to three, Frobenius acting on $\zeta_3$ gives
+\[
+ \eta_{E/F,f}(\mathfrak b)=\left(\frac{\operatorname{Nm}_{F/\Q}\mathfrak b}{3}\right),
+\]
+where for a positive rational number prime to three the symbol on the right is its residue sign in $\mathbb F_3^\times$.
+
+Let $I_E$ and $P_E$ denote the fractional ideal group and principal ideal subgroup of $E$. Prescribe a circle-valued character on $P_E$ by
+\[
+ (a)\longmapsto\prod_{\tau\in\Phi}\frac{\overline{\tau(a)}}{|\tau(a)|}
+ =\frac{\overline{\operatorname{Nm}_{E/K}a}}{|\operatorname{Nm}_{E/K}a|}.
+\]
+For an algebraic unit $a$, its norm to $K$ belongs to $\{1,-1\}$, since $d>3$. At either prime of $K$ above three the local field is $\Q_3$. Every completion of $E$ above that prime contains $\Q_3(\zeta_3)$ and hence has even ramification index. For a local unit $u$ and a local extension of residue degree $f_w$ and ramification index $e_w$, reduction of the norm is
+\[
+ \overline{\operatorname{Nm}_{E_w/\Q_3}u}
+ =\operatorname{Nm}_{\mathbb F_{3^{f_w}}/\mathbb F_3}(\bar u)^{e_w}=1.
+\]
+The product of the local norms gives $\operatorname{Nm}_{E/K}a\equiv1\pmod{3}$ at the selected prime of $K$, so $\operatorname{Nm}_{E/K}a=1$. This establishes independence from the generator of a principal ideal.
+
+On the subgroup of extended ideals $I_F\mathcal O_E$, prescribe the character $\mathfrak b\mathcal O_E\mapsto\eta_{E/F,f}(\mathfrak b)$. Extension of ideals is injective. To check agreement on the intersection with $P_E$, first suppose that $\mathfrak b\mathcal O_E=(a)$ and $\mathfrak b$ is prime to three. The restriction $\operatorname{Gal}(E/K)\to\operatorname{Gal}(F/\Q)$ is an isomorphism. Taking the product of all conjugates over $K$ and using the unit group of $K$ gives
+\[
+ \operatorname{Nm}_{E/K}a=\pm\operatorname{Nm}_{F/\Q}\mathfrak b.
+\]
+The element $a$ is a unit at the places above three, so the local norm calculation again gives $\operatorname{Nm}_{E/K}a\equiv1$. Its sign is therefore $\eta_{E/F,f}(\mathfrak b)$. The principal-ideal prescription gives the same sign. For a general $\mathfrak b$ choose $b_0\in F^\times$ by weak approximation such that $(b_0)\mathfrak b$ is prime to three. The prescriptions agree on $(b_0)\mathcal O_E$ because
+\[
+ \eta_{E/F,f}(b_0)=\prod_{\tau\in\Phi}\operatorname{sgn}(\tau(b_0))
+ =\prod_{\tau\in\Phi}\frac{\overline{\tau(b_0)}}{|\tau(b_0)|}.
+\]
+Here the infinite component of $\eta_{E/F}$ at every real place is the sign character. Cancellation reduces the general intersection to the prime-to-three case.
+
+The two prescriptions now define a character of $P_E\cdot(I_F\mathcal O_E)$. Its index in $I_E$ is finite by finiteness of the ideal class group. Extend the character to $I_E$ by adjoining generators of this finite quotient one at a time and choosing a root in the unit circle of the already prescribed value of each generator's first positive power in the preceding subgroup. Evaluation on the fractional ideal of a finite idele defines $\upsilon_f$. Its product with the given infinite component is trivial on $E^\times$ and restricts to $\eta_{E/F}$. For every idele $t$, $\upsilon(t\bar t)=\eta_{E/F}(\operatorname{Nm}_{E/F}t)=1$ by the norm property of the quadratic character. This proves the conjugate-inverse identity.
+
+Fix any such character and a finite idele $t$. For some positive integer $h$ its fractional ideal to the power $h$ is principal, generated by $a\in E^\times$. Since $\upsilon_f$ and the finite absolute value are trivial on finite integral units, the character $\chi_{\rm fin}$ satisfies
+\[
+ \chi_{\rm fin}(t)^h=\chi_{\rm fin}(a)=\prod_{\tau\in\Phi}\overline{\tau(a)}.
+\]
+The second equality follows from triviality of the global character on $E^\times$, whose infinite component after multiplying by $|\cdot|^{-1/2}$ is $\prod_{\tau\in\Phi}\bar z_\tau^{-1}$. This power identity proves algebraicity. Taking the absolute value at $\iota$ and the $h$-th root, and using $a\widehat{\mathcal O}_E=t^h\widehat{\mathcal O}_E$, proves the stated valuation.
+\end{proof}
+
+Use the prescribed choice of $\upsilon$ with the properties of Lemma~\ref{lem:unramified-splitting} throughout the theta and Galois constructions. The lemma proves the existence and the valuation for every such choice. The signed operator comparisons below still concern the actual splitting operators for this fixed character.
+\begin{theorem}[Unit normalization of the marked periods]\label{thm:cm-period}
+There is an algebraic unit $u_{\rm CS}$ such that, for every algebraic conjugate of the marked curve with period lattice $\Lambda^\eta$ for its marked invariant differential,
+
+\begin{equation}\label{eq:marked-unit-area}
+ \operatorname{area}(\Lambda^\eta)|\eta(u_{\rm CS})|^2
+ =\frac{2\pi^2}{\sqrt d}\exp\left(\gamma-\frac{L'(1,\chi_{-d})}{L(1,\chi_{-d})}\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $h_K=|\operatorname{Cl}(K)|$. The class group has odd order. Indeed, if $[\mathfrak c]^2=1$, then $\bar{\mathfrak c}=a\mathfrak c$ for some $a\in K^\times$ and $a\bar a=1$. Write $a=b/\bar b$, taking $b=1+a$ if $a\ne-1$ and $b=\sqrt{-d}$ otherwise. The ideal $b\mathfrak c$ equals its conjugate. The split-prime factors of such an ideal occur in conjugate pairs with equal exponents, inert prime ideals are rational principal ideals, and the unique ramified prime ideal is $(\sqrt{-d})$. Hence $[\mathfrak c]=1$. Choose representatives $\mathscr C_K$ of the ideal classes in inverse pairs, with the identity represented by $\mathcal O_K$. Then
+\[
+ \prod_{\mathfrak c\in\mathscr C_K}\mathfrak c=\mathcal O_K,
+ \qquad \prod_{\mathfrak c\in\mathscr C_K}\operatorname{Nm}(\mathfrak c)=1.
+\]
+For each $\mathfrak c\in\mathscr C_K$, choose a mixed marked two-torsion point on $\C/\mathfrak c\Lambda$ and a scalar $\mu_{\mathfrak c}$ so that the lattice $\mu_{\mathfrak c}\mathfrak c\Lambda$ satisfies $\wp''(t)=2$. Such a scaling exists because the three Weierstrass roots are distinct. The proof of Theorem~\ref{thm:marked-good} applies to this fractional-ideal lattice: its two-torsion is a free rank-one $\mathcal O_K/2\mathcal O_K$-module, and both projections of the mixed mark are nonzero. Thus its marked discriminant $\Delta_{\mathfrak c}$ is an algebraic unit.
+
+Choose an integer $n_0>0$ with $n_0\mathcal O_K\subseteq\mathfrak c$. The map $z\mapsto n_0\mu_{\mathfrak c}z$ induces an isogeny
+\[
+ \C/\Lambda\longrightarrow\C/(\mu_{\mathfrak c}\mathfrak c\Lambda),
+ \qquad \ker= n_0^{-1}\mathfrak c\Lambda/\Lambda.
+\]
+The kernel consists of algebraic torsion points. Form the quotient of the algebraic marked curve by this finite subgroup, and put its equation in the marked gauge \eqref{eq:marked-cubic}. Both the quotient and the change of marked equation have algebraic coefficients. In the marked invariant differentials, the isogeny has multiplier $n_0\mu_{\mathfrak c}$, so $\mu_{\mathfrak c}$ is algebraic.
+
+Fix a finite place above $p$ of a coefficient field containing these scalars. Weak approximation gives $a_{\mathfrak c}\in K^\times$ such that $a_{\mathfrak c}\mathfrak c$ has valuation zero at every prime above $p$. Choose $a_{\mathfrak c^{-1}}=a_{\mathfrak c}^{-1}$ and $a_{\mathcal O_K}=1$. Put $\mathfrak c'=a_{\mathfrak c}\mathfrak c$ and $\mu'_{\mathfrak c}=\mu_{\mathfrak c}/a_{\mathfrak c}$; the target marked lattice stays fixed. We can choose $n_0$ prime to $p$ with $n_0\mathcal O_K\subseteq\mathfrak c'$. The new isogeny has degree $[\mathfrak c':n_0\mathcal O_K]$, prime to $p$. Both marked curves have good reduction at the place, and the isogeny and its dual extend to their smooth elliptic models. If $d_1,d_2$ are their differential multipliers, then
+\[
+ d_1=n_0\mu'_{\mathfrak c},\qquad v(d_1),v(d_2)\ge0,
+ \qquad d_1d_2=[\mathfrak c':n_0\mathcal O_K].
+\]
+Consequently $v(\mu'_{\mathfrak c})=0$. Since $\prod_{\mathfrak c}a_{\mathfrak c}=1$, the sum of the valuations of the $\mu_{\mathfrak c}$ is zero at every finite place. Define $u_{\rm CS}$ by choosing any root of
+\[
+ u_{\rm CS}^{12h_K}=\prod_{\mathfrak c\in\mathscr C_K}\mu_{\mathfrak c}^{12}\Delta_{\mathfrak c}.
+\]
+The preceding calculation gives $v(u_{\rm CS})=0$ at every finite place.
+
+For the area identity, write $\tau_{\mathfrak c}$ for an oriented lattice shape of $\mathfrak c$ and $y_{\mathfrak c}=\operatorname{Im}\tau_{\mathfrak c}$. For $\tau$ in the upper half-plane let $\eta_D$ denote the Dedekind eta function and set
+\[
+ E(\tau,s)=\sum_{(a,b)\in\Z^2\setminus\{(0,0)\}}
+ \frac{(\operatorname{Im}\tau)^s}{|a+b\tau|^{2s}}.
+\]
+The ideals in the inverse class of $\mathfrak c$ have the form $(a)\mathfrak c^{-1}$ for $0\ne a\in\mathfrak c$, counted modulo the two units of $K$. Their norms are $|a|^2/\operatorname{Nm}(\mathfrak c)$. Therefore
+\[
+ \sum_{\mathfrak c\in\mathscr C_K}E(\tau_{\mathfrak c},s)
+ =2(\sqrt d/2)^s\zeta(s)L(s,\chi_{-d}).
+\]
+Kronecker's first limit formula (the Epstein zeta normalization in \cite{ChowlaSelberg}) gives
+\[
+ E(\tau,s)=\frac{\pi}{s-1}+2\pi\bigl(\gamma-\log 2-\log(\sqrt{\operatorname{Im}\tau}|\eta_D(\tau)|^2)\bigr)+O(s-1).
+\]
+Equating the residues gives $\sqrt d L(1,\chi_{-d})=\pi h_K$. Equating the constant terms and dividing by $\pi h_K$ gives
+\begin{align*}
+ 2\gamma-2\log 2-\frac1{h_K}\sum_{\mathfrak c\in\mathscr C_K}
+ \log(y_{\mathfrak c}|\eta_D(\tau_{\mathfrak c})|^4)
+ &=\gamma+\frac{L'}{L}(1,\chi_{-d})+\log(\sqrt d/2),\\
+ \frac1{h_K}\sum_{\mathfrak c\in\mathscr C_K}\log(y_{\mathfrak c}|\eta_D(\tau_{\mathfrak c})|^4)
+ &=\gamma-\frac{L'}{L}(1,\chi_{-d})-\log(2\sqrt d).
+\end{align*}
+For a lattice with oriented basis $(\omega_1,\omega_1\tau)$, its discriminant is $(2\pi)^{12}\omega_1^{-12}\eta_D(\tau)^{24}$. Multiplying its absolute value to the power $1/6$ by the area gives $4\pi^2\operatorname{Im}(\tau)|\eta_D(\tau)|^4$. Apply this identity to the target marked lattices, whose areas are $|\mu_{\mathfrak c}|^2\operatorname{Nm}(\mathfrak c)\operatorname{area}(\Lambda)$. The geometric mean is
+\begin{align*}
+ \left(\prod_{\mathfrak c\in\mathscr C_K}\operatorname{area}(\mu_{\mathfrak c}\mathfrak c\Lambda)|\Delta_{\mathfrak c}|^{1/6}\right)^{1/h_K}
+ &=\operatorname{area}(\Lambda)|u_{\rm CS}|^2\\
+ &=\frac{2\pi^2}{\sqrt d}\exp\left(\gamma-\frac{L'}{L}(1,\chi_{-d})\right).
+\end{align*}
+Finally, the kernel of the isogeny above is the subgroup annihilated by the integral ideal $(n_0)\mathfrak c^{-1}$. Under $\eta$ fixing $K$, the transported CM action has the same action on the invariant differential. The conjugate kernel thus has the same ideal description on the conjugate marked curve. The differential multiplier transports to $n_0\eta(\mu_{\mathfrak c})$, so the period lattice of the conjugate target is $\eta(\mu_{\mathfrak c})\mathfrak c\Lambda^\eta$. If $\eta$ conjugates $K$, replace $\mathfrak c$ by $\bar{\mathfrak c}$ in this argument. In either case multiplying the base fractional-ideal lattice by the full set of class representatives runs through all ideal shapes. The same area calculation, with the same algebraic root transported by $\eta$, proves \eqref{eq:marked-unit-area}.
+\end{proof}
+
+For $\iota$ above $p$ write $v_{\iota\bar\tau}(\alpha)=-\log|\alpha|_{\iota\bar\tau}/\log p$. Fix $s_{\rm vac}$ with $s_{\rm vac}^f=\chi_{\rm fin}(\alpha)^{-1}$ and put $P_*=s_{\rm vac}/u_{\rm CS}$. Lemma~\ref{lem:unramified-splitting} gives the finite valuation of this scalar. At each rational prime the relative different has the same valuation on the $\Phi$-conjugate local factors; the choice of component of $K$ in $\iota\bar\tau$ does not depend on $\tau$. Thus
+
+\begin{equation}\label{eq:cm-period-contract}
+ |\iota(P_*)|=|\alpha|_{\iota\bar\tau}^{-1}\qquad(\tau\in\Phi).
+\end{equation}
+There is also an archimedean identity at every conjugate. A positive power of $\chi_{\rm fin}(\alpha)$ belongs to $K$, by Lemma~\ref{lem:unramified-splitting}; hence its absolute value is invariant under algebraic conjugation. Unitarity of $\upsilon_f$ and the different identity give
+\begin{align*}
+ |\eta(s_{\rm vac})|^2
+ &=|\alpha|_f^{1/f}=\operatorname{Nm}(\mathfrak a_0)^{-1/f}
+ =\operatorname{Nm}(\mathfrak d_{E/K})^{1/(2f)}
+ =\frac{\operatorname{rd}(E)}{\sqrt d}.
+\end{align*}
+Here $|\alpha|_f$ denotes the product of the local idele norms in $E$. These two identities fix the absolute values of the same scalar $P_*$; the transport of the marked theta sections and their central phases is a separate comparison.
+
+Unless a formula specifies another set, the CM-place indices $\tau,\sigma$ in this subsection range over $\Phi$ and the frame index $i$ ranges over its finite index set. A frame of weight $M_0$ consists of a finite index set $I$, a family $(w_i)_{i\in I}\in\mathfrak a_0^I$ and multiplicities $(c_i)_{i\in I}\in\Z_{>0}^I$ with
+
+\begin{equation}\label{eq:cm-frame}
+ \sum_{i\in I} c_i\,\overline{\tau(w_i)}\sigma(w_i)=M_0\delta_{\tau\sigma}\qquad(\tau,\sigma\in\Phi).
+\end{equation}
+\begin{proposition}\label{prop:coprime-cm-frames}
+There are frames of weights $q_1$ and $h_1\le b$ with $\gcd(h_1,q_1)=1$. There is a frame of weight $M$ with $c_i\ge6fb$ such that for each finite embedding $\iota$ some $i$ satisfies $|\iota(P_*\overline{\tau(w_i)})|=1$ for every $\tau$.
+\end{proposition}
+\begin{proof}
+For the first frame take $I=\{0,\ldots,q_1-1\}$, $w_i=\zeta^i$ and $c_i=1$. For $\sigma,\tau\in\Phi$,
+\[
+ \sum_{i=0}^{q_1-1}\overline{\tau(\zeta^i)}\sigma(\zeta^i)
+ =\sum_{i=0}^{q_1-1}(\sigma(\zeta)/\tau(\zeta))^i=q_1\delta_{\tau\sigma},
+\]
+because distinct embeddings in $\Phi$ have distinct values on $\zeta$.
+
+For the second frame take the power basis $v_i=\zeta^i$ for $0\le i<f$ and its trace-dual basis $d_i$, characterized by $\operatorname{Tr}_{E/K}(v_i d_j)=\delta_{ij}$. The inverse different contains every $d_i$. Put
+\[
+ j_0=\lceil\log_2 q_1\rceil,\qquad c=\bar\beta^{j_0},\qquad e_i=c\bar d_i.
+\]
+We have $q_1\mid(\beta\bar\beta)^{j_0}$, since the exponent of every prime in $q_1$ is at most $j_0$. If $w\mid q_1$ and $\bar\beta\in\mathfrak p_w$, then $v_w(c)\ge v_w(q_1)\ge v_w(P'(\zeta))$; hence $v_w(e_i)\ge0$. At a place on the $\beta$ side we have $v_w(e_i)\ge-v_w(P'(\zeta))$, and at all other places $v_w(e_i)\ge0$. These inequalities are exactly $e_i\in\mathfrak a_0$.
+
+Write $V_{\sigma i}=\sigma(v_i)$ and $D_{\tau i}=\tau(d_i)$ for the two square matrices indexed by $\Phi$ and $\{0,\ldots,f-1\}$. The trace-duality identity reads
+\[
+ (V^{\mathsf T}D)_{ij}=\sum_{\tau\in\Phi}\tau(v_i d_j)=\delta_{ij}.
+\]
+Consequently $VD^{\mathsf T}=I_\Phi$, and
+\[
+ \sum_{i=0}^{f-1}\sigma(v_i)\overline{\tau(e_i)}
+ =\bar c\sum_{i=0}^{f-1}\sigma(v_i)\tau(d_i)=\bar c\,\delta_{\sigma\tau}.
+\]
+Adjoin one entry $\zeta^a g(e_i)$ for each triple
+\[
+ (a,g,i)\in\{0,\ldots,q_1-1\}\times\operatorname{Gal}(E/K)\times\{0,\ldots,f-1\}.
+\]
+Use the disjoint union of these index sets, even when two entries have the same value. The Galois group preserves $\mathfrak a_0$ by its local definition; hence every entry belongs to $\mathfrak a_0$. For the added vectors the frame matrix has entries
+\begin{align*}
+ &\sum_{i=0}^{f-1}\sum_{g\in\operatorname{Gal}(E/K)}\sum_{a=0}^{q_1-1}\overline{\tau(\zeta^a g(e_i))}\,\sigma(\zeta^a g(e_i))\\
+ &\qquad=\sum_{i=0}^{f-1}\sum_{g\in\operatorname{Gal}(E/K)}\overline{\tau(g(e_i))}\,\sigma(g(e_i))
+ \sum_{a=0}^{q_1-1}\bigl(\sigma(\zeta)/\tau(\zeta)\bigr)^a\\
+ &\qquad=q_1\delta_{\tau\sigma}\sum_{i=0}^{f-1}\operatorname{Tr}_{E/K}(e_i\bar e_i).
+\end{align*}
+For each $0\le i<f$, remove the first-frame entry $v_i$ and the added entry indexed by $(0,1,i)$, and insert the single entry $v_i+e_i$. The change in its $\tau,\sigma$ matrix coefficient is the cross term
+\begin{align*}
+ &\overline{\tau(v_i+e_i)}\sigma(v_i+e_i)
+  -\overline{\tau(v_i)}\sigma(v_i)-\overline{\tau(e_i)}\sigma(e_i)\\
+ &\qquad=\overline{\tau(v_i)}\sigma(e_i)+\overline{\tau(e_i)}\sigma(v_i).
+\end{align*}
+Summing and applying the trace identity gives
+\[
+ \sum_{i=0}^{f-1}\bigl(\overline{\tau(v_i)}\sigma(e_i)+\overline{\tau(e_i)}\sigma(v_i)\bigr)
+ =(c+\bar c)\delta_{\tau\sigma}.
+\]
+Thus the new weight equals
+\[
+ h_1=q_1\left(1+\sum_{i=0}^{f-1}\operatorname{Tr}_{E/K}(e_i\bar e_i)\right)+c+\bar c.
+\]
+Since $e_i\bar e_i\in\mathfrak d_{E/K}^{-1}$, the trace $\operatorname{Tr}_{E/K}(e_i\bar e_i)$ belongs to $\mathcal O_K$. It is real and nonnegative, hence a nonnegative rational integer. The same trace argument gives $c+\bar c\in\Z$. At every $p\mid q_1$ the two components of $K$ above $p$ are split. In either component exactly one of $c,\bar c$ is a unit, and the other belongs to the maximal ideal. Thus $h_1\equiv c+\bar c\not\equiv0\pmod p$, proving $\gcd(q_1,h_1)=1$.
+
+For the size bound, put $v=q_1/q_0$. The cyclotomic polynomial satisfies $P(T)=\Phi_{q_0}(T^v)$: a root has order $q_1$ precisely when its $v$-th power has order $q_0$. Write $P(T)=\sum_{j=0}^f a_j T^j$, $a_f=1$, and define
+\[
+ Q_\zeta(T)=\frac{P(T)}{T-\zeta}=\sum_{i=0}^{f-1}b_i(\zeta)T^i,
+ \qquad b_i(\zeta)=\sum_{j=i+1}^f a_j\zeta^{j-i-1}.
+\]
+Lagrange interpolation of $T^j$ for $0\le j<f$ gives
+\[
+ T^j=\sum_{\tau\in\Phi}\frac{\tau(\zeta)^j}{P'(\tau\zeta)}
+                          \frac{P(T)}{T-\tau\zeta}.
+\]
+Comparing coefficients at $T^i$ identifies $d_i=b_i(\zeta)/P'(\zeta)$. In particular $d_{f-1}=1/P'(\zeta)$. The polynomial identity $P(T)=\Phi_{q_0}(T^v)$ gives
+\begin{align*}
+ |\tau(b_i(\zeta))|&\le\sum_{j=0}^f|a_j|=\|\Phi_{q_0}\|_1,\\
+ |P'(\tau\zeta)|&=v|\Phi_{q_0}'((\tau\zeta)^v)|\ge C_{q_0}v
+\end{align*}
+for a positive constant $C_{q_0}$, since the finitely many roots of $\Phi_{q_0}$ are simple. Also $|c|=((d+1)/4)^{j_0/2}\le d^{j_0}$. Thus $|\tau(e_i)|\ll_{q_0}d^{j_0}$ uniformly in $\tau$ and $i$. In the formula for $h_1$ the double sum has $f^2$ terms, so
+\[
+ h_1\ll_d q_1f^2d^{2j_0},\qquad \log h_1=O_d(\log q_1)=O_d(\log x)=o(L).
+\]
+This proves $h_1\le b$ for large $x$.
+
+Put $R_0=6fb$. The integer $M-R_0(q_1+h_1)$ exceeds $q_1h_1$ by Lemma~\ref{lem:scale-bounds} and $M\ge b^{20}$. Choose $0\le a_0<h_1$ with $a_0q_1\equiv M-R_0(q_1+h_1)\pmod{h_1}$ and put $a_1=(M-R_0(q_1+h_1)-a_0q_1)/h_1\ge0$. On the disjoint union of the two frame index sets, assign multiplicity $a_0+R_0$ to every first-frame entry and $a_1+R_0$ to every second-frame entry. Both multiplicities are at least $6fb$, and the weight is
+\[
+ (a_0+R_0)q_1+(a_1+R_0)h_1=M.
+\]
+
+For the last assertion, fix $\iota$ above $p$. The restriction of $\iota\bar\tau$ to $K$ is independent of $\tau\in\Phi$. When $p\nmid q_1$ or $\beta$ is a unit at this restriction, $v_{\iota\bar\tau}(\alpha)=0$ for every $\tau$; \eqref{eq:cm-period-contract} then gives $v_\iota(P_*\overline{\tau(1)})=0$. Otherwise take the second-frame entry indexed by $(1,1,f-1)$, namely $w=\zeta e_{f-1}$. It did not participate in the replacements, whose first index is zero. Since $d_{f-1}=1/P'(\zeta)$ and $\bar\beta$ is a unit at the chosen component,
+\[
+ v_{\iota\bar\tau}(w)=v_{\iota\bar\tau}(\zeta c\overline{P'(\zeta)^{-1}})
+ =-v_{\iota\bar\tau}(P'(\zeta))=v_{\iota\bar\tau}(\alpha).
+\]
+We use equality of the conjugate different ideals in the middle equality. Therefore \eqref{eq:cm-period-contract} gives
+\[
+ v_\iota(P_*\overline{\tau(w)})=-v_{\iota\bar\tau}(\alpha)+v_{\iota\bar\tau}(w)=0
+ \qquad(\tau\in\Phi).
+\]
+The chosen entry works for all $\tau$ at once.
+\end{proof}
+
+Fix the frame $(w_i,c_i)_{i\in I}$ of weight $M$ and put $\mu_{i\tau}=P_*\overline{\tau(w_i)}$. At nonsplit $p\nmid q_1M$, set $u_i=w_i/\bar\pi_M$, so $\sum_{i\in I} c_i u_i u_i^*=I$ in embedding coordinates and $\mu_{i\tau}=s_1\overline{\tau(u_i)}$ with $s_1=\pi_M P_*$ a unit. For odd $e$ at an inert prime, Frobenius identifies $\overline{\tau(u_i)}^{p^e}$ with $([-p^e]\tau)(u_i)$ modulo $p$. At the ramified prime the same congruence holds modulo $\pi_p$ for every $e\ge0$: conjugation on $K$ acts trivially on its residue field and $p\nmid q_1$.
+
+Write $\Theta(Z)=\prod_{i\in I}\theta(\sum_{\tau\in\Phi}\mu_{i\tau}Z_\tau)^{c_i}$ and $l!=\prod_{\tau\in\Phi} l_\tau!$. Let $V_j(l)$ denote the least valuation of a coefficient of
+\[
+ \prod_{b'=1}^j\left(\Theta(Z_{b'})\prod_{i\in I}Y(\mu_i Z_{b'})^{e_{b'i}}\right),\qquad
+ \sum_{b'=1}^j\nu_{\tau b'}=l_\tau,
+\]
+where $e_{b'i}\ge0$ and $\nu$ is the coefficient multi-index. Each $Y(\mu_i Z)$ has positive order. Hence only exponents $\sum_{i\in I} e_{b'i}\le\sum_{\tau\in\Phi}\nu_{\tau b'}$ contribute. For an integral series in the $Y(\mu_i Z)$, truncate at total degree $|l|$. The ultrametric inequality bounds its coefficient from below in valuation by $V_j(l)$. Integral linear substitutions among copies obey the same bound when they preserve the row sums of the multi-indices.
+
+\begin{lemma}\label{lem:six-copy}
+Under the frame hypotheses, $V_6(l)\le\gamma_p|l|-v(l!)$. At a nonsplit prime, $V_6(l)\le0$ also.
+\end{lemma}
+\begin{proof}
+Choose $\delta_0=1,\delta_5=0$ and $\delta_1,\ldots,\delta_4\in\Z_p$ such that $\sum_{j=0}^5\delta_j^2=0$. Lagrange's four-square theorem applied to $p^N-1$, followed by compactness of $\Z_p^4$, gives such numbers.
+
+Write $L_i=\sum_{\tau\in\Phi}\mu_{i\tau}Z_\tau$. Proposition~\ref{prop:marked-series}, extended from integers by continuity, gives
+\[
+ \frac{\theta(\delta_j L_i)}{\theta(L_i)^{\delta_j^2}}
+ \in1+Y(L_i)\mathcal O_p[[Y(L_i)]].
+\]
+The identity $\sum_j\delta_j^2=0$ therefore gives the integral unit
+\begin{align*}
+ U_0(Z)&=\prod_{j=0}^5\Theta(\delta_j Z)\\
+ &=\prod_{i\in I}\prod_{j=0}^5
+ \left(\frac{\theta(\delta_j L_i)}{\theta(L_i)^{\delta_j^2}}\right)^{c_i}.
+\end{align*}
+Choose the index $i$ for which every $\mu_{i\tau}$ is a unit, and take the series $F$ of Lemma~\ref{lem:coefficient-rate} for $h=|l|$. Multiply the first copy by the integral series $F(Y(L_i))/U_0$. After substituting $Z_j=\delta_j Z$ for the six copies, the product becomes $F(Y(L_i))$. Its coefficient is
+\begin{align*}
+ [Z^l]F(Y(L_i))
+ &=[z^h]F(Y(z))\,[Z^l]L_i^h\\
+ &=\frac{h!}{l!}[z^h]F(Y(z))\prod_{\tau\in\Phi}\mu_{i\tau}^{l_\tau}.
+\end{align*}
+Coefficient selection now gives $V_6(l)\le\gamma_p h-v(l!)$.
+
+At a nonsplit prime, the identity resolution gives
+\[
+ \sum_{i\in I} c_i\tau(u_i)L_i=s_1Z_\tau.
+\]
+Put $Q_\tau=\sum_{i\in I} c_i\tau(u_i)Y(L_i)$, an integral series with linear part $s_1Z_\tau$. Multiply the first copy by $\prod_{\tau\in\Phi} Q_\tau^{l_\tau}/U_0$ and substitute the same six variables. All terms of degree $|l|$ in the product come from the linear parts, so
+\[
+ [Z^l]\prod_{\tau\in\Phi} Q_\tau^{l_\tau}=s_1^{|l|}.
+\]
+Since $s_1$ is a unit, coefficient selection gives $V_6(l)\le0$.
+\end{proof}
+
+For inert $p$ select distinct starting embeddings $\tau$ and distinct partners $\tau^+=[-p^{e_\tau}]\tau$, with positive odd $e_\tau$. Require the assigned exponent to be strictly smaller than any other incoming odd exponent from a selected start. For nonnegative integers $j_\tau$ define $l'_\tau=p^{e_\tau}j_\tau$, $l''_{\tau^+}=j_\tau$, and $J_1=\sum j_\tau$; put zero in unselected coordinates.
+\begin{theorem}\label{thm:coupled-copies}
+Under these conditions,
+\[
+ V_6(l'+l'')\le\min\{-J_1,\ \gamma_p|l'+l''|-J_1-v(l'!)-v(l''!)\}.
+\]
+\end{theorem}
+\begin{proof}
+Let $F(Z)=\Theta(\varpi Z)$. Proposition~\ref{prop:scaled-log-derivative}, the chain rule and the resolution of the identity give integral series $A_\sigma=C_p^{-1}\partial_\sigma F/F$ with reductions
+\[
+ \bar A_\sigma=\sum_{e>0\ {\rm odd}}\lambda_e
+ \sum_{[-p^e]\tau=\sigma}Z_\tau^{p^e},\qquad\lambda_e\ne0.
+\]
+Indeed, the chain rule gives
+\[
+ A_\sigma=C_p^{-1}\sum_{i\in I} c_i\mu_{i\sigma}
+ \frac{\theta'(\varpi L_i)\varpi}{\theta(\varpi L_i)}.
+\]
+Apply Proposition~\ref{prop:scaled-log-derivative} to $L_i$ and expand its Frobenius powers. With $\lambda$ as in that proposition, reduction gives
+\begin{align*}
+ \bar A_\sigma
+ &=\lambda\sum_{i,e,\tau}\operatorname{red}(c_i\mu_{i\sigma}\mu_{i\tau}^{p^e})\, Z_\tau^{p^e}\\
+ &=\lambda\sum_{e,\tau}\operatorname{red}(s_1)^{p^e+1}
+ \operatorname{red}\left(\sum_{i\in I} c_i\overline{\sigma(u_i)}\,([-p^e]\tau)(u_i)\right)Z_\tau^{p^e}\\
+ &=\sum_{e,\tau}\lambda_e\delta_{\sigma,[-p^e]\tau}Z_\tau^{p^e}.
+\end{align*}
+Here $\operatorname{red}$ denotes reduction to the residue field. The last equality uses \eqref{eq:cm-frame}, with $w_i=\bar\pi_M u_i$, and $\lambda_e=\lambda\operatorname{red}(s_1)^{p^e+1}\ne0$.
+
+Consider $B(Z,W)=F(Z+W)\prod_{j=1}^5F(\delta_j Z)$. Its specialization at $W=0$ is integral with constant term one by the six-copy argument and the integrality of $Y(\varpi z)$ from Lemma~\ref{lem:coefficient-rate}. Define $D_0=1$ and, for a list of derivatives in the variables $W_\sigma$, define $D_{j+1}$ by
+\begin{align*}
+ C_p^{-1}\partial_{W_\sigma}(D_jB)
+ &=\left(C_p^{-1}\partial_{W_\sigma}D_j+D_jA_\sigma(Z+W)\right)B,\\
+ D_{j+1}&=C_p^{-1}\partial_{W_\sigma}D_j+D_jA_\sigma(Z+W).
+\end{align*}
+Every $D_j$ is integral. Since $v(C_p^{-1})>0$,
+\[
+ \overline{D_{J_1}(Z,0)}=\prod_{\tau\in\Phi}\bar A_{\tau^+}(Z)^{j_\tau}
+\]
+for the derivative list with multiplicities $l''$. Omit the unselected starting variables. The unique lowest-degree monomial of each $\bar A_{\tau^+}$ is $\lambda_{e_\tau}Z_\tau^{p^{e_\tau}}$. Thus the lowest-degree term of their product equals
+\[
+ \left(\prod_{\tau\in\Phi}\lambda_{e_\tau}^{j_\tau}\right) Z^{l'}.
+\]
+Since $B(Z,0)$ is integral with constant term one, the coefficient at $Z^{l'}$ remains a unit. The derivative identity gives
+\[
+ l''![Z^{l'}W^{l''}]B=C_p^{J_1}[Z^{l'}](D_{J_1}(Z,0)B(Z,0)).
+\]
+Consequently
+\[
+ v(l''![Z^{l'}W^{l''}]B)=J_1v(C_p).
+\]
+Undo the scale $\varpi$ in all six copies, and put $D=|l'+l''|$. Coefficient selection gives
+\[
+ V_6(l'+l'')\le -J_1+\frac{J_1}{p-1}-\rho_p D-v(l''!).
+\]
+Here $D\ge(p+1)J_1$ and $\rho_p=1/(p^2-1)$, so $J_1/(p-1)\le\rho_pD$. This proves the bound $-J_1$. Also $J_1=|l''|$ and $v(l'!)\le|l'|/(p-1)$, whence
+\begin{align*}
+ -J_1+\frac{J_1}{p-1}-\rho_p D-v(l''!)
+ &=\gamma_pD-J_1-\frac{|l'|}{p-1}-v(l''!)\\
+ &\le\gamma_pD-J_1-v(l'!)-v(l''!).
+\end{align*}
+\end{proof}
+
+\subsection{The twelve-copy coefficient bound}\label{sec:twelve-copy}
+Take $\kappa_\tau\le l_\tau\le\kappa_\tau+x^{42}$ with $l_\tau\le2b$. Define
+\begin{align*}
+ n_\sharp&=\lceil6b/k\rceil, & B_\tau&=\prod_{i=1}^{n_\sharp}((l_\tau-n_\sharp)_++i),\\
+ F_p&=\sum_{\tau\in\Phi} v_p(B_\tau), &
+ S_p&=v_p(\pi_p)\sum_{\tau,e\in I_p}(\kappa_\tau/p^e-\kappa_{[-p^e]\tau})_+,
+\end{align*}
+where $I_p$ is empty at split primes, the positive odd integers at inert primes and all positive integers at the ramified prime. Thus $\gamma_p=v_p(\pi_p)\sum_{e\in I_p}p^{-e}$. The $F_p$ here count the loss in the lower coefficient estimate, not the errors $E_p$ in \eqref{eq:allowable-errors}. For sufficiently large $x$, use the inequalities $x^{42}\le n_\sharp$, $b/k^2\ge1$,
+\[
+ 3(L+2)+x^{42}+1\le a/x_1,
+ \qquad (l_0+1)a/x_1\le b/k^2,
+ \qquad p^{\lceil l_0/2\rceil-1}\ge k\quad(p\ge13).
+\]
+Lemma~\ref{lem:field-parameters} gives $p\ge13$ at every nonsplit prime. Lemma~\ref{lem:scale-bounds} gives the first four inequalities since $k,l_0,x^{42}$ grow at most polynomially in $x$, whereas $x_1$ exceeds $x^{10^6}$ and $b\ge x_1^{10^6}$. For the last inequality, $l_0>27s$ and $2^s\ge k$ imply $p^{\lceil l_0/2\rceil-1}\ge2^s\ge k$. The parameter inequalities and sparsity enter the next argument only through these bounds and the conditions on $B$ in Section~\ref{sec:parameters}.
+
+\begin{theorem}\label{thm:twelve-coeff}
+At every finite embedding, under the frame and parameter hypotheses above,
+\[
+ V_{12}(l)\le S_p+2F_p-v_p(l!).
+\]
+\end{theorem}
+\begin{proof}
+For a split prime apply Lemma~\ref{lem:six-copy}, with the other six copies in degree zero.
+
+Suppose $p>k$ is inert. Put
+\[
+ u_\tau=(l_\tau-n_\sharp)_+,\qquad i_\tau=\lfloor u_\tau/p\rfloor,
+ \qquad j_\tau=\min(i_\tau,l_{[-p]\tau}).
+\]
+All partners are distinct and exponent one is minimal. The outgoing and incoming degrees at $\tau$ satisfy
+\[
+ l'_\tau\le u_\tau,\qquad l''_\tau\le\min(n_\sharp,l_\tau),
+ \qquad l'_\tau+l''_\tau\le l_\tau,
+\]
+since $i_\tau\le n_\sharp$. Use Theorem~\ref{thm:coupled-copies} for $l'+l''$ and Lemma~\ref{lem:six-copy} for the residual $l^{\rm rem}=l-l'-l''$. Thus
+\[
+ V_{12}(l)\le V_6(l'+l'')+V_6(l^{\rm rem})\le-\sum_{\tau\in\Phi} j_\tau.
+\]
+Legendre's identity and $n_\sharp!\mid B_\tau$ give
+\begin{align*}
+ v_p(u_\tau!)&=i_\tau+v_p(i_\tau!)\le i_\tau+v_p(B_\tau),\\
+ v_p(l_\tau!)&\le v_p(u_\tau!)+v_p(B_\tau)\le i_\tau+2v_p(B_\tau).
+\end{align*}
+Moreover, $i_\tau\le\kappa_\tau/p$ because $x^{42}\le n_\sharp$, and $l_{[-p]\tau}\ge\kappa_{[-p]\tau}$. Therefore
+\[
+ \sum_{\tau\in\Phi}(i_\tau-j_\tau)=\sum_{\tau\in\Phi}(i_\tau-l_{[-p]\tau})_+
+ \le\sum_{\tau\in\Phi}(\kappa_\tau/p-\kappa_{[-p]\tau})_+\le S_p.
+\]
+Combining the inequalities yields $V_{12}(l)\le S_p+2F_p-v_p(l!)$.
+
+For inert $p\le k$, define the set of short pairs
+\[
+ \mathcal P_p:=\{(\tau,e):\tau\in B,\ e>0\text{ odd},\ 2e<l_0,\ [-p^e]\tau\in B\}.
+\]
+Write $\sigma=[-p^e]\tau$ for the end of a pair. Sparsity from \eqref{eq:sparsity} excludes each of the following configurations, with $0<e<e'<l_0/2$ in the first two:
+\begin{align*}
+ &\sigma=[-p^e]\tau,\ \sigma'=[-p^{e'}]\tau:\quad
+     \sigma/\tau=-p^e,\ \sigma'/\tau=-p^{e'};\\
+ &[-p^e]\tau=[-p^{e'}]\tau':\quad
+     \tau/\tau'=p^{e'-e},\quad \sigma/\tau'=-p^{e'};\\
+ &\sigma=[-p^e]\tau,\ \sigma'=[-p^{e'}]\sigma:\quad
+     \sigma/\tau=-p^e,\quad \sigma'/\tau=p^{e+e'}.
+\end{align*}
+In the last case both $e,e'$ are less than $l_0/2$, so $e+e'<l_0$. For equal exponents the partner map is a bijection, and a smaller incoming exponent from another selected start would itself belong to $\mathcal P_p$. Hence the selected starts and ends satisfy the hypotheses of Theorem~\ref{thm:coupled-copies} and are disjoint. At $p=d$, we have $d^2\equiv1\pmod{q_0}$ and $d\not\equiv-1\pmod{q_0}$. Since $[-d^e]\tau\in B$ for $\tau\in B$ would require $-d^e\equiv1\pmod{q_0}$, no such pair occurs at the ramified prime.
+
+For the selected inert pairs take $j_\tau=\lfloor l_\tau/p^{e_\tau}\rfloor$ and form the two disjoint degree vectors $l',l''$ of Theorem~\ref{thm:coupled-copies}. The incoming degree is at most $2b/p<b$. Thus $l'''=l-l'-l''\ge0$. At the ramified prime take $l'=l''=0$. Theorem~\ref{thm:coupled-copies} and Lemma~\ref{lem:six-copy} give
+\[
+ V_{12}(l)\le\gamma_p|l|-J_1-v(l'!)-v(l''!)-v(l'''!).
+\]
+For each $\tau\in\Phi$ and $j\ge1$, $l_\tau=l'_\tau+l''_\tau+l'''_\tau$ gives
+\[
+ 0\le\left\lfloor\frac{l_\tau}{p^j}\right\rfloor-\left\lfloor\frac{l'_\tau}{p^j}\right\rfloor
+ -\left\lfloor\frac{l''_\tau}{p^j}\right\rfloor-\left\lfloor\frac{l'''_\tau}{p^j}\right\rfloor\le2.
+\]
+All terms vanish for $p^j>2b$. Legendre's formula therefore bounds the difference $v(l!)-v(l'!)-v(l''!)-v(l'''!)$ by $2f\lfloor\log_p(2b)\rfloor\le3f(L+2)$. Also
+\[
+ \gamma_p|\kappa|-S_p=v_p(\pi_p)\sum_{\tau,e\in I_p}
+ \min(\kappa_\tau/p^e,\kappa_{[-p^e]\tau}).
+\]
+Put $E_0=\lceil l_0/2\rceil$. At a selected pair $(\tau,e_\tau)$,
+\[
+ \min(\kappa_\tau/p^{e_\tau},\kappa_{[-p^{e_\tau}]\tau})
+ \le l_\tau/p^{e_\tau}<j_\tau+1.
+\]
+For all other $(\tau,e)$ with $e<E_0$ at least one of the two weights is $a/x_1$, so the minimum is at most $a/x_1$. For the remaining exponents the parameter bound $p^{E_0-1}\ge k$ gives
+\[
+ \sum_{e\ge E_0}\frac{\kappa_\tau}{p^e}
+ =\frac{\kappa_\tau}{p^{E_0-1}(p-1)}\le\frac{2b}{k(p-1)}.
+\]
+At the ramified prime $v_p(\pi_p)=1/2$, and at the inert primes it is one. Both are at most one. Also $\gamma_p\le1$ and $|l|-|\kappa|\le fx^{42}$. Combining these estimates with the factorial comparison gives the following bound for $\gamma_p|l|-J_1-S_p+v(l!)-v(l'!)-v(l''!)-v(l'''!)$:
+\[
+ f\left(3(L+2)+x^{42}+1+l_0a/x_1+\frac{2b}{k(p-1)}\right)
+ \le\frac{4fb}{kp}.
+\]
+On the other hand $v_p(B_\tau)\ge v_p(n_\sharp!)\ge n_\sharp/p-1$, so $2F_p\ge10fb/(kp)$. This proves the desired inequality with the stated consecutive-product loss, uniformly in the finite embedding.
+\end{proof}

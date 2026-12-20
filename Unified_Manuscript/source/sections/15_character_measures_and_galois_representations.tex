@@ -1,0 +1,601 @@
+\section{Character measures and Galois representations}\label{sec:regular-twists}
+
+Write $\mathfrak q(\xi)$ for the auxiliary modulus of a twist $\xi$. We permit $\xi$ at $\ell$ if $\ell\nmid\operatorname{Nm}\mathfrak q(\xi)$. Put
+
+\begin{equation}\label{eq:twist-budgets}
+ \beta_* = \frac{faL^3}{mk},\qquad J_0=J-F_0=\frac{\Main}{mk}.
+\end{equation}
+For a critical pair $p=(\nu,z)$ and a sign $s\in\{-1,1\}$ use the positive ratio
+\[
+ R_p(\vartheta,s)=\left|\frac{L^{C\cup Q_\vartheta}(z,(\nu\vartheta^s)^{-1})}{L^C(z,\nu^{-1})}\right|.
+\]
+For main pairs omit the sign when the exchange uses the positive power. At $z=1$ the pair has nonzero infinite weight. Lemma~\ref{lem:hecke-one-nonzero} and absolute convergence for $z\ge2$ give nonvanishing.
+
+\subsection{Integral character measures}\label{sec:twist-measures}
+Let $G_{\rm ch}=\prod_{w\in C}|\operatorname{GL}_{rt_0}(k_w)|$, where $k_w$ is the residue field at the chosen place $w$. Let $h_1$ denote the number of norm-one idele classes at the chosen level. For $p=(\nu,z)$ ramified exactly at the chosen places, set $(I_p,u_p)=(\{z\},0)$ if $z\ge2$ and $(I_p,u_p)=(\{0,1\},1)$ if $z=1$. An integral twist measure consists of values $F_p(\vartheta)$ with the following properties:
+\begin{enumerate}
+\item $F_p(1)\ne0$. For each tame modulus $Q$ there is a finite expansion $F_p(\vartheta)=\sum_a c_a\vartheta(u_a)$ on the norm-one idele classes at that modulus, with $|c_a|_\iota\le1$ at every $\iota$ above $\ell\nmid\operatorname{Nm}Q$.
+\item At insertion of a split place $v$ of norm $q$, for a character that factors through the old modulus, the value changes by $\prod_{h\in I_p}\prod_{\epsilon=\pm1}(1-a_v^\epsilon q^{-h})$, where $a_v$ is the value of the base change of $\nu\vartheta$ at $v$.
+\item At a twist of exact modulus $Q$,
+\[
+ F_p(\vartheta)=F_p(1)\operatorname{Nm}(Q)^{u_p}R_p(\vartheta,1)^{u_p+1}.
+\]
+\end{enumerate}
+\begin{proposition}\label{prop:twist-measure}
+For every prescribed critical pair ramified at the chosen places, the actual coherent kernels define an integral twist measure with the three properties above. The same normalization is used at every tame modulus, including when the character is inflated from a smaller modulus.
+\end{proposition}
+\begin{proof}
+We first check the data for the integral character measure of Theorem~\ref{astra:c5:measure} and Proposition~\ref{astra:c5:point-kernel}. For $z\ge2$ the pair is the standard framed line and the standard framed definite space of rank $n=2z\le2r\le rt_0$, with full source character $\nu\upsilon_1^z$, trivial target character, and row lengths $l_\tau=c_\tau-z$. The finite datum is the inclusion-column indicator at the chosen places. At a retained auxiliary place it is the character of the first entry, extended by zero on nonunits. These definitions also specify the datum for an imprimitive character at that retained place. The lift uses $s^n$ and the scale $\pi_Mj_*$ at every modulus.
+
+To verify its integral normalization directly, Fourier-expand the identity-block indicator before inserting the auxiliary character. Its coefficients become integral away from $Q$ after multiplication by $D_0=M^{2fn}$: the chosen-place Fourier denominator divides $\prod_{w\in C}q_w^n\mid M^{2fn}$, and the auxiliary denominators are powers of norms in $Q$. Its translation vectors have denominator dividing the rational integer $M$ at every embedding away from $Q$. The derivative estimate \eqref{eq:cm-general-derivative} with $\delta=M$ and $c=\pi_M$ gives, in total degree $J_p=\sum_\tau l_\tau$,
+\[
+ |D_0K_Q(g,h)_\alpha|_\iota
+   \le|\pi_M/(Md)|_\iota^{J_p}\le|Md|_\iota^{-J_p}.
+\]
+Rational approximation of $g,h$ to integral points and the covariance of the actual Weyl coordinates give the same estimate at arbitrary points, as in Proposition~\ref{astra:c5:point-kernel}. Thus $D_p=D_0(Md)^{J_p}$ clears every point kernel, uniformly in $Q$. This argument uses the actual scale $\pi_Mj_*$; the same bound at its conjugate follows because both $\pi_M$ and $\bar\pi_M$ are algebraic integers.
+
+For the character expansion, choose the source classes once at the principal chosen level, which has trivial stabilizers. At every auxiliary place sum over its nonzero first entries: translating the identity block by the inverse entry changes the source coefficient by the value of $\vartheta$ at that entry. This is an unaveraged finite sum. Its index set is the product of the source classes and those residue-unit sets, so the coefficient vectors are the integral $D_pK_Q(g,h)$ just bounded. The target representatives and their weights are fixed at the retained modulus $Q$. For a pair of integral coefficient vectors at $\bar\iota$ and $\iota$, their transported coordinates $x_h,y_h$ satisfy
+\[
+ \iota(K_a(h)^*G_hK_b(h))=x_h^{\mathsf T}G_hy_h.
+\]
+The matrix $G_h$ is the rational integral Weyl Gram matrix in these coordinates. The paired transport identity of Section~\ref{sec:period-pairings} proves this equality, so the mixed pairing is integral. Reduction of the actual target stabilizer at the two chosen principal levels gives $d_h\mid G_{\rm ch}$. These observations verify the common scale, class weights and paired coordinates used in the following finite measure calculation.
+For $z\ge2$, write $J_p=\sum_{\tau\in\Phi}(c_\tau-z)$ and $D_p=M^{4fz}(Md)^{J_p}$. At auxiliary modulus $Q$, choose source class representatives $u_a$, $a\in A_Q$, and write the normalized theta lift in the form
+\[
+ D_p\varphi_\vartheta(h)=\sum_{a\in A_Q}\vartheta(u_a)K_a(h).
+\]
+Here $h$ ranges over the fixed target class representatives. The chosen source stabilizers are trivial, so each $K_a(h)$ is one of the integral coefficient vectors just constructed; a repeated index can also be collected by addition. We use the rational Gram matrix $G_h$ of Section~\ref{sec:hermitian-lattices}. With $d_h$ the target stabilizer order, put
+\begin{align*}
+ F_{p,Q}(\vartheta)&=G_{\rm ch}D_p^2\|\varphi_\vartheta\|^2\operatorname{Nm}(Q)^{-(2z-1)}\\
+ &=\sum_{a,b\in A_Q}c_{a,b}\vartheta(u_a^{-1}u_b),\\
+ c_{a,b}&=\frac{G_{\rm ch}}{\operatorname{Nm}(Q)^{2z-1}}
+ \sum_h\frac{K_a(h)^*G_hK_b(h)}{d_h}.
+\end{align*}
+The displayed transported pairing and $d_h\mid G_{\rm ch}$ make each $c_{a,b}$ integral away from $Q$. Proposition~\ref{prop:rank-one-norm}, in its convergent range, gives a common positive multiple of $L^{C\cup Q}(z,(\nu\vartheta)^{-1})$ for $F_{p,Q}(\vartheta)$; the power $\operatorname{Nm}(Q)^{2z-1}$ cancels the level factor of the norm. In particular $F_{p,\varnothing}(1)>0$ and, for a character inflated from $Q$ to $Q\cup\{P\}$,
+\[
+ F_{p,Q\cup\{P\}}(\vartheta)=F_{p,Q}(\vartheta)\prod_{\epsilon\in\{-1,1\}}(1-a_P^\epsilon q_P^{-z}).
+\]
+The factors at $P$ and $\bar P$ have reciprocal character values. At exact conductor $Q$ the same norm formula gives $F_{p,Q}(\vartheta)/F_{p,\varnothing}(1)=R_p(\vartheta,1)$.
+
+For $z=1$ apply the prescribed rank-two period of Proposition~\ref{hyp:rank-two-exchange} to the two standard rank-two spaces with the actual full characters $\nu\vartheta\upsilon_1$ and determinant polynomial
+\[
+ P(Z)=\prod_{\tau\in\Phi}\det(Z_\tau)^{c_\tau-1},
+ \qquad h=2\sum_{\tau\in\Phi}(c_\tau-1).
+\]
+The equal-rank exchange formula there is proved for this polynomial and the modulus $\prod_{w\in C}w^2\prod_{w\in Q}w$; thus it applies at every retained $Q$. Its common scale is $N_2=M^{16f}s^4(M^2d j_*)^h$, independent of $Q$ and $\vartheta$. The finite point-kernel calculation and the same paired class coordinates give the finite expansion
+\[
+ G_{\rm ch}N_2\Lambda_Q(\vartheta)=\sum_{a\in A_Q}b_a\vartheta(u_a),\qquad
+ F_{p,Q}(\vartheta):=\sum_{a,b\in A_Q}\bar b_a b_b\vartheta(u_a^{-1}u_b).
+\]
+Thus $F_{p,Q}(\vartheta)=|G_{\rm ch}N_2\Lambda_Q(\vartheta)|^2$; integrality of all $b_a$ at finite embeddings away from $Q$ implies integrality of $\bar b_a b_b$ there. The conjugation permutes the finite embeddings over each rational prime. The rank-two period formula gives
+\begin{align*}
+ \frac{F_{p,Q}(\vartheta)}{F_{p,\varnothing}(1)}
+ &=\operatorname{Nm}(Q)R_p(\vartheta,1)^2,\\
+ F_{p,Q\cup\{P\}}(\vartheta)
+ &=F_{p,Q}(\vartheta)|(1-X)(1-q_P X)|^2,
+ \qquad X=\frac{a_P^{-1}}{q_P}.
+\end{align*}
+Since $|a_P|=1$, the Euler multiplier equals
+\[
+ (1-a_P^{-1}q_P^{-1})(1-a_P q_P^{-1})
+ (1-a_P^{-1})(1-a_P).
+\]
+At trivial auxiliary character nonvanishing follows from the rank-two identity and Lemma~\ref{lem:hecke-one-nonzero}. The two factors $1-X$ and $1-q_PX$ are the finite insertion factors of that rank-two period; they give the required exponents $0,1$ at this boundary pair.
+\end{proof}
+
+For the construction in Sections~\ref{sec:regular-twists}--\ref{sec:regular-family-height} fix a finite embedding $\iota$ above $\ell$. Let $\mathcal O$ be the ring of integers of a sufficiently large finite coefficient field in $\overline{\Q}_\ell$. Write $\varpi$ for a uniformizer, $v(\ell)=1$ and
+\[
+ \operatorname{nlen} U:=v(\varpi)\operatorname{length}_{\mathcal O}U
+\]
+for every finite $\mathcal O$-module $U$. The coefficient field may increase in the arguments below. Extension of DVRs preserves normalized lengths: a summand $\mathcal O/\varpi^a$ acquires length $a e(\mathcal O'/\mathcal O)$ over $\mathcal O'$, and $e(\mathcal O'/\mathcal O)v(\varpi')=v(\varpi)$.
+
+\paragraph{Group ring of the anticyclotomic classes.}
+Let $C_Q$ be the finite quotient of $\mathbb A_{E,f}^{\times}$ obtained from the map $x\mapsto x/\bar x$ to norm-one idele classes at the chosen level and auxiliary modulus $Q$. We use $[x]\in C_Q$ for the class of $x$. Hilbert's Theorem 90 gives $x_a$ with $u_a^{-s}=x_a/\bar x_a$ for each norm-one representative $u_a$, where $s\in\{-1,1\}$. For the character measure of Proposition~\ref{prop:twist-measure}, write $F_{p,Q}(\vartheta)=\sum_{a\in A}c_a\vartheta(u_a)$, where $A$ is a finite index set at modulus $Q$. Define
+\[
+ \Theta_{Y,Q}:=\sum_{a\in A}\iota(c_a)[x_a]\in\mathcal O[C_Q],
+ \qquad Y=(p,s).
+\]
+For the Galois avatar $\psi$ of $\vartheta^{-1}$, global reciprocity gives $\psi([x])=\iota(\vartheta^{-1}(x/\bar x))$. Consequently
+
+\begin{equation}\label{eq:twist-system-evaluation}
+ \psi(\Theta_{Y,Q})=\sum_{a\in A}\iota(c_a\vartheta^{-1}(u_a^{-s}))=\iota(F_{p,Q}(\vartheta^s)).
+\end{equation}
+We enlarge the coefficient ring to contain the finitely many coefficients whenever we use $\Theta_{Y,Q}$. Let $\theta_Y$ be the normalized finite-place avatar of $\nu^{-s}$. Put $\mathcal E_Y(A,q)=\prod_{e\in I_p}\prod_{\epsilon\in\{-1,1\}}(1-A^\epsilon q^{-e})$. If $\psi$ factors through $C_Q$, then
+
+\begin{equation}\label{eq:twist-euler-relation}
+ \psi(\Theta_{Y,Q\cup\{P\}})=\psi(\Theta_{Y,Q})\mathcal E_Y(\theta_Y(\varphi_P)\psi(\varphi_P),q_P),
+\end{equation}
+where $\varphi_P$ is arithmetic Frobenius, with the reciprocity convention of the avatars. For $s=-1$ the values in the insertion product invert simultaneously; the product over $\epsilon\in\{-1,1\}$ is invariant under that inversion. We require the actual ramified avatar to have unit values on the auxiliary Frobenius elements and nonidentity value on the common generator $g_0$ at $w_0\nmid\ell$, of order dividing $q_{w_0}-1$. The chosen-place ramification condition of the rank-one attachment is precisely this condition.
+
+Define the normalized cost
+\[
+ b_Y:=v(\mathbf1(\Theta_{Y,\varnothing}))+2|I_p|v(\theta_Y(g_0)-1).
+\]
+The root-of-unity product $\prod_{\xi^a=1,\,\xi\ne1}(1-\xi)=a$ shows that $v(\theta_Y(g_0)-1)\le v(q_{w_0}-1)$. At exact auxiliary modulus $Q$ prime to $\ell$, equations \eqref{eq:twist-system-evaluation} and the twist formula give
+\begin{align*}
+ v(\psi(\Theta_{Y,Q}))
+ &=v(\mathbf1(\Theta_{Y,\varnothing}))+(u_p+1)v_\iota(R_p(\vartheta,s)),\\
+ v(\psi(\Theta_{Y,Q}))\le b_Y+\eta
+ &\ \Longrightarrow\quad v_\iota(R_p(\vartheta,s))\le4v(q_{w_0}-1)+\eta.
+\end{align*}
+Here $|I_p|\le2$ and the integer $\operatorname{Nm}(Q)$ has valuation zero. This provides one group-ring system for each ramified pair and sign, before choosing the twists.
+
+\subsection{Stable row lattices and finite local conditions}
+The main Galois rows have ranks $n_s=r$ for the eigensystems of good forms on the final group, and $n_s=1$ for the main-pair lines. The finite set of rows must not depend on the choice of twist. Proposition~\ref{prop:r3-row-attachment} supplies the polarized attachment of the rank-$r$ rows and their type at the chosen places. For rows satisfying its level and type hypotheses, the tame inertial and scalar Frobenius identities follow. Residual absolute irreducibility and the full integral matrix span additionally require the residual separation conditions of the following calculation. Proposition~\ref{prop:actual-row-weights} computes the normalized Hodge--Tate jumps, and the trace calculation below supplies the conjugate-inverse scalar. The following two estimates describe their effect on the Selmer datum.
+
+\begin{proposition}[Attached rows and the chosen-place type]\label{prop:r3-row-attachment}
+Let $\pi$ be a cuspidal automorphic representation of the definite unitary group $U(W_m)$ of rank $r=3^u$ over $F$ that contributes to the good space, with the regular weight of the good forms, level the stabilizer of the unimodular lattice at every finite place not above $M$, and at a chosen split place $w$ a $\operatorname{GL}_r(\mathcal O_{E_w})$-type inflated from the cuspidal representation $\sigma_\theta$ of $\operatorname{GL}_r(k_w)$ attached to a character $\theta$ of $k_{w,r}^\times$ of order $q^r-1$, where $k_{w,r}$ is the extension of $k_w$ of degree $r$ and $q=|k_w|$. Let $\ell$ be a prime and $\iota:\overline{\Q}_\ell\simeq\C$. There is a continuous representation $\rho_\pi:G_E\to\operatorname{GL}_r(\overline{\Q}_\ell)$ with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item $\rho_\pi^c\simeq\rho_\pi^\vee\chi_{\rm cyc}^{1-r}$, and $\rho_\pi$ is attached to the Hecke eigenvalues of $\pi$ at the split places where $\pi$ is unramified.
+\item $\rho_\pi$ is unramified at every place not above $M\ell$, and crystalline at every place above $\ell$ when $\ell\nmid M$.
+\item If $w\nmid\ell$, then $\rho_\pi|_{G_{E_w}}$ is irreducible and isomorphic to $\operatorname{Ind}_{W_{E_{w,r}}}^{W_{E_w}}\tilde\chi$ for a tamely ramified character $\tilde\chi$ of the Weil group of the unramified extension $E_{w,r}$ of degree $r$, with $\tilde\chi|_{I}=\theta\circ\lambda$, where $\lambda:I_{E_w}\to k_{w,r}^\times$ is the tame character. Consequently a tame generator $I$ acts with eigenvalues $\alpha^{q^j}$, $0\le j<r$, where $\alpha=\theta(\lambda(I))$ has order $q^r-1$, arithmetic Frobenius permutes the eigenlines cyclically, and the $r$-th power of Frobenius acts by a scalar.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Base change.} Since $U(W_m)(\mathbb R)$ is compact and $[F:\Q]\ge2$, Labesse's base change \cite{Labesse} gives an automorphic representation $\Pi=\Pi_1\boxplus\cdots\boxplus\Pi_s$ of $\operatorname{GL}_r(\mathbb A_E)$ with $\Pi_i$ discrete and conjugate self-dual, $\Pi_v\simeq BC(\pi_v)$ where $\pi$ is unramified, and $\Pi_w\simeq\pi_w$ at every split place $w$, where $U(W_m)(F_v)\simeq\operatorname{GL}_r(E_w)$. By \cite{MW} each $\Pi_i$ is the Langlands quotient $\operatorname{Sp}(\mu_i,b_i)$ of a product of twists of a cuspidal $\mu_i$.
+
+\emph{Cuspidality.} The proof of Theorem~\ref{thm:equal-multiplicities} shows that $\pi_w$ contains the cuspidal type $\sigma_\theta$ on its $K(1)$-invariants and is therefore not a subquotient of a representation parabolically induced from a proper Levi subgroup; it is supercuspidal. If $s\ge2$, or $s=1$ and $b_1\ge2$, then $\Pi_w$ is a subquotient of a representation induced from a proper Levi subgroup. Hence $s=1$, $b_1=1$, and $\Pi=\mu_1$ is cuspidal and conjugate self-dual. The weight of the good forms is regular, so $\Pi$ is regular algebraic. The parity condition for C-algebraicity holds with no additional twist: the cuspidal block has $N_0=d=r$ and $b=1$, so $N_0-b-d+1=0$.
+
+\emph{Galois representation.} For a regular algebraic conjugate self-dual cuspidal $\Pi$ of $\operatorname{GL}_r(\mathbb A_E)$ over the CM field $E$, Chenevier and Harris \cite{ChenevierHarris} (in the form of \cite[Thm.~2.1.1]{BLGGT}) give $\rho_\pi:=r_\iota(\Pi)$ with $\rho_\pi^c\simeq\rho_\pi^\vee\chi_{\rm cyc}^{1-r}$, de Rham at $\ell$ with the Hodge--Tate weights of $\Pi_\infty$, and $\operatorname{WD}(\rho_\pi|_{G_{E_v}})^{\rm ss}\simeq\iota^{-1}\operatorname{rec}(\Pi_v|\det|^{(1-r)/2})^{\rm ss}$ at every finite $v$. This gives (i). At $v\nmid M\ell$, $\Pi_v$ is unramified because $\pi_v$ is spherical for a hyperspecial subgroup and $E/F$ is unramified; hence $\rho_\pi$ is unramified there by \cite{Caraiani12}. At $v\mid\ell$ with $\ell\nmid M$, $\Pi_v$ is unramified; \cite[Thm.~1.1]{BLGGTLocal} gives Frobenius-semisimple compatibility since odd rank is Shin-regular, so the Weil--Deligne representation is unramified with zero monodromy and $\rho_\pi|_{G_{E_v}}$ is crystalline. This gives (ii).
+
+\emph{The chosen place.} By the level-zero theory of \cite{MoyPrasad96} for $\operatorname{GL}_r$, the supercuspidal $\pi_w$ containing $\sigma_\theta$ is the depth-zero representation attached to the admissible pair $(E_{w,r}/E_w,\chi)$ with $\chi$ tamely ramified, trivial on $1+\mathfrak p_{E_{w,r}}$, and $\chi|_{\mathcal O_{E_{w,r}}^\times}$ the inflation of a Frobenius conjugate of $\theta$. Bushnell and Henniart \cite{BushnellHenniartI} identify $\operatorname{rec}(\pi_w)$ with $\operatorname{Ind}_{W_{E_{w,r}}}^{W_{E_w}}(\mu\chi)$, where the rectifier $\mu$ is unramified with $\mu(\varpi)=(-1)^{r-1}$ in the unramified case \cite[Thm.~9.5]{AdrianRoe}. Twisting by the unramified character $|\det|^{(1-r)/2}$ gives an irreducible representation $\operatorname{Ind}\tilde\chi$ with $\tilde\chi|_I=\chi|_I=\theta\circ\lambda$ up to Frobenius conjugation. Compatibility at $w\nmid\ell$ gives $\operatorname{WD}(\rho_\pi|_{G_{E_w}})^{\rm ss}\simeq\operatorname{Ind}\tilde\chi$, which is irreducible. If $(r_w,N)$ is the Weil--Deligne representation, $\ker N$ is $W_{E_w}$-stable and nonzero; irreducibility of $r_w^{\rm ss}$ forces $r_w$ irreducible, so $\ker N$ is everything and $N=0$. Thus $\rho_\pi|_{W_{E_w}}\simeq\operatorname{Ind}\tilde\chi$. Restriction to inertia is $\bigoplus_{0\le j<r}\tilde\chi^{\varphi^j}|_I=\bigoplus_j(\theta\circ\lambda)^{q^j}$, so $I$ has eigenvalues $\alpha^{q^j}$. The order of $\alpha$ is the order of $\theta$, since $\lambda$ is surjective onto $k_{w,r}^\times$. Frobenius permutes the $r$ summands cyclically, and $\varphi^r\in W_{E_{w,r}}$ acts on the $j$-th summand by $\tilde\chi(\varphi^{-j}\varphi^r\varphi^j)=\tilde\chi(\varphi^r)$, a scalar.
+\end{proof}
+
+\paragraph{Stable models and the chosen-place density.}
+Let $G_E$ be the absolute Galois group of $E$, $K_\ell=\operatorname{Frac}\mathcal O$, and $\rho_s:G_E\to\operatorname{GL}_{n_s}(K_\ell)$ a continuous row representation. For a free lattice $T_0\subset K_\ell^{n_s}$, compactness of $\rho_s(G_E)$ gives an integer $a\ge0$ with $\rho_s(g)T_0\subseteq\varpi^{-a}T_0$ for every $g\in G_E$. Put
+\[
+ T=\sum_{g\in G_E}\rho_s(g)T_0,\qquad
+ T_0\subseteq T\subseteq\varpi^{-a}T_0,\qquad
+ \rho_s(h)T=\sum_{g\in G_E}\rho_s(hg)T_0=T\quad(h\in G_E).
+\]
+As a submodule of a finite free module over a DVR, $T$ is free of rank $n_s$. Enlarge $K_\ell$ to contain the inertia eigenvalues at the chosen place and extend $T$ by scalars. The rank-one rows have full matrix span on every stable lattice. The following calculation gives the integral span for the good rank-$r$ rows, at the primitive normalized local label used in the construction.
+
+Let $q$ be the norm of a designated chosen place away from $\ell$, $r=3^u$ with $u\ge1$ and $q\equiv1\pmod3$. Suppose the row at this place has inertia eigenvalues $\alpha^{q^j}$, $0\le j<r$, with $\alpha$ of order $q^r-1$, and arithmetic Frobenius cyclically permutes the corresponding eigenlines. Let $M_q=q^r-1$ and choose a generator $\zeta$ of the roots of unity of order $M_q$. If $\alpha=\zeta^e$ is primitive, $\gcd(e,M_q)=1$. A normalizing twist $\zeta^a$ of order dividing $Q_2$, with $Q_2^2\mid q-1$, satisfies $M_q/Q_2\mid a$. For every prime $p\mid M_q$,
+\[
+ v_p(M_q/Q_2)=v_p(M_q)-v_p(Q_2)\ge
+ \begin{cases}v_p(Q_2)&p\mid Q_2,\\1&p\nmid Q_2.\end{cases}
+\]
+Hence $e+a\equiv e\not\equiv0\pmod p$ for every such $p$, so $\gcd(e+a,M_q)=1$.
+
+Write $b_3=v_3(q-1)$. We compute the residual orbit length of the normalized label. For $\ell\ne3$, factorization gives
+\begin{align*}
+ q^{3^{j+1}}-1&=(q^{3^j}-1)(q^{2\cdot3^j}+q^{3^j}+1),\\
+ v_3(q^{3^{j+1}}-1)&=v_3(q^{3^j}-1)+1=b_3+j+1,
+\end{align*}
+since $v_3(A^2+A+1)=1$ for $A\equiv1\pmod3$. Reduction preserves the $3$-primary component, of order $3^{b_3+u}$. The order of $q$ modulo this component is $r$: it divides $3^u$ and the valuation at $3^{u-1}$ is $b_3+u-1$. For $\ell=3$, choose a prime $d'\ne3$ dividing $q^{2r/3}+q^{r/3}+1$; such a prime exists since this integer has $3$-valuation one and exceeds $3$. Then
+\[
+ q^r\equiv1\pmod{d'},\qquad q^{r/3}\not\equiv1\pmod{d'},
+\]
+the latter because otherwise $d'\mid3$. Thus $\operatorname{ord}_{d'}(q)=r$. Reduction preserves the $d'$-primary component of $\alpha$, so in both cases the reduced orbit has length $r$.
+
+Let $I$ and $F$ be the matrices of a tame generator and arithmetic Frobenius on the row. The differences of the eigenvalues $\alpha_j=\alpha^{q^j}$ are units. The projectors
+\[
+ P_j:=\prod_{\substack{0\le h<r\\h\ne j}}
+       \frac{I-\alpha_h I_r}{\alpha_j-\alpha_h}\qquad(0\le j<r)
+\]
+therefore preserve every stable lattice (here $I_r$ denotes the identity matrix). They split it into rank-one summands. Index the summands in the direction of the Frobenius permutation and choose their generators $e_j$. Then $F e_j=u_j e_{j+1}$ with indices modulo $r$ and $u_j\in\mathcal O^\times$. For $0\le j,k<r$, with indices modulo $r$, we have
+\[
+ P_{j+k}F^kP_j e_i=\begin{cases}
+ (\prod_{h=0}^{k-1}u_{j+h})e_{j+k}&i=j,\\0&i\ne j.
+ \end{cases}
+\]
+The empty product at $k=0$ equals one. The $\mathcal O$-span of the group matrices is an algebra, and the displayed product of units is invertible in $\mathcal O$. In particular it contains the elementary matrix
+\[
+ E_{j+k,j}=\left(\prod_{h=0}^{k-1}u_{j+h}\right)^{-1}P_{j+k}F^kP_j.
+\]
+As $j,k$ range over $\{0,\ldots,r-1\}$, these matrices give a basis of $\operatorname{End}_{\mathcal O}(T)$. Moreover
+\[
+ F^r=\left(\prod_{j=0}^{r-1}u_j\right)I_r,
+ \qquad \chi(\operatorname{Frob}_{\rm arith,q}^{\,r})=q^r.
+\]
+This proves the full integral matrix span and scalar Frobenius assertion at the primitive local type. At this primitive local type, $I^{(q^r-1)/(q-1)}$ acts by the scalar $\eta=\alpha^{(q^r-1)/(q-1)}$ of order $q-1$, since $q^j\equiv1\pmod{q-1}$ for $0\le j<r$. The prescribed prime satisfies $q\equiv1\pmod Q$, $Q=q_2^2$. The prime-to-$\ell$ part of $q-1$ is at least $2^{8(s+6)}$ for $\ell\ne2$ and at least $3^{2(s+6)}$ for $\ell=2$. As $2^s=m^{22}$ and $r\le3x^5$, both lower bounds exceed $4r+2$ for sufficiently large $x$. Reduction of $\eta$ has the prime-to-$\ell$ order, unchanged by raising to $\ell^a$. Thus
+\[
+ |(\eta^{\ell^a})^j-1|_\ell=1\qquad(a\ge0,\ 1\le j\le4r+2).
+\]
+This supplies the inertial scalar for Proposition~\ref{f2:prop:chebotarev-class} once the actual normalized rank-$r$ row has the stated primitive type. For the main-pair lines the same assertion uses the powers of the tame character, as in Proposition~\ref{f2:prop:inertial-scalar}. At least one of the two designated places avoids $\ell$. Proposition~\ref{prop:r3-row-attachment}(iii) identifies the inertia and Frobenius of the actual good row with this primitive type at every designated place prime to $\ell$.
+
+The conjugate inverse has the required scalar as well. More generally, suppose
+\[
+ \operatorname{tr}\rho(g^c)=\chi(g)^{1-t'}
+                  \operatorname{tr}\rho(g^{-1}),\qquad \rho(g)=yI.
+\]
+For every $x\in G_E$, apply this trace identity first to $x^cg^{-1}$ and then to $x^c$. It gives
+\begin{align*}
+ \operatorname{tr}\bigl(\rho(x)\rho((g^c)^{-1})\bigr)
+ &=\chi(x)^{1-t'}\chi(g)^{t'-1}
+                       y\operatorname{tr}\rho((x^c)^{-1})\\
+ &=\chi(g)^{t'-1}y\operatorname{tr}\rho(x).
+\end{align*}
+The matrices $\rho(x)$ span $M_{n_s}(\mathcal O)$, and its trace pairing is perfect over $\mathcal O$: testing against $E_{ab}$ reads the $(b,a)$ entry. Consequently
+\[
+ \rho((g^c)^{-1})=\chi(g)^{t'-1}yI.
+\]
+For the inertial element above $M$ away from $\ell$, $\chi(g)=1$, so both elements act by the same scalar $y$. This is an integral matrix equality on every stable lattice, with no denominator from a chosen polarization isomorphism. It supplies the paired inertial rigidifier used below.
+
+For a stable row lattice $T$, let $Z_w$ consist of the integral cocycles above $\ell$ whose rational classes belong to the Bloch--Kato finite local condition. Use the Hodge--Tate convention in which the cyclotomic character has jump $-1$. Assume the local condition has its usual de Rham dimension formula. At an embedding $\sigma$ let $J_\sigma$ be the row's jumps and $j_-(\sigma)=\#\{u\in J_\sigma:u<0\}$. The rank-$r$ rows have jumps $\lfloor t_0/2\rfloor-\epsilon_\sigma(a_i(v)+w_j(v))$; here $a_i(v)$ is the corresponding target weight coordinate and $w_j(v)$ the stage shift. The main line has jump $z-1-\epsilon_\sigma c_v$. Conjugation reverses $\epsilon_\sigma$ and fixes the remaining parameters.
+\begin{lemma}\label{lem:cocycle-rank}
+For these rows, $\sum_{w\mid\ell}\operatorname{rank}_{\mathcal O}Z_w\le n_s(\#\{w\mid\ell\}+f)$.
+\end{lemma}
+\begin{proof}
+A finite set of topological generators in the local Galois quotient acting on the row and its cocycles gives a finite coordinate description. Integral cocycles form a torsion-free module and the rational finite condition defines a saturated submodule. The dimension formula for the finite local condition is $h^0+\dim D_{\rm dR}(T\otimes\operatorname{Frac}\mathcal O)/\mathrm{Fil}^0$; coboundaries have dimension $n_s-h^0$. Consequently
+\begin{align*}
+ \operatorname{rank}_{\mathcal O}Z_w
+ &= (n_s-h^0)+\dim H^1_f(E_w,T[1/\ell])\\
+ &=n_s+\sum_{\sigma\mid w}j_-(\sigma).
+\end{align*}
+Each complex embedding, composed with $\iota$, induces one place above $\ell$. For the rank-$r$ rows, writing $u_i(\sigma)$ for the displayed jump, we have
+\[
+ u_i(\sigma)+u_i(\bar\sigma)=2\lfloor t_0/2\rfloor\ge0,
+ \qquad 1\le i\le r.
+\]
+For the main line the sum equals $2(z-1)\ge0$. Therefore $j_-(\sigma)+j_-(\bar\sigma)\le n_s$ in both cases, and
+\[
+ \sum_{w\mid\ell}\operatorname{rank}Z_w
+ =n_s\#\{w:w\mid\ell\}+\sum_{\sigma:E\hookrightarrow\C}j_-(\sigma)
+ \le n_s(\#\{w:w\mid\ell\}+f).
+\] Conjugate self-duality without the specified jump sums would not give the inequality.
+\end{proof}
+
+Write $W_h=T/\varpi^hT$ and let $W_h^{Dc}$ denote its conjugate Tate dual. The quantity $\beta_T$ in the actual Selmer datum is the sum of three contributions, all measured in DVR lengths: the supremum of the mirror Hom lengths; the noncoefficient-place excess of the local cocycle lengths over $\operatorname{length}W_h$; and the two determinant orders at the common first tame generator $g_0$ and $g_0^{-c}$.
+
+At the places away from $\ell$, assume that the row is unramified outside $M$. At each chosen place its inertial eigenvalues are nonidentity roots of orders dividing $q^j-1$ for some $1\le j\le rt_0$. Impose the same bound at the conjugate place and at $g_0$; we do not require $g_0$ to generate the row's inertial image.
+
+The scalar Frobenius identity requires a common element whose actions on the row and its conjugate Tate dual are the scalar matrices
+\[
+ \alpha I_{n_s},\qquad q^{n_st'}\alpha I_{n_s},
+ \qquad 1\le t'\le t_0,\quad\alpha\in\mathcal O^\times,
+\]
+where $q$ is a chosen residue cardinality. For the rigidifying inertial element require a scalar $\zeta$ with $\zeta^2-1\in\mathcal O^\times$, acting by the same scalar at the conjugate inverse.
+\begin{lemma}\label{lem:trace-mirror}
+Let $T,U$ be stable lattices of the same rank $n_s$, whose group actions span $M_{n_s}(\mathcal O)$ over $\mathcal O$. Put
+\[
+ I(T,U):=(\operatorname{tr}\rho_T(g)-\operatorname{tr}\rho_U(g):g\in G_E)\subseteq\mathcal O.
+\]
+For $h\ge1$, the length of $\operatorname{Hom}_{G_E}(T/\varpi^hT,U/\varpi^h U)$ equals $\min(h,\operatorname{ord}_\varpi I(T,U))$.
+\end{lemma}
+\begin{proof}
+Let $A_j=\mathcal O/\varpi^j$ with $1\le j\le h$. If the two traces agree in $A_j$, a relation $\sum_{g\in B}a_g\rho_T(g)=0$ in $M_{n_s}(A_j)$, for a finite set $B\subset G_E$, gives
+\[
+ \operatorname{tr}\!\left(\sum_{g\in B}a_g\rho_U(g)\rho_U(x)\right)
+ =\sum_{g\in B}a_g\operatorname{tr}\rho_T(gx)=0
+ \qquad(x\in G_E).
+\]
+The matrices $\rho_U(x)$ span $M_{n_s}(A_j)$, whose trace pairing is perfect, as testing against elementary matrices shows. Thus the relation holds for $U$. Interchanging $T,U$ gives the converse and the map $\rho_T(g)\mapsto\rho_U(g)$ defines an algebra automorphism of $M_{n_s}(A_j)$. It sends the matrix units to a system $F_{ab}$. The modules $F_{aa}A_j^{n_s}$ are projective, mutually isomorphic, and have direct sum $A_j^{n_s}$, hence are free of rank one. If $v_1$ generates $F_{11}A_j^{n_s}$, then $v_a=F_{a1}v_1$ form a basis with $F_{ab}v_d=\delta_{bd}v_a$. The change of basis intertwines $T/\varpi^jT$ and $U/\varpi^jU$. Conversely, any isomorphism of those actions gives trace equality. We have proved
+\[
+ T/\varpi^jT\simeq U/\varpi^jU\quad\Longleftrightarrow\quad I(T,U)\subseteq\varpi^j\mathcal O.
+\]
+Full matrix span makes each residual action absolutely irreducible. By Schur's lemma the $\varpi$-socle of the finite Hom module has dimension at most one: multiplication by $\varpi^{h-1}$ identifies it with a subspace of the residual Hom. The elementary divisor theorem makes the Hom cyclic or zero. If it has positive length $j$, divide a generator by $\varpi^{h-j}$; the quotient gives an intertwiner modulo $\varpi^j$ with nonzero residual map, hence an isomorphism. Conversely an isomorphism at depth $j$ multiplied by $\varpi^{h-j}$ gives a Hom element of length $j$. This proves the formula.
+\end{proof}
+
+For a row of string length $t'$ the polarization is $T^c[1/\ell]\simeq T^\vee[1/\ell](1-t')$, so with $\chi$ the cyclotomic character,
+\[
+ \operatorname{tr}\rho_{T^{Dc}}(g)=\chi(g)^{t'}\operatorname{tr}\rho_T(g).
+\]
+Full integral span passes to $T^{Dc}$ by inversion, transpose, conjugation of the argument and multiplication by units. Lemma~\ref{lem:trace-mirror} therefore identifies the global term of $\beta_T$ with
+\[
+ \operatorname{ord}_\varpi\bigl((\chi(g)^{t'}-1)\operatorname{tr}\rho_T(g):g\in G_E\bigr).
+\]
+In particular, if $g_i$ acts by $\alpha_i I$ on $T$ and $\chi(g_i)=q_i^{n_s}$ at each eligible chosen place away from $\ell$, the mirror Hom is annihilated by $\gcd_{i:q_i\ne\ell}(q_i^{n_st'}-1)$. This estimate concerns an integral congruence ideal; equality of rational traces alone would not bound it without the integral matrix span.
+
+\begin{proposition}\label{prop:selmer-cost}
+Under these row conditions, $\operatorname{nlen}\beta_T\le(4f+3)n_s v(G_{\rm ch})$.
+\end{proposition}
+\begin{proof}
+The scalar Frobenius annihilates the mirror Hom module by $1-q^{n_s t'}$. Residual absolute irreducibility gives at most one dimension in its $\varpi$-socle by Schur's lemma; the elementary-divisor theorem therefore makes the module cyclic or zero. The order of the annihilator bounds its length. Since $1\le n_st'\le rt_0$, the integer $q^{n_st'}-1$ divides the corresponding factor of $G_{\rm ch}$. This bounds the normalized global term by $n_s v(G_{\rm ch})$ (indeed by $v(G_{\rm ch})$).
+
+At a place not above $\ell$, local duality and the local Euler characteristic formula give $\operatorname{length}Z^1-\operatorname{length}W_h=\operatorname{length}H^0(W_h^D)$. The local restriction module has no greater length. Smith normal form bounds the last term by the order of $\det(\rho(g)-1)$ for the chosen inertial element $g$. For a nonidentity root of unity $\eta$ of order $a$, the identity $\prod_{\xi^a=1,\xi\ne1}(1-\xi)=a$ gives $v(1-\eta)\le v(a)$. Hence each determinant costs at most $n_s v(G_{\rm ch})$. At most $4f$ places lie above the two primes in $M$. The same determinant estimate at $g_0,g_0^{-c}$ costs at most $2n_sv(G_{\rm ch})$. Adding the terms proves the bound. Lemma~\ref{lem:cocycle-rank} verifies the local rank requirement without a bound on crystalline torsion. Choose an $\mathcal O$-basis $z_1,\ldots,z_a$ of $Z_w$. A combination of these cocycles whose values are divisible by $\varpi$ is divisible by $\varpi$ in $Z_w$: division preserves the cocycle rule and the rational finite condition. Therefore the residual evaluation functionals span the dual of $Z_w/\varpi Z_w$. Choose $a$ evaluations (including coordinate projections) whose matrix on the basis has unit determinant. If $A$ is that matrix and $B_g$ the matrix of evaluation at $g\in G_w$, the finite local condition at depth $h$ consists exactly of the functions obeying $z(g)=B_g A^{-1}u\pmod{\varpi^h}$ for one vector $u\in(\mathcal O/\varpi^h)^a$. This also verifies compatibility of the local condition with division by $\varpi$ at successive torsion depths.
+\end{proof}
+
+\subsection{Integral local Galois representations}\label{sec:local-galois}
+We separate the crystalline denominator estimate from Proposition~\ref{prop:selmer-cost}. Let $h_2=r^8$, and let $B_{\rm wt}$ denote the positive integer weight bound for the actual local row class. Define the integer and the local cost
+\[
+ A_{\rm wt}=(2B_{\rm wt})!\left(\prod_{\substack{u>0\;\mathrm{integer}\\ B_{\rm wt}-30h_2^3<u\le B_{\rm wt}+30h_2^3}}u\right)^{h_2^3},\qquad
+ B_\ell=10^6\frac mk\bigl(B_{\rm wt}v_\ell(M)+v_\ell(A_{\rm wt})\bigr).
+\]
+\paragraph{Local supports of the common family.}
+For a matching row of string length $1\le t'\le t_0$ write $R$ for the main rational representation and $R_0$ for its stable lattice. The twist has avatar $\psi$. The matching trace identity for the ambient representations $U_x$ is
+
+\begin{equation}\label{eq:ambient-trace-match}
+ \operatorname{tr}U_{x_0}(g)=\psi(g)\operatorname{tr}R(g)
+                 +\sum_{a=0}^{t'-1}\chi(g)^{-a}\qquad(g\in G_E).
+\end{equation}
+We use the normalized automorphic attachment at each actual eigensystem $x$, including the nonmatching points. For this application the attachment must give semisimple representations with the same labelled Hodge jumps, crystallinity away from the original level $M$ above $\ell$, and potentially crystalline type at the chosen level places, with zero monodromy and the indicated finite tame inertia polynomials. In particular these requirements concern actual eigensystems, not arbitrary polynomial points from Section~\ref{sec:regular-specialization}.
+
+To describe the rational attachment and its normalization, let $n_0$ be the rank of the ambient unitary group. Suppose base change at a constituent $\pi$ gives an isobaric sum $\Pi=\boxplus_{i\in I_0}\operatorname{Speh}(\mu_i,b_i)$ with $\mu_i$ conjugate-self-dual cuspidal of rank $d_i$ and $\sum_{i\in I_0}d_ib_i=n_0$. The discrete-spectrum theorem of M\oe glin--Waldspurger \cite{MW} identifies each block as the Langlands quotient with exponents $(b_i-1)/2-a$, $0\le a<b_i$. Labesse's theorem applies to every constituent of the definite space, including those at the additional finite levels used below. In fact, $[F:\Q]=[E^+:\Q]\ge576$ because $\mu_{5040}\subset E$, so the degree condition $[F:\Q]\ge2$ in \cite[\S5]{Labesse} holds. The real group is compact. Its irreducible representations are discrete series and are cohomological for their contragredient algebraic weights, and Labesse's condition $(*)$ is automatic for a compact real group, as stated immediately before his Corollary~5.3. The global quotient is compact, so the automorphic representations under consideration belong to the discrete spectrum. Corollary~5.3 gives base change locally at every unramified place and at every split place. The latter clause includes ramified split places; in particular it includes the chosen places, the twist places and all extra split levels in the clearing construction. Raising these finite levels changes neither the compact real group nor its cohomological weight. These facts verify the global hypotheses of the base-change theorem on each actual eigensystem. The local level membership is checked below.
+
+Use the character $\upsilon$ of Lemma~\ref{lem:unramified-splitting}, with the same choice as in Section~\ref{sec:coherent-realization}. For the C-algebraic ambient infinitesimal character, the first exponents of $\mu_i$ lie in $(n_0-b_i)/2+\Z$ and are distinct, since they occur in the regular ambient multiset up to one shift. Define
+\[
+ \epsilon_i\in\{0,1\},\quad\epsilon_i\equiv n_0-b_i-d_i+1\pmod2,
+ \qquad k_{ia}=\frac{b_i-1+d_i-n_0}{2}-a.
+\]
+The first exponents of $\mu_i\upsilon^{\epsilon_i}$ lie in $(d_i-1)/2+\Z$. This character twist preserves cuspidality, regularity and conjugate self-duality. The characters
+\[
+ \theta_{ia}:=\upsilon^{-\epsilon_i}|\cdot|^{k_{ia}}
+\]
+are algebraic: their complex exponents $k_{ia}\mp\epsilon_i/2$ are integers by the parity condition. At the opposite embedding the two exponents interchange. We have
+\begin{align*}
+ \theta_{ia}^c\theta_{i,b_i-1-a}&=|\cdot|^{d_i-n_0},\\
+ (\mu_i\upsilon^{\epsilon_i}|\det|^{(1-d_i)/2})\otimes\theta_{ia}
+ &=\mu_i|\det|^{(b_i-1)/2-a+(1-n_0)/2}.
+\end{align*}
+Thus the regular algebraic cuspidal Galois attachment (in the normalization of \cite[Thm.~2.1.1]{BLGGT}), applied to $\mu_i\upsilon^{\epsilon_i}$, and the algebraic Hecke-character avatars give the rational representation
+\[
+ R_\pi:=\bigoplus_{i\in I_0}\bigoplus_{a=0}^{b_i-1}
+ r_\iota(\mu_i\upsilon^{\epsilon_i})\otimes\psi_{\theta_{ia}}.
+\]
+With geometric Frobenius and $\psi_{|\cdot|}=\chi$, the displayed identity of characters and the polarization of each cuspidal attachment give $R_\pi^c\simeq R_\pi^\vee(1-n_0)$. No fractional Tate twist enters the construction. At a split unramified place with unitary Satake parameters $\alpha_j$, $1\le j\le n_0$, the $j$-th normalized Hecke coefficient is
+\[
+ q^{j(j-1)/2}\,q^{j(n_0-j)/2}e_j(\alpha_1,\ldots,\alpha_{n_0})
+ =q^{j(n_0-1)/2}e_j(\alpha_1,\ldots,\alpha_{n_0}).
+\]
+It is the coefficient with sign $(-1)^j$ of $X^{n_0-j}$ in the characteristic polynomial of geometric Frobenius. Semisimplicity, Chebotarev and Brauer--Nesbitt identify the attachment with the other semisimple representation having these Hecke polynomials.
+
+At the chosen split places the actual finite type consists of the separable nontrivial labelled part and one completing unramified block. Here is the local calculation needed for zero monodromy. For a parahoric $P$ with Levi $M_P=\operatorname{GL}_{n_s}\times\operatorname{GL}_{t'}$ and pro-unipotent radical $P_1$, let $\rho_c$ be the labelled finite representation of $\operatorname{GL}_{n_s}(k_w)$ and $K(1)$ the principal congruence subgroup. Frobenius reciprocity and the depth-zero parahoric restriction formula give
+\begin{align*}
+ &\operatorname{Hom}_{\operatorname{GL}_{n_0}(k_w)}
+  (\operatorname{Ind}_{P(k_w)}^{\operatorname{GL}_{n_0}(k_w)}(\rho_c\otimes\one),\pi_w^{K(1)})\\
+ &\hspace{1em}\simeq\operatorname{Hom}_{M_P(k_w)}(\rho_c\otimes\one,\pi_w^{P_1})\\
+ &\hspace{1em}\simeq\operatorname{Hom}_{M_P(k_w)}(\rho_c\otimes\one,(\pi_{w,U})^{M_{P,1}}).
+\end{align*}
+Here $\pi_{w,U}$ is the unnormalized Jacquet module for the unipotent radical, and $M_{P,1}$ is its Levi congruence subgroup. Nonvanishing of the left space is the required finite type membership.
+
+Distinct irreducible factors of the separable label give depth-zero cuspidal factors in distinct inertial classes, none unramified. The completing block has a hyperspecial fixed vector. The Bernstein--Zelevinsky classification separates these inertial supports: the cuspidal factors cannot belong to a segment of length greater than one, and the completing block is spherical. Hence both have Weil--Deligne monodromy zero.
+
+At an auxiliary twist prime the two blocks have the distinct inertial characters $\psi^{-1}$ and $1$; the same argument after the inverse determinant twist of the first block makes both blocks spherical. It gives
+\[
+ (R_\pi(g)-\psi(g)^{-1}I)(R_\pi(g)-I)=0
+\]
+on the corresponding inertia group, with the normalization of the local inverse character. To use these deductions for every eigensystem one must establish its indicated finite type and spherical membership at the other places and the normalized label on the constituent. Away from $\ell$, Theorem~\ref{f2:thm:lgc} identifies the full Frobenius-semisimplified Weil--Deligne representation. At a place above $\ell$ use the monodromy domination of \cite[Theorem~1.1]{BLGGTLocal} on each regular algebraic conjugate self-dual cuspidal constituent. Here is the precise consequence of that comparison. For an irreducible Weil representation $\sigma$, write the special-block lengths in its unramified-twist class in decreasing order as $m_1\ge m_2\ge\cdots$. Domination gives, in particular,
+\[
+ m_1\bigl(\mathrm{WD}(r_\iota(\mu_i\upsilon^{\epsilon_i})),\sigma\bigr)
+ \le m_1\bigl(\operatorname{rec}(\mu_{i,w}\upsilon_w^{\epsilon_i}
+                   |\det|^{(1-d_i)/2}),\sigma\bigr).
+\]
+The right side is one whenever this class occurs: the automorphic parameter just computed has zero monodromy, and its direct-sum decomposition into the twisted cuspidal parameters has zero monodromy on each summand. Thus all Galois special blocks have length one, so their nilpotent operators vanish. Twisting by $\psi_{\theta_{ia}}$ does not change block lengths; the nilpotent operator of $R_\pi$ is therefore zero. Domination also identifies the semisimplified Weil representations, so it gives the stated finite inertia roots. The attachments are de Rham and hence potentially semistable. Vanishing monodromy makes them potentially crystalline; at a spherical coefficient place the Weil parameter is unramified, so they are crystalline. At a chosen coefficient place they have the finite inertia type of the label. The following proposition verifies the required idempotent and spherical membership for the actual spaces used in the clearing argument.
+
+\paragraph{The actual labelled spaces.}
+We now verify the type membership in the preceding attachment argument. Fix a stage $1\le j\le m$, a tame auxiliary twist $\vartheta$, and a good tuple $c=(c_w)_{w\in C}$ at the chosen places. Let $n_s$ be the rank of the source of this lift, $t'$ its rank difference and $n_0=n_s+t'$ the rank of its definite target. Thus $(n_s,t')=(r,t_0)$ for a good descent and $(n_s,t')=(1,2z-1)$ for a main-pair lift. Write $\mu$ for the character of the lift, $\omega_w$ for its residue character at $w$, and $e_c=\prod_{w\in C}e_{c_w}$ for the finite central idempotent. On target forms, the finite group at a chosen place acts by
+\[
+ \Pi_w(g)f=\omega_w(\det g)\,R(\widetilde{\operatorname{diag}(g,1)})f.
+\]
+The lift of the residue matrix may be chosen in the integral local group; two such lifts differ by the principal congruence subgroup, which fixes the form. Hence this is a well-defined action. If $k$ is in the parahoric preserving the first $n_s$ coordinates, and its reduction on them is $g$, then the level-character relation gives
+\begin{equation}
+ R(k)f=\omega_w(\det g)^{-1}\Pi_w(g)f.                 \label{legacy:eq:8.A1}
+\end{equation}
+The completing block carries the trivial character. The scaled label $\widetilde c_w$ is obtained from $c_w$ by this inverse determinant character; its roots are the roots of $c_w$ multiplied by the residue-field name of $\omega_w^{-1}$.
+
+\begin{proposition}[Type membership of the rows and of the ambient eigensystems]\label{prop:actual-labelled-rows}
+Every Hecke system in the good space on $W_m$ has a nonzero eigenform with a good tuple of allowed separable chosen-place labels, with at least one primitive label above each of the two rational primes in $M$. For each fixed label tuple and lift, form the ambient space by imposing the lift's level character at the chosen and twist places and the condition $e_cf=f$. Permit extra level only at a finite set $S$ disjoint from the places above $\ell MN$. Every nonzero Hecke eigensystem in this ambient space, including a system that does not match a theta lift, satisfies the following assertions.
+\begin{enumerate}[label=(\roman*)]
+\item At a chosen place $w$, it has the parahoric type with labelled block $\widetilde c_w$ and a trivial block of size $t'$.
+\item Away from $S$, the chosen and twist places, and their conjugates, it is spherical. At a twist place its two blocks have residue characters $\omega_w^{-1}$ and $1$.
+\item The normalized attached representation has the common weight of this lift, and at a chosen place its finite period inertia is annihilated by the label $\widetilde c_w(X)(X-1)^{t'}$. At an auxiliary place its inertia satisfies
+\[
+ (U_x(g)-\psi(g)I)(U_x(g)-I)=0,
+ \qquad \psi=\operatorname{av}(\vartheta^{-1}).
+\]
+At coefficient places away from $M$ it is crystalline, and at coefficient places above $M$ it is potentially crystalline of the displayed finite type. These conclusions use the attachment and local comparison established above.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Choose a nonzero eigenvector $z$ in the good space for the given system. The good projector is the finite sum
+\[
+ e_0=\sum_{c\text{ good}}e_c,\qquad e_0z=z.
+\]
+At least one summand $z_c=e_cz$ is nonzero. The idempotents commute with the spherical Hecke algebra, so $z_c$ has the same Hecke system as $z$. The conversion of the compact real realization to algebraic forms is injective and intertwines every finite adelic translation. Denote it by $L$. Then $Lz_c\ne0$ has the same level and Hecke polynomials, and $e_cLz_c=Lz_c$. For every chosen $w$, $e_{c_w}Lz_c=Lz_c\ne0$, since $e_{c_w}e_c=e_c$. The defining character projection for $e_{c_w}$ is precisely the projection onto the finite representation with label $c_w$. Every label in a good tuple is allowed and separable, and above each of the two rational primes in $M$ at least one label is primitive. Since the two primes are distinct, at least one such primitive place is away from $\ell$. At that place the labelled representation is cuspidal and its character has full order $q^r-1$, so Proposition~\ref{prop:r3-row-attachment} applies to the global row. At the other chosen places we retain the full separable label, allowing several distinct irreducible factors.
+
+For the ambient assertion it is useful to describe the space before choosing an eigensystem. Let $\mathscr F$ be the algebraic forms of the target weight. On it let $\pi_A$ denote right translation through the components at the chosen and twist places and their conjugates. Let $K_A$ and $\eta_A$ be the prescribed level subgroup and character at these places, and set
+\[
+ \mathscr V=\{f\in\mathscr F:\pi_A(k)f=\eta_A(k)f\ (k\in K_A)\},
+ \qquad
+ \mathscr Y=\{f\in\mathscr V:e_cf=f\}.
+\]
+For a finite set $S$ as in the statement, intersect $\mathscr Y$ with the specified extra level at $S$ and with the hyperspecial level elsewhere; call the resulting space $\mathscr Y(S)$. The two local actions commute with translations at the remaining places. More explicitly, if $T$ commutes with all integral translations at $A$, then
+\[
+ \pi_A(k)Tf=T\pi_A(k)f=\eta_A(k)Tf,
+ \qquad e_cTf=Te_cf=Tf.
+\]
+Thus changing the level at $S$, or applying a Hecke operator supported there, preserves both defining conditions of $\mathscr Y$. The image of the original type projection lies in $\mathscr Y(\varnothing)$ because its forms already have the prescribed level character, the projector is idempotent, and their components off $A$ have hyperspecial level.
+
+Take a nonzero eigenform $f\in\mathscr Y(S)$. The equality $e_cf=f$ implies $e_{c_w}f\ne0$ at each chosen place. Equation~\eqref{legacy:eq:8.A1} now identifies its local parahoric action: on the labelled block it is the finite representation cut out by $e_{c_w}$, twisted by $\omega_w^{-1}\circ\det$, and on the complement it is trivial. The resulting label is $\widetilde c_w$. The lift-setting conditions say that $\widetilde c_w$ is separable and has no root $1$, so its irreducible factors and the completing trivial factor are in distinct inertial classes. This proves (i). At a twist place the opposite block parahoric is part of $K_A$ and its character is $\omega_w^{-1}$ of the determinant of the source block. This is exactly the two-character type in (ii). The spherical assertion follows from the defining hyperspecial condition of $\mathscr Y(S)$; it does not require that $f$ be a lift.
+
+Apply the local calculation preceding the proposition to these actual types. The chosen-place factors give zero monodromy and the roots of $\widetilde c_w(X)(X-1)^{t'}$. At a twist place, $\omega_w$ is the local character of $\vartheta$, since the fixed chosen-place character is unramified there. Local reciprocity identifies the inverse character on inertia with $\psi$. The two-character type therefore gives the displayed quadratic annihilator. Conjugate self-duality transports both assertions to conjugate places, since $\psi((g^c)^{-1})=\psi(g)$ and the cyclotomic character is trivial on this inertia. The weight of every $f\in\mathscr Y(S)$ is the fixed algebraic weight of $\mathscr F$. The Hodge--Tate comparison gives the same labelled jumps for every such $f$, independently of its finite Hecke system. Finally $S$ and the twist places avoid $\ell MN$. At a coefficient place the form is consequently either spherical or of the chosen finite type, so the crystalline or potentially crystalline conclusions follow from the comparisons already used above. This proves (iii).
+\end{proof}
+
+There is also a fixed integral cost for selecting this space. Write $H_c=\prod_{w\in C}\operatorname{GL}_{n_s}(k_w)$ and $e_c=\sum_g a_g g$. Finite character orthogonality gives $|H_c|a_g$ algebraic integral. The determinant characters in $\Pi_w$ have finite order and hence are units at every finite embedding. Integral translations preserve the value lattice. Since $|H_c|\mid G_{\rm ch}$, for every integral form $f$,
+\[
+ G_{\rm ch}e_cf
+  =\sum_g \frac{G_{\rm ch}}{|H_c|}\bigl(|H_c|a_g\bigr)
+       \prod_w\omega_w(\det g_w)\,
+          R(\widetilde{\operatorname{diag}(g,1)})f
+\]
+again is integral. This is the single type-projection loss used in the clearing argument. Raising the level at $S$ does not change it.
+
+\paragraph{The same main representation for all tame twists.}
+Let $b_w(i)$ be the Hecke system of the selected good source, and let $R^{\rm raw}$ be its rank-$r$ attachment. Put $t'=t_0$ and $a=(r-t')/2$. The parity of $r$ and $t'$ makes $a$ an integer. If $\mu_j$ is the untwisted lift character of weight $-w_j$, define the algebraic character and main representation
+\[
+ \theta_j(x)=\mu_j^{-1}(x/\bar x)|x|^a,
+ \qquad R_j=R^{\rm raw}\otimes\operatorname{av}(\theta_j).
+\]
+The exponent of $\theta_j$ at $\sigma$ is $a+\epsilon_\sigma w_j$. Its conjugate product is $|\cdot|^{2a}$; thus the polarization of $R^{\rm raw}$ becomes
+\[
+ R_j^c\simeq R_j^\vee(1-r+2a)=R_j^\vee(1-t').
+\]
+At a chosen place this normalization scales the roots by exactly the inverse determinant character in Proposition~\ref{prop:actual-labelled-rows}. It introduces no extra ramification off the chosen places.
+
+We check the matching with every tame twist, rather than defining a new row after the twist has been selected. At a split place of norm $q$ outside all levels, let $H_w(X)$ be the degree-$n_0$ Hecke polynomial of a nonzero lifted eigenform. For a space character $\xi$ at rank $N$, use the scalar
+\[
+ F_N(\xi;w)=\xi(\varpi_w/\bar\varpi_w)\,
+                \upsilon(\varpi_w)^{-N}q^{N/2},
+ \qquad \nu_w=F_r(\mu_W;w),\quad \nu'_w=F_{n_0}(\mu_V;w).
+\]
+These are the normalized space-character scalars of the theta Hecke identity. Comparing its coefficient of degree $n_0-1$ gives
+\begin{equation}
+ -[X^{n_0-1}]H_w(X)
+  =q^{t'}\frac{\nu_w}{\nu'_w}b_w(1)
+      +\nu_w\sum_{e=0}^{t'-1}q^e.                    \label{legacy:eq:8.A2}
+\end{equation}
+Indeed the reciprocal Hecke polynomial is the product of the source polynomial at $q^{t'}\nu_wX/\nu'_w$ and $\prod_{e=0}^{t'-1}(1-\nu_wq^eX)$; both constant coefficients are one, so its linear coefficient is the sum of their linear coefficients. The ambient normalizing avatar has value $\nu_w^{-1}$ at this geometric Frobenius. The target rank $n_0=r+t'$ is even. Its space character is the rank twist of $\mu_j\vartheta$, so the two splitting-character powers cancel and
+\[
+ \nu'_w=(\mu_j\vartheta)(\varpi_w/\bar\varpi_w)q^{n_0/2}.
+\]
+Because $|\varpi_w|=q^{-1}$ and $t'-n_0/2=-a$, this gives the explicit cancellation
+\[
+ \frac{q^{t'}}{\nu'_w}
+  =\vartheta^{-1}(\varpi_w/\bar\varpi_w)
+          \mu_j^{-1}(\varpi_w/\bar\varpi_w)q^{-a}
+  =\vartheta^{-1}(\varpi_w/\bar\varpi_w)\theta_j(\varpi_w).
+\]
+After applying $\iota$, local reciprocity identifies the last two factors with $\psi(\operatorname{Frob}_w)$ and $\operatorname{av}(\theta_j)(\operatorname{Frob}_w)$. All powers in this identity are integral because $2a=r-t'$. Since $\chi(\operatorname{Frob}_w)=q^{-1}$ in this convention, \eqref{legacy:eq:8.A2} becomes
+\[
+ \operatorname{tr}U_x(\operatorname{Frob}_w)
+  =\psi(\operatorname{Frob}_w)\operatorname{tr}R_j(\operatorname{Frob}_w)
+        +\sum_{e=0}^{t'-1}\chi(\operatorname{Frob}_w)^{-e}.
+\]
+The two sides are continuous class functions. Chebotarev density therefore gives the equality for every $g\in G_E$, which is \eqref{eq:ambient-trace-match}. Semisimplicity then gives the corresponding direct-sum isomorphism. The construction of $R_j$ precedes and is independent of $\vartheta$.
+
+For a main pair $(\nu,z)$ the same argument starts from the trivial rank-one representation and its system $b_w(i)=1$. The rank difference is $t'=2z-1$, and $a=(1-t')/2=1-z$. If $-c_v$ is the weight of $\nu$, its normalized character has jump
+\[
+ 0-(1-z+\epsilon_\sigma c_v)=z-1-\epsilon_\sigma c_v.
+\]
+Its source label is $X-1$; the normalizing character scales it by the same fixed chosen-place character as in the actual main-pair lift. Thus the rank-one row, its local type and the trace matching are also chosen once before the auxiliary twist. The rank-one period and the row use the same character $\nu$ and the same inverse avatar $\psi$.
+
+Fix a place $w\mid\ell$ and write $e_w:E\hookrightarrow\overline{\Q}_\ell$ for the chosen chart. With a normal coefficient field containing the conjugates of $e_w(E)$, an embedding of the coefficient field of the form $\gamma=g|_{\operatorname{Frac}\mathcal O}$ determines the complex embedding $\sigma_\gamma=\iota^{-1}g^{-1}e_w$. This depends only on $\gamma$. The decomposition group of $w$ identifies with $G_{E_w}$, of index $d_w^0=[E_w:\Q_\ell]$ in $G_{\Q_\ell}$ in this chart. Let $J_\sigma$ denote the main jump multiset. Set
+\[
+ U_w(\gamma):=\operatorname{supp}\left(J_{\sigma_\gamma}\sqcup\{0,1,\ldots,t'-1\}\right).
+\]
+Equation \eqref{eq:ambient-trace-match} and semisimplicity identify $U_{x_0}$ with $\psi R\oplus\bigoplus_{a=0}^{t'-1}\Q_\ell(-a)$. The equality $\chi(g)^{-a}$ fixes the sign of the jump of the slot to be $a$. The auxiliary character is trivial on $G_{E_w}$, by the reciprocity calculation in Lemma~\ref{lem:auxiliary-class-character}; thus the integral row $T=\psi R_0$ has the same local action as $R_0$. Put $L_a=\mathcal O(-a)$, $0\le a<t'$.
+
+Let $\mathcal C_w$ be the class of finite free $\mathcal O$-lattices with the indicated potentially crystalline period conditions and labelled jump support contained in $U_w$. At a coefficient place away from $M$ require crystallinity. At a chosen coefficient place require the inertia-annihilating polynomials of the normalized label, including its completing trivial roots. In particular the period action there is semisimple and annihilated by $X^{e'}-1$, where $e'=\operatorname{lcm}_{1\le j\le r}(\ell^j-1)$. A root of order dividing $\ell^j-1$ lies in the unramified degree-$j$ extension of $\Q_\ell$. Thus its minimal polynomial over $\Q_\ell$ has degree at most $j$ and integral coefficients. If $\alpha_i$ are the period roots, and $m_i(T)$ their monic minimal polynomials, then the annihilator
+\[
+ P(T):=\prod_{i=1}^{n_s+t'}m_i(T)\in\mathbb Z_\ell[T],\qquad
+ \deg P\le(n_s+t')r\le D_0:=(r+t_0)r,
+\]
+annihilates the semisimple period action. Conjugation gives the inverse roots at the other chosen place. By Proposition~\ref{prop:actual-labelled-rows} and the weight calculation in Proposition~\ref{prop:actual-row-weights}, every ambient lattice in the fixed type space, the main lattice $T$, and every slot $L_a$ belong to $\mathcal C_w$. This includes every additional level used in the clearing construction, since those places avoid $\ell MN$. Membership of a nonmatching point uses its common normalized weight and type; no decomposition into the selected summands at that point is required.
+
+\paragraph{The integral extensions needed for the cup estimate.}
+For $Y\in\mathcal C_w$ let $P_Y=Z_f(Y)$ be its finite free module of integral finite-condition cocycles. On $Y\oplus P_Y$ the formula
+\[
+ g\cdot(y,c)=(gy+c(g),c)
+\]
+defines the universal extension. Over a crystalline chart, choose for each integral basis element $c_j\in P_Y$ an element $b_j$ of $B_{\rm cris}\otimes Y[1/\ell]$ with $c_j(g)=gb_j-b_j$ on the chart. Extending $b(c_j)=b_j$ linearly, the vectors $(-b(c),c)$ split the extension over the period ring, since
+\[
+ g(-b(c),c)=(-gb(c)+c(g),c)=(-b(c),c).
+\]
+This proves crystallinity on the chart and adds only zero to the labelled jump support. The same construction applies to the fixed side $L^D$ for $L=T$ or $L_a$. For an invariant pairing $Y\otimes L^D\to(\mathcal O/\ell^h)(1)$ let $W=(Y\otimes L^D)^D$ and lift the corresponding invariant of $W/\ell^hW$ to $b\in W$. The invariance modulo $\ell^h$ gives $gb-b\in\ell^hW$. Define
+\begin{align*}
+ c_b:G_w&\longrightarrow W, &c_b(g)&:=\ell^{-h}(gb-b),\\
+ c_b(gg')&=\ell^{-h}(gg'b-gb)+\ell^{-h}(gb-b)
+           =g c_b(g')+c_b(g) &&(g,g'\in G_w).
+\end{align*}
+On $W\oplus\mathcal O$ let $g(w,a)=(gw+a c_b(g),a)$. In the rational extension the element $(-\ell^{-h}b,1)$ is invariant, since $-\ell^{-h}gb+c_b(g)=-\ell^{-h}b$. The denominator of this rational section divides $\ell^h$. Thus the rational extension splits and is crystalline on the chart. Its jumps have support in
+\[
+ \{0\}\cup\{-u-v-1:u\in\operatorname{supp}Y,\ v\in\operatorname{supp}L^D\}
+\]
+at each coefficient embedding. At a tame chart the inverse products of the two period root sets give the tensor-dual inertia eigenvalues. If the monic endpoint annihilators have degrees at most $D_0$, the polynomial formed from these inverse products has degree at most $D_0^2$ and integral coefficients: its roots are units and their multiset is Galois-invariant. The extension adds only trivial period roots. This constructs the lattices to which the integral lower-frame estimate must apply; it uses rational period splittings of integral lattices, rather than integral splittings of arbitrary torsion extensions.
+
+For a fixed $L^D$, let $C_w(L^D)$ consist of the cocycles whose reductions pair to zero with the finite-condition cocycles of every $Y\in\mathcal C_w$, for every equivariant finite pairing into $(\mathcal O/\ell^h)(1)$ and every $h\ge1$. We retain the following quantitative inputs for the integral frames and cup computations. For the fixed side, write $\rho_L=\operatorname{rank}L$ and $\mu$ for the bound on its low-jump multiplicities at each embedding. In the few-low-jump branch, let $a_0,W_0$ be the prescribed depth and window parameters of the integral frame comparison. The deep-constant submodules on the fixed side must have total colength at most
+\[
+ 11d_w^0\bigl(\mu(a_0+1)+\rho_L(W_0+1)\bigr)
+\]
+in normalized units and give the required cup vanishing uniformly against the other side and the pairing. For the uniform-exponent branch the input is $\ell^{H_0}Z_f(L^D)\subseteq C_w(L^D)$. Its colength is at most $2d_w^0\rho_L H_0$, because the finite-condition rank formula gives $\operatorname{rank}Z_f(L^D)\le(1+d_w^0)\rho_L$. For the first bound, Theorem~\ref{f2:pr6:th:few} constructs the intersection of the fixed-side conditions over the chart letters and bounds its colength. Lemma~\ref{f2:lem:letter-count}(iii) converts the letter multiplicities to the displayed normalized bound. The intersection is chosen before the test lattice $Y$, its pairing and the finite depth; Theorem~\ref{f2:thm:attachment}(C) places it in $C_w(L^D)$.
+
+Write $\lambda_\ell=v_\ell(A_{\rm wt})$ and $x_L=1$ for the main row, $x_L=t_0$ for a slot. The remaining nonchosen-prime cup estimate at these supports is the bound
+
+\begin{equation}\label{eq:cup-nonchosen-input}
+ 10^5d_w^0\left(\rho_L m\left\lfloor\frac{2\lambda_\ell}{kt_0}\right\rfloor
+          +\left\lfloor\frac{\rho_Lm}{kx_L}\right\rfloor\lambda_\ell\right)
+\end{equation}
+for the normalized colength of $C_w(L^D)$. The main side uses the actual dual support $\{-u-1:u\in J_\sigma\}$ and the slot uses $\{-a-1\}$; the latter needs the nonpositive-slot zero-defect alternative, not the main-row low-multiplicity count. In the case $\lambda_\ell=0$ the input is the zero-defect assertion. At a chosen coefficient prime the tame chart has ramification $e'$ and residue degree $\operatorname{lcm}(1,\ldots,r)$. The parameter inequality $\ell>r$ makes its index prime to $\ell$. Restriction and corestriction on the cup group multiply by that index, a unit. Hence a cup exponent on the chart descends before multiplying by the rank of the fixed cocycle module. The required integral tame exponent is $3r^2(D_0+1)^2+150(W_0+\eta_0+1)$ with the actual window and height parameters $W_0,\eta_0$ of the frame comparison. The corresponding size comparison must pay at most $d_w^0\rho_L B_\ell/x_L$ at the original coefficient place. We have reduced the comparison to these quantitative integral estimates at the constructed extensions. In particular, rational comparison theorems alone do not imply the integral bounds.
+
+At the nonchosen-prime bound \eqref{eq:cup-nonchosen-input} the numerical deduction is
+\[
+ 10^5d_w^0\left(\frac{2\rho_Lm\lambda_\ell}{kt_0}
+                    +\frac{\rho_Lm\lambda_\ell}{kx_L}\right)
+ \le3\cdot10^5d_w^0\frac{\rho_Lm\lambda_\ell}{kx_L}
+ \le d_w^0\frac{\rho_LB_\ell}{x_L}.
+\]
+Together with the chosen-place input this gives the per-place comparison
+
+\begin{equation}\label{eq:crystalline-contract}
+ \begin{split}
+ \operatorname{nlen}(Z_f(T^D)/C_w(T^D))&\le d_w^0 n_s B_\ell,\\
+ \operatorname{nlen}(Z_f(L_a^D)/C_w(L_a^D))&\le d_w^0 B_\ell/t_0.
+ \end{split}
+\end{equation}
+The relation comparison below applies to this single fixed-side submodule at all finite depths. The class and extension calculations establish the reduction to the integral period-ring and cup estimates. Corollary~\ref{f2:cor:crystalline-contract} below derives \eqref{eq:crystalline-contract} under its stated weight, class and period-ring hypotheses.
+
+\paragraph{Relation cocycles and the finite local condition.}
+Fix a local Galois group $G_w$ and a finite list of integral matrix representations $\rho_i$. Put $\mathscr A=\bigoplus_i\operatorname{End}_{\mathcal O}(T_i)$ with left multiplication action, and $j(g)=(\rho_i(g)-1)_i$. Let $z$ be a cocycle into $L_h=L/\varpi^h L$ satisfying every integral linear relation among the $j(g)$. The following argument transfers the relation-defined cocycles to the crystalline lattice class without asserting crystallinity of arbitrary torsion extensions.
+\begin{lemma}\label{lem:augmentation-pushout}
+Some full lattice $Y\subset\mathscr A[1/\ell]$ and equivariant map $b:Y\to L_h$ satisfy $b(j(g))=z(g)$, with $j$ an integral rational coboundary in $Y$.
+\end{lemma}
+\begin{proof}
+Let $I=\sum_g\mathcal O j(g)$. The relations define $b_I:I\to L_h$. The identity $s j(g)=j(sg)-j(s)$ and the cocycle identity give stability and equivariance. By Smith normal form choose $N_0$ with $I\cap\varpi^{N_0}\mathscr A\subset\varpi^h I$. On $Y=I+\varpi^{N_0}\mathscr A$ define $b(i+\varpi^{N_0}a)=b_I(i)$. The containment gives well-definedness. The identity tuple belongs to $Y[1/\ell]=\mathscr A[1/\ell]$, and its rational coboundary is $j$. The rational representation has the jump support of the direct sum of the original representations with multiplicities. In particular its Hodge--Tate jumps are not the differences of jumps of the endomorphism representation under conjugation.
+\end{proof}
+
+Let $L^D=L^*(1)$ and let $C_w(L^D)$ be the submodule of integral finite-condition cocycles whose cup tests vanish against all lattices of the actual common class. Assume the class contains the full lattices of Lemma~\ref{lem:augmentation-pushout} for the chosen matrix rows. The universal tests concern equivariant finite pairings into $(\mathcal O/\ell^j)(1)$ for every $j\ge1$.
+
+\begin{lemma}[Passage from rational-prime depth to uniformizer depth]\label{lem:cup-uniformizer}
+The preceding universal cup tests also apply to every equivariant pairing into $(\mathcal O/\varpi^h)(1)$, for every integer $h\ge1$.
+\end{lemma}
+\begin{proof}
+Choose $j$ such that $e_\mathcal O j\ge h$, where $e_\mathcal O=\operatorname{ord}_\varpi(\ell)$. The coefficient map
+\[
+ J:\mathcal O/\varpi^h\longrightarrow\mathcal O/\ell^j,
+ \qquad a\longmapsto (\ell^j/\varpi^h)a
+\]
+is a well-defined injection of $\mathcal O$-modules. It induces an injection on $H^2(G_w,\cdot(1))$: the invariant isomorphism of finite local Tate duality identifies this map with $J$ on the coefficient quotients. Given an equivariant pairing $b:Y\otimes L^D\to(\mathcal O/\varpi^h)(1)$, the composite $J(1)b$ factors through the modules at depth $\ell^j$ and is one of the universal pairings there. For integral cocycles $c_Y,c$ the naturality of cup product gives
+\[
+ H^2(J(1))\bigl(b_*[c_Y\smile c]\bigr)
+ =(J(1)b)_*[c_Y\smile c]=0.
+\]
+Injectivity gives the assertion. Only the coefficient of the pairing is multiplied by $\ell^j/\varpi^h$; multiplying both input cocycles would not give this conclusion.
+\end{proof}
+
+Write $N_h$ for the restrictions of the relation cocycles to $G_w$. The finite-condition comparison is
+
+\begin{equation}\label{eq:dual-defect-colength}
+ \operatorname{length}\bigl(N_h/(N_h\cap\overline{Z_f(L)})\bigr)
+ \le\operatorname{length}\bigl(Z_f(L^D)/C_w(L^D)\bigr).
+\end{equation}
+To prove it, put $V_L=L[1/\ell]$ and define $F(L)$ as the inverse image of $H_f^1(G_w,V_L)$ in $H^1(G_w,L)$. Let $A_h,B_h$ be the reductions of $F(L),F(L^D)$ in $H^1(G_w,L_h)$ and $H^1(G_w,L_h^D)$, respectively. Finite local Tate duality pairs these two ambient cohomology modules perfectly; one can compose the coefficient pairing with a perfect additive trace character from the inverse different of the coefficient field. All lengths below use uniformizer units and all rational dimensions use the coefficient field.
+
+The long exact sequence for multiplication by $\varpi^h$ on $L$ gives the injection $H^1(G_w,L)/\varpi^h\hookrightarrow H^1(G_w,L_h)$ and the exact sequence from invariants to $H^1(G_w,L)[\varpi^h]$. The module $F(L)$ is saturated and contains torsion, because it is the inverse image of a rational vector subspace. Hence
+\begin{align*}
+ \operatorname{length} A_h
+ &=h\dim H_f^1(G_w,V_L)+t_h(L),\\
+ \operatorname{length} H^0(G_w,L_h)
+ &=h\dim H^0(G_w,V_L)+t_h(L),\qquad
+ t_h(L):=\operatorname{length} H^1(G_w,L)[\varpi^h].
+\end{align*}
+The two analogous equalities hold for $L^D$. For the actual de Rham rational representations the Bloch--Kato dimension formula gives
+\[
+ \dim H_f^1(G_w,V_L)=\dim H^0(G_w,V_L)+\dim D_{\rm dR}(V_L)/\operatorname{Fil}^0.
+\]
+The tangent dimensions of $V_L,V_L^*(1)$ sum to $d_w^0\operatorname{rank}L$ by the dual filtration. The local Euler characteristic and finite duality then imply
+\begin{align*}
+ \operatorname{length} A_h+\operatorname{length} B_h
+ &=\operatorname{length} H^0(G_w,L_h)+\operatorname{length} H^0(G_w,L_h^D)
+       +hd_w^0\operatorname{rank}L\\
+ &=\operatorname{length} H^1(G_w,L_h).
+\end{align*}
+The two images cup to zero by rational Bloch--Kato local duality and torsion-freeness of $H^2(G_w,\mathcal O(1))$. Perfectness and the length equality give $A_h=B_h^\perp$.
+
+Let $B'_h$ denote the image of $C_w(L^D)$ in $B_h$. Lemmas~\ref{lem:augmentation-pushout} and \ref{lem:cup-uniformizer} show that the image of $N_h$ in cohomology lies in $(B'_h)^\perp$. Therefore
+\[
+ \operatorname{length}\bigl((B'_h)^\perp/A_h\bigr)
+ =\operatorname{length}(B_h/B'_h)
+ \le\operatorname{length}\bigl(Z_f(L^D)/C_w(L^D)\bigr).
+\]
+All torsion-level coboundaries lift to integral coboundaries. Thus passage to cocycles gives precisely \eqref{eq:dual-defect-colength}. The quotient by the simultaneous finite local conditions injects into the direct sum of these local quotients over $w\mid\ell$. Every continuous cocycle from a profinite group to a discrete divisible module has finite torsion depth by compactness. The uniform bound therefore passes to the increasing union over depths, rather than accumulating a separate charge at each depth.
+
+\begin{lemma}\label{lem:crystalline-sum}
+If \eqref{eq:crystalline-contract} holds for a main row and at most $t_0$ slots, their total local contribution is at most $4fn_sB_\ell$. The sum of these allowances per unit of main rank is
+\[
+ 4f\cdot10^6\frac mk\bigl(B_{\rm wt}\log M+\log A_{\rm wt}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Sum $d_w^0$ over $w\mid\ell$ to get $2f$. The total is at most $2f(n_s+t_0/t_0)B_\ell\le4fn_sB_\ell$. Unique factorization gives the sum after multiplication by $\log\ell$. The local product in $A_{\rm wt}$ remains the actual product, even when an endpoint bound suffices in the global logarithmic estimate.
+\end{proof}

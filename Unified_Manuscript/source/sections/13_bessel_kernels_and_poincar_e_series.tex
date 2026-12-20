@@ -1,0 +1,770 @@
+\section{Bessel kernels and Poincar\'e series}\label{sec:bessel-construction}
+
+\subsection{The ramified source and local lattices}\label{sec:ramified-source}
+Let $X$ be the full source space of dimension $d_X$. We use the standard definite space of rank $k$, the one-row Weyl weight of degree $a$ at each $\tau\in A$ and weight zero elsewhere, with determinant exponent zero throughout. Its level $K_X$ imposes principal congruences at the chosen places above $p_0,p_1$ and fixes the last row modulo the primes $w\in\mathcal W_N:=\{w\mid N:v_w(\pi_N)=1\}$. Away from $MN$ the level is maximal. The two principal congruences give trivial stabilizers by Lemma~\ref{lem:free-level}. The source is unramified away from the stated level.
+
+For each place $w$ of the last-row level, the scalar residue group $C_w\cong\mathbb F_N^\times$ acts by right translations on the source. Let $X^{\rm ram}$ be the intersection of the kernels of $\sum_{u\in C_w}R(u)$ over these places, and put $d_S=\dim X^{\rm ram}$.
+\begin{lemma}\label{lem:ramified-source-codim}
+At the specified source level,
+\begin{equation}\label{eq:ramified-codim}
+ d_X-d_S\le d_Xf/(N-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Adjoin the scalar units at a selected place $w$ to $K_X$. They normalize $K_X$, and their quotient by the units already in $K_X$ is $C_w$. The enlarged level retains both principal congruences, so its rational stabilizers are trivial. If a scalar residue class $u$ fixes a class $g$ for the original level, then $gu=\gamma gk'$ for some rational $\gamma$ and $k'\in K_X$. Thus $g^{-1}\gamma g=uk'^{-1}$ lies in the enlarged level. Triviality of the stabilizer forces $\gamma=1$ and $u\in K_X$. The action on classes is therefore free.
+
+On each orbit of $N-1$ classes, a scalar-invariant form has its value determined by one value: the other values follow from the equivariance of the form. Conversely, any value at one class extends to an invariant form on the orbit since the scalar quotient acts with order $N-1$. The invariant space has dimension $d_X/(N-1)$. The average $|C_w|^{-1}\sum_{u\in C_w}R(u)$ projects onto that space. Taking the intersection of the kernels of at most $f$ such projections gives \eqref{eq:ramified-codim} by the dimension inequality for intersections.
+\end{proof}
+
+At a finite embedding $\iota$ above $p$, let $M_\iota$ be the module of source forms integral in the transported Weyl values of \eqref{eq:transported-value}. Put $M_\iota^S=M_\iota\cap X^{\rm ram}$. For two modules $M_1,M_2$ we write $[M_1:M_2]\mid p^c$ when every finite list in $M_1$ admits row combinations in $M_2$ by an integral square matrix whose determinant has valuation at most $c$. This definition permits nonnested modules over valuation rings of arbitrary rank-one value group. Products of such matrices add their determinant valuations. Intersecting the target module with a vector subspace that contains the original list does not increase the bound, since row combinations stay in that subspace.
+
+\subsection{The Poincar\'e map and the Bessel subgroup}\label{sec:bessel-poincare}
+Put $n_B=m/2$, $\rho=n_B-1$. The rational decomposition of $Y_0$ in Section~\ref{sec:chain-spaces} is the orthogonal sum of $\rho$ hyperbolic planes, the definite $k$-space $X_0$, and the line $Ez$ with $h(z,z)=-N$. Order the basis by the isotropic vectors $e_0,\ldots,e_{\rho-1}$, a basis of $X_0$, $z$, and the dual isotropic vectors $e_a^*$. Let $G_Y=U(Y_0)$, $U$ be the unipotent radical of the parabolic preserving the isotropic flag, and $R=U\rtimes U(X_0)$, where the definite factor acts trivially on the remaining summands. At a chosen finite place the graded lattice of Section~\ref{sec:chain-spaces} gives a reduction map to $H$. Write $R_B$ for the reduction of the integral Bessel subgroup $R$ at the two level primes.
+
+The simple-root character uses the inverse different of $E/\Q$. Write $P(T)=\Phi_{q_1}(T)$, $\zeta=\zeta_{q_1}$ and
+\[
+ \Delta_E=i\zeta^{1-f/2}\sqrt{-d}\,P'(\zeta),\qquad
+ t_\tau=\frac{M\tau(\Delta_E)}{2\pi i}\quad(\tau\in\Phi).
+\]
+The tower formula and $\mathcal O_E=\mathcal O_K[\zeta]$ of the CM construction give $(\Delta_E)=\mathfrak D_{E/\Q}$. The reciprocal polynomial identity $T^fP(T^{-1})=P(T)$ yields
+\[
+ P'(\zeta^{-1})=-\zeta^{2-f}P'(\zeta),\qquad \overline{\Delta_E}=-\Delta_E.
+\]
+In particular $t_\tau$ is real and nonzero. With $J$ the rational Gram matrix, let $d_\tau$ act diagonally by
+\[
+ d_\tau e_a=N^{-1/2}t_\tau^{\rho-a}e_a,\quad
+ d_\tau e_a^*=N^{1/2}t_\tau^{a-\rho}e_a^*,\quad
+ d_\tau|_{X_0}=1,\quad d_\tau z=N^{-1/2}z.
+\]
+The product of the two scaling entries in each hyperbolic pair is one, and the norm of $d_\tau z$ is $-1$. Hence $d_\tau^*Jd_\tau$ has middle block $\operatorname{diag}(I_k,-1)$ and the original hyperbolic blocks. Use this real coordinate change for the Bessel function.
+
+\subsubsection{The different and the Fourier scale}\label{sec:fourier-scale}
+The scale of the Fourier variables depends on the different, not just on the conductor of the field. Put $\mathfrak d_E=|\operatorname{disc}(E)|$, $w_E=\operatorname{rd}(E)$ and $V_E=(2/w_E)^f$. We use the additive measures that give $E\backslash\mathbb A_E$ volume one: Lebesgue measure on $\C^\Phi$ and volume $V_E$ on $\widehat{\mathcal O}_E$. Indeed the Minkowski lattice has covolume $2^{-f}\mathfrak d_E^{1/2}=V_E^{-1}$. The different generator in Section~\ref{sec:bessel-poincare} satisfies
+\[
+ \prod_{\tau\in\Phi}|\tau(\Delta_E)|=w_E^f,
+ \qquad \prod_{\tau\in\Phi}|t_\tau|=(Mw_E/(2\pi))^f.
+\]
+To bound each factor, write $q_1=q_0 q'$ with $q'=3l_0 2^s$; the sets of prime divisors of $q_1$ and $q_0$ coincide. The cyclotomic identity $\Phi_{q_1}(T)=\Phi_{q_0}(T^{q'})$ gives
+\[
+ |\tau(\Delta_E)|=\sqrt d\,q'|\Phi_{q_0}'(\tau(\zeta)^{q'})|.
+\]
+The finitely many derivative values on the right are nonzero. With $d$ fixed, $x^{10}\le|\tau(\Delta_E)|\le x^{13}$ for sufficiently large $x$ by the bounds on $q'$ in Section~\ref{sec:scales}. In particular $1\le |t_\tau|\le b^{23}$. We use $r_{\tau a}=|t_\tau|^{2(\rho-a)}/N$ for $0\le a\le\rho$, and write $C_a=V_E\prod_{\tau\in\Phi}r_{\tau a}^{-2}$, $\mathcal C_i=\prod_{0\le a<i}C_a$.
+
+Let $K_f$ be the finite principal level of the target, $\mathcal C_X$ the source classes at level $K_X$, and $h_c$ their rational-block finite representatives in the Bessel coordinates, $c\in\mathcal C_X$. Write $I_X$ for an orthonormal coefficient index set of the full source value space. Let $\nu$ be the unipotent covolume in the prescribed rational and archimedean coordinates. For the cut-series map $\mathcal P$ constructed from the seeds in Lemma~\ref{lem:bessel-unfold-blocks}, set
+
+\begin{equation}\label{eq:bessel-normalized-map}
+ B=(\operatorname{vol}(K_f)\nu)^{-1/2}\mathcal P,
+ \qquad B_s=B^*sB\quad(s\in H).
+\end{equation}
+The source metric for $B^*$ is the full Bessel coefficient metric pulled back to $X$. The adjoint in this subsection concerns the moment calculation; the conjugate metric of Section~\ref{sec:twisted-lattices} concerns the separate norm calculation of Proposition~\ref{prop:short-normalized}.
+
+For each pair of classes and residue define the rational set
+\[
+ \mathcal G(c,s,c'):=\{\gamma\in G_Y(F):h_c^{-1}\gamma_fh_{c'}\text{ is integral and has residue }s\},
+\]
+where integrality includes the prescribed source and target levels away from $M$. Put $U_c=\{u\in U(F):h_c^{-1}u_fh_c\in K_f\}$. Let $W=(W_i)_{i\in I_X}$ be the full real Bessel vector at the prescribed type, transported by the $d_\tau$. Its unipotent character is the infinite part of the global Bessel character, whose finite part is $\chi_f(u)=\psi_{E,f}(-\sigma_0(u)/(M\Delta_E))$ in the simple-root coordinate $\sigma_0$ of the Bessel flag. Choose cutoffs $\beta_c$ with $\sum_{u\in U_c}\beta_c(u_\infty y)=1$. The amplitude of a rational element is the matrix
+
+\begin{equation}\label{eq:bessel-amplitude}
+ F_\gamma(c,c')_{ij}=\int_{G_Y(F\otimes\mathbb R)}
+ \beta_c(y)\beta_{c'}(\gamma_\infty^{-1}y)
+ W_i(y)\overline{W_j(\gamma_\infty^{-1}y)}\,dy.
+\end{equation}
+The integral uses the full $W$, not an approximation by a truncated vector.
+
+\subsubsection{The graded lattice and the finite frame}\label{f3:sec:graded-frame}
+We make the finite coordinates of the target explicit. Write $\widehat{\mathcal O}_E=\prod_{w<\infty}\mathcal O_{E_w}$ and $X_0=X'\oplus Ey$. Let $x'_1,\ldots,x'_{k-1}$ be the standard basis of $X'$ and put $e_a^*=e_{m-2-a}$ for $0\le a<\rho$, so that $h(e_a,e_b^*)=\delta_{ab}$ and $z=e_\rho$. Let $J$ be the Gram matrix of $h$ in the rational basis $e_0,\ldots,e_{\rho-1},x'_1,\ldots,x'_{k-1},y,z,e_0^*,\ldots,e_{\rho-1}^*$. The form is conjugate-linear in its first variable, and for adelic vectors we write $h(v,v')=v^*Jv'$, where the star denotes the conjugate transpose and conjugation interchanges the components at $w$ and $\bar w$. Let $\pi$ be the finite idele of $\pi_N$ and let $u_{\rm gr}$ be the norm-one finite idele of Lemma~\ref{lem:finite-frames}. In each conjugate pair of places above $N$ we call chosen the place $w$ with $v_w(\pi_N)=1$, and $\mathcal W_N$ consists of these $f$ places. Put
+
+\begin{equation}\label{f3:eq:graded-lattice}
+ y':=\bar\pi^{-1}y+u_{\rm gr}N^{-1}z,\qquad
+ \Lambda_{\rm gr}:=\bigoplus_{i=1}^{k-1}\widehat{\mathcal O}_Ex'_i\oplus\widehat{\mathcal O}_Ey'
+ \oplus\bigoplus_{a=0}^{m-2}\widehat{\mathcal O}_Eu_{\rm gr}e_a .
+\end{equation}
+Let $L_{\rm gr}\in\operatorname{GL}_r(\mathbb A_{E,f})$ be the matrix whose columns are the vectors $u_{\rm gr}e_a$ $(a<\rho)$, $x'_i$, $y'$, $u_{\rm gr}z$, $u_{\rm gr}e_a^*$ $(a<\rho)$ in the rational basis, and let $B_{\rm gr}$ be the matrix with columns $e_a$, $x'_i$, $\bar\pi^{-1}y+N^{-1}z$, $z$, $e_a^*$. For a matrix $a$ acting on $X_0$ let $j_X(a)$ act by $a$ on $X_0$ and by the identity on the string, and put $\eta_0=u_{\rm gr}^{-1}\one_{X_0}$.
+
+\begin{theorem}[The graded frame]\label{f3:thm:graded-frame}
+Let $E$, $N$, $\pi$, $u_{\rm gr}$, $J$, $L_{\rm gr}$, $B_{\rm gr}$ and $\eta_0$ be as above, with $\pi\bar\pi=N$ and $u_{\rm gr}\bar u_{\rm gr}=1$. Then
+\[
+ L_{\rm gr}=u_{\rm gr}\,j_X(\eta_0)B_{\rm gr},\qquad
+ L_{\rm gr}^*JL_{\rm gr}\in\operatorname{GL}_r(\widehat{\mathcal O}_E).
+\]
+The Gram matrix $L_{\rm gr}^*JL_{\rm gr}$ is the orthogonal sum of $\rho$ hyperbolic planes on the pairs $(u_{\rm gr}e_a,u_{\rm gr}e_a^*)$, the identity on $X'$, and the block $\left(\begin{smallmatrix}0&-1\\-1&-N\end{smallmatrix}\right)$ on $(y',u_{\rm gr}z)$. There is a matrix $q_f\in\operatorname{GL}_r(\widehat{\mathcal O}_E)$ with $q_f\equiv1$ modulo every chosen place above $p_0p_1$ such that
+
+\begin{equation}\label{f3:eq:fit}
+ x_f:=L_{\rm gr}q_f=u_{\rm gr}\,j_X(\eta_0)B_{\rm gr}q_f,\qquad x_f^*Jx_f=\one_r .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The operator $u_{\rm gr}j_X(\eta_0)$ multiplies $X_0$ by $u_{\rm gr}u_{\rm gr}^{-1}=1$ and the string by $u_{\rm gr}$. It therefore sends the columns of $B_{\rm gr}$ to the columns of $L_{\rm gr}$. For the Gram matrix we compute the three products in the middle block,
+\begin{align*}
+ h(y',y')&=\pi^{-1}\bar\pi^{-1}-\bar u_{\rm gr}u_{\rm gr}N^{-2}N=N^{-1}-N^{-1}=0,\\
+ h(y',u_{\rm gr}z)&=-\bar u_{\rm gr}u_{\rm gr}N^{-1}N=-1,\qquad
+ h(u_{\rm gr}z,u_{\rm gr}z)=-N .
+\end{align*}
+The pairs satisfy $h(u_{\rm gr}e_a,u_{\rm gr}e_b^*)=\bar u_{\rm gr}u_{\rm gr}\delta_{ab}=\delta_{ab}$, the vectors $x'_i$ are orthonormal, and all other products vanish. The middle block has determinant $-1$, so the Gram matrix and its inverse are integral.
+
+Lemma~\ref{lem:finite-frames} gives, at every finite place of $F$, an integral basis of the lattice in which the Gram matrix is the identity. Collecting the local changes of basis gives $C\in\operatorname{GL}_r(\widehat{\mathcal O}_E)$ with $C^*(L_{\rm gr}^*JL_{\rm gr})C=\one_r$. Let $w$ be a chosen place above $p_0p_1$. The prime below $w$ splits in $E$, so the components at $w$ and $\bar w$ are independent, and conjugation gives an isomorphism $c_w:E_{\bar w}\to E_w$. Reduction $\operatorname{GL}_r(\mathcal O_{E_w})\to\operatorname{GL}_r(\mathbb F_{p_i})$ is surjective, since a matrix that lifts an invertible residue matrix entry by entry has unit determinant. Choose $k_w\in\operatorname{GL}_r(\mathcal O_{E_w})$ whose reduction is the inverse of the reduction of $C_w$, and define $k\in\operatorname{GL}_r(\widehat{\mathcal O}_E)$ by
+\[
+ k_w\text{ as chosen},\qquad k_{\bar w}=c_w^{-1}\bigl((k_w^{-1})^{\mathsf T}\bigr),\qquad
+ k_{w'}=\one_r\ \text{ at all other places }w' .
+\]
+The component of $k^*k$ at $w$ is $c_w(k_{\bar w})^{\mathsf T}k_w=k_w^{-1}k_w=\one_r$, and the component at $\bar w$ is its conjugate. Hence $k^*k=\one_r$. Put $q_f=Ck$. Then $q_f\equiv C_wC_w^{-1}=1$ modulo each chosen $w$, and
+\[
+ (L_{\rm gr}q_f)^*J(L_{\rm gr}q_f)=k^*\bigl(C^*L_{\rm gr}^*JL_{\rm gr}C\bigr)k=k^*k=\one_r .
+\]
+\end{proof}
+We take the frame $x_f$ of \eqref{f3:eq:fit} as the orthonormal finite frame of $Y_0$ in Section~\ref{sec:chain-spaces}. Its columns span $\Lambda_{\rm gr}$, and at each chosen place above $p_0p_1$ its residue coordinates are those of the graded basis. The construction follows the finite row frames of \cite{sernau-grh} and does not use the integrality of $u_{\rm gr}$.
+
+\subsubsection{The integral Bessel level}\label{f3:sec:bessel-level}
+In the rational coordinates of $Y_0$ the integral group and the principal level are
+
+\begin{equation}\label{f3:eq:levels}
+\begin{aligned}
+ K&:=\{g\in G_Y(\mathbb A_{F,f}):g\Lambda_{\rm gr}=\Lambda_{\rm gr}\},\\
+ K_f&:=\{g\in K:(g-1)\Lambda_{\rm gr}\subseteq\mathfrak p_w\Lambda_{\rm gr}\text{ at every chosen place }w\mid p_0p_1\}.
+\end{aligned}
+\end{equation}
+Conjugation by $x_f$ identifies $K$ with the integral unitary group of the form $\one_r$ and $K_f$ with its principal congruence subgroup. The reduction $g\mapsto(x_f^{-1}gx_f\bmod\mathfrak p_w)_w$ maps $K$ onto $H$ with kernel $K_f$, by the lifting argument in the proof of Theorem~\ref{f3:thm:graded-frame}. Choose representatives $a_c\in U(X_0)(\mathbb A_{F,f})$ of the classes $c\in\mathcal C_X$ and put $h_c=j_X(a_c)$. In these coordinates the condition that $h_c^{-1}\gamma_fh_{c'}$ is integral with residue $s$ means $h_c^{-1}\gamma_fh_{c'}\in K$ with reduction $s$. We now determine the part of $K$ in the Bessel subgroup. Put
+\[
+ \Lambda_{\rm mid}:=\bigoplus_{i=1}^{k-1}\widehat{\mathcal O}_Ex'_i\oplus\widehat{\mathcal O}_Ey'\oplus\widehat{\mathcal O}_Eu_{\rm gr}z
+ \subset(X_0\oplus Ez)\otimes_E\mathbb A_{E,f}.
+\]
+\begin{lemma}[Structure of the graded lattice]\label{f3:lem:lattice}
+The lattice $\Lambda_{\rm gr}$ of \eqref{f3:eq:graded-lattice} is the orthogonal sum of $\Lambda_{\rm mid}$ and the $\rho$ unimodular hyperbolic planes $\widehat{\mathcal O}_Eu_{\rm gr}e_a\oplus\widehat{\mathcal O}_Eu_{\rm gr}e_a^*$, $0\le a<\rho$. The lattice $\Lambda_{\rm mid}$ is unimodular and
+
+\begin{equation}\label{f3:eq:mid-intersection}
+ \Lambda_{\rm mid}\cap(X_0\otimes_E\mathbb A_{E,f})
+ =\bigoplus_{i=1}^{k-1}\widehat{\mathcal O}_Ex'_i\oplus\pi\widehat{\mathcal O}_Ey .
+\end{equation}
+The matrix of the basis $x'_1,\ldots,x'_{k-1},y',u_{\rm gr}z$ of $\Lambda_{\rm mid}$ in the rational basis $x'_1,\ldots,x'_{k-1},y,z$ has determinant $u_{\rm gr}\bar\pi^{-1}$.
+\end{lemma}
+\begin{proof}
+The decomposition regroups the summands of \eqref{f3:eq:graded-lattice}, using $z=e_\rho$ and $e_a^*=e_{m-2-a}$. Theorem~\ref{f3:thm:graded-frame} gives the orthogonality and the unimodularity of each summand. A vector $\sum_i c_ix'_i+cy'+du_{\rm gr}z$ of $\Lambda_{\rm mid}$ has $z$-coordinate $u_{\rm gr}(cN^{-1}+d)$. This coordinate vanishes exactly when $d=-c/N$, and $d$ is integral exactly when $c\in N\widehat{\mathcal O}_E$. The vector is then $\sum_ic_ix'_i+c\bar\pi^{-1}y$ with $c\bar\pi^{-1}\in N\bar\pi^{-1}\widehat{\mathcal O}_E=\pi\widehat{\mathcal O}_E$, which proves \eqref{f3:eq:mid-intersection}. The change of basis is the identity on the $x'_i$ and has the triangular block $\left(\begin{smallmatrix}\bar\pi^{-1}&0\\u_{\rm gr}N^{-1}&u_{\rm gr}\end{smallmatrix}\right)$ on $(y,z)$.
+\end{proof}
+
+\begin{proposition}[The Bessel part of the integral level]\label{f3:prop:bessel-level}
+Let $\Lambda_{\rm gr}$, $K$ and $K_f$ be as in \eqref{f3:eq:graded-lattice} and \eqref{f3:eq:levels}. Let $a\in U(X_0)(\mathbb A_{F,f})$ have the block form $\left(\begin{smallmatrix}A&b\\c&d\end{smallmatrix}\right)$ in the basis $x'_1,\ldots,x'_{k-1},y$, with $c$ a row of length $k-1$.
+\begin{enumerate}[label=(\roman*)]
+\item The element $j_X(a)$ belongs to $K$ exactly when $a$ has entries in $\widehat{\mathcal O}_E$ and its last row satisfies $c\equiv0$ and $d\equiv1$ modulo every $w\in\mathcal W_N$.
+\item The element $j_X(a)$ belongs to $K_f$ exactly when, in addition, $a\equiv1$ modulo every chosen place above $p_0p_1$. Consequently $j_X^{-1}(K_f)=K_X$.
+\item Every $g\in R(\mathbb A_{F,f})\cap K$ has a unique factorization $g=n\,j_X(a)$ with $n\in U(\mathbb A_{F,f})\cap K$ and $j_X(a)\in K$. If $g\in K_f$, then both factors belong to $K_f$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The operator $j_X(a)$ fixes every $u_{\rm gr}e_a$. It therefore maps $\Lambda_{\rm gr}$ into itself exactly when $ax'_i\in\Lambda_{\rm gr}$ for all $i$ and $j_X(a)y'\in\Lambda_{\rm gr}$. We have $ax'_i=Ax'_i+c_iy\in X_0\otimes\mathbb A_{E,f}$ and
+\[
+ j_X(a)y'-y'=\bar\pi^{-1}(a-1)y=\bar\pi^{-1}\bigl(b+(d-1)y\bigr)\in X_0\otimes\mathbb A_{E,f}.
+\]
+By Lemma~\ref{f3:lem:lattice} and \eqref{f3:eq:mid-intersection} the two conditions are
+
+\begin{equation}\label{f3:eq:row-conditions}
+ A\text{ integral},\quad c\in\pi\widehat{\mathcal O}_E^{\,k-1},\qquad
+ b\in\bar\pi\widehat{\mathcal O}_E^{\,k-1},\quad d-1\in N\widehat{\mathcal O}_E .
+\end{equation}
+At a place that does not divide $N$ these conditions say that $a$ is integral. At $w\in\mathcal W_N$ the element $\pi$ is a uniformizer and $\bar\pi$ is a unit, so \eqref{f3:eq:row-conditions} says that $a_w$ is integral with last row congruent to $(0,\ldots,0,1)$. At $\bar w$ it says that $a_{\bar w}$ is integral with last column congruent to $(0,\ldots,0,1)^{\mathsf T}$. The integral matrices over $\mathcal O_{E_w}$ whose last row has this reduction form a group, and unitarity gives $a_{\bar w}=c_w^{-1}((a_w^{-1})^{\mathsf T})$. The condition at $\bar w$ therefore follows from the condition at $w$. The same group property shows that $a^{-1}$ satisfies \eqref{f3:eq:row-conditions} whenever $a$ does, so $j_X(a)\Lambda_{\rm gr}=\Lambda_{\rm gr}$. This proves (i).
+
+At a chosen place $w$ above $p_0p_1$ both $\pi$ and $\bar\pi$ are units, and \eqref{f3:eq:mid-intersection} gives $\Lambda_{\rm gr}\cap X_0=\bigoplus_i\mathcal O_{E_w}x'_i\oplus\mathcal O_{E_w}y$ at $w$. The operator $j_X(a)-1$ maps $\Lambda_{\rm gr}$ into $\mathfrak p_w\Lambda_{\rm gr}$ exactly when $(a-1)x'_i$ and $\bar\pi^{-1}(a-1)y$ lie in $\mathfrak p_w(\Lambda_{\rm gr}\cap X_0)$, that is, when $a\equiv1$ modulo $w$. Together with (i) this is the definition of $K_X$ in Section~\ref{sec:ramified-source}, which proves (ii).
+
+For (iii), the semidirect product $R=U\rtimes U(X_0)$ gives a unique factorization $g=n\,j_X(a)$ with $n\in U(\mathbb A_{F,f})$. Put $A_\rho=\operatorname{span}\{e_a:a<\rho\}$, so that $A_\rho^\perp=A_\rho\oplus X_0\oplus Ez$. The element $g$ preserves $A_\rho$ and $A_\rho^\perp$ and induces $a\oplus1$ on $A_\rho^\perp/A_\rho\cong X_0\oplus Ez$, since $n$ acts trivially on this quotient. Lemma~\ref{f3:lem:lattice} gives $\Lambda_{\rm gr}\cap A_\rho^\perp=\bigoplus_{a<\rho}\widehat{\mathcal O}_Eu_{\rm gr}e_a\oplus\Lambda_{\rm mid}$, whose image in the quotient is $\Lambda_{\rm mid}$. Hence $(a\oplus1)\Lambda_{\rm mid}=\Lambda_{\rm mid}$. The vectors $ax'_i$ and $(a\oplus1)y'-y'$ then lie in $\Lambda_{\rm mid}\cap X_0$, which is \eqref{f3:eq:row-conditions}. By (i), $j_X(a)\in K$ and $n=g\,j_X(a)^{-1}\in K$. If $g\in K_f$, the induced map is trivial on $\Lambda_{\rm mid}/\mathfrak p_w\Lambda_{\rm mid}$ at each chosen $w\mid p_0p_1$, so $a\equiv1$ modulo $w$ by the computation for (ii), and then $j_X(a)$ and $n$ belong to $K_f$.
+\end{proof}
+Proposition~\ref{f3:prop:bessel-level} identifies the projection of the integral Bessel level $R(\mathbb A_{F,f})\cap K_f$ to the definite quotient with $K_X$, including the last-row condition at $\mathcal W_N$. The group $R_B$ is the reduction of $R(\mathbb A_{F,f})\cap K$, so every $s\in R_B$ has a lift $\widetilde s=n\,j_X(a)$ with both factors in $K$. The matrix $a$ satisfies (i) and normalizes $K_X$, since the principal congruence at $p_0p_1$ is a normal condition. Right multiplication by $a$ therefore permutes $\mathcal C_X$. The index of $K_X$ in the group of (i) is $|H_X|$, which is the index $H_0$ of Section~\ref{sec:open-pairing}.
+
+\subsubsection{The rational unipotent lattices and their covolume}\label{f3:sec:covolume}
+We use the coordinates of Section~\ref{sec:finite-mass-proof} on $U$ over an arbitrary commutative $F$-algebra $\mathbb A'$. Put $V_{a+1}=\operatorname{span}\{e_b,e_b^*:b\le a\}^\perp$ and $d_a=\dim_EV_{a+1}=k-1+2(\rho-a)$ for $0\le a<\rho$, and let $\tau_0=-\zeta_3\in\mathcal O_E$, so that $\tau_0+\bar\tau_0=1$. For $\omega\in V_{a+1}\otimes_F\mathbb A'$ and $\beta\in E\otimes_F\mathbb A'$ with $\bar\beta=-\beta$ define
+
+\begin{equation}\label{f3:eq:eichler}
+ n_a(\omega,\beta)x:=x-h(\omega,x)e_a+h(e_a,x)\omega+\bigl(\beta-\tau_0h(\omega,\omega)\bigr)h(e_a,x)e_a .
+\end{equation}
+These maps are unitary and form a group $N_a$ with
+
+\begin{equation}\label{f3:eq:eichler-law}
+ n_a(\omega,\beta)n_a(\omega',\beta')
+ =n_a\bigl(\omega+\omega',\ \beta+\beta'+\tau_0\overline{h(\omega,\omega')}-\bar\tau_0h(\omega,\omega')\bigr).
+\end{equation}
+The group $N_a$ consists of the elements of $G^{(a)}$ that fix $e_a$ and act trivially on $e_a^\perp/Ee_a$, and the stabilizer of $e_a$ in $G^{(a)}$ is $N_a\rtimes G^{(a+1)}$. An element of $U$ fixes $e_0$ and induces on $e_0^\perp/Ee_0\cong V_1$ an element of the corresponding unipotent radical of $G^{(1)}$. Induction on $\rho$ therefore gives the unique factorization
+
+\begin{equation}\label{f3:eq:unipotent-product}
+ u=n_0(\omega_0,\beta_0)n_1(\omega_1,\beta_1)\cdots n_{\rho-1}(\omega_{\rho-1},\beta_{\rho-1})\qquad(u\in U(\mathbb A')).
+\end{equation}
+The identity $ue_0^*=e_0^*+\omega_0+(\beta_0-\tau_0h(\omega_0,\omega_0))e_0$ determines $(\omega_0,\beta_0)$, since the later factors fix $e_0^*$. Conjugation by $j_X(a)$ acts by $n_a(\omega,\beta)\mapsto n_a(j_X(a)\omega,\beta)$, and the simple-root coordinate is $\sigma_0(u)=-\sum_{a<\rho}h(\omega_a,e_{a+1})$, with $e_\rho=z$.
+
+For a class $c$ put $\Lambda_c=h_c\Lambda_{\rm gr}$. Since $h_c$ fixes the string, Lemma~\ref{f3:lem:lattice} gives the orthogonal decomposition of $\Lambda_c$ into the same hyperbolic planes and the unimodular lattice $j_X(a_c)\Lambda_{\rm mid}$. The group of Section~\ref{sec:bessel-poincare} is
+\[
+ U_c=\{u\in U(F):h_c^{-1}u_fh_c\in K_f\}
+ =\{u\in U(F):u\Lambda_c=\Lambda_c,\ (u-1)\Lambda_c\subseteq M\Lambda_c\}.
+\]
+The second description uses unitarity and the unimodularity of $\Lambda_c$. If $(u-1)\Lambda_c\subseteq\mathfrak p_w\Lambda_c$ at a chosen place $w$, then $h((u^{-1}-1)v,v')=h(v,(u-1)v')\in\mathfrak p_w$ for $v$ in the component of $\Lambda_c$ at $\bar w$ and $v'$ in the component at $w$, so the perfect pairing between these components gives the congruence for $u^{-1}$, hence for $u$, at $\bar w$. The primes $p_0,p_1$ split completely in $E$, so the congruences at all places above $M$ amount to $(u-1)\Lambda_c\subseteq M\Lambda_c$.
+
+\begin{lemma}[Coordinates of the rational unipotent lattice]\label{f3:lem:unipotent-lattice}
+Let $c\in\mathcal C_X$ and let $u\in U(F)$ have the coordinates $(\omega_a,\beta_a)_{0\le a<\rho}$ of \eqref{f3:eq:unipotent-product}. Then $u\in U_c$ exactly when
+
+\begin{equation}\label{f3:eq:lattice-coordinates}
+ u_{\rm gr}\omega_a\in M\bigl(\Lambda_c\cap(V_{a+1}\otimes_E\mathbb A_{E,f})\bigr)\quad\text{and}\quad
+ \beta_a\in M\,i\,\mathcal O_F\qquad(0\le a<\rho).
+\end{equation}
+For $u\in U_c$ every factor $n_a(\omega_a,\beta_a)$ belongs to $U_c$, and $\sigma_0(u)\in M\mathcal O_E$.
+\end{lemma}
+\begin{proof}
+Suppose first that $n=n_a(\omega,\beta)$ satisfies \eqref{f3:eq:lattice-coordinates}, and put $\gamma=\beta-\tau_0h(\omega,\omega)$. Since $\bar u_{\rm gr}^{-1}=u_{\rm gr}$, we have $h(\omega,x)=u_{\rm gr}h(u_{\rm gr}\omega,x)$ for every $x$, and $h(\omega,\omega)=h(u_{\rm gr}\omega,u_{\rm gr}\omega)\in M^2\widehat{\mathcal O}_E$, so $\gamma\in M\widehat{\mathcal O}_E$. The lattice $\Lambda_c$ is the orthogonal sum of $\widehat{\mathcal O}_Eu_{\rm gr}e_b\oplus\widehat{\mathcal O}_Eu_{\rm gr}e_b^*$ for $b\le a$ and the unimodular lattice $\Lambda_c\cap V_{a+1}$. On these summands \eqref{f3:eq:eichler} gives
+\begin{align*}
+ (n-1)u_{\rm gr}e_a^*&=u_{\rm gr}\omega+\gamma u_{\rm gr}e_a\in M\Lambda_c,\\
+ (n-1)x&=-u_{\rm gr}h(u_{\rm gr}\omega,x)e_a\in M\widehat{\mathcal O}_Eu_{\rm gr}e_a\qquad(x\in\Lambda_c\cap V_{a+1}),
+\end{align*}
+and $n-1$ vanishes on $u_{\rm gr}e_a$ and on the planes with $b<a$. Thus $(n-1)\Lambda_c\subseteq M\Lambda_c$. By \eqref{f3:eq:eichler-law} the inverse is $n_a(-\omega,-\beta+(\tau_0-\bar\tau_0)h(\omega,\omega))$. Its second coordinate is skew and lies in $M\widehat{\mathcal O}_E$, so the inverse satisfies the same conditions. Hence $n\Lambda_c=\Lambda_c$ and $n\in U_c$, and products of such factors belong to $U_c$.
+
+Conversely let $u\in U_c$ and write $u=n_0(\omega_0,\beta_0)u'$ with $u'=n_1\cdots n_{\rho-1}$. The element $u'$ fixes $e_0^*$, so
+\[
+ (u-1)u_{\rm gr}e_0^*=u_{\rm gr}\omega_0+\gamma_0u_{\rm gr}e_0\in M\Lambda_c,\qquad\gamma_0=\beta_0-\tau_0h(\omega_0,\omega_0).
+\]
+The decomposition of $\Lambda_c$ gives $u_{\rm gr}\omega_0\in M(\Lambda_c\cap V_1)$ and $\gamma_0\in M\widehat{\mathcal O}_E$. Then $h(\omega_0,\omega_0)\in M^2\widehat{\mathcal O}_E$ and $\beta_0\in M\widehat{\mathcal O}_E$. The element $\beta_0/i$ is fixed by conjugation and integral, so $\beta_0\in M\,i\,\mathcal O_F$. The first part shows $n_0(\omega_0,\beta_0)\in U_c$, hence $u'\in U_c$. The element $u'$ preserves $V_1$ and $\Lambda_c\cap V_1$ with the same congruence, and $V_1$ with this lattice has the structure of $Y_0$ with $\rho-1$ hyperbolic planes. Induction on $\rho$ proves \eqref{f3:eq:lattice-coordinates} for all $a$. Finally $\bar u_{\rm gr}u_{\rm gr}=1$ gives $h(\omega_a,e_{a+1})=h(u_{\rm gr}\omega_a,u_{\rm gr}e_{a+1})$. The vector $u_{\rm gr}e_{a+1}$ belongs to $\Lambda_c\cap V_{a+1}$, also for $a+1=\rho$, where it is $u_{\rm gr}z$. The integrality of $\Lambda_c$ therefore gives $h(\omega_a,e_{a+1})\in M\widehat{\mathcal O}_E$ and $\sigma_0(u)\in M\widehat{\mathcal O}_E\cap E=M\mathcal O_E$.
+\end{proof}
+In particular the finite Bessel character $\chi_f(u)=\psi_{E,f}(-\sigma_0(u)/(M\Delta_E))$ is trivial on $U_c$, since $\Delta_E^{-1}\mathcal O_E$ is the inverse different.
+
+We next fix the measures at the real places. Put $\mathfrak d_E=|\operatorname{disc}(E)|$ and $V_E=2^f\mathfrak d_E^{-1/2}$, so that the image of $\mathcal O_E$ in $E\otimes_\Q\mathbb R=\C^\Phi$ has covolume $V_E^{-1}$ for Lebesgue measure. For $\tau\in\Phi$ and $0\le a\le\rho$ put $r_{\tau a}=|t_\tau|^{2(\rho-a)}/N$. Let $J_1=d_\tau^*Jd_\tau$ be the real Bessel Gram matrix of Section~\ref{sec:bessel-poincare}, which does not depend on $\tau$, let $G_1=U(J_1)$ and let $U_1\subset G_1$ be the unipotent radical of the flag stabilizer. We identify $G_Y(F\otimes_\Q\mathbb R)$ with $G_\infty:=\prod_{\tau\in\Phi}G_1$ by $g\mapsto(d_\tau^{-1}g_\tau d_\tau)_{\tau\in\Phi}$ and write $\gamma_\infty$ for the image of a rational element. Rational left translation becomes $y\mapsto\gamma_\infty y$ in this coordinate. Formula \eqref{f3:eq:eichler} with $h_1(x,x')=x^*J_1x'$ in place of $h$ defines the Eichler maps of $J_1$, and \eqref{f3:eq:unipotent-product} gives coordinates $(\omega'_{\tau a},\beta'_{\tau a})\in\C^{d_a}\times i\mathbb R$ on each factor $U_1$. We write $du$ for the product of the Lebesgue measures in these coordinates on $U_\infty:=\prod_{\tau\in\Phi}U_1$. The triangular multiplication law \eqref{f3:eq:unipotent-product} has Jacobian one in these successive coordinates, so this is a Haar measure. For a fixed Haar measure $dy$ on $G_\infty$ the quotient measure $d\dot y$ on $U_\infty\backslash G_\infty$ satisfies $\int_{G_\infty}q\,dy=\int_{U_\infty\backslash G_\infty}\int_{U_\infty}q(uy)\,du\,d\dot y$.
+
+\begin{proposition}[Unipotent covolume and the fiber integral]\label{f3:prop:covolume}
+Let $c\in\mathcal C_X$. The image of $U_c$ in $U_\infty$ is a discrete cocompact subgroup. Its covolume for the measure $du$ is
+
+\begin{equation}\label{f3:eq:covolume}
+ \nu=M^{f\rho(2k+2\rho+1)}\,V_E^{-\rho(k+\rho)}\,\mathfrak d_E^{\rho/4}
+ \prod_{\tau\in\Phi}\prod_{a=0}^{\rho-1}r_{\tau a}^{-(k+2(\rho-a))} ,
+\end{equation}
+which does not depend on $c$. If $\beta_c\ge0$ is a measurable function on $G_\infty$ with $\sum_{u\in U_c}\beta_c(u_\infty y)=1$ for every $y$, then
+
+\begin{equation}\label{f3:eq:fiber-integral}
+ \int_{U_\infty}\beta_c(uy)\,du=\nu\qquad(y\in G_\infty).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first compute the transport of one factor. Put $c_{\tau a}=N^{-1/2}t_\tau^{\rho-a}$, so that $d_\tau e_a=c_{\tau a}e_a$. Since $h(v,d_\tau x)=h_1(d_\tau^{-1}v,x)$ and $h(e_a,d_\tau x)=c_{\tau a}^{-1}h_1(e_a,x)$, formula \eqref{f3:eq:eichler} gives
+
+\begin{equation}\label{f3:eq:transport}
+ d_\tau^{-1}n_a(\omega,\beta)d_\tau=n_a(\omega',\beta'),\qquad
+ \omega'=c_{\tau a}^{-1}d_\tau^{-1}\omega,\quad\beta'=c_{\tau a}^{-2}\beta ,
+\end{equation}
+where the right side is the Eichler map of $J_1$. On $V_{a+1}$ the matrix $d_\tau$ has determinant $N^{-1/2}$. The entries on each later hyperbolic pair multiply to one, the entries on $X_0$ equal one, and the entry on $z$ is $N^{-1/2}$. The complex-linear map $\omega\mapsto\omega'$ on $\C^{d_a}$ therefore has determinant $c_{\tau a}^{-d_a}N^{1/2}$, and the real Jacobian of $(\omega,\beta)\mapsto(\omega',\beta')$ is
+
+\begin{equation}\label{f3:eq:floor-jacobian}
+ \bigl(c_{\tau a}^{-d_a}N^{1/2}\bigr)^2c_{\tau a}^{-2}
+ =N^{d_a+2}|t_\tau|^{-2(\rho-a)(d_a+1)}=N\,r_{\tau a}^{-(k+2(\rho-a))},
+\end{equation}
+since $d_a+1=k+2(\rho-a)$.
+
+Next we compute two covolumes in the rational coordinates. For $T\in\operatorname{GL}_q(\mathbb A_{E,f})$ put $|T|=\prod_w|\det T_w|_w$, with the absolute values normalized by the residue cardinalities. The lattice $E^q\cap T\widehat{\mathcal O}_E^{\,q}$ in $\C^{\Phi\times q}$ has covolume $V_E^{-q}|T|^{-1}$. Indeed, choose a positive integer $n_0$ with $n_0\widehat{\mathcal O}_E^{\,q}\subseteq T\widehat{\mathcal O}_E^{\,q}$. The Chinese remainder theorem identifies the quotient of the two rational lattices with $\prod_wT_w\mathcal O_{E_w}^q/n_0\mathcal O_{E_w}^q$, of order $\prod_w|n_0|_w^{-q}|\det T_w|_w=n_0^{2fq}|T|$, while $n_0\mathcal O_E^q$ has covolume $n_0^{2fq}V_E^{-q}$. By Lemma~\ref{f3:lem:unipotent-lattice} the coordinate $\omega_a$ of $U_c$ ranges over the lattice
+\[
+ \mathfrak L_{c,a}:=\{\omega\in V_{a+1}:u_{\rm gr}\omega\in M(\Lambda_c\cap V_{a+1})\}.
+\]
+Its matrix $T$ is $u_{\rm gr}^{-1}M$ times the matrix of a basis of $\Lambda_c\cap V_{a+1}$. By Lemma~\ref{f3:lem:lattice} the latter has determinant $u_{\rm gr}^{2(\rho-a-1)}\det(a_c)\,u_{\rm gr}\bar\pi^{-1}$. An idele $t$ with $t\bar t=1$ satisfies $\prod_w|t_w|_w=1$, because conjugation permutes the places. This applies to $u_{\rm gr}$ and to $\det a_c$, while $\prod_w|M|_w=M^{-2f}$ and $\prod_w|\bar\pi|_w=N^{-f}$. Hence
+
+\begin{equation}\label{f3:eq:free-covolume}
+ \operatorname{covol}(\mathfrak L_{c,a})=V_E^{-d_a}M^{2fd_a}N^{-f}.
+\end{equation}
+The coordinate $\beta_a$ ranges over $M\,i\,\mathcal O_F\subset(i\mathbb R)^\Phi$. The extension $E/F$ is unramified at all finite places by Lemma~\ref{lem:finite-frames}, so $\mathfrak d_E=\operatorname{disc}(F)^2$, and
+
+\begin{equation}\label{f3:eq:skew-covolume}
+ \operatorname{covol}(M\,i\,\mathcal O_F)=M^f\operatorname{disc}(F)^{1/2}=M^f\mathfrak d_E^{1/4}.
+\end{equation}
+
+By Lemma~\ref{f3:lem:unipotent-lattice}, $U_c\cap N_a$ corresponds to $\mathfrak L_{c,a}\times M\,i\,\mathcal O_F$. Choose half-open fundamental parallelepipeds $\mathfrak F_\omega$ and $\mathfrak F_\beta$ for the two lattices. For $(\omega,\beta)$ in the real points of $N_a$, the law \eqref{f3:eq:eichler-law} shows that a unique $\omega_0\in\mathfrak L_{c,a}$ moves the first coordinate of $n_a(\omega_0,\beta_0)n_a(\omega,\beta)$ into $\mathfrak F_\omega$, and then a unique $\beta_0$ moves the second coordinate into $\mathfrak F_\beta$. Thus $\mathfrak F_\omega\times\mathfrak F_\beta$ is a fundamental domain for $U_c\cap N_a$ in $N_a(F\otimes\mathbb R)$. The same lemma and \eqref{f3:eq:unipotent-product} give $U_c=(U_c\cap N_0)\rtimes(U_c\cap U')$, where $U'=N_1\cdots N_{\rho-1}$ normalizes $N_0$ and preserves its Haar measure. If $\mathfrak F_0$ and $\mathfrak F'$ are fundamental domains for the two factors, then for $u=nu'$ a unique element of $U_c\cap U'$ moves $u'$ into $\mathfrak F'$ and a unique element of $U_c\cap N_0$ then moves the $N_0$-coordinate into $\mathfrak F_0$. Induction on $\rho$ gives a fundamental domain for $U_c$ that is a product of the parallelepipeds in the coordinates \eqref{f3:eq:unipotent-product}. In particular the image of $U_c$ is discrete and cocompact. By \eqref{f3:eq:transport} and \eqref{f3:eq:floor-jacobian} the measure $du$ of this domain is
+\begin{align*}
+ \nu&=\prod_{a=0}^{\rho-1}\Bigl[V_E^{-d_a}M^{2fd_a}N^{-f}\cdot M^f\mathfrak d_E^{1/4}\cdot
+ \prod_{\tau\in\Phi}N\,r_{\tau a}^{-(k+2(\rho-a))}\Bigr]\\
+ &=M^{f\sum_a(2d_a+1)}V_E^{-\sum_ad_a}\mathfrak d_E^{\rho/4}
+ \prod_{\tau\in\Phi}\prod_{a=0}^{\rho-1}r_{\tau a}^{-(k+2(\rho-a))}.
+\end{align*}
+The factors $N^{-f}$ and $N^{f}$ cancel at each floor. The sums are $\sum_{a<\rho}d_a=\rho(k+\rho)$ and $\sum_{a<\rho}(2d_a+1)=\rho(2k+2\rho+1)$, which proves \eqref{f3:eq:covolume}.
+
+For \eqref{f3:eq:fiber-integral}, let $\mathfrak F$ be the fundamental domain. Tonelli's theorem and the partition identity give
+\[
+ \int_{U_\infty}\beta_c(uy)\,du=\int_{\mathfrak F}\sum_{\gamma\in U_c}\beta_c(\gamma_\infty uy)\,du=\operatorname{vol}(\mathfrak F)=\nu .
+\]
+\end{proof}
+Since $r_{\tau\rho}=1/N$, the product in \eqref{f3:eq:covolume} equals $N^{-kf}\Lambda^{-1}$ with $\Lambda=\prod_{\tau\in\Phi}\prod_{a=0}^{\rho}r_{\tau a}^{k+2(\rho-a)}$, so that
+
+\begin{equation}\label{f3:eq:covolume-lambda}
+ \nu=U_0N^{-kf}V_E^{-\rho(k+\rho)}\mathfrak d_E^{\rho/4}\Lambda^{-1},\qquad U_0=M^{f\rho(2k+2\rho+1)} .
+\end{equation}
+This is the value of $\nu$ in the normalization \eqref{eq:bessel-normalized-map} and in Section~\ref{sec:open-pairing}. A measurable fundamental domain for the free action of $U_c$ on $G_\infty$ gives a cutoff $\beta_c$ with the partition property, and \eqref{f3:eq:fiber-integral} holds for every such cutoff.
+
+\subsubsection{The real Bessel vector}\label{f3:sec:real-bessel}
+We work at one real place and write $H_1=U(k)\subset G_1$ for the unitary group of $X_0\otimes\C$, embedded by $j_X$, and $R_1=U_1\rtimes H_1$. The real Bessel character is $\psi_1(u)=\exp(\sigma(u)-\overline{\sigma(u)})$, where $\sigma$ is the simple-root coordinate of $U_1$ in the basis of $J_1$. It is invariant under conjugation by $H_1$. Let $\tau_1$ be an irreducible unitary representation of $H_1$ on $\C^{I_1}$ and put $\pi_1(uh)=\psi_1(u)\tau_1(h)$, a unitary representation of $R_1$. Let $dh$ be the probability Haar measure on $H_1$ and $ds=du\,dh$ the Haar measure on $R_1$. Conjugation by $H_1$ preserves $du$, because it acts unitarily on the $X_0$-coordinates of each $\omega$ and trivially on the others. The group $R_1$ is therefore unimodular, and for measurable $q\ge0$ and $x\in G_1$
+
+\begin{equation}\label{f3:eq:bessel-unfold}
+ \int_{U_1\backslash G_1}\int_{R_1}q(xsy)\,ds\,d\dot y
+ =\int_{H_1}\int_{G_1}q(xhg)\,dg\,dh=\int_{G_1}q(g)\,dg .
+\end{equation}
+We use the operator norm $\|g\|$ of $g\in G_1$ on $\C^r$ with its standard Euclidean norm. Since $J_1=J_1^*=J_1^{-1}$ and $g^{-1}=J_1g^*J_1$, we have $\|g^{-1}\|=\|g\|\ge1$.
+
+\begin{lemma}[Packing]\label{f3:lem:packing}
+Let $S$ be a closed subgroup of $G_1$ with right Haar measure $\mu_S$, let $x,z\in G_1$, and put $B_x=\{s\in S:\|x^{-1}sx-1\|\le1\}$. For every integer $A>8r^2$,
+\[
+ \int_S\bigl(2/\|x^{-1}sxz\|\bigr)^A\,d\mu_S(s)\le16^A\mu_S(B_x)<\infty .
+\]
+\end{lemma}
+\begin{proof}
+Write $j(s)=x^{-1}sx$ and fix $T\ge1$. Choose a maximal subset $\{j(s_i)z\}$ of $\{j(s)z:\|j(s)z\|\le T\}$ whose points have mutual distance greater than $T^{-1}$ in the operator norm. The balls of radius $(2T)^{-1}$ about these points are disjoint and lie in the ball of radius $T+1$ in the real vector space $M_r(\C)$ of dimension $2r^2$, so there are at most $(2T(T+1)+1)^{2r^2}\le(5T^2)^{2r^2}$ points. For $s$ with $\|j(s)z\|\le T$ choose $i$ with $\|j(s)z-j(s_i)z\|\le T^{-1}$. Then
+\[
+ \|j(ss_i^{-1})-1\|\le\|j(s)z-j(s_i)z\|\,\|(j(s_i)z)^{-1}\|\le T^{-1}T=1,
+\]
+so $s\in B_xs_i$. Right invariance gives $\mu_S\{s:\|j(s)z\|\le T\}\le(5T^2)^{2r^2}\mu_S(B_x)$. The set $B_x$ is compact because $S$ is closed. Since $\|j(s)z\|\ge1$,
+\begin{align*}
+ \int_S\|j(s)z\|^{-A}d\mu_S(s)
+ &=\int_1^\infty At^{-A-1}\mu_S\{s:\|j(s)z\|\le t\}\,dt\\
+ &\le5^{2r^2}\frac{A}{A-4r^2}\mu_S(B_x)\le2\cdot5^{2r^2}\mu_S(B_x).
+\end{align*}
+Multiplying by $2^A$ and using $2\cdot5^{2r^2}\le8^{A}$ proves the bound.
+\end{proof}
+
+\begin{proposition}[Bessel average of an integrable idempotent]\label{f3:prop:bessel-average}
+Let $c$ be a continuous function on $G_1$ and $\mathfrak d_1>0$. Suppose that for some integer $A>8r^2$
+
+\begin{equation}\label{f3:eq:kernel-hypotheses}
+ |c(g)|\le(2/\|g\|)^A,\qquad e*e=e,\qquad e(g^{-1})=\overline{e(g)}\qquad(e:=\mathfrak d_1c),
+\end{equation}
+where $(\varphi*\varphi')(x)=\int_{G_1}\varphi(xg^{-1})\varphi'(g)\,dg$. For $x\in G_1$ and a unit vector $e_0\in\C^{I_1}$ put
+\[
+ W_x(y):=\int_{R_1}c(x^{-1}sy)\,\pi_1(s)^{-1}e_0\,ds\qquad(y\in G_1).
+\]
+The integral converges absolutely and $W_x$ is bounded and continuous. Moreover
+
+\begin{gather}
+ W_x(sy)=\pi_1(s)W_x(y)\quad(s\in R_1),\qquad W_x*e=W_x,\label{f3:eq:bessel-law}\\
+ \mathfrak d_1\int_{U_1\backslash G_1}\|W_x(y)\|^2\,d\dot y=\langle e_0,W_x(x)\rangle .\label{f3:eq:period-identity}
+\end{gather}
+\end{proposition}
+\begin{proof}
+Lemma~\ref{f3:lem:packing} with $S=R_1$ and $z=x^{-1}y$ gives
+\[
+ \int_{R_1}|c(x^{-1}sy)|\,ds\le16^A\mu_{R_1}(B_x)=:C_x\qquad(y\in G_1),
+\]
+so the integral converges absolutely and $\|W_x(y)\|\le C_x$. For $y$ near $y_0$ the inequality $\|x^{-1}sy_0\|\le\|x^{-1}sy\|\,\|y^{-1}y_0\|$ bounds the integrand at $y$ by $\|y^{-1}y_0\|^A(2/\|x^{-1}sy_0\|)^A$, and dominated convergence gives continuity. The substitution $s\mapsto ss'^{-1}$ in the defining integral, with the right invariance of $ds$, gives the first identity of \eqref{f3:eq:bessel-law}.
+
+The same lemma with $S=G_1$ shows $c\in L^1(G_1)$. For the second identity we have
+\[
+ \int_{G_1}\int_{R_1}|c(x^{-1}syg^{-1})|\,|e(g)|\,ds\,dg\le C_x\|e\|_1<\infty ,
+\]
+so Fubini's theorem applies to $(W_x*e)(y)$. The inner integral in $g$ is $(c*e)(x^{-1}sy)$, and $c*e=\mathfrak d_1^{-1}e*e=c$. This gives $W_x*e=W_x$.
+
+Put $\Phi(g)=\overline{e(x^{-1}g)}\langle e_0,W_x(g)\rangle$, an integrable function on $G_1$ with $\int|\Phi|\le C_x\|e\|_1$. The inner product is conjugate-linear in its first variable. By the first identity of \eqref{f3:eq:bessel-law} and unitarity of $\pi_1$,
+\begin{align*}
+ \int_{R_1}\Phi(sy)\,ds
+ &=\mathfrak d_1\int_{R_1}\overline{c(x^{-1}sy)}\,\langle\pi_1(s)^{-1}e_0,W_x(y)\rangle\,ds\\
+ &=\mathfrak d_1\langle W_x(y),W_x(y)\rangle .
+\end{align*}
+Integrate over $U_1\backslash G_1$ and apply \eqref{f3:eq:bessel-unfold} with $x=1$. The substitution $g=xa$ and the relation $\overline{e(a)}=e(a^{-1})$ give
+\[
+ \mathfrak d_1\int_{U_1\backslash G_1}\|W_x\|^2d\dot y=\int_{G_1}\Phi
+ =\Bigl\langle e_0,\int_{G_1}W_x(xa)e(a^{-1})\,da\Bigr\rangle=\langle e_0,(W_x*e)(x)\rangle ,
+\]
+which equals $\langle e_0,W_x(x)\rangle$ by the second identity of \eqref{f3:eq:bessel-law}.
+\end{proof}
+
+\begin{lemma}[Orthonormality from the Bessel law]\label{f3:lem:schur}
+Let $\tau_1$ be an irreducible unitary representation of the compact group $H_1$ on $\C^{I_1}$. Let $W:G_1\to\C^{I_1}$ be a continuous function with $W(uhy)=\psi_1(u)\tau_1(h)W(y)$ for $u\in U_1$, $h\in H_1$, and with $0<\|W\|_2^2:=\int_{U_1\backslash G_1}\|W\|^2d\dot y<\infty$. Then
+\[
+ \int_{U_1\backslash G_1}W_i(y)\overline{W_j(y)}\,d\dot y=\frac{\|W\|_2^2}{|I_1|}\,\delta_{ij}\qquad(i,j\in I_1).
+\]
+\end{lemma}
+\begin{proof}
+The matrix $\mathcal G=\int_{U_1\backslash G_1}W(y)W(y)^*d\dot y$ is well defined because $|\psi_1|=1$. Conjugation by $h\in H_1$ preserves $du$ and left translation preserves $dy$, so $\dot y\mapsto h\dot y$ preserves $d\dot y$. The transformation law gives
+\[
+ \mathcal G=\int_{U_1\backslash G_1}W(hy)W(hy)^*d\dot y=\tau_1(h)\,\mathcal G\,\tau_1(h)^* .
+\]
+Thus $\mathcal G$ commutes with $\tau_1(H_1)$. Schur's lemma makes $\mathcal G$ a scalar matrix, and its trace is $\|W\|_2^2$.
+\end{proof}
+
+\begin{corollary}[The normalized Bessel vector]\label{f3:cor:normalized-bessel}
+For each $\tau\in\Phi$ let $\tau_{X,\tau}$ be an irreducible unitary representation of $H_1$ on $\C^{I_\tau}$, and let $c_\tau$, $\mathfrak d_\tau$ satisfy \eqref{f3:eq:kernel-hypotheses}. Suppose that for each $\tau$ some $x_\tau\in G_1$ and unit vector $e_{0,\tau}$ satisfy $\langle e_{0,\tau},W_{x_\tau}(x_\tau)\rangle\ne0$. Put $I_X=\prod_{\tau\in\Phi}I_\tau$ and
+\[
+ W(y):=\bigotimes_{\tau\in\Phi}\left(\frac{|I_\tau|\,\mathfrak d_\tau}{\langle e_{0,\tau},W_{x_\tau}(x_\tau)\rangle}\right)^{1/2}W_{x_\tau}(y_\tau)\qquad(y\in G_\infty).
+\]
+Then $W$ is bounded and continuous, $W(uhy)=\prod_\tau\psi_1(u_\tau)\bigotimes_\tau\tau_{X,\tau}(h_\tau)W(y)$, the coordinates of $W$ are orthonormal in $L^2(U_\infty\backslash G_\infty,d\dot y)$, and $W*\bigotimes_\tau\mathfrak d_\tau c_\tau=W$.
+\end{corollary}
+\begin{proof}
+By \eqref{f3:eq:period-identity} the number $\langle e_{0,\tau},W_{x_\tau}(x_\tau)\rangle$ equals $\mathfrak d_\tau\|W_{x_\tau}\|_2^2$, so it is positive and the factor at $\tau$ has squared norm $|I_\tau|$. Proposition~\ref{f3:prop:bessel-average} gives the transformation law and the reproducing identity at each place, and Lemma~\ref{f3:lem:schur} gives the orthonormality of the coordinates at each place. The quotient measure on $U_\infty\backslash G_\infty$ is the product of the local quotient measures, so the tensor product has orthonormal coordinates.
+\end{proof}
+For a rational element $\gamma=u\delta$ with $u\in U(F)$ and $\delta\in U(X_0)(F)$, the matrix $d_\tau$ commutes with $j_X(\tau(\delta))$, and conjugation by $d_\tau$ multiplies each simple-root coordinate by $t_\tau^{-1}$. With the standard additive character $\psi_E=\psi_\Q\circ\operatorname{Tr}_{E/\Q}$, $\psi_{\Q,\infty}(x)=e^{-2\pi ix}$, this gives
+\[
+ \prod_{\tau\in\Phi}\psi_1\bigl((d_\tau^{-1}ud_\tau)\bigr)
+ =\prod_{\tau\in\Phi}\exp\Bigl(4\pi i\operatorname{Re}\tau\Bigl(\frac{\sigma_0(u)}{M\Delta_E}\Bigr)\Bigr)
+ =\psi_{E,\infty}\Bigl(-\frac{\sigma_0(u)}{M\Delta_E}\Bigr)=\chi_f(u_f)^{-1},
+\]
+by the product formula for $\psi_E$. The law of Corollary~\ref{f3:cor:normalized-bessel} is therefore $W(\gamma_\infty y)=M_\gamma W(y)$ with the matrix $M_\gamma$ of Proposition~\ref{prop:bessel-covariance}.
+
+We also fix the coordinates on the source. For each $\tau\in\Phi$ the Gram matrix $G_{\lambda_\tau}$ of the value space is positive definite, and we choose an invertible matrix $\mathcal A_\tau$ with $\mathcal A_\tau^*\mathcal A_\tau=G_{\lambda_\tau}$. The value representation satisfies $R_{\lambda_\tau}(g)^*G_{\lambda_\tau}R_{\lambda_\tau}(g)=G_{\lambda_\tau}$ for unitary $g$, by the defining unitary invariance of the Weyl Gram form. Hence
+\[
+ \tau_{X,\tau}(g):=\overline{\mathcal A_\tau R_{\lambda_\tau}(\bar g)\mathcal A_\tau^{-1}}\qquad(g\in H_1)
+\]
+is a unitary representation of $H_1$ on $\C^{I_\tau}$, where $I_\tau$ indexes the value coordinates. It is irreducible, since $R_{\lambda_\tau}$ is a one-row Weyl module or the trivial representation. With $\mathcal A=\bigotimes_{\tau\in\Phi}\mathcal A_\tau$ this choice gives $\mathcal AR((\tau(\bar\delta))_\tau)=\overline{M_\delta}\mathcal A$ for $\delta\in U(X_0)(F)$. The classes at level $K_X$ have trivial stabilizers by Lemma~\ref{lem:free-level}, so
+\[
+ X\longrightarrow\C^{\mathcal C_X\times I_X},\qquad\phi\longmapsto(\mathcal A\phi(a_c))_{c\in\mathcal C_X}
+\]
+is a linear isomorphism. It is an isometry for the Petersson product \eqref{eq:definite-petersson} on $X$ and the standard metric on the coefficient space. We use this metric for the adjoint $B^*$, and the Poincar\'e map $\mathcal P$ of Section~\ref{sec:bessel-poincare} is the map with $\mathcal Pe_{ci}=\sum_{\gamma\in G_Y(F)}f_{ci}(\gamma\,\cdot)$ in these coordinates.
+
+Put $a_*=r^3f$ for the decay exponent used in the following estimates.
+
+\subsubsection{The prescribed coefficient and the stationary frame}\label{f3:sec:stationary}
+Fix $\tau\in\Phi$. We use the parameter of Section~\ref{det-sec:A3} at the place $w=\tau$. Its index set is $X\sqcup M$ with $X=\{0,\ldots,k-2\}$ and $M=\{0,\ldots,m-1\}$, the sign is $+$ on $X$ and $(-1)^a$ at $a\in M$, and $J$ denotes the diagonal sign matrix on $\C^{X\sqcup M}$, of size $r$. The parameter is
+\[
+ \lambda_{X,i}=\tfrac k2-1-i\quad(0\le i\le k-2),\qquad\lambda_{M,a}=-\kappa_\tau-2(a+1)r^8\quad(0\le a<m).
+\]
+Put $\varkappa_\tau=\kappa_\tau+r^8$, which is the number $B$ of Section~\ref{det-sec:A3}. By Lemma~\ref{det-lem:steep}, the lowest type $\Lambda$ of $\lambda$ vanishes on $X$, its values $\Lambda_a$ at $a\in M$ are integers with $-\varkappa_\tau\ge\Lambda_0>\Lambda_1>\cdots>\Lambda_{m-1}\ge-3\varkappa_\tau$, and $\gamma(\lambda)\ge r^8$, $|\lambda_i|\le3\varkappa_\tau$. We write $\Lambda$ also for the diagonal matrix with these entries and $\Lambda_M$ for its block on $\C^M$. Let $J_M=\operatorname{diag}((-1)^a)$ and $\langle u,u'\rangle=u^*Ju'$.
+
+We transport this parameter to the real Bessel group $G_1=U(J_1)$ of Section~\ref{f3:sec:covolume}. The matrix $J_1$ is Hermitian with $J_1^2=1$. Its eigenvalue $+1$ has the eigenvectors $x'_i$, $y$ and $2^{-1/2}(e_a+e_a^*)$, and its eigenvalue $-1$ has the eigenvectors $z$ and $2^{-1/2}(e_a-e_a^*)$. Choose a unitary matrix $C$ from $\C^r$ in the Bessel basis to $\C^{X\sqcup M}$ with $C^*JC=J_1$ and $Cx'_i$ equal to the basis vector with index $i-1\in X$. Then $g\mapsto CgC^{-1}$ is an isomorphism $G_1\to U(J)$ that preserves the operator norm. The discrete series of $G_1$ used to construct the Bessel vector is $\pi_\lambda\circ\operatorname{Ad}(C)$, and its coefficient at the selected vector of minimal compact type is
+
+\begin{equation}\label{f3:eq:prescribed-coefficient}
+ c_\tau(g):=\psi_\lambda(CgC^{-1})\qquad(g\in G_1).
+\end{equation}
+Another choice of $C$ changes $c_\tau$ by a conjugation with an element of the maximal compact subgroup, which does not change the equivalence class of the representation. Let $\mathfrak d_\tau=(\int_{G_1}|c_\tau|^2dy)^{-1}$.
+
+The value representation $\tau_{X,\tau}$ of Section~\ref{f3:sec:real-bessel} has a distinguished vector. The Gram matrix $G_{\lambda_\tau}$ of the one-row Weyl space of degree $a_\tau$ is the diagonal matrix \eqref{eq:one-row-weyl}, with entry one at the monomial $\alpha_y$ of the last variable. Write $\mathcal A_\tau=U_\tau G_{\lambda_\tau}^{1/2}$ with $U_\tau$ unitary. The entries of $S_{\lambda_\tau}$ are integer polynomials, so $\tau_{X,\tau}(h)=\overline{U_\tau}\,G_{\lambda_\tau}^{1/2}S_{\lambda_\tau}(h)G_{\lambda_\tau}^{-1/2}\,\overline{U_\tau}^{-1}$. For the unit vector $e_{0,\tau}=\overline{U_\tau}e_{\alpha_y}$ and $h\in H_1$ with matrix $(h_{ij})$ in the basis $x'_1,\ldots,x'_{k-1},y$ we obtain
+
+\begin{equation}\label{f3:eq:source-coefficient}
+ \langle e_{0,\tau},\tau_{X,\tau}(h)e_{0,\tau}\rangle=S_{\lambda_\tau}(h)_{\alpha_y\alpha_y}=h_{yy}^{\,a_\tau},
+\end{equation}
+because the coefficient of $Y_y^{a_\tau}$ in $(\sum_ih_{yi}Y_i)^{a_\tau}$ is $h_{yy}^{a_\tau}$. Let $\Lambda'$ be the diagonal matrix on $X_0\otimes\C$ with entry $a_\tau$ at $y$ and zero on $X'$. On the compact group $H_1=U(k)$ the function \eqref{f3:eq:source-coefficient} is $m_{\Lambda'}$. By the orthogonality relations of $H_1$ this is the function $\psi_{\lambda'}$ of \eqref{det-eq:FJ} for the definite sign matrix and the parameter $\lambda'$ with $\lambda'_y=a_\tau+\frac{k-1}2$ and $\lambda'_{x'_i}=\frac{k-1}2-i$. Its entries have absolute value at most $a_\tau+k$.
+
+\begin{lemma}[The stationary frame]\label{f3:lem:stationary-frame}
+Put $D_*=a_\tau+3\varkappa_\tau$. There are vectors $v_0,\ldots,v_{2\rho}$ and $y_*$ in $\mathbb R^M\subset\C^M$ with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item $\langle v_a,v_b\rangle=0$ for $a+b<2\rho$ and $\langle v_a,v_{2\rho-a}\rangle=-1$ for $0\le a\le2\rho$.
+\item $\langle y_*,y_*\rangle=1$ and $\langle y_*,v_a\rangle=0$ for $0\le a\le2\rho$.
+\item $\Lambda_Mv_a=v_{a+1}$ for $0\le a<2\rho$, and $\langle y_*,\Lambda_My_*\rangle=a_\tau$.
+\item The Euclidean norms satisfy $\|v_a\|^2\le mD_*^{2m}$ and $\|y_*\|^2\le mD_*^{2m}$.
+\end{enumerate}
+There is a linear isomorphism $\Xi:\C^r\to\C^{X\sqcup M}$ with $\Xi^*J\Xi=J_1$ such that $\Xi x'_i$ is the basis vector with index $i-1\in X$, and
+
+\begin{equation}\label{f3:eq:frame-isometry}
+ \Xi y=y_*,\quad\Xi e_a=v_a\ (a<\rho),\quad\Xi z=v_\rho,\quad
+ \Xi e_a^*\in-v_{2\rho-a}+\operatorname{span}\{v_c:c<2\rho-a\}\ (a<\rho).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\mathsf p(t)=\prod_{a\in M}(t-\Lambda_a)$ and $\mathsf q(t)=t-a_\tau$. For a real polynomial $F$ let $[F]\in\mathbb R^M$ be the vector with coordinates $F(\Lambda_a)\,|\mathsf p'(\Lambda_a)\mathsf q(\Lambda_a)|^{-1/2}$. The numbers $\Lambda_a$ decrease, so $\mathsf p'(\Lambda_a)$ has the sign $(-1)^a$, and $\mathsf q(\Lambda_a)<0$ because $\Lambda_a<0\le a_\tau$. Hence
+\[
+ \langle[F],[G]\rangle=-\sum_{a\in M}\frac{F(\Lambda_a)G(\Lambda_a)}{\mathsf p'(\Lambda_a)\mathsf q(\Lambda_a)} .
+\]
+We use the partial fraction identities
+
+\begin{equation}\label{f3:eq:partial-fractions}
+ \sum_{a\in M}\frac{A(\Lambda_a)}{\mathsf p'(\Lambda_a)}=\text{the coefficient of }t^{m-1}\text{ in }A\quad(\deg A\le m-1),\qquad
+ \sum_{a\in M}\frac1{\mathsf p'(\Lambda_a)(t-\Lambda_a)}=\frac1{\mathsf p(t)} .
+\end{equation}
+Put $v_a=[t^a\mathsf q]$ for $0\le a\le2\rho$ and $y_*=\mathsf p(a_\tau)^{1/2}[1]$, where $\mathsf p(a_\tau)>0$. For $a+b\le2\rho$ the polynomial $t^{a+b}\mathsf q$ has degree at most $2\rho+1=m-1$, so $\langle v_a,v_b\rangle$ is minus the coefficient of $t^{m-1}$ in $t^{a+b}\mathsf q$, which proves (i). Likewise $\langle y_*,v_a\rangle=-\mathsf p(a_\tau)^{1/2}\sum_{j\in M}\Lambda_j^a/\mathsf p'(\Lambda_j)=0$, since $a\le2\rho<m-1$. The second identity in \eqref{f3:eq:partial-fractions} at $t=a_\tau$ gives
+\[
+ \langle y_*,y_*\rangle=-\mathsf p(a_\tau)\sum_{a\in M}\frac1{\mathsf p'(\Lambda_a)(\Lambda_a-a_\tau)}=1 .
+\]
+Multiplication by $t$ corresponds to $\Lambda_M$, that is, $\Lambda_M[F]=[tF]$. This gives the first part of (iii), and with $t=(t-a_\tau)+a_\tau$ and $m\ge2$,
+\[
+ \langle y_*,\Lambda_My_*\rangle=-\mathsf p(a_\tau)\sum_{a\in M}\frac1{\mathsf p'(\Lambda_a)}+a_\tau\langle y_*,y_*\rangle=a_\tau .
+\]
+The numbers $\Lambda_a$ are distinct integers, so $|\mathsf p'(\Lambda_a)|\ge1$, and $1\le|\mathsf q(\Lambda_a)|\le D_*$, $|\Lambda_a|\le D_*$, $\mathsf p(a_\tau)\le D_*^m$. This gives (iv).
+
+The vectors $v_0,\ldots,v_{2\rho}$ are linearly independent, because a polynomial of degree at most $m-1$ that vanishes at the $m$ points $\Lambda_a$ is zero. We define $v'_c$ for $0\le c\le2\rho$ with $v'_c\in v_c+\operatorname{span}\{v_d:d<c\}$ and $\langle v'_c,v'_d\rangle=-\delta_{c+d,2\rho}$ for all $c,d$. Put $v'_c=v_c$ for $c\le\rho$, which is consistent with (i). For $c>\rho$ suppose the $v'_d$ with $d<c$ have this property and put $v'_c=v_c+\sum_{d<c}t_dv'_d$ with real $t_d$. For $e<c$ we get $\langle v'_c,v'_e\rangle=\langle v_c,v'_e\rangle-t_{2\rho-e}$, where the last term is absent when $2\rho-e\ge c$. For $e<2\rho-c$ the product $\langle v_c,v'_e\rangle$ vanishes by (i), and for $e=2\rho-c$ it equals $-1$. For $2\rho-c<e<c$ we choose $t_{2\rho-e}=\langle v_c,v'_e\rangle$. The remaining coefficients are zero except $t_{2\rho-c}$, which changes $\langle v'_c,v'_c\rangle$ by $-2t_{2\rho-c}$ because $\langle v'_{2\rho-c},v'_{2\rho-c}\rangle=0$, and we choose it so that $\langle v'_c,v'_c\rangle=0$. Define $\Xi$ by the first three relations in \eqref{f3:eq:frame-isometry}, by $\Xi x'_i$ as stated and by $\Xi e_a^*=-v'_{2\rho-a}$. The Gram matrix of the images is $J_1$ by (i), (ii) and the construction, and it is nondegenerate, so $\Xi$ is an isomorphism with $\Xi^*J\Xi=J_1$.
+\end{proof}
+
+For $s=uh\in R_1$ with $u\in U_1$ and $h\in H_1$ put $g_s=\Xi s\Xi^{-1}\in U(J)$ and write $h_s=h$. Let $\sigma(s)$ be the simple-root coordinate of $u$, that is, the sum over $0\le a<\rho$ of the coefficient of $e_a$ in $se_{a+1}$, with $e_\rho=z$. It is additive on $R_1$ and $\psi_1(u)=\exp(\sigma(s)-\overline{\sigma(s)})$.
+
+\begin{lemma}[Cancellation of the phases]\label{f3:lem:phase}
+For every $s\in R_1$,
+
+\begin{equation}\label{f3:eq:phase}
+ \operatorname{tr}\bigl(\Lambda(g_s-1)\bigr)-\operatorname{tr}\bigl(\Lambda'(h_s-1)\bigr)=\sigma(s)-\overline{\sigma(s)} .
+\end{equation}
+Suppose $\|g_s-1\|<1$, and $\|h_s-1\|<1$ in the case $a_\tau>0$. Then the same identity holds with $\log g_s$ and $\log h_s$ in place of $g_s-1$ and $h_s-1$, where the term with $\Lambda'$ is absent for $a_\tau=0$.
+\end{lemma}
+\begin{proof}
+Let $(f_j)$ be the Bessel basis and $(f_j^\vee)$ the dual basis for $h_1$, so that $e_a^\vee=e_a^*$, $(e_a^*)^\vee=e_a$, $z^\vee=-z$ and $x^\vee=x$ for the orthonormal basis vectors of $X_0$. Since $\Xi$ is an isometry and $\Lambda$ is real and diagonal,
+\[
+ \operatorname{tr}\bigl(\Lambda(g_s-1)\bigr)=\sum_j\langle\Xi f_j^\vee,\Lambda\,\Xi(s-1)f_j\rangle=\sum_j\langle\Lambda\,\Xi f_j^\vee,\Xi(s-1)f_j\rangle .
+\]
+We evaluate the terms with Lemma~\ref{f3:lem:stationary-frame}. The operator $s-1$ maps $e_a$ into $\operatorname{span}\{e_b:b<a\}$ and maps $z$ into $\operatorname{span}\{e_b:b<\rho\}$. By (iii), $\Lambda\Xi(s-1)e_a$ lies in the span of the $v_c$ with $1\le c\le a$, and its coefficient at $v_a$ is the coefficient of $e_{a-1}$ in $se_a$. Since $\Xi e_a^*\in-v_{2\rho-a}+\operatorname{span}\{v_c:c<2\rho-a\}$, property (i) shows that the term $j=e_a$ equals this coefficient. In the same way the term $j=z$ is the coefficient of $e_{\rho-1}$ in $sz$. These terms add up to $\sigma(s)$. The terms with $f_j=x'_i$ vanish because $\Lambda\Xi x'_i=0$. For $f_j=y$ we have $(s-1)y\in(h-1)y+\operatorname{span}\{e_b\}$, the vector $\Lambda y_*$ is orthogonal to $\C^X$, and $\langle\Lambda y_*,v_b\rangle=\langle y_*,v_{b+1}\rangle=0$, so (iii) gives the value $a_\tau(h_{yy}-1)=\operatorname{tr}(\Lambda'(h-1))$.
+
+It remains to treat $f_j=e_a^*$, where the term is $\langle v_{a+1},\Xi(s-1)e_a^*\rangle$. Expand $(s-1)e_a^*$ in the Bessel basis. By (i), (ii) and \eqref{f3:eq:frame-isometry}, the vector $v_{a+1}$ is orthogonal to $\Xi e_b$ for $b<\rho$ and to $\Xi X_0$, and $\langle v_{a+1},\Xi e_c^*\rangle=\delta_{c,a+1}$ for $c>a$, while $\langle v_{a+1},\Xi z\rangle=-\delta_{a+1,\rho}$. For $a<\rho-1$ the term is therefore the coefficient $\sigma_a^*$ of $e_{a+1}^*$ in $se_a^*$, and for $a=\rho-1$ it is minus the coefficient $\varsigma$ of $z$ in $se_{\rho-1}^*$. The relations $h_1(se_a^*,se_{a+1})=0$ and $h_1(se_{\rho-1}^*,sz)=0$ give $\overline{\sigma_a^*}+\sigma_a=0$ and $\sigma_{\rho-1}-\overline{\varsigma}=0$, where $\sigma_a$ is the coefficient of $e_a$ in $se_{a+1}$. These terms add up to $-\overline{\sigma(s)}$, which proves \eqref{f3:eq:phase}.
+
+For the last assertion let $\mathcal F(A,A')=\operatorname{tr}(\Lambda A)-\operatorname{tr}(\Lambda'A')$. The map $s\mapsto(g_s,h_s)$ is a homomorphism, so \eqref{f3:eq:phase} applied to $s^j$ gives $\mathcal F(g_s^j-1,h_s^j-1)=j(\sigma(s)-\overline{\sigma(s)})$. For $q\ge2$ the binomial theorem gives $(g_s-1)^q=\sum_j\binom qj(-1)^{q-j}(g_s^j-1)$, and the same for $h_s$, hence $\mathcal F((g_s-1)^q,(h_s-1)^q)=(\sigma(s)-\overline{\sigma(s)})\sum_j\binom qj(-1)^{q-j}j=0$. Summing the logarithmic series proves the claim.
+\end{proof}
+
+For $s\in R_1$ put
+\[
+ \theta(s)=\psi_\lambda(g_s)\,\overline{h_{s,yy}^{\,a_\tau}}\;\overline{\psi_1(s)},
+\]
+where $\psi_1(s)$ denotes the value of the Bessel character at the unipotent part of $s$. We fix the constants $n_1=4r^2$ and $T_1=3n_1L$ with $L=\log b$, and $\eta=b^{-150n_1}$. The scales of Section~\ref{sec:scales} give, for sufficiently large $x$,
+
+\begin{equation}\label{f3:eq:scale-conditions}
+ \begin{gathered}
+ b\ge2^{72},\qquad\varkappa_\tau\le a,\qquad a_\tau+3\varkappa_\tau\le b^2,\qquad 300r^{3/2}(r+3\varkappa_\tau)+40(a_\tau+1)\le b^3,\\
+ r^8\ge10^{33}T_1^3,\qquad r^8\ge9r^2+3r^3f .
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}[Transport to the identity]\label{f3:lem:bessel-transport}
+Let $s\in R_1$ with $\|g_s-a_{g_s}\|_F\le r_s\le1/100$, where $a_g$ denotes the block-diagonal part. There is $u\in U(X')\subset H_1$ with $\theta(us)=\theta(s)$ and $\|g_{us}-1\|_F\le5r_s$. If $a_\tau>0$, then also $\|h_{us}-1\|_F\le5r_s$.
+\end{lemma}
+\begin{proof}
+Write $g=g_s$, $h=h_s$ and $Y=g-1$. For a real diagonal matrix $W$ the relation $g^*Jg=J$ gives $\operatorname{Re}\operatorname{tr}(WY)=-\frac12\sum_{i,l}W_i\varepsilon_i\varepsilon_l|Y_{li}|^2$, as in the proof of Lemma~\ref{det-lem:transport}. Unitarity of $h$ gives $2\operatorname{Re}(h_{yy}-1)=-\|(h-1)e_y\|^2$. The real part of \eqref{f3:eq:phase} is therefore
+\[
+ \sum_{i\in M}\sum_l(-\Lambda_i)\varepsilon_i\varepsilon_l|Y_{li}|^2+a_\tau\|(h-1)e_y\|^2=0 .
+\]
+The terms with $\varepsilon_l\ne\varepsilon_i$ involve entries of $g-a_g$, and $\varkappa_\tau\le-\Lambda_i\le3\varkappa_\tau$. Hence
+\[
+ \varkappa_\tau\sum_{i\in M}\sum_{l:\varepsilon_l=\varepsilon_i}|Y_{li}|^2+a_\tau\|(h-1)e_y\|^2\le3\varkappa_\tau r_s^2 .
+\]
+The columns of $Y$ with index in $M$ therefore have Frobenius norm at most $2r_s$. The argument in the proof of Lemma~\ref{det-lem:transport} applies without change to the columns with index in $X$. It gives $\|g_{M,X}\|_F^2\le5r_s^2$ and $g_{XX}=u_0P_0$ with $u_0$ unitary, $P_0$ positive and $\|P_0-1\|_F\le5r_s^2$, and with $u=u_0^{-1}\in U(X')$ it gives $\|g_{us}-1\|_F\le5r_s$. Here $g_u$ is $u_0^{-1}$ on $\C^X$ and the identity on $\C^M$, because $\Xi$ maps $X'$ to $\C^X$.
+
+For $x'\in X'$ we have $sx'\in hx'+\operatorname{span}\{e_b\}$, and $\Xi$ maps $y$ and the $e_b$ into $\C^M$, so $g_{XX}$ is the block of $h$ on $X'$. The matrix $h'=uh$ then has the block $P_0$ on $X'$. Unitarity of $h'$ gives $\|h'_{y,X'}\|^2=\operatorname{tr}(1-P_0^2)=\operatorname{tr}(g_{M,X}^*J_Mg_{M,X})\le5r_s^2$, and $\|(h'-1)e_y\|^2=\|(h-1)e_y\|^2\le3r_s^2$ when $a_\tau\ge\varkappa_\tau$. By \eqref{f3:eq:scale-conditions} this holds whenever $a_\tau>0$, since then $a_\tau=a$. Hence $\|h'-1\|_F^2\le25r_s^4+8r_s^2\le25r_s^2$.
+
+The group $U(X')$ fixes $v_\lambda$, because it lies in the Levi subgroup of $K$ that stabilizes the highest weight line and $\Lambda$ vanishes on $X$. It fixes $e_{0,\tau}$ by \eqref{f3:eq:source-coefficient}, and conjugation by $H_1$ does not change $\psi_1$. Hence $\theta(us)=\theta(s)$.
+\end{proof}
+
+\begin{proposition}[Cone inequality]\label{f3:prop:bessel-cone}
+Assume \eqref{f3:eq:scale-conditions}. For every $s\in R_1$,
+\[
+ |\theta(s)|\le2\operatorname{Re}\theta(s)+4\eta\,(2/\|g_s\|)^{8n_1}.
+\]
+\end{proposition}
+\begin{proof}
+Put $\mathsf g=2/\|g_s\|$. If $|\theta(s)|\le\eta\mathsf g^{8n_1}$ there is nothing to prove. Otherwise Theorem~\ref{f3:thm:real-coefficient}(ii) with $A=18n_1\le\gamma(\lambda)$ gives $\mathsf g^{18n_1}\ge|\psi_\lambda(g_s)|\ge|\theta(s)|>\eta\mathsf g^{8n_1}$, so $\mathsf g^{10n_1}>\eta$ and $|\psi_\lambda(g_s)|>\eta^{9/5}=b^{-270n_1}$. The third bound of Proposition~\ref{det-prop:A1} gives $(1+\|g_s-a_{g_s}\|_F^2)^{\gamma(\lambda)}<b^{1080n_1}$, hence $\|g_s-a_{g_s}\|_F^2\le720T_1/\gamma(\lambda)=:r_s^2$. Lemma~\ref{f3:lem:bessel-transport} gives $t=us$ with $\theta(t)=\theta(s)$ and with $g_t-1$ and, for $a_\tau>0$, $h_t-1$ of Frobenius norm at most $\delta=5r_s$. By \eqref{f3:eq:scale-conditions}, $10^{12}\delta T_1\le1$ and $T_1\ge r^2\log(r+a_\tau+3\varkappa_\tau+k+1)$. Lemma~\ref{det-lem:G} applies to $\lambda$ at $g_t$ and, on the compact group $H_1$, to $\lambda'$ at $h_t$. With $\eta'=e^{-100T_1}=b^{-300n_1}$ it gives
+\[
+ \psi_\lambda(g_t)=e^{\operatorname{tr}(\Lambda\log g_t)}(\kappa_1+E_1),\qquad
+ h_{t,yy}^{\,a_\tau}=e^{\operatorname{tr}(\Lambda'\log h_t)}(\kappa_2+E_2),\qquad|E_i|\le\tfrac{\kappa_i}{10}+\eta',
+\]
+with $\kappa_i\in[0,1]$. For $a_\tau=0$ the second factor is one. The traces are purely imaginary, and Lemma~\ref{f3:lem:phase} shows that the exponents cancel against $\overline{\psi_1(t)}$. Hence $\theta(t)=(\kappa_1+E_1)\overline{(\kappa_2+E_2)}$, so $\operatorname{Re}\theta(t)\ge0.79\kappa_1\kappa_2-3.2\eta'$ and $|\theta(t)|\le1.21\kappa_1\kappa_2+3.2\eta'$. These give $|\theta|\le2\operatorname{Re}\theta+25\eta'$, and $25\eta'\le4\eta^{9/5}<4\eta\mathsf g^{8n_1}$.
+\end{proof}
+
+\begin{theorem}[The Bessel period at the stationary point]\label{f3:thm:bessel-period}
+Assume \eqref{f3:eq:scale-conditions}. Let $c_\tau$ be the coefficient \eqref{f3:eq:prescribed-coefficient}, let $e_{0,\tau}$ be the vector of \eqref{f3:eq:source-coefficient}, and put $x_\tau=\Xi^{-1}C\in G_1$. Let $W_{x_\tau}$ be the Bessel average of Proposition~\ref{f3:prop:bessel-average} for $c_\tau$, $\tau_{X,\tau}$ and $e_{0,\tau}$, and $B_{x_\tau}=\{s\in R_1:\|x_\tau^{-1}sx_\tau-1\|\le1\}$.
+\begin{enumerate}[label=(\roman*)]
+\item The pair $(c_\tau,\mathfrak d_\tau)$ satisfies \eqref{f3:eq:kernel-hypotheses} for every integer $A$ with $8r^2<A\le r^8$.
+\item $\mu_{R_1}(B_{x_\tau})\le b^{13r^2}\langle e_{0,\tau},W_{x_\tau}(x_\tau)\rangle$. In particular $\langle e_{0,\tau},W_{x_\tau}(x_\tau)\rangle>0$.
+\item $\inf_{s\in R_1}(1+\|sx_\tau\|)\le b^{5n_B}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Conjugation by the unitary matrix $C$ preserves operator norms and Haar measures, so this is Theorem~\ref{f3:thm:real-coefficient}(ii) and (iii), with $\gamma(\lambda)\ge r^8\ge8r^2+1$.
+
+(ii) We have $x_\tau^{-1}sx_\tau=C^{-1}g_sC$, so $c_\tau(x_\tau^{-1}sx_\tau)=\psi_\lambda(g_s)$ and $\|x_\tau^{-1}sx_\tau-1\|=\|g_s-1\|$. By the definition of $W_{x_\tau}$ and \eqref{f3:eq:source-coefficient},
+\[
+ P:=\langle e_{0,\tau},W_{x_\tau}(x_\tau)\rangle=\int_{R_1}c_\tau(x_\tau^{-1}sx_\tau)\langle e_{0,\tau},\pi_1(s)^{-1}e_{0,\tau}\rangle\,ds=\int_{R_1}\theta(s)\,ds ,
+\]
+and $P\ge0$ by \eqref{f3:eq:period-identity}. Let $\varrho=\min\bigl((12r^{3/2}(r+3\varkappa_\tau))^{-1},(2a_\tau+2)^{-1}\bigr)$ and $B^\varrho=\{s:\|g_s-1\|\le\varrho,\ \|h_s-1\|\le\varrho\}$. On $B^\varrho$, Lemma~\ref{det-lem:near1} gives $|\psi_\lambda(g_s)|\ge\frac12$, and $|h_{s,yy}|^{a_\tau}\ge1-a_\tau\varrho\ge\frac12$, so $|\theta|\ge\frac14$. Proposition~\ref{f3:prop:bessel-cone} and Lemma~\ref{f3:lem:packing} with $S=R_1$, $z=1$ and $A=8n_1$ give
+\[
+ \tfrac14\mu_{R_1}(B^\varrho)\le\int_{R_1}|\theta|\le2P+4\eta\,16^{8n_1}\mu_{R_1}(B_{x_\tau}).
+\]
+Cover the set of pairs of matrices of operator norm at most two in $M_r(\C)\times M_k(\C)$ by at most $(1+20/\varrho)^{2r^2+2k^2}$ balls of radius $\varrho/5$ for the maximum of the two operator norms. If such a ball contains $(g_{s_0},h_{s_0})$ and $(g_s,h_s)$, then $\|g_{s_0}^{-1}g_s-1\|\le\|g_{s_0}\|\,\|g_s-g_{s_0}\|\le\varrho$ and $\|h_{s_0}^{-1}h_s-1\|\le\varrho$, so $s\in s_0B^\varrho$. Every $s\in B_{x_\tau}$ has $\|g_s\|\le2$ and $\|h_s\|=1$. Hence $\mu_{R_1}(B_{x_\tau})\le(1+20/\varrho)^{4r^2}\mu_{R_1}(B^\varrho)\le b^{12r^2}\mu_{R_1}(B^\varrho)$ by \eqref{f3:eq:scale-conditions}. Since $16\,b^{12r^2}\eta\,16^{8n_1}\le\frac12$, we obtain $\mu_{R_1}(B_{x_\tau})\le16b^{12r^2}P\le b^{13r^2}P$. The set $B_{x_\tau}$ contains a neighborhood of the identity, so $P>0$.
+
+(iii) Let $f_0,\ldots,f_{\rho-1}$ be the Gram--Schmidt orthogonalization of $v_0,\ldots,v_{\rho-1}$ for the Euclidean inner product, so that $f_a\in v_a+\operatorname{span}\{v_b:b<a\}$ and $\|f_a\|\le\|v_a\|$. The span $\mathsf A$ of the $v_a$ with $a<\rho$ is totally isotropic. The vectors $f_a^\vee=Jf_a/\|f_a\|^2$ satisfy $\langle f_a^\vee,f_b\rangle=\delta_{ab}$ and $\langle f_a^\vee,f_b^\vee\rangle=\langle f_a,f_b\rangle\|f_a\|^{-2}\|f_b\|^{-2}=0$. Lemma~\ref{f3:lem:stationary-frame}(i) gives $\langle v_{2\rho-a},f_a\rangle=-1$, hence $\|f_a\|\ge\|v_{2\rho-a}\|^{-1}$ and $\|f_a^\vee\|\le\|v_{2\rho-a}\|$. The space $\mathsf A\oplus J\mathsf A$ is stable under $J$, so its orthogonal complement for the Hermitian form is its Euclidean orthogonal complement. Let $\mathsf P$ be the orthogonal projection to this complement. Define $\Xi'$ by $\Xi'e_a=f_a$, $\Xi'e_a^*=f_a^\vee$ and $\Xi'x=\mathsf P\Xi x$ for $x\in X_0\oplus\C z$. For such $x$ the vector $\Xi x$ is orthogonal to $\mathsf A$ for the Hermitian form, so $\mathsf P\Xi x\in\Xi x+\mathsf A$, and $\Xi'$ is an isometry for the Hermitian forms. The element $\Xi^{-1}\Xi'\in G_1$ preserves the flag of the $e_a$, acts unipotently on it and acts trivially on $X_0\oplus\C z$ modulo the span of the $e_a$, so it lies in $U_1$. Hence $x':=\Xi'^{-1}C\in U_1x_\tau$. The identity $\Xi'J_1\Xi'^*=J$ gives $\|\Xi'\|^2\le1+\|\Xi'(1-J_1)\|\,\|\Xi'\|$, and $1-J_1$ vanishes on $X_0$ and maps $e_a\mapsto e_a-e_a^*$, $e_a^*\mapsto e_a^*-e_a$, $z\mapsto2z$. With $M_*^2=mD_*^{2m}$ from Lemma~\ref{f3:lem:stationary-frame}(iv) and $\|\mathsf P\Xi z\|\le\|v_\rho\|$ we get $\|\Xi'(1-J_1)\|_F^2\le(8\rho+4)M_*^2$. Therefore $1+\|x'\|=1+\|\Xi'\|\le2+3n_B^{1/2}M_*\le b^{5n_B}$, by $D_*\le b^2$ and $m=2n_B$.
+\end{proof}
+
+\subsubsection{The normalized length and the majorants}\label{f3:sec:majorants}
+For $y\in G_1$ let $\ell_1(y)=\inf_{s\in R_1}(1+\|sy\|)$, and put
+
+\begin{equation}\label{f3:eq:normalized-length}
+ L_1(y)=\max\bigl(1,\ell_1(y)\,b^{-6n_B}\bigr),\qquad
+ \ell(y)=\prod_{\tau\in\Phi}L_1(y_\tau)\quad(y\in G_\infty).
+\end{equation}
+The function $\ell\ge1$ is the normalized length. It is invariant under left translation by $\prod_\tau R_1$. Let $\chi(t)=\max(0,\min(1,2-2tb^{-6n_B-2}))$ and
+
+\begin{equation}\label{f3:eq:cut}
+ \zeta(y)=\prod_{\tau\in\Phi}\chi\bigl(\ell_1(y_\tau)\bigr),\qquad W^\flat=\zeta W .
+\end{equation}
+Then $0\le\zeta\le1$, $\zeta(y)=1$ when $\ell(y)<b$, and $\zeta(y)=0$ when $\ell_1(y_\tau)\ge b^{6n_B+2}$ for some $\tau$.
+
+The normalization in \eqref{f3:eq:normalized-length} is necessary. Let $\ell^\circ(y)=\prod_\tau\ell_1(y_\tau)$ be the length without normalization, so that $\ell^\circ\ge2^f$. Suppose that $w$ and $A_0$ satisfy the first two bounds of Lemma~\ref{f3:lem:absolute} with $\ell^\circ$ in place of $\ell$, for a vector $W$ with orthonormal coordinates on $U_\infty\backslash G_\infty$. The functions $\ell^\circ$ and $\|W\|$ are left $U_\infty$-invariant, so \eqref{f3:eq:fiber-integral} gives
+\begin{align*}
+ |I_X|=\int_{U_\infty\backslash G_\infty}\|W\|^2d\dot y
+ &\le A_02^{-6a_*f}\int_{U_\infty\backslash G_\infty}(\ell^\circ)^{3a_*}\|W\|\,d\dot y\\
+ &\le2^{-6a_*f}\nu^{-1}A_0\int\beta_cw\,dy\le2^{-6r^3f^2}b^{400r^2f}|I_X| .
+\end{align*}
+This forces $6rf\log2\le400L$, which fails at the scales of Section~\ref{sec:scales}. The three bounds therefore refer to the normalized length, as in the source of the argument.
+
+\begin{proposition}[The first two majorant bounds]\label{f3:prop:majorant}
+Assume \eqref{f3:eq:scale-conditions}. Let $W$ be the normalized Bessel vector of Corollary~\ref{f3:cor:normalized-bessel} for the data $c_\tau$, $\mathfrak d_\tau$, $x_\tau$, $e_{0,\tau}$ of Theorem~\ref{f3:thm:bessel-period}. There are a continuous function $w\ge0$ on $G_\infty$, invariant under left translation by $U_\infty$, and a constant $A_0$ such that
+\[
+ \ell(y)^{3a_*}\|W(y)\|\le w(y)\le A_0\quad(y\in G_\infty),\qquad
+ A_0\int_{G_\infty}\beta_c(y)w(y)\,dy\le\nu\,b^{25r^2f}|I_X|
+\]
+for every measurable $\beta_c\ge0$ with $\sum_{u\in U_c}\beta_c(u_\infty y)=1$.
+\end{proposition}
+\begin{proof}
+Fix $\tau$ and write $x=x_\tau$, $c=c_\tau$, $M_0=9r^2$ and $A=M_0+3a_*$, an integer with $A\le r^8$ by \eqref{f3:eq:scale-conditions}. For $y\in G_1$ and $s,s'\in R_1$ we have $1+\|s'sy\|\le(1+\|s'x\|)\|x^{-1}sy\|$, because $\|x^{-1}sy\|\ge1$. Taking the infimum over $s'$ and using Theorem~\ref{f3:thm:bessel-period}(iii) gives $\ell_1(y)\le b^{5n_B}\|x^{-1}sy\|$, hence $L_1(y)\le\max(1,\|x^{-1}sy\|/2)$. Theorem~\ref{f3:thm:bessel-period}(i) gives $|c(g)|\le\min(1,(2/\|g\|)^A)$. If $L_1(y)=1$ this gives $L_1(y)^{3a_*}|c(x^{-1}sy)|\le(2/\|x^{-1}sy\|)^{M_0}$, and if $L_1(y)>1$ the same bound follows from $L_1(y)\le\|x^{-1}sy\|/2$. Put
+\[
+ \Phi_\tau(y)=\int_{R_1}\bigl(2/\|x^{-1}sy\|\bigr)^{M_0}ds .
+\]
+Then $L_1(y)^{3a_*}\|W_x(y)\|\le\Phi_\tau(y)$. Lemma~\ref{f3:lem:packing} gives $\Phi_\tau\le16^{M_0}\mu_{R_1}(B_x)$, the function $\Phi_\tau$ is continuous and left $R_1$-invariant, and \eqref{f3:eq:bessel-unfold} gives $\int_{U_1\backslash G_1}\Phi_\tau\,d\dot y=\int_{G_1}(2/\|g\|)^{M_0}dg\le16^{M_0}\operatorname{vol}(B_1)$, where $B_\varrho=\{g\in G_1:\|g-1\|\le\varrho\}$.
+
+Let $P_\tau=\langle e_{0,\tau},W_x(x)\rangle$ and $C_\tau=(|I_\tau|\mathfrak d_\tau/P_\tau)^{1/2}$, so that $W=\bigotimes_\tau C_\tau W_{x_\tau}$. Put $w(y)=\prod_\tau C_\tau\Phi_\tau(y_\tau)$ and $A_0=\prod_\tau C_\tau16^{M_0}\mu_{R_1}(B_{x_\tau})$. The first assertion holds by construction. The function $w$ is left $U_\infty$-invariant, so \eqref{f3:eq:fiber-integral} gives $\int\beta_cw\,dy=\nu\int_{U_\infty\backslash G_\infty}w\,d\dot y$ and
+\[
+ A_0\int\beta_cw\,dy\le\nu\prod_{\tau\in\Phi}|I_\tau|\,\frac{\mu_{R_1}(B_{x_\tau})}{P_\tau}\,16^{2M_0}\,\mathfrak d_\tau\operatorname{vol}(B_1).
+\]
+Theorem~\ref{f3:thm:bessel-period}(ii) bounds the quotient by $b^{13r^2}$. With $\varrho_0=(12r^{3/2}(r+3\varkappa_\tau))^{-1}$, Lemma~\ref{det-lem:near1} gives $|c|\ge\frac12$ on $B_{\varrho_0}$, so $\mathfrak d_\tau^{-1}\ge\frac14\operatorname{vol}(B_{\varrho_0})$, and Lemma~\ref{det-lem:cover} gives $\operatorname{vol}(B_1)\le(1+16/\varrho_0)^{2r^2}\operatorname{vol}(B_{\varrho_0})$. Hence $\mathfrak d_\tau\operatorname{vol}(B_1)\le4b^{6r^2}$ by \eqref{f3:eq:scale-conditions}. Since $16^{2M_0}=2^{72r^2}\le b^{r^2}$, the factor at each $\tau$ is at most $|I_\tau|b^{25r^2}$.
+\end{proof}
+
+We now construct the cutoffs. The group $U_1$ preserves the span of $e_0,\ldots,e_{\rho-1},z$, and we write $\mathsf T(u)$ for the matrix of $u\in U_1$ on this basis, an upper unitriangular matrix of size $\rho+1=n_B$. We use the same notation for $u\in U(F)$ in the rational basis. Put $e_\rho=z$.
+
+\begin{lemma}[Reduced cutoffs]\label{f3:lem:reduced-cutoff}
+Let $x$ be so large that $2\pi f(1+\sqrt d)\le x^{10}b$ and $2n_B\le b$. For every $c\in\mathcal C_X$ there is a Borel set $\mathfrak F_c\subset G_\infty$ that meets every orbit of $U_c$ under left translation in exactly one point and such that
+\[
+ \|y_\tau^{-1}e_a\|\le b^2\,\ell_1(y_\tau)\qquad(y\in\mathfrak F_c,\ \tau\in\Phi,\ 0\le a\le\rho).
+\]
+The function $\beta_c=\one_{\mathfrak F_c}$ is measurable and satisfies $\sum_{u\in U_c}\beta_c(u_\infty y)=1$ for every $y\in G_\infty$.
+\end{lemma}
+\begin{proof}
+We first show $\mathsf T(U_c)=\{1+X:X\text{ strictly upper triangular with entries in }M\mathcal O_E\}$. For $u\in U_c$ with the coordinates of Lemma~\ref{f3:lem:unipotent-lattice}, the factor $n_b(\omega_b,\beta_b)$ maps $e_a$ to $e_a-h(\omega_b,e_a)e_b$ for $b<a\le\rho$, and $h(\omega_b,e_a)=h(u_{\rm gr}\omega_b,u_{\rm gr}e_a)\in M\widehat{\mathcal O}_E\cap E$ because $u_{\rm gr}e_a\in\Lambda_c$. Hence $\mathsf T(u)$ has the stated form. Conversely let $m_0\in M\mathcal O_E$ and $b<a\le\rho$. For $a<\rho$ the element $n_b(-\bar m_0e_a^*,0)$ lies in $U_c$ by \eqref{f3:eq:lattice-coordinates} and has $\mathsf T=1+m_0E_{ba}$. For $a=\rho$ consider the rational lattice of all $\omega\in X_0\oplus Ez$ with $u_{\rm gr}\omega\in j_X(a_c)\Lambda_{\rm mid}$ and the $\mathcal O_E$-linear map $\omega\mapsto\overline{h(\omega,z)}=\overline{h(u_{\rm gr}\omega,u_{\rm gr}z)}$ to $E$. Its image is a fractional ideal. At every finite place the image is the full local ring, because $u_{\rm gr}z\in j_X(a_c)\Lambda_{\rm mid}$ and $h(j_X(a_c)y',u_{\rm gr}z)=-1$ by Theorem~\ref{f3:thm:graded-frame}. The image is therefore $\mathcal O_E$, and there is $\omega_0$ in the lattice with $h(\omega_0,z)=1$. The element $n_b(-\bar m_0\omega_0,0)$ lies in $U_c$ and has $\mathsf T=1+m_0E_{b\rho}$. These elementary matrices generate the group on the right.
+
+For $\delta\in U(F)$ the element $\delta_\tau=d_\tau^{-1}\tau(\delta)d_\tau$ has $\mathsf T(\delta_\tau)_{ba}=t_\tau^{\,b-a}\tau(\mathsf T(\delta)_{ba})$, since $d_\tau e_a=N^{-1/2}t_\tau^{\rho-a}e_a$ for $a\le\rho$. For $j\ge1$ the entries at distance $j$ from the diagonal therefore range over the lattice $\mathfrak L_j=\{(t_\tau^{-j}M\tau(m_1))_\tau:m_1\in\mathcal O_E\}$ in $\C^\Phi$. The ring $\mathcal O_E=\mathcal O_K[\zeta]$ has the $\Z$-basis $\omega_K^\epsilon\zeta^i$ with $\epsilon\in\{0,1\}$, $0\le i<f$ and $\omega_K=(1+\sqrt{-d})/2$, whose conjugates have absolute value at most $(1+\sqrt d)/2$. Rounding the real coordinates in this basis shows that every point of $\C^\Phi$ differs from a point of $\mathfrak L_j$ by a vector whose coordinate at $\tau$ has absolute value at most $|t_\tau|^{-j}Mf(1+\sqrt d)/2$. Since $|t_\tau|=M|\tau(\Delta_E)|/(2\pi)\ge Mx^{10}/(2\pi)\ge1$ by Section~\ref{sec:fourier-scale}, this bound is at most $b/2$.
+
+Let $y\in G_\infty$. For each $\tau$ choose $s_\tau=u_\tau h_\tau\in R_1$ with $1+\|s_\tau y_\tau\|\le2\ell_1(y_\tau)$. The vector $s_\tau^{-1}e_a=u_\tau^{-1}e_a$ lies in $e_a+\operatorname{span}\{e_b:b<a\}$, and $\|y_\tau^{-1}u_\tau^{-1}e_a\|\le\|s_\tau y_\tau\|\le2\ell_1(y_\tau)$. Right multiplication of a unitriangular matrix by $1-\epsilon E_{b,b+j}$ changes its entry at $(b,b+j)$ by $-\epsilon$ and otherwise changes entries at distance greater than $j$. Treating the distances $j=1,2,\ldots,\rho$ in turn, we find $\delta\in U_c$ such that all entries of $\mathsf T(u_\tau\delta_\tau^{-1})$ above the diagonal have absolute value at most $b/2$, for every $\tau$. Then $\delta_\tau^{-1}e_a=u_\tau^{-1}(e_a+\sum_{b<a}\mathsf T(u_\tau\delta_\tau^{-1})_{ba}e_b)$ and
+\[
+ \|(\delta_\tau y_\tau)^{-1}e_a\|\le2\ell_1(y_\tau)\bigl(1+\rho b/2\bigr)\le b^2\ell_1(\delta_\tau y_\tau).
+\]
+Let $\mathfrak S$ be the set of $y\in G_\infty$ that satisfy the inequalities of the lemma. It is a Borel set, since $\ell_1$ is upper semicontinuous, and we have shown $U_c\mathfrak S=G_\infty$. The discrete group $U_c$ acts freely and properly on $G_\infty$, so it has a Borel fundamental domain $\mathfrak F_0$. Enumerate $U_c=\{u_1,u_2,\ldots\}$, let $i(y)$ be the least index with $u_{i(y),\infty}y\in\mathfrak S$, and put $\mathfrak F_c=\{u_{i(y),\infty}y:y\in\mathfrak F_0\}$. This set has the required properties.
+\end{proof}
+
+\begin{theorem}[Rational packing]\label{f3:thm:packing}
+Let $x$ be so large that the conditions of Lemma~\ref{f3:lem:reduced-cutoff} hold, $n_B\ge11$, $N\le b^{50n_B}$ and $a_*\ge4rfn_B+1$. Let $\beta_c=\one_{\mathfrak F_c}$ be the cutoffs of that lemma and $\ell$ the normalized length \eqref{f3:eq:normalized-length}. Then for all $c\in\mathcal C_X$, $s\in H$ and $y\in G_\infty$,
+\[
+ \sum_{c'\in\mathcal C_X}\sum_{\gamma\in\mathcal G(c,s,c')}\beta_{c'}(\gamma_\infty^{-1}y)\,\ell(\gamma_\infty^{-1}y)^{-a_*}\le2b^{12n_B^3rf}.
+\]
+\end{theorem}
+\begin{proof}
+Fix $c$, $s$ and $y$. We call a pair $(c',\gamma)$ with $\gamma\in\mathcal G(c,s,c')$ and $\gamma_\infty^{-1}y\in\mathfrak F_{c'}$ a term, and we write $y'=\gamma_\infty^{-1}y$. For a term and $0\le a\le\rho$ put
+\[
+ \mathsf w_a(\gamma)=\bigl(y_\tau^{-1}\gamma_\tau e_a\bigr)_{\tau\in\Phi}
+ =\bigl(c_{\tau a}\,y_\tau^{-1}d_\tau^{-1}\tau(\gamma e_a)\bigr)_{\tau\in\Phi},
+\]
+a vector of $(\C^r)^\Phi$,
+where $c_{\tau a}=N^{-1/2}t_\tau^{\rho-a}$,
+so that $\mathsf w_a(\gamma)_\tau=y_\tau'^{-1}e_a$. The tuple $\mathsf w(\gamma)=(\mathsf w_a(\gamma))_{a\le\rho}$ lies in a real vector space of dimension $d_0=2rfn_B$, which we give the norm $\max_{\tau,a}\|\cdot\|$. It determines the rational vectors $\gamma e_a$.
+
+\emph{Terms with the same frame coincide.} Let $(c',\gamma)$ and $(c'',\gamma')$ be terms with $\gamma e_a=\gamma'e_a$ for all $a\le\rho$. Then $g=\gamma^{-1}\gamma'$ fixes $e_0,\ldots,e_{\rho-1}$ and $z$. It preserves $A_\rho=\operatorname{span}\{e_a:a<\rho\}$ and induces on $A_\rho^\perp/A_\rho\cong X_0\oplus Ez$ a unitary map that fixes $z$, so $g=n\,j_X(\delta)$ with $\delta\in U(X_0)(F)$ and $n\in U(F)$, $\mathsf T(n)=1$. Both $h_c^{-1}\gamma_fh_{c'}$ and $h_c^{-1}\gamma'_fh_{c''}$ lie in $K$ with reduction $s$, so $h_{c'}^{-1}g_fh_{c''}=(h_{c'}^{-1}n_fh_{c'})\,j_X(a_{c'}^{-1}\delta a_{c''})$ lies in $K_f$. Proposition~\ref{f3:prop:bessel-level}(iii) and (ii) give $h_{c'}^{-1}n_fh_{c'}\in K_f$ and $a_{c'}^{-1}\delta a_{c''}\in K_X$. Hence $c'=c''$, and $\delta=1$ by Lemma~\ref{lem:free-level}. Thus $\gamma'=\gamma n$ with $n\in U_{c'}$, and the points $y'$ and $n_\infty^{-1}y'$ both lie in $\mathfrak F_{c'}$. This gives $n=1$.
+
+\emph{Separation.} Let $\mathsf L\ge1$ and consider terms with $\ell(y')\le\mathsf L$. Then $\ell_1(y'_\tau)\le b^{6n_B}\mathsf L$ for every $\tau$, and Lemma~\ref{f3:lem:reduced-cutoff} gives $\|\mathsf w_a(\gamma)_\tau\|\le R_1:=b^{6n_B+2}\mathsf L$. Put $\epsilon_*=(b^{50n_B}R_1)^{-1}$, so that $NR_1\epsilon_*\le1$. Let $(c',\gamma)$ and $(c'',\gamma')$ be two such terms with $\|\mathsf w(\gamma)-\mathsf w(\gamma')\|<\epsilon_*$. The vectors $u_{\rm gr}\gamma e_a$ and $u_{\rm gr}\gamma'e_a$ lie in $\Lambda_c$, because $\gamma_f\Lambda_{c'}=\Lambda_c$ and $u_{\rm gr}e_a\in\Lambda_{c'}$. Hence $\beta_{ba}=h(\gamma e_b,\gamma'e_a-\gamma e_a)$ is an element of $\mathcal O_E$ for $a,b\le\rho$. The relations $d_\tau^*Jd_\tau=J_1$ and $y_\tau\in U(J_1)$ give
+\[
+ \tau(\beta_{ba})=(c_{\tau b}c_{\tau a})^{-1}\,\mathsf w_b(\gamma)_\tau^*J_1\bigl(\mathsf w_a(\gamma')_\tau-\mathsf w_a(\gamma)_\tau\bigr),
+\]
+and $|c_{\tau a}|^{-1}\le N^{1/2}$ since $|t_\tau|\ge1$. Therefore $|\tau(\beta_{ba})|<NR_1\epsilon_*\le1$ for every $\tau$, and the same holds at the conjugate embeddings. An algebraic integer whose conjugates all have absolute value less than one is zero, so $\beta_{ba}=0$. With $g=\gamma^{-1}\gamma'$ this says that $ge_a-e_a$ is orthogonal to $A_\rho\oplus Ez$, that is, $ge_a=e_a+\alpha_a+\xi_a$ with $\alpha_a\in A_\rho$ and $\xi_a\in X_0$. The equality $h(ge_a,ge_a)=h(e_a,e_a)$ gives $h(\xi_a,\xi_a)=0$, and $\xi_a=0$ because $X_0$ is positive definite. Write $\alpha_a=\sum_{b<\rho}\alpha_{ba}e_b$. The vector $u_{\rm gr}\alpha_a$ lies in $\Lambda_{c'}\cap(A_\rho\otimes\mathbb A_{E,f})=\bigoplus_b\widehat{\mathcal O}_Eu_{\rm gr}e_b$, so $\alpha_{ba}\in\mathcal O_E$.
+
+Suppose some $\alpha_{ba}\ne0$ and let $b_0$ be the largest such $b$ for this $a$. Put $v_\tau=\sum_b\tau(\alpha_{ba})t_\tau^{\,b-a}e_b$. Then $\mathsf w_a(\gamma')_\tau-\mathsf w_a(\gamma)_\tau=y_\tau'^{-1}v_\tau$. Choose $s_\tau\in R_1$ with $\|s_\tau y'_\tau\|\le2\ell_1(y'_\tau)$. Then $\|s_\tau v_\tau\|\le2\ell_1(y'_\tau)\epsilon_*$, and the coefficient of $e_{b_0}$ in $s_\tau v_\tau$ is $\tau(\alpha_{b_0a})t_\tau^{\,b_0-a}$, because $s_\tau$ acts on the $e_b$ by a unitriangular matrix. With $|t_\tau|\le b^{23}$ from Section~\ref{sec:fourier-scale} this gives
+\[
+ |\tau(\alpha_{b_0a})|\le2b^{6n_B}\mathsf L\,b^{23\rho}\epsilon_*=2b^{23\rho-2-50n_B}<1
+\]
+for every $\tau$, so $\alpha_{b_0a}=0$, a contradiction. Hence $\gamma'e_a=\gamma e_a$ for all $a\le\rho$, and the two terms coincide by the first step.
+
+\emph{Counting.} The points $\mathsf w(\gamma)$ of the terms with $\ell(y')\le\mathsf L$ lie in the ball of radius $R_1$ and have mutual distance at least $\epsilon_*$. The balls of radius $\epsilon_*/2$ around them are disjoint, so the number of these terms is at most
+\[
+ (1+2R_1/\epsilon_*)^{d_0}=(1+2b^{50n_B}R_1^2)^{d_0}\le\bigl(b^{62n_B+5}\mathsf L^2\bigr)^{d_0}\le\bigl(b^{6n_B^2-1}\mathsf L^2\bigr)^{d_0},
+\]
+by $R_1=b^{6n_B+2}\mathsf L$ and $n_B\ge11$. Every term has $\beta_{c'}(y')=1$ and $\ell(y')\ge1$. Splitting the terms according to $2^j\le\ell(y')<2^{j+1}$, $j\ge0$, we obtain
+\[
+ \sum_{c',\gamma}\beta_{c'}(y')\ell(y')^{-a_*}\le\sum_{j\ge0}\bigl(4b^{6n_B^2-1}\bigr)^{d_0}2^{j(2d_0-a_*)}\le2\,(4/b)^{d_0}b^{6n_B^2d_0}\le2b^{12n_B^3rf},
+\]
+since $a_*-2d_0\ge1$ and $6n_B^2d_0=12n_B^3rf$.
+\end{proof}
+
+\begin{lemma}[Absolute convergence from the majorant bounds]\label{f3:lem:absolute}
+Let $W:G_\infty\to\C^{I_X}$ be continuous and let $\beta_c\ge0$ be measurable cutoffs with $\sum_{u\in U_c}\beta_c(u_\infty y)=1$ for all $c$ and $y$. Suppose a function $w\ge0$ and a constant $A_0$ satisfy, for all $y\in G_\infty$, $c\in\mathcal C_X$ and $s\in H$,
+\begin{align*}
+ \ell(y)^{3a_*}\|W(y)\|&\le w(y)\le A_0,\\
+ A_0\int_{G_\infty}\beta_c(y)w(y)\,dy&\le\nu b^{400r^2f}|I_X|,\\
+ \sum_{c'\in\mathcal C_X}\sum_{\gamma\in\mathcal G(c,s,c')}\beta_{c'}(\gamma_\infty^{-1}y)\,\ell(\gamma_\infty^{-1}y)^{-a_*}&\le2b^{12n_B^3rf}.
+\end{align*}
+Then, for $f_{ci}(g)=\one_{K_f}(h_c^{-1}g_f)\beta_c(g_\infty)W_i(g_\infty)$,
+\begin{align*}
+ \sum_{\gamma\in G_Y(F)}|f_{ci}(\gamma g)|&\le2A_0b^{12n_B^3rf}\qquad(g\in G_Y(\mathbb A_F)),\\
+ \sum_{c'\in\mathcal C_X}\sum_{\gamma\in\mathcal G(c,s,c')}\int_{G_\infty}\beta_c(y)\beta_{c'}(\gamma_\infty^{-1}y)\|W(y)\|\,\|W(\gamma_\infty^{-1}y)\|\,dy
+ &\le2\nu b^{12n_B^3rf+400r^2f}|I_X| .
+\end{align*}
+\end{lemma}
+\begin{proof}
+If no $\gamma$ satisfies $h_c^{-1}\gamma_fg_f\in K_f$, the first sum is zero. Otherwise fix such an element $\gamma_0$ and put $y_0=\gamma_{0,\infty}g_\infty$. For $\gamma\in G_Y(F)$ the condition $h_c^{-1}\gamma_fg_f\in K_f$ is equivalent to $h_c^{-1}(\gamma\gamma_0^{-1})_fh_c\in K_f$, that is, to $\gamma\gamma_0^{-1}\in\mathcal G(c,1,c)$. This set is a group, so we may sum over $\delta^{-1}=\gamma\gamma_0^{-1}$. Since $\ell\ge1$, the first hypothesis gives $\|W\|\le A_0\ell^{-a_*}$, and the third hypothesis at $s=1$ gives
+\[
+ \sum_{\gamma}|f_{ci}(\gamma g)|\le A_0\sum_{\delta\in\mathcal G(c,1,c)}\beta_c(\delta_\infty^{-1}y_0)\,\ell(\delta_\infty^{-1}y_0)^{-a_*}\le2A_0b^{12n_B^3rf}.
+\]
+For the second bound, the first hypothesis gives $\|W(y)\|\,\|W(z)\|\le w(y)A_0\ell(z)^{-a_*}$ with $z=\gamma_\infty^{-1}y$. Summing over $(c',\gamma)$ by the third hypothesis and integrating against $\beta_c(y)\,dy$ by the second hypothesis proves the claim, by Tonelli's theorem.
+\end{proof}
+
+\begin{theorem}[Bessel kernels, period and majorants]\label{hyp:bessel-period-coordinates}
+Let $x$ be sufficiently large. For each $\tau\in\Phi$ let $c_\tau$ be the coefficient \eqref{f3:eq:prescribed-coefficient} of the discrete series of $G_1$ with the parameter of Section~\ref{f3:sec:stationary} at its selected unit vector of minimal compact type, $\mathfrak d_\tau$ its formal degree for the Haar measure $dy$, and $x_\tau$, $e_{0,\tau}$ the stationary point and the vector of Theorem~\ref{f3:thm:bessel-period}. Assume the classical theorems (D1), (D2) and (D3) of Section~\ref{f3:sec:real-coefficient}.
+\begin{enumerate}[label=(\roman*)]
+\item For every integer $A$ with $8r^2<A\le r^8$ the pairs $(c_\tau,\mathfrak d_\tau)$ satisfy the decay and idempotent conditions \eqref{f3:eq:kernel-hypotheses}.
+\item For each $\tau$ we have $\langle e_{0,\tau},W_{x_\tau}(x_\tau)\rangle>0$. The normalized Bessel vector $W$ of Corollary~\ref{f3:cor:normalized-bessel} for these data and the representations $\tau_{X,\tau}$ of Section~\ref{f3:sec:real-bessel} is bounded and continuous, it satisfies $W(\gamma_\infty y)=M_\gamma W(y)$ for rational $\gamma\in R(F)$, its coordinates are orthonormal on $U_\infty\backslash G_\infty$, and $W*\bigotimes_\tau\mathfrak d_\tau c_\tau=W$.
+\item The cutoffs $\beta_c=\one_{\mathfrak F_c}$ of Lemma~\ref{f3:lem:reduced-cutoff}, the function $w$ and the constant $A_0$ of Proposition~\ref{f3:prop:majorant} satisfy the three majorant bounds of Lemma~\ref{f3:lem:absolute} for the normalized length \eqref{f3:eq:normalized-length}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The scales of Section~\ref{sec:scales} give \eqref{f3:eq:scale-conditions} and the size conditions of Lemma~\ref{f3:lem:reduced-cutoff} and Theorem~\ref{f3:thm:packing} for large $x$. Indeed $\kappa_\tau\le b$, $a=xb$, $r\le3x^5$ and $n_B\ge\sqrt x/2$, while $L=\log b\ge x^{\varepsilon}/2$ and $f\le x^{12}$, Proposition~\ref{prop:level-N} gives $\log N\le25mL$, and $a_*=r^3f\ge4rfn_B+1$. Assertion (i) is Theorem~\ref{f3:thm:bessel-period}(i). The positivity in (ii) is Theorem~\ref{f3:thm:bessel-period}(ii), and the remaining statements of (ii) are Corollary~\ref{f3:cor:normalized-bessel} and the character identity of Section~\ref{f3:sec:real-bessel}. Proposition~\ref{det-hyp:real-det} identifies the initial coefficient kernel. Proposition~\ref{f3:prop:majorant} gives the first two bounds of (iii), with $b^{25r^2f}\le b^{400r^2f}$, and Theorem~\ref{f3:thm:packing} gives the third.
+\end{proof}
+Lemma~\ref{f3:lem:absolute} therefore bounds the absolute sum of each periodized cut seed uniformly and makes the sum of the integrals of absolute products in \eqref{eq:bessel-amplitude} finite. From here on $W$, $\beta_c$, $\ell$ and $\zeta$ denote the objects of Theorem~\ref{hyp:bessel-period-coordinates} and of \eqref{f3:eq:normalized-length} and \eqref{f3:eq:cut}. The coordinate statements of Sections~\ref{f3:sec:graded-frame} to~\ref{f3:sec:covolume} do not depend on (D1) to (D3). Theorem~\ref{f3:thm:graded-frame} identifies the target level with $K_f$ and the class points with $h_cK_f$, Proposition~\ref{f3:prop:bessel-level} identifies the middle projection of the integral Bessel level with $K_X$ and lifts the residue group $R_B$, and Proposition~\ref{f3:prop:covolume} computes $\nu$ and the unipotent fiber integral of $\beta_c$.
+
+For the finite coordinates in the frame of Theorem~\ref{f3:thm:graded-frame}, put $\iota_X(a)=B_{\rm gr}^{-1}j_X(a)B_{\rm gr}$. The fit \eqref{f3:eq:fit} reads
+\[
+ x_f=u_{\rm gr}\,j_X(\eta_0)B_{\rm gr}q_f,\qquad q_f\in\operatorname{GL}_r(\widehat{\mathcal O}_E),\quad \operatorname{red}_M(q_f)=1,
+\]
+where $u_{\rm gr}$ is scalar and $\eta_0$ is central in the source unitary group. The finite coordinate map from the frame coordinates to the graded lattice coordinates is therefore
+\begin{align*}
+ \Psi(g_f)&=\iota_X(\eta_0)^{-1}B_{\rm gr}^{-1}x_f g_f x_f^{-1} B_{\rm gr}\iota_X(\eta_0)\\
+ &=q_f g_f q_f^{-1}.
+\end{align*}
+In particular $\Psi$ preserves integrality, the principal kernel and the prescribed residues. For $a$ in the source unitary group, substitution into the same formula gives $\Psi(x_f^{-1}j_X(a)x_f)=\iota_X(a)$. Thus the class points in the frame coordinates corresponding to $\iota_X(\eta_0)^{-1}\iota_X(a_c)$ are $x_f^{-1}j_X(a_c\eta_0^{-1})x_f$, where $a_c$ are the source representatives. Multiplication by $\eta_0^{-1}$ permutes the definite source classes. If the restriction formula evaluates the translated source representatives, use those representatives consistently in the period map: writing $h_c'=h_cj_X(\eta_0^{-1})$, one has
+\[
+ (h_c')^{-1}\gamma_fh_{c'}'=j_X(\eta_0)(h_c^{-1}\gamma_f h_{c'})j_X(\eta_0)^{-1}.
+\]
+We use the original representatives $h_c=j_X(a_c)$ and the source values $\phi(a_c)$ throughout. In the orthonormal frame their coordinates are $x_f^{-1}j_X(a_c)x_f$. Lemma~\ref{ss:poincare-identification} uses these same representatives and source values.
+
+\begin{lemma}[Unfolding in the class coordinates]\label{lem:bessel-unfold-blocks}
+With the data of Theorem~\ref{hyp:bessel-period-coordinates}, the Poincar\'e map defined by the cut seeds has the normalized matrix blocks
+\[
+ (B_s)_{c,c'}=\nu^{-1}\overline{\sum_{\gamma\in\mathcal G(c,s,c')}F_\gamma(c,c')}.
+\]
+Changing the right cutoff to another nonnegative partition of unity for $U_{c'}$ leaves the block sum unchanged.
+\end{lemma}
+\begin{proof}
+Write $[G_Y]=G_Y(F)\backslash G_Y(\mathbb A_F)$, and $e_{ci}$ for the coordinate vector with entry one at $(c,i)$. In the coordinates of Theorem~\ref{hyp:bessel-period-coordinates} the cut seed and its series are
+\begin{align*}
+ f_{ci}(g)&=\one_{K_f}(h_c^{-1}g_f)\beta_c(g_\infty) W_i(g_\infty),\\
+ \mathcal P e_{ci}(g)&=\sum_{\gamma\in G_Y(F)} f_{ci}(\gamma g).
+\end{align*}
+Here the real argument denotes the transported coordinate. The uniform absolute bound and finite volume of $[G_Y]$ give, by Tonelli,
+\[
+ \int_{G_Y(\mathbb A_F)}|f_{ci}(g)|\,dg
+ =\int_{[G_Y]}\sum_{\gamma\in G_Y(F)}|f_{ci}(\gamma g)|\,dg<\infty.
+\]
+In particular the series defines a bounded level-$K_f$ function. Group the terms by left $U_c$-cosets. The finite indicator stays fixed on each coset and $W_i(u_\infty y)=W_i(y)$ for $u\in U_c$ by rational invariance of the Bessel character. Thus the sum within the coset with representative $\gamma$ is
+\[
+ \one_{K_f}(h_c^{-1}\gamma_f g_f)W_i(\gamma_\infty g_\infty)
+ \sum_{u\in U_c}\beta_c(u_\infty\gamma_\infty g_\infty)
+ =\one_{K_f}(h_c^{-1}\gamma_f g_f)W_i(\gamma_\infty g_\infty).
+\]
+Right convolution with the reproducing kernel fixes each coset sum. The uniform absolute bound and integrability of the kernel justify convolution under the sum, so the series has the prescribed real type. Translation continuity of the kernel in $L^1$ gives continuity of the convolved bounded function.
+
+For a bounded level-$K_f$ test function $z$ on $[G_Y]$, absolute integrability gives the unfolding
+\begin{align*}
+ \int_{[G_Y]}z(g)\mathcal P e_{ci}(g)\,dg
+ &=\int_{G_Y(\mathbb A_F)} z(g)f_{ci}(g)\,dg\\
+ &=\operatorname{vol}(K_f)\int_{G_Y(F\otimes\mathbb R)}z(y,h_c)\beta_c(y)W_i(y)\,dy.
+\end{align*}
+Fix an integral lift $k_s$ of $s$. The term indexed by $\gamma^{-1}$ of $(s\mathcal P e_{c'j})(y,h_c)$ survives precisely when
+\begin{align*}
+ h_{c'}^{-1}\gamma_f^{-1}h_c k_s\in K_f
+ &\iff h_c^{-1}\gamma_fh_{c'}\in k_s K_f\\
+ &\iff \gamma\in\mathcal G(c,s,c').
+\end{align*}
+Here $K_f$ is normal in the integral group at the residue places. Take $z=\overline{s\mathcal P e_{c'j}}$ in the unfolding formula. In the convention that the first argument of the inner product is conjugate-linear, we obtain
+\begin{align*}
+ \langle s\mathcal P e_{c'j},\mathcal P e_{ci}\rangle
+ &=\operatorname{vol}(K_f)\sum_{\gamma\in\mathcal G(c,s,c')}\int_{G_Y(F\otimes\mathbb R)}
+ \beta_c(y)W_i(y)\\[-2pt]
+ &\hspace{35mm}\cdot\beta_{c'}(\gamma_\infty^{-1}y)\overline{W_j(\gamma_\infty^{-1}y)}\,dy\\
+ &=\operatorname{vol}(K_f)\sum_{\gamma\in\mathcal G(c,s,c')}F_\gamma(c,c')_{ij}.
+\end{align*}
+The absolute product bound justifies the interchange. Multiply by $(\operatorname{vol}(K_f)\nu)^{-1}$ and take the conjugate to obtain the column-matrix entries in the assertion.
+
+For the cutoff assertion, $\mathcal G(c,s,c')$ is invariant under right multiplication by $U_{c'}$. Fix representatives $\gamma$ of its right $U_{c'}$-orbits. For each such representative,
+\[
+ \sum_{u\in U_{c'}}\beta_{c'}(u_\infty^{-1}\gamma_\infty^{-1}y)
+ \overline{W_j(u_\infty^{-1}\gamma_\infty^{-1}y)}
+ =\overline{W_j(\gamma_\infty^{-1}y)}.
+\]
+The same partition identity holds for the replacement cutoff. Since both cutoffs are nonnegative, the corresponding identity for the absolute products also holds, with $|W_j|$ replacing $\overline{W_j}$. Tonelli gives the same finite bound for the replacement series and hence justifies the equality of block sums.
+\end{proof}
+Theorem~\ref{hyp:bessel-period-coordinates} gives the kernels and the three majorant bounds for this construction. The block identity and the cutoff change use the same source metric and the same finite level.

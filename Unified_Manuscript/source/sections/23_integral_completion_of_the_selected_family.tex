@@ -1,0 +1,1536 @@
+\section{Integral completion of the selected family}\label{sec:lower-determinant}
+
+Let $y$ denote the independent list of Section~\ref{sec:common-selection} and put $n'=D-n$. We retain its common target and the family of twists of Section~\ref{sec:regular-specialization}.
+
+\subsection{Completion of the selected family}\label{sec:auxiliary-forms}
+
+\subsubsection{Initial form spaces and restriction}\label{sec:initial-restriction-spaces}
+Use the initial spaces, real coefficient kernels and finite levels of
+Section~\ref{sec:initial-spaces}. In the real and adelic restriction
+estimates below, write $H=H_0$ and $G=G_0$.
+\begin{proposition}[Initial types and levels]\label{det-hyp:det-levels}
+The good space lies in $P$, whose elements are cuspidal. The translated test series of Section~\ref{det-sec:Poinc} belong to $P^\flat_0$. The real kernels in these assertions are the ones of Proposition~\ref{det-hyp:real-det}.
+\end{proposition}
+\begin{proof}
+The good space is the image of the finite central idempotent on the full principal-level form space at the initial parameter. Finite integral translates commute with real convolution and preserve the level and boundedness. The split-place computation below identifies this principal level with $K_{H_0}(M)$.
+
+For cuspidality, work first on a real arithmetic quotient obtained by fixing the finite component of a form in $P$. Its arithmetic stabilizer $\Gamma$ has finite covolume. Boundedness gives square integrability. For a nonzero vector $F$ fixed by $R(e_\lambda)$, Schur orthogonality gives $e_\lambda*\delta_g*e_\lambda=\psi_\lambda(g)e_\lambda$ (use a compactly supported approximate identity in the convolution identity above, with products over the infinite places). Hence
+\[
+ \langle F,R(g)F\rangle=\psi_\lambda(g)\|F\|^2.
+\]
+The Gram matrices of finite linear combinations of translates identify the cyclic unitary representation with the discrete series, with $F$ corresponding to a multiple of its chosen lowest-type vector. All its compact-finite vectors are smooth automorphic functions of moderate growth: project convolutions of $F$ by smooth compactly supported functions to the desired compact types. They span each such finite-dimensional isotypic space by cyclicity and admissibility, and derivatives of the convolutions are bounded by the corresponding $L^1$ norms times $\|F\|_\infty$.
+
+To use the tempered cuspidality theorem \cite[Theorem~4.3]{Wal84}, pass to $\Gamma\cap\operatorname{SU}(V_0)(F)$, which has finite index in $\Gamma$ since determinants of lattice-preserving rational unitary elements are norm-one algebraic units and hence roots of unity. The real group is the product of its special unitary group and compact center, up to a finite central overlap. A vector in the cyclic discrete series has its specified central character; restricting it to the special unitary group thus gives a square-integrable vector of the tempered discrete series there. The semisimple group is defined over $\Q$ by restriction of scalars, and the stabilizer is arithmetic. Wallach's theorem makes its rational proper-parabolic constant terms vanish. The unipotent radicals of the unitary group are those of its derived group. Strong approximation for each such unipotent radical, together with the fixed open finite level, identifies the adelic constant term at a given finite component with the real constant term multiplied by a positive finite volume. Consequently $F$ is cuspidal. The same argument applies to $P^\flat_0$, with rank $r+1$ and its own integral finite level. The zero vector needs no argument. Both spaces are finite dimensional by the usual finiteness theorem for cusp forms at fixed level, infinitesimal character and compact type. Alternatively, at fixed parameters the cusp estimate below, with the rank and level of the relevant group, makes their bounded unit balls uniformly small outside the compact sets of the arithmetic quotient supplied by the first-minimum criterion. The $L^1$ continuity of translations of the real kernel gives equicontinuity, and the finite level gives local constancy in the finite variable. Arzel\`a--Ascoli in the supremum norm makes the closed unit balls compact; this implies finite dimensionality.
+
+The proof in Section~\ref{det-sec:Poinc} shows, before using any orthogonality of restrictions, that the translated series are bounded, continuous, automorphic, at the indicated finite level, and fixed by the real kernel. They therefore lie in the full space $P^\flat_0$ by its definition. This proves the membership required for detection; it does not require the first-column descent to be onto.
+\end{proof}
+Proposition~\ref{prop:level-pair} gives $\pi_M\overline{\pi_M}=M$, and $|\Phi_w(\overline{\pi_M}^{\,b})|=M^{b/2}$ for $w\in\Phi$. Each place $v$ above $p_0$ or $p_1$ splits in $E/F$. In the dual bases of Lemma~\ref{lem:finite-frames}, an element of the integral unitary group has coordinates $(A,A^{-\mathsf T})$, with $A\in\mathrm{GL}_{r}(\mathcal O_{F_v})$ for $H_0$, and the same formula with $r+1$ for $G_0$. At the factor of $E_v$ on which $\overline{\pi_M}$ has valuation one, congruence to the identity modulo its $b$th power imposes $A\equiv I\pmod{p_i^b}$ or $A^{-\mathsf T}\equiv I\pmod{p_i^b}$. These conditions are equivalent, since
+\[
+ A^{-\mathsf T}-I=-A^{-\mathsf T}(A^{\mathsf T}-I).
+\]
+The other factor imposes no additional condition. At all other finite places $\overline{\pi_M}$ and $M$ are units. Consequently, in each of the displayed lattices,
+\[
+ K(\overline{\pi_M}^{\,b}\mathcal O_E)=K(M^b)\subseteq K(M).
+\]
+This proves the principal-level identification and the required deep-level invariance. The same calculation applies to the other choice of half of the split places.
+
+\subsubsection{The cusp estimate}\label{det-sec:A2}
+
+For $x\in H(\mathbb A)$ put
+\[
+ L_x:=V_0\cap x_f\widehat L,\qquad
+ \|v\|_x^2:=\sum_{w\in\Phi}\|x_w^{-1}v_w\|_2^2,\qquad
+ \lambda(x):=\min(1,\min_{0\ne v\in L_x}\|v\|_x).
+\]
+The finite self-duality of $L_x$ follows from Lemma~\ref{lem:finite-frames}. Put $N_0=q_1d$ and
+\[
+\kappa_E=8f{n_{\mathrm{det}}}\operatorname{rd}(E)+48{n_{\mathrm{det}}}^6f^2N_0+1.
+\]
+The integer $N_0$ lies in the different of $E/\mathbb Q$: the relative different divides $g'(\zeta_{q_1})$, where $g$ is the minimal polynomial over $K$, and $g'(\zeta_{q_1})$ divides $q_1\zeta_{q_1}^{q_1-1}$ in the ring of integers. Also $d$ belongs to the quadratic different.
+
+\begin{lemma}\label{det-lem:Nparam}
+Let $a\in M_{{n_{\mathrm{det}}}\times i}(E)$ have independent columns spanning a totally isotropic subspace $W$. For an $E$-algebra $R$ with involution extending conjugation and with $2$ invertible and $Z\in M_{{n_{\mathrm{det}}}\times i}(R)$ with $a^*J_EZ=0$ (columns in $W^\perp$) put
+\[
+\mathsf n(Z)=1+2\bigl(Za^*-aZ^*-aZ^*J_EZa^*\bigr)J_E .
+\]
+Then $\mathsf n(Z)\in N_W(R)$, the unipotent radical of the stabilizer of $W$; $\mathsf n(Z_1)\mathsf n(Z_2)=\mathsf n(Z_1+Z_2+aZ_2^*J_EZ_1)$; and every element of $N_W(R)$ is some $\mathsf n(Z)$.
+\end{lemma}
+
+\begin{proof}
+Write $T_k=Z_ka^*$. Because $a^*J_Ea=0$ and $a^*J_EZ_k=0$, every product $T_kJ_ET_l$, $T_kJ_ET_l^*$, $T_k^*J_ET_l^*$, and every product with a factor $T_k^*J_ET_k$ next to some $T_l$ or $T_l^*$ vanishes, except $T_k^*J_ET_l=aZ_k^*J_EZ_la^*$. With $R_k=T_k-T_k^*-T_k^*J_ET_k$ this gives $R_k^*J_ER_k=T_k^*J_ET_k$ and $R_k+R_k^*=-2T_k^*J_ET_k$, hence $(1+2R_kJ_E)^*J_E(1+2R_kJ_E)=J_E$, and $R_kJ_Ea=0$, $R_kJ_EW^\perp\subset aE^i$, $R_kJ_EV_0\subset W^\perp$; so $\mathsf n(Z)\in N_W$. Also $R_1J_ER_2=-aZ_1^*J_EZ_2a^*$, so $\mathsf n(Z_1)\mathsf n(Z_2)=1+2(R_1+R_2-2aZ_1^*J_EZ_2a^*)J_E$, and a direct expansion with $Z_3=Z_1+Z_2+aD$ shows $R_3=R_1+R_2-2aZ_1^*J_EZ_2a^*$ exactly when $D-D^*=Z_2^*J_EZ_1-Z_1^*J_EZ_2$, for instance $D=Z_2^*J_EZ_1$.
+
+For surjectivity choose $b\in M_{{n_{\mathrm{det}}}\times i}(E)$ with $a^*J_Eb=1$. Given $u\in N_W(R)$, put $w=\tfrac12(u-1)b$, whose columns lie in $W^\perp$. From $(ub)^*J_E(ub)=b^*J_Eb$, the matrix $S=w^*J_Eb+w^*J_Ew$ satisfies $S+S^*=0$. With $Z=w+\tfrac12aS$ one computes $\mathsf n(Z)b=b+2Z-2a(Z^*J_Eb+Z^*J_EZ)=b+2w=ub$. So $v=\mathsf n(Z)^{-1}u\in N_W$ fixes $b$ and $W$. For $y\in W^\perp$, $(v-1)y=ac$ for some $c$, and $\langle b,vy\rangle=\langle vb,vy\rangle=\langle b,y\rangle$ forces $b^*J_Eac=c=0$. Since $V_0=W^\perp\oplus bE^i$, $v=1$.
+\end{proof}
+
+\begin{lemma}[Approximation]\label{det-lem:approx}
+For every $z\in\mathbb A_E$ there is $e\in E$ with $(z-e)_v\in\mathcal O_{E,v}$ at every finite $v$ and $\lvert(z-e)_w\rvert\le fN_0/2$ at every complex place $w$.
+\end{lemma}
+
+\begin{proof}
+$\mathbb A_{E,f}=E+\widehat{\mathcal O}_E$, so after subtracting an element of $E$ the finite part is integral; it remains to reduce the archimedean part modulo $\mathcal O_E\subset E_\infty\cong\mathbb C^f$. For the inner product $\mathrm{Re}\sum_w\Phi_w(a)\overline{\Phi_w(b)}=\tfrac12\mathrm{Tr}_{E/\mathbb Q}(a\bar b)$, the dual lattice of $\mathcal O_E$ is $2\bar{\mathfrak d}^{-1}\subset2N_0^{-1}\mathcal O_E$, whose nonzero vectors have length at least $2\sqrt f/N_0$. Banaszczyk's theorem \cite{Ban93} bounds the covering radius by $(2f/2)/(2\sqrt f/N_0)=\sqrt fN_0/2\le fN_0/2$.
+\end{proof}
+
+\begin{proposition}[Cusp estimate]\label{det-prop:A2}
+Let $F$ be a cusp form on $H(\mathbb A)$, right invariant under the principal congruence subgroup $K(M)$, $M\in\mathbb Z_{\ge1}$. Let $0<\delta\le1$, $x\in H(\mathbb A)$ with $\lambda(x)<(\delta/(M\kappa_E^2))^{n_{\mathrm{det}}}$, and suppose $\lvert F(xy)-F(x)\rvert\le C$ for every $y\in H_\infty$ with $\lVert y_w-1\rVert\le\delta$ at every $w$. Then $\lvert F(x)\rvert\le C$.
+\end{proposition}
+
+\begin{proof}
+\emph{Short vectors.} Let $s_1\le\cdots\le s_{2f{n_{\mathrm{det}}}}$ be the successive minima of $L_x$ in its positive real metric. The trace lattice has absolute discriminant $|\operatorname{disc}(E)|^{n_{\mathrm{det}}}$ by finite self-duality. Changing from the signed trace metric to the positive Euclidean metric in the real orthonormal frames leaves the absolute determinant unchanged apart from the factor $2^{2f{n_{\mathrm{det}}}}$. Hence the covolume is $2^{-f{n_{\mathrm{det}}}}|\operatorname{disc}(E)|^{{n_{\mathrm{det}}}/2}$. Minkowski's second theorem, with the inscribed cube of side $2/\sqrt{2f{n_{\mathrm{det}}}}$ in the unit ball, gives
+\[
+ \prod_{j=1}^{2f{n_{\mathrm{det}}}}s_j\le (2f{n_{\mathrm{det}}})^{f{n_{\mathrm{det}}}}2^{-f{n_{\mathrm{det}}}}|\operatorname{disc}(E)|^{{n_{\mathrm{det}}}/2}.
+\]
+Choose $Y_j\in L_x$ successively, independent over $E$, with $\|Y_j\|_x\le s_{2f(j-1)+1}$. Indeed an $E$-span of $j-1$ vectors has rational dimension at most $2f(j-1)$. Monotonicity of the minima gives
+\begin{align*}
+ \left(\prod_{j=1}^{n_{\mathrm{det}}}\|Y_j\|_x\right)^{2f}&\le\prod_{i=1}^{2f{n_{\mathrm{det}}}}s_i,\\
+ \prod_{j=1}^{n_{\mathrm{det}}}\|Y_j\|_x&\le(f n_{\mathrm{det}}\operatorname{rd}(E))^{{n_{\mathrm{det}}}/2}
+ \le(8f n_{\mathrm{det}}\operatorname{rd}(E))^{{n_{\mathrm{det}}}/2}.
+\end{align*} Add a vector $\xi\in L_x$ with $\lVert\xi\rVert_x<(\delta/(M\kappa_E^2))^{n_{\mathrm{det}}}$, and list the ${n_{\mathrm{det}}}+1$ lengths increasingly as $m_0\le\dots\le m_{n_{\mathrm{det}}}$. Then $\prod_{i=0}^{n_{\mathrm{det}}}(m_im_{{n_{\mathrm{det}}}-i})=(\prod m_i)^2<(\delta/(M\kappa_E^2))^{2{n_{\mathrm{det}}}}(8f n_{\mathrm{det}}\,\operatorname{rd}(E))^{n_{\mathrm{det}}}\le(\delta/(M\kappa_E))^{{n_{\mathrm{det}}}+1}$, using $8f n_{\mathrm{det}}\,\operatorname{rd}(E)\le\kappa_E$, $\delta\le1$ and $M,\kappa_E\ge1$. So some $i$ has $m_im_{{n_{\mathrm{det}}}-i}<\varrho:=\delta/(M\kappa_E)$, and we may take $m_i\le m_{{n_{\mathrm{det}}}-i}$.
+
+\emph{An isotropic subspace.} If $a,b\in L_x$ and $\lVert a\rVert_x\lVert b\rVert_x<1$, then $\langle a,b\rangle=0$: it lies in $\mathcal O_E$ because $L_x$ is self-dual, and $\lvert\Phi_w\langle a,b\rangle\rvert\le\lVert x_w^{-1}a\rVert\lVert x_w^{-1}b\rVert<1$ at every $w$, so its norm vanishes. Let $S$ (resp.\ $T$) be the vectors of length at most $m_i$ (resp.\ $m_{{n_{\mathrm{det}}}-i}$); $S\subset T$, and every vector of $S$ is orthogonal to every vector of $T$. Among any $k+1$ of the ${n_{\mathrm{det}}}+1$ vectors at least $k$ belong to the basis, so $W=\mathrm{span}\,S$ has dimension at least $i$ and $\mathrm{span}\,T$ dimension at least ${n_{\mathrm{det}}}-i$. Since $\mathrm{span}\,T\subset W^\perp$, $\dim W=i$, $W$ is totally isotropic and $\mathrm{span}\,T=W^\perp$. (This forces $i\ge1$: if $i=0$ the shortest vector would be orthogonal to everything.) Choose a basis $a$ of $W$ from $S$ and a basis $Y_\perp$ of $W^\perp$ from $T$.
+
+\emph{Covering $N_W(F)\backslash N_W(\mathbb A)$.} Let $u\in N_W(\mathbb A)$. By Lemma~\ref{det-lem:Nparam}, $u=\mathsf n(Y_\perp C)$ with $C\in M_{({n_{\mathrm{det}}}-i)\times i}(\mathbb A_E)$. By Lemma~\ref{det-lem:approx} choose $C_0\in M(E)$ with $C+C_0=M\Gamma_1$, and then $D_0\in M_i(E)$ with $D_0+C^*Y_\perp^*J_EY_\perp C_0=M\Gamma_2$, where $\Gamma_1,\Gamma_2$ have integral finite parts and archimedean entries at most $fN_0/2$. With $\gamma=\mathsf n(Y_\perp C_0+aD_0)\in N_W(F)$, the product law and $Y_\perp^*J_Ea=0$ give $\gamma u=\mathsf n(MZ_1)$ with $Z_1=Y_\perp\Gamma_1+a\Gamma_2$. Conjugating by $x$, and using $a^*J_Ex=(x^{-1}a)^*J_E$ for $x\in U(J_E)$,
+\[
+x^{-1}(\gamma u-1)x=2M\bigl(\tilde Z\tilde a^*-\tilde a\tilde Z^*-M\tilde a\tilde Z^*J_E\tilde Z\tilde a^*\bigr)J_E,\qquad\tilde Z=x^{-1}Z_1,\ \tilde a=x^{-1}a .
+\]
+In the finite integral frames, the columns of $\tilde a$ and $\tilde Z$ are integral and the Gram matrix is unimodular, so $x_f^{-1}\gamma ux_f\in K(M)$. At a complex place $w$, change to the signed orthonormal frame so that $J_E$ becomes $J$; then $\lVert\tilde a_w\rVert\le\sqrt {n_{\mathrm{det}}}\,m_i$ and $\lVert\tilde Z_w\rVert\le {n_{\mathrm{det}}}^{3/2}fN_0m_{{n_{\mathrm{det}}}-i}$, so
+\[
+\lVert x_w^{-1}\gamma ux_w-1\rVert\le4M{n_{\mathrm{det}}}^2fN_0\varrho+2M^2{n_{\mathrm{det}}}^4f^2N_0^2\varrho^2\le\delta ,
+\]
+since $\kappa_E\ge48{n_{\mathrm{det}}}^6f^2N_0$. Hence $\gamma ux=xyk$ with $\lVert y_w-1\rVert\le\delta$ and $k\in K(M)$, and $F(ux)=F(xy)$.
+
+\emph{Averaging.} $W$ is a nonzero isotropic $E$-subspace, so $N_W$ is the unipotent radical of a proper rational parabolic and $\int_{N_W(F)\backslash N_W(\mathbb A)}F(ux)\,du=0$. Therefore $\lvert F(x)\rvert=\lvert\int(F(x)-F(ux))\,du\rvert\le C$ for the probability measure $du$.
+\end{proof}
+
+\subsubsection{The Poincar\'e period estimate}\label{det-sec:Poinc}
+
+Keep $V_0$, $Z_0=V_0\oplus E\tilde e$, $H\subset G$ as in Section~\ref{sec:initial-spaces}, ${n_{\mathrm{det}}}=\mathrm{rk}\,V_0$ and ${D_{\mathrm{orb}}}=2f({n_{\mathrm{det}}}+1)$. Let $\mathfrak a=a\mathcal O_E$ with $\lvert\Phi_w(a)\rvert\ge R\ge1$ at every complex place, $K_G(\mathfrak a)$, $K_H(\mathfrak a)$ the principal congruence subgroups and $v=\mathrm{vol}(K_H(\mathfrak a))$. Let $A\ge\max(8({n_{\mathrm{det}}}+1)^2+1,{D_{\mathrm{orb}}}+1)$ be an integer, and let $\varphi=\prod_w\varphi_w$ on $G_\infty$ satisfy
+\[
+\lvert\varphi_w(g)\rvert\le\bigl(2/\lVert P_wgQ_w\rVert\bigr)^{2A}\qquad(g\in G_w)
+\]
+for fixed $P_w,Q_w\in G_w$; put $\nu=\max_w\lVert P_w\rVert\lVert Q_w\rVert$. For $x\in H(\mathbb A)$ let
+\[
+\mathcal P_x(g)=\sum_{\gamma\in G(F)}(\varphi\otimes\mathbf 1_{K_G(\mathfrak a)})\bigl((x\oplus1)^{-1}\gamma g\bigr).
+\]
+
+\begin{proposition}[Poincar\'e period estimate]\label{det-prop:Poinc}
+Let $F$ be a function on $H(F)\backslash H(\mathbb A)$, right invariant under $K_H(\mathfrak a)$, with $\lvert F\rvert\le S$. Put $\sigma=R\min(1,\lambda(x))$ and assume $\sigma\ge2\sqrt f$. Then
+\begin{multline*}
+\Bigl\lvert\int_{[H]}F(h)\mathcal P_x(h\oplus1)\,dh-v\int_{H_\infty}F(xr)\varphi(r\oplus1)\,dr\Bigr\rvert\\
+\le v\,S\cdot2\cdot4^{D_{\mathrm{orb}}}\Bigl(\frac{2^{f+1}\sqrt f\,\nu}{\sigma}\Bigr)^A\prod_w(16\lVert Q_w\rVert)^A\,\mathrm{vol}(B_1(H_\infty)).
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+$H(F)$ is the stabilizer of $\tilde e$ in $G(F)$, so $G(F)/H(F)$ is in bijection with the orbit $\{\gamma\tilde e\}$. Unfolding (justified by the absolute bounds below),
+\[
+\int_{[H]}F(h)\mathcal P_x(h\oplus1)\,dh=\sum_{\gamma\in G(F)/H(F)}\int_{H(\mathbb A)}F(h)(\varphi\otimes\mathbf 1)\bigl((x\oplus1)^{-1}\gamma(h\oplus1)\bigr)dh .
+\]
+\emph{Finite support.} The term of $\gamma$ is nonzero only if $(x_f^{-1}\oplus1)\gamma(h_f\oplus1)\in K_G(\mathfrak a)$ for some $h_f$. Applying this to $\tilde e$ gives $(x_f^{-1}\oplus1)\gamma\tilde e\equiv\tilde e\bmod\mathfrak a$. Let $\mathcal W$ consist of the cosets admitting such a finite point. For $\gamma\in\mathcal W$ admitting such $h_f$, the identity $K_G(\mathfrak a)\cap H(\mathbb A_{F,f})=K_H(\mathfrak a)$ implies that the admissible $h_f$ form one coset $h_\gamma K_H(\mathfrak a)$, on which $F$ is constant in $h_f$.
+
+\emph{Separation.} For $\gamma\in\mathcal W$ put $p_\gamma=(x_\infty^{-1}\oplus1)\gamma\tilde e\in E_\infty^{{n_{\mathrm{det}}}+1}\cong\mathbb R^{D_{\mathrm{orb}}}$. For $\gamma\ne\gamma'$ in $\mathcal W$, $\gamma\tilde e-\gamma'\tilde e=ad'$ with $0\ne d'\in L_x\oplus\mathcal O_E\tilde e$. The first minimum of this lattice is at least $\min(1,\lambda(x))$, since $\mathcal O_E\tilde e$ has first minimum $\sqrt f\ge1$, so $\lVert p_\gamma-p_{\gamma'}\rVert\ge\sigma$. The identity coset $o$ has $p_o=\tilde e$, of length $\sqrt f$, so $\lVert p_\gamma\rVert\ge\sigma/2$ for $\gamma\ne o$.
+
+\emph{The identity coset.} Writing $h=x(r,k)$ with $r\in H_\infty$, $k\in K_H(\mathfrak a)$ gives $v\int_{H_\infty}F(xr)\varphi(r\oplus1)\,dr$.
+
+\emph{Other cosets.} For $\gamma\in\mathcal W\setminus\{o\}$ put $Y=(x_\infty^{-1}\oplus1)\gamma$. The term is at most $Sv\int_{H_\infty}\lvert\varphi(Y(r\oplus1))\rvert dr$. Split $(2/\lVert\cdot\rVert)^{2A}$ into two factors of exponent $A$. For the first factor, use
+\[
+ \lVert P_wgQ_w\rVert\ge\frac{\lVert g\tilde e\rVert}{\lVert P_w\rVert\lVert Q_w\rVert}.
+\]
+We have $(Y(r\oplus1))_w\tilde e=p_{\gamma,w}$. Since each norm is at least $1$, the product over $w$ is at least $\max_w\lVert p_{\gamma,w}\rVert/\nu\ge\lVert p_\gamma\rVert/(\sqrt f\nu)$, so the first factor is at most $(2^f\sqrt f\nu/\lVert p_\gamma\rVert)^A$. For the second, $\lVert P_wY_w(r\oplus1)Q_w\rVert=\lVert Q_w^{-1}(r^{-1}\oplus1)Y_w^{-1}P_w^{-1}\rVert\ge\lVert(r^{-1}\oplus1)Y_w^{-1}P_w^{-1}\rVert/\lVert Q_w\rVert$, so Lemma~\ref{det-lem:decayint} (with $r\mapsto r^{-1}$) bounds its integral by $\prod_w(16\lVert Q_w\rVert)^A\mathrm{vol}(B_1(H_w))$.
+
+\emph{Summation.} The $p_\gamma$, $\gamma\ne o$, are $\sigma$-separated with $\lVert p_\gamma\rVert\ge\sigma/2$. Balls of radius $\sigma/2$ around those with $2^k\sigma/2\le\lVert p_\gamma\rVert<2^{k+1}\sigma/2$ are disjoint and lie in the ball of radius $2^{k+2}\sigma/2$, so there are at most $2^{(k+2){D_{\mathrm{orb}}}}$ of them, and
+\[
+\sum_{\gamma\ne o}\lVert p_\gamma\rVert^{-A}\le(\sigma/2)^{-A}4^{D_{\mathrm{orb}}}\sum_{k=0}^\infty2^{k({D_{\mathrm{orb}}}-A)}\le2\cdot4^{D_{\mathrm{orb}}}(2/\sigma)^A .
+\]
+Combining the three bounds gives the claim.
+\end{proof}
+
+For the Poincar\'e series we also require square integrability, not just the absolute bound on its period. Write $K_f=K_G(\mathfrak a)$ and
+\[
+ F_0(g):=\mathbf1_{K_f}(g_f)\prod_{w\in\Phi}(2/\|P_wg_wQ_w\|)^{2A}.
+\]
+The integral estimate above, applied on the ambient group, gives $F_0\in L^1(G(\mathbb A))$. Fix $x$ and put $\Gamma=(x\oplus1)^{-1}G(F)(x\oplus1)$. Choose a symmetric compact identity neighborhood $U=U_\infty K_f'$ with $K_f'\subseteq K_f$ and $U^{-1}U\cap\Gamma=\{1\}$. Since $P_wu_wP_w^{-1}$ is uniformly bounded for $u\in U$, some $C_U>0$ satisfies $F_0(uz)\ge C_U^{-1}F_0(z)$. The sets $U(x\oplus1)^{-1}\gamma g$, $\gamma\in G(F)$, are disjoint. Thus
+\begin{align*}
+ \sum_{\gamma\in G(F)}F_0((x\oplus1)^{-1}\gamma g)
+ &\le \frac{C_U}{\operatorname{vol}(U)}
+ \sum_{\gamma\in G(F)}\int_{U(x\oplus1)^{-1}\gamma g}F_0(z)\,dz\\
+ &\le \frac{C_U}{\operatorname{vol}(U)}\int_{G(\mathbb A)}F_0(z)\,dz .
+\end{align*}
+The bound holds for every $g$. Comparison under right translation on a compact neighborhood of $g$ gives locally uniform absolute convergence. Unfolding the absolute sum gives an $L^1$ bound by $\int F_0$, so the uniform bound implies square integrability.
+
+For the seed $\varphi(g)=\prod_{w\in\Phi}\psi_{\kappa_w}(P_wg_w\omega_w)$, the right translate $\mathcal P_x(g\omega^{-1})$ has type $e_\kappa$. In fact the translated real seed has coefficient $\langle v_{\kappa_w},\pi_{\kappa_w}(P_wg_w)v_{\kappa_w}\rangle$. Right convolution by $e_{\kappa_w}$ inserts the operator $\pi_{\kappa_w}(e_{\kappa_w})$ on $v_{\kappa_w}$, and this operator fixes the vector. The absolute bound and $e_{\kappa_w}\in L^1$ justify termwise convolution. The translated series therefore belong to $P^\flat_0$.
+
+\begin{lemma}[The Bessel type and its orientation]\label{r3:lem:bessel-type}
+Use the real coefficient and the Poincar\'e map of Theorem~\ref{hyp:bessel-period-coordinates}. At every real place the parameter of the coefficient is the parameter $\lambda$ of Lemma~\ref{det-lem:steep}. The image of the Poincar\'e map, and its finite right translates, are fixed by the right projector of that parameter. The conjugate discrete series has parameter $-\lambda$, with the order within each sign reversed.
+\end{lemma}
+\begin{proof}
+In the notation of Section~\ref{f3:sec:stationary}, the change of coordinates $C$ is unitary and $C^*JC=J_1$. The parameter of $c_\tau(g)=\psi_{\lambda}(CgC^{-1})$ has the entries $k/2-1-i$ on $X$ and $-\kappa_\tau-2(a+1)r^8$ on the alternating block. These are the entries of the parameter on $V_0$ in Lemma~\ref{det-lem:steep}, with $h=2r^8$ and $w_0=\kappa_\tau+h_2$. Put
+\[
+ e(g)=\prod_{\tau\in\Phi}\mathfrak d_\tau c_\tau(g_\tau),\qquad
+ (R_e F)(y)=\int_{G_\infty} \overline{e(g)}F(yg)\,dg .
+\]
+The coefficient identity $e(g^{-1})=\overline{e(g)}$ and inversion invariance of Haar measure give $R_eW=W*e=W$. In the coset expression of Lemma~\ref{lem:bessel-unfold-blocks} each term of $\mathcal P e_{ci}$ equals
+\[
+ \one_{K_f}(h_c^{-1}\gamma_f g_f)W_i(\gamma_\infty y),
+ \qquad\gamma\in U_c\backslash G_Y(F).
+\]
+The cutoff partition and Lemma~\ref{f3:lem:absolute} give a uniform bound for the sum of the absolute values. Thus $|e(g)|$ times this bound is an integrable majorant for the right convolution. Applying $R_e$ under the sum fixes each term. Finite right translation commutes with $R_e$, proving the assertion for the finite translates.
+
+The conjugate Hilbert space carries the conjugate representation. Its compact weight vector has weight $-\Lambda_\lambda$ and is highest for the reversed ordering of compact roots. Both $\rho$ and $\rho_c$ change sign when $\lambda$ changes sign. Consequently
+\[
+ \Lambda_{-\lambda}=-\lambda-\rho+2\rho_c=-\Lambda_\lambda.
+\]
+The classification and multiplicity-one assertion (D1) of Section~\ref{f3:sec:real-coefficient} identify this representation with the series of parameter $-\lambda$. Its normalized coefficient is $\overline{\psi_\lambda(g)}$.
+\end{proof}
+
+For the coefficient pairing, let $D(g)=\mathcal A_\tau R_{\lambda_\tau}(\bar g)\mathcal A_\tau^{-1}$ be the source transformation from Section~\ref{f3:sec:real-bessel}. It is unitary. The bilinear contraction $v^{\mathsf T}W$ transforms by
+\[
+ (D(g)v)^{\mathsf T}\overline{D(g)}W
+ =v^{\mathsf T}D(g)^{\mathsf T}\overline{D(g)}W=v^{\mathsf T}W.
+\]
+This is the reason the coefficient action on $W$ is $\overline{D(g)}$. For the Hermitian matrix of $B_s$, the conjugation of the amplitude in Lemma~\ref{lem:bessel-unfold-blocks} is still necessary.
+
+Corollary~\ref{f1:cor:stage-weights} also imposes a restriction on a direct identification with a Fock polynomial of a definite source. Before a compensating character twist, a positive definite source has nonnegative weights on the positive target block and weights at most minus the source rank on the negative target block. A negative definite source interchanges the roles of the blocks. For $m\ge4$, the alternating string contains both signs. The strictly negative entries of $\Lambda_\lambda$ on both signs cannot form the highest weight of either such untwisted definite-source polynomial representation. The same test excludes the strictly positive entries of $\Lambda_\kappa$ on both signs. A comparison through the actual successive pair maps must account for the determinant characters and the changes of type. Lemma~\ref{r3:lem:bessel-type} establishes the right type of the constructed source family; it does not identify the whole good space with that family. Proposition~\ref{det-hyp:det-levels} concerns the full form spaces, not surjectivity of this construction.
+
+\begin{lemma}[A determinant twist of the real projector]\label{rsix:lem:twisted-projector}
+Let $G=U(J)$ at a real place, let $\pi_\lambda$ and its unit lowest-type vector $v$ be those of Theorem~\ref{f3:thm:real-coefficient}, and let $p$ be an integer. Put $\chi_p(g)=(\det g)^{-p}$. The representation $\chi_p\pi_\lambda$ has parameter $\lambda-p\mathbf1$, lowest compact weight $\Lambda_\lambda-p\mathbf1$, and the same formal degree $d_\lambda$. Its normalized coefficient and idempotent are respectively $\chi_p\psi_\lambda$ and $\chi_p d_\lambda\psi_\lambda$.
+\end{lemma}
+\begin{proof}
+The determinant character has differential $-p\operatorname{tr}$ on the complexified Lie algebra. Thus every diagonal weight is translated by $-p\mathbf1$ and all root operators are unchanged. The compact and noncompact positive root systems depend only on the differences of entries of $\lambda$. In particular $\rho$ and $\rho_c$ are unchanged and the lowest compact type becomes $\lambda-p\mathbf1+\rho-2\rho_c$. The infinitesimal character is translated by the same central linear form; the classification in (D1) of Section~\ref{f3:sec:real-coefficient} identifies the twisted representation. Since $|\chi_p|=1$ on $G$,
+\[
+ \langle v,\chi_p(g)\pi_\lambda(g)v\rangle=\chi_p(g)\psi_\lambda(g),\qquad
+ \int_G|\chi_p(g)\psi_\lambda(g)|^2\,dg=d_\lambda^{-1}.
+\]
+For integrable functions $a,b$ the convolution law gives $(\chi_pa)*(\chi_pb)=\chi_p(a*b)$, because $\chi_p(xg^{-1})\chi_p(g)=\chi_p(x)$. This proves the idempotent assertion, with no change of Haar measure. The coefficient of the conjugate representation is $\overline{\chi_p\psi_\lambda}$, of parameter $-\lambda+p\mathbf1$ with reversed compact ordering.
+\end{proof}
+The source twist in Proposition~\ref{f1:prop:ex-twists} gives this character at a real place. Its unramified finite component preserves the principal levels. Consequently such a common twist, when identified on the actual stage, preserves the real norm and formal-degree estimates and changes the normalized main-row weight only by the corresponding central shift. Lemma~\ref{rsix:lem:weight-shift} applies if the net normalized shift has magnitude at most $r$ at each embedding and the slots retain their prescribed normalization. Neither conclusion proves the compatibility of successive actual theta arrows with their prescribed representations or supplies the gluing comparison.
+
+\subsubsection{The restriction period}\label{sec:restriction-period}
+
+Put $N=(2{n_{\mathrm{det}}}+1)^2$ and $\beta=10^{12}({n_{\mathrm{det}}}+2)^4(6B)^{2m+6}$. Then $\beta\ge2{n_{\mathrm{det}}}+1+3B$, and $\log\beta$ is at most a fixed power of $x$ times $\log b$. By Lemma~\ref{det-lem:steep}, $\gamma(\lambda),\gamma(\kappa)\ge r^8\ge10^{33}N^3\log^3\beta$ for $x$ large.
+
+\begin{proposition}[Cone inequality]\label{det-prop:cone}
+Let $\epsilon=\beta^{-50N}$. For every $s\in H_w$,
+\[
+\lvert\theta(s)\rvert\le2\,\mathrm{Re}\,\theta(s)+4\epsilon\,(2/\lVert s\rVert)^{8N}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\mathsf g=2/\lVert s\rVert$. If $\lvert\theta(s)\rvert\le\epsilon\mathsf g^{8N}$ the inequality holds, since $2\mathrm{Re}\,\theta\ge-2\lvert\theta\rvert$. Otherwise, Proposition~\ref{det-prop:A1} with $c=18N\le\gamma(\lambda)$ gives $\mathsf g^{18N}\ge\lvert\psi_\lambda(s)\rvert\ge\lvert\theta(s)\rvert>\epsilon\mathsf g^{8N}$, so $\mathsf g^{10N}>\epsilon$, so $\epsilon\mathsf g^{8N}>\epsilon^{9/5}$ and $\lvert\psi_\lambda(s)\rvert,\lvert\psi_\kappa(s')\rvert>\beta^{-90N}$. By Proposition~\ref{det-prop:A1}, $(1+\lVert s-a_s\rVert_F^2)^{\gamma}<\beta^{360N}$, so $\lVert s-a_s\rVert_F^2\le720N\log\beta/\gamma$, and the same for $s'$. Thus Lemma~\ref{det-lem:transport} applies with $r_s^2=1440N\log\beta/\gamma$ and gives $t=us$ with $\theta(t)=\theta(s)$ and both $t-1$, $t'-1$ of Frobenius norm at most $\delta=5r_s$. With $T=N\log\beta$ the hypotheses of Lemma~\ref{det-lem:G} hold for $\lambda$ at $t$ and for $\kappa$ at $t'$ (the gap condition gives $10^{12}\delta T\le1$). So $\psi_\lambda(t)=e^{\mathrm{tr}(\Lambda_\lambda\log t)}(\kappa_1+E_1)$ and $\psi_\kappa(t')=e^{\mathrm{tr}(\Lambda_\kappa\log t')}(\kappa_2+E_2)$ with $\lvert E_i\rvert\le\kappa_i/10+\eta$, $\eta=e^{-100T}=\beta^{-100N}$. The two exponents are equal and purely imaginary (Lemma~\ref{det-lem:omega} with $\ell=\log$; $\log t$ has imaginary diagonal), so $\theta(t)=(\kappa_1+E_1)\overline{(\kappa_2+E_2)}$. Hence $\mathrm{Re}\,\theta\ge0.79\kappa_1\kappa_2-3.2\eta$ and $\lvert\theta\rvert\le1.21\kappa_1\kappa_2+3.2\eta$, which give $\lvert\theta\rvert\le2\mathrm{Re}\,\theta+25\eta$ in both cases $\mathrm{Re}\,\theta\ge0$ and $\mathrm{Re}\,\theta<0$. Finally $25\eta\le4\beta^{-90N}<4\epsilon\mathsf g^{8N}$.
+\end{proof}
+
+\begin{theorem}[Restriction period]\label{det-thm:A3}
+With $\omega$ from Lemma~\ref{det-lem:omega},
+\[
+\Bigl\lvert\int_{H_w}\psi_\lambda(s)\,\overline{\psi_\kappa(\omega^{-1}(s\oplus1)\omega)}\,ds\Bigr\rvert\ge\beta^{-3N}\,\mathrm{vol}(B_1(H_w)).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\varrho=\rho_0({n_{\mathrm{det}}}+1,3B)/(\sqrt {n_{\mathrm{det}}}\lVert\omega\rVert^2)$, with $\rho_0$ from Lemma~\ref{det-lem:near1}. For $s\in B_\varrho$, $\lVert s-1\rVert_F\le\sqrt {n_{\mathrm{det}}}\varrho$ and $\lVert s'-1\rVert_F\le\lVert\omega\rVert^2\sqrt {n_{\mathrm{det}}}\varrho$, so both coefficients have absolute value at least $\frac12$ and $\lvert\theta\rvert\ge\frac14$. By Proposition~\ref{det-prop:cone} and Lemma~\ref{det-lem:decayint} (with $c=8N\ge8{n_{\mathrm{det}}}^2+1$),
+\[
+\tfrac14\mathrm{vol}(B_\varrho)\le\int_{H_w}\lvert\theta\rvert\le2\Bigl\lvert\int\theta\Bigr\rvert+4\epsilon\,16^{8N}\mathrm{vol}(B_1).
+\]
+By Lemma~\ref{det-lem:cover}, $\mathrm{vol}(B_1)\le(1+16/\varrho)^{2{n_{\mathrm{det}}}^2}\mathrm{vol}(B_\varrho)$, and $1+16/\varrho\le\beta$ by the choice of $\beta$ and $\lVert\omega\rVert\le(m+1)(6B)^{m+1}$. So $\mathrm{vol}(B_1)\le\beta^{2{n_{\mathrm{det}}}^2}(8\lvert\int\theta\rvert+16\epsilon16^{8N}\mathrm{vol}(B_1))$. Since $16\beta^{2{n_{\mathrm{det}}}^2}\epsilon16^{8N}\le\frac12$, we get $\mathrm{vol}(B_1)\le16\beta^{2{n_{\mathrm{det}}}^2}\lvert\int\theta\rvert\le\beta^{3N}\lvert\int\theta\rvert$.
+\end{proof}
+
+\subsubsection{Detection by restriction}\label{det-sec:prop919}
+
+Fix the constants, and put $B_{\max}:=\max_{w\in\Phi}w_0(w)$. ${n_{\mathrm{det}}}=r$ is the rank of $V_0$; $A=r^4$, so $A\ge8({n_{\mathrm{det}}}+1)^2+1$ and $A\ge {D_{\mathrm{orb}}}+1$ with ${D_{\mathrm{orb}}}=2f({n_{\mathrm{det}}}+1)$; at every place the gaps of $\lambda$ and $\kappa$ are at least $r^8\ge4A$ (Lemma~\ref{det-lem:steep}). Let $\omega=(\omega_w)$ from Lemma~\ref{det-lem:omega}, $W=\max_w\lVert\omega_w\rVert$, $\beta=\max_w\beta_w$ with $\beta_w$ as in Section~\ref{sec:restriction-period}, and $\Delta=4(1+16\sqrt {n_{\mathrm{det}}}/\rho_0)^{2{n_{\mathrm{det}}}^2}$ with $\rho_0=\rho_0({n_{\mathrm{det}}},3B_{\max})$. Each of $\log W$, $\log\beta$, $\log\Delta$, $\log\kappa_E$ and $\log M$ is at most a fixed power of $x$ times $\log b$.
+
+\begin{lemma}\label{det-lem:dvol}
+At each place, $d_{\lambda_w}\mathrm{vol}(B_1(H_w))\le\Delta$, and $\int_{H_w}\lvert\psi_{\lambda_w}\rvert\le16^{4A}\mathrm{vol}(B_1(H_w))$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{det-lem:near1},
+\[
+ d^{-1}=\int_{H_w}|\psi|^2\ge\tfrac14\mathrm{vol}(B_{\rho_0/\sqrt{n_{\mathrm{det}}}}).
+\]
+Then Lemma~\ref{det-lem:cover} compares $\mathrm{vol}(B_{\rho_0/\sqrt {n_{\mathrm{det}}}})$ with $\mathrm{vol}(B_1)$. The second bound is Proposition~\ref{det-prop:A1} with $c=4A$ together with Lemma~\ref{det-lem:decayint}.
+\end{proof}
+
+\begin{lemma}[Continuity of forms of type $e_\lambda$]\label{det-lem:lip}
+There is $\delta_0>0$ with $\log(1/\delta_0)$ at most a fixed power of $x$ times $\log b$ such that every form $F$ of type $e_\lambda$ with $\lvert F\rvert\le S$ satisfies $\lvert F(xy)-F(x)\rvert\le S/2$ whenever $\lVert y_w-1\rVert\le\delta_0$ at every $w$.
+\end{lemma}
+
+\begin{proof}
+$F(xy)-F(x)=\int(e_\lambda(y^{-1}u)-e_\lambda(u))F(xu)\,du$, so it suffices to make the $L^1$ norm of $e_\lambda(y^{-1}\cdot)-e_\lambda$ at most $\frac12$. Telescoping over the $f$ places and Lemma~\ref{det-lem:dvol} reduce this to one place, at the cost of the factor $f(16^{4A}\Delta)^{f}$. At one place, $e(y^{-1}u)-e(u)=d\,\langle\pi(u^{-1})(\pi(y)-1)v,v\rangle$. On $\{\lVert u\rVert\le R_0\}$ this is at most $d\cdot3{n_{\mathrm{det}}}({n_{\mathrm{det}}}+L)\lVert\log y\rVert_F$ (Lemma~\ref{det-lem:near1}), integrated over a set of volume at most $(1+4R_0^2)^{2{n_{\mathrm{det}}}^2}\mathrm{vol}(B_1)$ (Lemma~\ref{det-lem:cover}). On the complement, Proposition~\ref{det-prop:A1} and Lemma~\ref{det-lem:decayint} bound the integral by $2d(128/R_0)^{2A}\mathrm{vol}(B_1)$. Choose $R_0=128(8f(16^{4A}\Delta)^f)^{1/(2A)}$, then $\delta_0$ so small that the first part is also at most $\frac18$ of the target. The logarithms are as stated.
+\end{proof}
+
+\begin{theorem}[Detection at deep level]\label{det-thm:919}
+Let $y\in P$ be Petersson orthogonal to $h\mapsto F((h\oplus1)\omega)$ for every test series $F$ constructed in Section~\ref{det-sec:Poinc} at type $e_\kappa$ and level $K_G(\overline{\pi_M}^{\,b}\mathcal O_E)$. If
+\[
+\tfrac b2\log M\ \ge\ {n_{\mathrm{det}}}\log(M\kappa_E^2/\delta_0)+A^{-1}\log(2\Xi),
+\]
+where $\Xi=2\cdot4^{D_{\mathrm{orb}}}(2^{f+1}\sqrt fW^2)^A(16W)^{Af}8192^{Af}\beta^{3Nf}\Delta^f$,
+then $y=0$. The right side is at most a fixed power of $x$ times $\log b$, so the condition holds for $x$ large.
+\end{theorem}
+
+\begin{proof}
+Let $S=\sup\lvert y\rvert<\infty$ (by the definition of $P$). We show $\lvert y(x)\rvert\le S/2$ for every $x\in H(\mathbb A)$.
+
+\emph{Near the cusps.} If $\lambda(x)<(\delta_0/(M\kappa_E^2))^{n_{\mathrm{det}}}$, Lemma~\ref{det-lem:lip} and Proposition~\ref{det-prop:A2} with $C=S/2$ give $\lvert y(x)\rvert\le S/2$.
+
+\emph{Away from the cusps.} Otherwise $\sigma=M^{b/2}\min(1,\lambda(x))\ge M^{b/2}(\delta_0/(M\kappa_E^2))^{n_{\mathrm{det}}}\ge2\sqrt f$. For $u\in H_\infty$ let $F_u(g)=\mathcal P_{x}(g\omega^{-1})$, the Poincar\'e series of $\varphi_u(g)=\psi_\kappa(\omega^{-1}(u^{-1}\oplus1)g\omega)$ at level $K_G(\overline{\pi_M}^{\,b}\mathcal O_E)$. It is a form of type $e_\kappa$ (Section~\ref{det-sec:Poinc}), so $\langle y,F_u((\cdot\oplus1)\omega)\rangle=0$. Apply Proposition~\ref{det-prop:Poinc} to $\overline{\varphi_u}$, with $P_w=\omega_w^{-1}(u_w^{-1}\oplus1)$, $Q_w=\omega_w$, $\nu\le W^2\max_w\lVert u_w\rVert$ and $R=M^{b/2}$. With $\phi_1(r)=\overline{\psi_\kappa(\omega^{-1}(r\oplus1)\omega)}$ this gives
+\[
+\Bigl\lvert\int_{H_\infty}y(xr)\,\phi_1(u^{-1}r)\,dr\Bigr\rvert\le S\cdot2\cdot4^{D_{\mathrm{orb}}}\Bigl(\frac{2^{f+1}\sqrt fW^2\max_w\lVert u_w\rVert}{\sigma}\Bigr)^A\prod_w(16\lVert\omega_w\rVert)^A\,\mathrm{vol}(B_1(H_\infty)).
+\]
+Multiply by $e_\lambda(u)$ and integrate over $u$. On the left, $\int e_\lambda(u)\int y(xr)\phi_1(u^{-1}r)\,dr\,du=(R(e_\lambda\ast\phi_1)y)(x)$; since $y=R(e_\lambda)y$ and $e_\lambda\ast\phi_1\ast e_\lambda=c\,e_\lambda$ with
+\[
+c=\int_{H_\infty}\psi_\lambda(r)\phi_1(r)\,dr=\prod_w\int_{H_w}\psi_{\lambda_w}(r)\overline{\psi_{\kappa_w}(\omega_w^{-1}(r\oplus1)\omega_w)}\,dr ,
+\]
+the left side is $c\,y(x)$. On the right, use $\max_w\lVert u_w\rVert^A\le\prod_w\lVert u_w\rVert^A$, $\lvert e_\lambda(u)\rvert\le d_\lambda\prod_w(2/\lVert u_w\rVert)^{4A}$ and Lemma~\ref{det-lem:decayint} with exponent $3A$; then Lemma~\ref{det-lem:dvol}. Theorem~\ref{det-thm:A3} gives $\lvert c\rvert\ge\beta^{-3Nf}\mathrm{vol}(B_1(H_\infty))$. Together,
+\[
+\lvert y(x)\rvert\le S\,\Xi\,\sigma^{-A}\le S\,\Xi\,M^{-Ab/2}\bigl(M\kappa_E^2/\delta_0\bigr)^{A{n_{\mathrm{det}}}}\le S/2
+\]
+under the stated condition.
+
+So $S\le S/2$, and $S=0$.
+\end{proof}
+
+To check the large-gap requirement in Proposition~\ref{det-prop:cone}, write $B_{\max}=\max_{w\in\Phi}w_0(w)$. For sufficiently large $x$, $B_{\max}\le 2b$ and $\log\beta=O(m\log b+\log r)$. With $N=(2r+1)^2$,
+\[
+ \frac{N^3(\log\beta)^3}{r^8}=O\left(\frac{m^3(\log b)^3}{r^2}\right)=o(1)
+\]
+by Lemma~\ref{lem:scale-bounds}. The logarithms of the other constants in the detection threshold are bounded by a fixed power of $x$ times $\log b$, whereas $b\log M/2\ge10b\log b$. The latter dominates every such polynomial bound. The threshold therefore holds for large $x$ with $d,\varepsilon$ fixed.
+
+Let $p_{\rm good}$ denote the orthogonal projector of $P$ onto the good space $V$ and let $R_\omega F(h)=F((h\oplus1)\omega)$. If $y\in V$ and $\langle y,p_{\rm good}R_\omega F\rangle=0$ for all $F$ in the prescribed restriction space, then
+\[
+ \langle y,R_\omega F\rangle=\langle p_{\rm good}y,R_\omega F\rangle
+ =\langle y,p_{\rm good}R_\omega F\rangle=0.
+\]
+The detection theorem gives $y=0$. Thus the projected restrictions span $V$. To obtain integral completion vectors, we must realize those restrictions through the prescribed last path of theta lifts and bound the coefficients of its integral realization.
+
+\subsubsection{Short vectors in the definite value lattices}
+The definite end of the second grid has an integral value lattice, in contrast to the initial restriction space. We first give the estimates for a standard definite group of rank $u$ with the convention of Section~\ref{sec:integral-petersson}. Write $N_0=q_1d$, and take a finite adelic point $g$ and the Hermitian lattice $L_g=E^u\cap g\widehat{\mathcal O}_E^u$. Use the embedding $\mathcal A:E^u\to\prod_{\tau\in\Phi}\C^u$ and the real Euclidean product $\tfrac12\operatorname{Tr}_{E/\Q}(\bar v^{\mathsf T}w)$.
+
+Apply Lemma~\ref{lem:completion-short-bases} to this lattice. We use the same bound in the definite completion and in the upper source.
+
+\begin{proposition}[Short integral forms]\label{prop:completion-short-forms}
+Let the level $\mathcal U$ have trivial stabilizers, and let $\chi$ be its finite-order character. For weights $(\lambda_\tau,e_\tau)_{\tau\in\Phi}$ put $q=\sum_{\tau\in\Phi}|\lambda_\tau|$. The definite forms of this level, character and weight admit an algebraic spanning family integral at every $\iota$, whose squared conjugate norms are at most
+\[
+ (fu^2N_0)^{2(q+fu)}(q!)^7.
+\]
+\end{proposition}
+\begin{proof}
+For a class representative $g_c$, choose the matrix $Y_0$ of Lemma~\ref{lem:completion-short-bases} at $g_c$, and for each $\tau$ choose $Y_\tau$ at $g_c^{e_\tau}$. For a tuple $T=(T_\tau)_{\tau\in\Phi}$ of fillings of the diagrams, put
+\[
+ v_T=\left(\prod_{\tau\in\Phi}\tau(\overline{\det Y_\tau})\right)
+ \bigotimes_{\tau\in\Phi} S_{\lambda_\tau}(\tau(\bar Y_0))\eta_{T_\tau} .
+\]
+The frames of Corollary~\ref{cor:tight-frame} span their respective weight spaces. All matrices $Y_0,Y_\tau$ are invertible, so the $v_T$ span the full value space. Extend each $v_T$ by \eqref{eq:form-equivariance} to a form supported on the class of $g_c$; the stabilizer condition gives well-definedness. At $g_c$, the coordinates of the finite gauge \eqref{eq:transported-value} are
+\[
+ \left(\prod_{\tau\in\Phi}\lambda_{\tau,\iota}(\det(g_c^{-e_\tau}Y_\tau))\right)
+ \bigotimes_{\tau\in\Phi}
+ S_{\lambda_\tau}(\lambda_{\tau,\iota}(g_c^{-1}Y_0))\eta_{T_\tau}.
+\]
+Every determinant and every entry of the polynomial substitution matrix belongs to $\mathcal O_\iota$. This argument applies to negative $e_\tau$ as well. Equivariance extends integrality to the class.
+
+In the filling coordinates of Section~\ref{sec:branching}, Cauchy--Binet intertwines $S_\lambda(A)$ with the tensor product
+\[
+ \bigotimes_{c\in\mathrm{Cols}(\lambda)}\bigwedge^{h_c} A^{\mathsf T}.
+\] Since $\|\bigwedge^{h_c}A\|\le\|A\|^{h_c}$, the intertwining isometry gives $\|S_\lambda(A)\|_\lambda\le\|A\|^{|\lambda|}$. Lemma~\ref{lem:completion-short-bases} implies $\|\sigma\tau(\bar Y_0)\|\le fu^2N_0$, and Hadamard bounds each determinant factor by $(fu^2N_0)^u$. The rational frame satisfies $\|\eta_{T_\tau}\|^2\le(|\lambda_\tau|!)^6$. Thus, using the normalized pairing \eqref{eq:definite-petersson},
+\begin{align*}
+ \|v_T\|_\sigma^2&\le (fu^2N_0)^{2fu+2q}
+ \prod_{\tau\in\Phi}(|\lambda_\tau|!)^6\\
+ &\le (fu^2N_0)^{2(q+fu)}(q!)^7.
+\end{align*}
+Taking these forms over all classes gives the spanning family.
+\end{proof}
+
+For a node of rank $u\le x^6$ with at most $br^4$ boxes at each embedding, $q\le81x^{32}b$. With $f,N_0\le x^{12}$, $\log(fu^2N_0)\le36\log x$. Consequently the last proposition gives, for sufficiently large $x$,
+\begin{equation}\label{eq:completion-short-size}
+ \log\|\phi\|_\sigma^2
+ \le 72(q+fu)\log x+7q\log\max(1,q)\le1000x^{32}bL.
+\end{equation}
+These rank and weight bounds concern the outer definite nodes. In particular, the bound in \eqref{eq:completion-short-size} must enter the completion estimate before multiplication by $D-n$.
+
+\begin{lemma}[Class count]\label{lem:completion-class-count}
+For the standard definite group of rank $u$, let $K_0$ be the full integral level and $K$ contain the principal congruence subgroup of ideal $\mathfrak a$ in $K_0$. Put $B_0=u(fuN_0)^2$. Then
+\begin{align*}
+ \log h(K_0)&\le2fu^2\log(1+(2B_0+1)\sqrt{2f})\\
+ &\qquad+4f^2u^2(\log u+\log B_0),\\
+ \log h(K)&\le\log h(K_0)+u^2\log\operatorname{Nm}_{E/\Q}\mathfrak a.
+\end{align*}
+In particular if $\mathfrak a\mid M^2\mathcal O_E$ and $u\le x^6$, then $\log h(K)\le x^{37}+88x^{24}L$ for large $x$.
+\end{lemma}
+\begin{proof}
+A short basis $Y$ of $L_g$ has Gram matrix $H_Y=Y^*Y$ with integral entries and conjugates bounded by $B_0$. Two different algebraic integers cannot have difference of Euclidean length less than one in the embedding lattice. Covering the cube of possible entries by cubes of side smaller than $1/\sqrt{2f}$ bounds the number of entries by $(1+(2B_0+1)\sqrt{2f})^{2f}$ (or by its upper integer rounding in each coordinate). The matrix of the $\mathcal O_E$-basis of $M_Y=Y\mathcal O_E^u$ gives
+\[
+ M_Y\subset L_g\subset M_Y^\#,
+ \qquad |M_Y^\#/M_Y|=|\operatorname{Nm}_{E/\Q}\det H_Y|
+ \le (u!B_0^u)^{2f}.
+\]
+Every subgroup of this finite quotient has at most $2fu$ generators. Counting their possible generating tuples gives at most $(u!B_0^u)^{4f^2u}$ overlattices. Each Gram matrix identifies $M_Y$ with a fixed Hermitian lattice, so the two counts bound the number of isometry classes of $L_g$. Multiplying by $[K_0:K]\le (\operatorname{Nm}_{E/\Q}\mathfrak a)^{u^2}$ gives the second bound. For the stated parameters $\log B_0\le66\log x$, and the first two logarithmic terms are $O(x^{36}\log x)$. Also $\log\operatorname{Nm}_{E/\Q}\mathfrak a\le4f\log M\le88fL$.
+\end{proof}
+
+\subsubsection{Restriction and transport along the two grids}
+Let $\mathcal F^\flat$ be the forms at the definite end of the untwisted second grid, at the prescribed depth above $M$. In the grid notation alone the superscript and subscript are integers between $0$ and $m$. The grid consists of spaces $Y_b^a$ and $\widetilde Y_b^a$, $0\le a,b\le m$, with initial nodes $Y_0$ and $Z_0$ as in the restriction calculation. The second array is read in the orientation $Z[a,b]=\widetilde Y_a^b$, so its first column runs from $\widetilde Y_0^0$ to $\widetilde Y_0^m$. A vertical step uses the lift with its stage character; the reverse horizontal step uses the transposed lift. Denote the transpose of the composite of the $m$ untwisted lifts in the first column of the second grid by $\Theta^\flat$. The restriction at the point $\omega$ of Theorem~\ref{det-thm:919} is $R_\omega F(h)=F((h\oplus1)\omega)$.
+
+\begin{proposition}[Restriction and path data]\label{hyp:completion-path-data}
+The prescribed arrows in both grids have the signed real types and finite levels determined by their parameter arrays. The untwisted first-column chain of the second grid is injective. The outer definite nodes have the ranks, weights and integral levels used in Proposition~\ref{prop:completion-short-forms}, with principal congruence conditions at $p_0$ and $p_1$. For every elementary square, the joint harmonic vectors, finite indicator data and exchanged characters satisfy the signed exchange comparison of Section~\ref{sec:theta-chains}, including the diagonal reversal described below. The good projector commutes with transport by $\Theta_\xi$ on the restriction family, and the finite action of $H$ on the final definite level is the action of the integral level normalizer in the fixed Weyl coordinates. The final definite pairings use the dual Weyl lattice and the level conventions of \eqref{eq:definite-petersson}.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{int:lem:actual-grid-edges} verifies both signed parameter arrays, all fitted edge vectors and characters, and the actual outer weights. Lemma~\ref{int:lem:first-path-levels} proves the level conditions and exact bilinear transposition; Lemma~\ref{int:lem:first-path-injective} proves injectivity on the full deep-level initial space. Proposition~\ref{int:prop:first-path-datum} constructs the node-equivariant finite datum with its exact level normalization. Lemmas~\ref{int:lem:actual-turned-datum} and \ref{int:lem:actual-diagonal-flip}, and Proposition~\ref{int:prop:actual-grid-transport}, prove the signed comparison at every turn, including the line reversal. Finally Lemma~\ref{int:lem:first-path-good-action} proves the actual finite action, its integral Weyl transport and its intertwining with the chain. At the definite nodes the dual highest weight and the invariant integral pairing of Section~\ref{sec:branching} give the dual Weyl lattice. Their quotient measures are the fixed class measures of \eqref{eq:definite-petersson}. These statements establish all the asserted comparisons.
+\end{proof}
+
+Use the single restriction map of Proposition~\ref{int:prop:first-path-restriction},
+\[
+ r\phi=R(e_\lambda)A_JR_\omega\Theta^\flat\phi,
+       \qquad J=K_{H_0}(M).
+\]
+The actual conjugate-transpose argument and the restriction theorem give
+\begin{equation}\label{eq:completion-surjectivity}
+ r(\mathcal F^\flat)=P.
+\end{equation}
+For every allowed twist, this same map has the required period against the source-type tests. Lemma~\ref{int:lem:first-path-good-action} then projects to the good subspace using the integral operator $|H|e_0$ and its actual action on the final level. Its squared conjugate norm cost is at most $|H|^4$. Thus projecting the spanning family does not change the selected list $y$.
+
+Write $\mathcal E(\Gamma)$ for the directed edges of a monotone path and $\mathcal A_e$ for its finite matrix set. The period is
+\[
+ I_\Gamma(\Psi)=\sum_{S\in\prod_{e\in\mathcal E(\Gamma)}\mathcal A_e}
+          \Psi(S)\langle\Gamma_S^0y',\Gamma_S^1\phi\rangle_\omega.
+\]
+For the first path, $\Psi$ is the product-of-cosets sum of Proposition~\ref{int:prop:first-path-datum}; its repeated corner coset and its positive scalar $\alpha$ are retained. This supplies the exact initial normalization used in the following square comparisons.
+
+Proposition~\ref{int:prop:actual-grid-transport} supplies the comparison at every turn, with the signed real vectors, the actual deep finite modulus and the unnormalized Fourier sums. Write $c_{ij}(\xi)$ for its nonzero turn scalar. Its trivial-twist quotient is
+\begin{equation}\label{eq:completion-turn}
+ |c_{ij}(\xi)/c_{ij}(1)|^2
+ =\operatorname{Nm}\mathfrak q(\xi)^{e_{ij}}\rho^{\rm turn}_{ij}(\xi)^2,
+\end{equation}
+where
+\[
+ e_{ij}=t_0^2\quad(i\ne j),\qquad
+ e_{jj}=t_0^2+r+(2j+1)t_0.
+\]
+In particular the diagonal exponent includes the squared modulus of the line-flip scalar. Each prescribed turn occurs once. Taking the product of its exchange scalars, with the phases supplied by the period identities, gives
+\begin{equation}\label{eq:completion-gamma-ratio}
+ \gamma(\xi):=\frac{c(\xi)}{c(1)},\qquad
+ |\gamma(\xi)|=\operatorname{Nm}\mathfrak q(\xi)^{e'/2}
+ \prod_{0\le i,j<m}\rho^{\rm turn}_{ij}(\xi),\qquad
+ e'=m^2t_0^2+mr+m^2t_0.
+\end{equation}
+All ratios equal one at the trivial twist. The fixed real harmonic factors remain in the common period coefficient; the transport proof does not divide by them. For a nonzero source, the injective lower chain and \eqref{eq:completion-surjectivity} test that coefficient by a nonzero period.
+
+At the last path both grids are definite. Schur orthogonality at infinity gives the rational dual branching matrix, and integration at the finite places gives the class weights from \eqref{eq:definite-petersson}. Let $\Xi_\xi(\Psi;y',\phi)$ be the resulting finite sum of branching pairings of the lifted values. For the dual point form $\delta_g(v)$ supported on the class of $g$ with dual coordinate vector $v$, the last-path identity, with the common finite-level index included, becomes
+\begin{equation}\label{eq:completion-reading}
+ v^{\mathsf T}P_{\rm dual}\bigl(\gamma(\xi)\Theta_\xi(r\phi)(g)\bigr)
+ =\beta'\Xi_\xi(\Psi_\xi;\delta_g(v),\phi).
+\end{equation}
+Here $P_{\rm dual}$ is the rational matrix pairing the two value lattices and $\beta'$ is independent of $\xi,\phi,g,v$. To use this identity at finite places we transport both coordinates by the gauges in \eqref{eq:transported-value}; the duality then reads values in the chosen integral frame. The identity requires the actual common level normalization, rather than a choice of phase based solely on \eqref{eq:completion-gamma-ratio}.
+
+\subsubsection*{The actual two grids and their finite path data}
+\label{sec:actual-grid-transport}
+To keep the second array's orientation explicit, write
+\[
+       Y[a,b]=Y_b^a,\qquad Z[a,b]=\widetilde Y_a^b
+                         \qquad(0\le a,b\le m).
+\]
+Thus $Z[0,m]=\widetilde Y_0^m$ is the initial definite space for the second half of a path. The arrays have different physical orientations; their indices in the following formulas are the array coordinates $[a,b]$. In this subsection write $b_{\rm lev}$ for the fixed large parameter $b$, to distinguish it from the second array coordinate.
+
+\begin{lemma}[The signed grid edges]\label{int:lem:actual-grid-edges}
+Every prescribed edge in both arrays has the joint harmonic and real character required by the signed exchange. The same real vector works for every allowed twist. All outer nodes $Y[0,m]$, $Z[0,m]$, $Y[m,m]$ and $Z[m,m]$ are definite; their actual Weyl weights have the rank, box and determinant bounds used in the last-path calculation.
+\end{lemma}
+\begin{proof}
+Put $z=0$ for $Y$ and $z=1$ for $Z$, and write $w_l=\kappa_{l,\tau}$ at a fixed real place. The basis consists of $r+z$ stem entries, $a$ positive blocks of length $t_0+z$, and $b$ negative-centre blocks of length $t_0-z$. Its rank is
+\[
+                 n_z(a,b)=r+z+a(t_0+z)+b(t_0-z).
+\]
+Here ``negative-centre'' describes the parameter centre; every added basis vector has Hermitian sign $+1$. Let $\lambda_s$ denote the original target entries, including the extra entry $s=r$ for $z=1$. Define the two block lists
+\begin{align*}
+ U_z(a)&=\bigl(2w_l+t_0+z-1-2v\bigr)_{
+                      1\le l\le a,\,0\le v<t_0+z},\\
+ D_z(b)&=\bigl(-2w_l+t_0-z-1-2v\bigr)_{
+                      1\le l\le b,\,0\le v<t_0-z}.
+\end{align*}
+The doubled arrays are
+\begin{align*}
+ \ell_{0,a,b}&=\bigl(\{2\lambda_s\}_{s<r},U_0(a),D_0(b)\bigr)
+                      -\one[a+b\text{ odd}],\\
+ \ell_{1,a,b}&=\bigl(\{2\lambda_s+1\}_{s\le r},U_1(a),D_1(b)\bigr).
+\end{align*}
+The physical parameter on $Z[a,b]$ is $-\ell_{1,a,b}/2$. The path uses conjugate forms on the first array and ordinary forms on the second: in both cases the path form has doubled parameter $-\ell_{z,a,b}$. On stem coordinate $s$, let $u=(s+1-k)_+$. Its sign is
+\[
+                   (-1)^{u+\min(u,b)}.
+\]
+It is negative exactly at $u=b+1,b+3,\ldots$, so the negative index is $\lfloor(m-b+z)/2\rfloor$. This proves definiteness at $b=m$, and fixes the sign of the extra line on the diagonal.
+
+These lists are separated centre systems, with up centres $w_l$ and down centres $-w_l$. The stem is at least $\Delta/2$ from every down centre, by the exact target formula $\lambda_{k-1+s}=\Delta/2-w_{s+1}$, and lies below all up centres. Distinct centres differ by at least $\Delta$. Therefore their doubled separation is at least $h=\Delta-t_0-2$. The block lengths have the parity of $r+z$, and the stem entries have the opposite parity. The lowering in the first array restores the rank parity; the ranks of the second array are already even. For a stem entry the number of missing down centres above it is $u-\min(u,b)$, congruent to $u+\min(u,b)$ modulo two. No missing up centre is below it. All the counted centres below an added up block, or above an added down block, have already been inserted. This proves the sign rule for the entire displayed lists.
+
+For two adjacent ranks $n,n'$ one has
+\[
+ 500(n+n')^3\le500(4n_m)^3<\Delta-t_0-2,
+                   \qquad n_m=k+m(t_0+1).
+\]
+Insert an up block to pass from $[a,b]$ to $[a+1,b]$, and negate both parameter lists. After the character shifts, the new list is the old list together with the block centred at zero; a common entry changes sign precisely when its shifted value is negative. Insert a down block for $[a,b]\to[a,b+1]$ without negating the lists; the same assertion follows by removing that down centre from the sign count. The two rank-dependent character exponents are
+\[
+       \lceil n/2\rceil-w_{a+1}\quad\hbox{for the up edge},
+       \qquad \lfloor n/2\rfloor-w_{b+1}\quad\hbox{for the down edge}.
+\]
+On the second array floors and ceilings agree. Thus Proposition~\ref{c9:block-rule}, whose proof uses precisely these shifted lists and signs, supplies the actual joint harmonic: the product of the four fitted-block highest minors with column multiplicities determined by consecutive shifted entries. The vector has nonzero highest coefficient and the required lowest compact types. The real projector of Proposition~\ref{hyp:real-harmonic} consequently applies to all these edges, including the reversed arrows. This is the specialization proved in Proposition~\ref{c9:grid-matching}, with the arrays and twists now fixed explicitly.
+
+To specify the full characters, for an endpoint of rank $n$ define
+\[
+ a_{c,l}(n)=\mu^0_{l+1}\xi^{c(l+1)}
+                   \upsilon^{\lfloor(n+1-c)/2\rfloor},\qquad c=0,1.
+\]
+The up edge of array $z$ uses $a_{z,a}$ at its two ends; the down edge uses $a_{1-z,b}$. Its weight is exactly the exponent just computed. Hence all twist dependence is finite. The chosen tame character has order greater than $8m$, and each power $\xi^l$, $1\le l\le m$, remains ramified at the twist places. These are the actual characters used on both first columns.
+
+Finally $n_z(a,b)\le2n_m\le x^6$ and every entry of $\ell_{z,a,b}$ has modulus at most $\lceil20b_{\rm lev}\rceil$. Sorting the definite parameter gives the unique diagram and determinant exponent: consecutive differences, less the staircase difference two, give its nonnegative column multiplicities, and the last entry fixes the determinant exponent. Each row length is at most $\lceil20b_{\rm lev}\rceil$, and $|e_\tau|\le\lceil20b_{\rm lev}\rceil$. Summing boxes over all places gives at most $f(2n_m)\lceil20b_{\rm lev}\rceil\le b_{\rm lev}r^4$. These are the actual integral polynomial Weyl lattices used in Section~\ref{sec:twisted-lattices}, with the dual lattice on the conjugate endpoint. No change of the source list or of its weights is involved.
+\end{proof}
+
+At the common path modulus $\mathfrak m_\xi=\varpi^{b_{\rm lev}}\mathfrak q(\xi)$ put $R_\xi=\mathcal O_E/\mathfrak m_\xi$ and $q_\xi=|R_\xi|$. On $Y[0,j]$ use the full principal condition modulo $\mathfrak m_\xi$; at every other node use the kernel of reduction from $R_\xi$ to $R_1=\mathcal O_E/(\varpi^{b_{\rm lev}})$. Thus the latter nodes retain full level at the twist places. The actual first-column data factor through the smaller modulus $\varpi\mathfrak q(\xi)$ on $Y$ and through $\varpi^{b_{\rm lev}}$ on $Z$.
+
+An edge tuple assigns a matrix $S_e$ over $R_\xi$ to each oriented edge. For a family $g_p$ of invertible node matrices set
+\[
+        (gS)_{p\to q}=g_q^{-1}S_{p\to q}g_p,\qquad
+ \chi_\Gamma(g)=\prod_{p\to q\in\Gamma}
+                    \chi_{p\to q}(\det g_q/\det g_p).
+\]
+The family is identity at the first-array endpoint, belongs to the prescribed second-endpoint level there, and on diagonal nodes its second-array value is the block sum of its first-array value with $1$ on the extra line. A path datum obeys $\chi_\Gamma(g)\Psi(gS)=\Psi(S)$, depends only on its path edges, and vanishes unless each twist-bearing edge matrix is split injective. The first path datum is the character-weighted sum of the inclusion indicators over the prescribed product of node-level cosets. Its coefficients are sums of roots of unity; the exact multiplicities and level indices are established in the first-path calculation below.
+
+\begin{lemma}[The actual datum after a turn]\label{int:lem:actual-turned-datum}
+An old path datum with at most $B$ roots of unity in a coefficient gives a new path datum at a turn. Off the diagonal its coefficient bound remains $B$. On the diagonal it is at most $q_\xi^{\dim S_j}B$, where $S_j=Y[j+1,j]$. The construction introduces no division into the coefficients.
+\end{lemma}
+\begin{proof}
+Let the kept spaces be $W_1,W_2$, the removed common space be $A_-$ and the new one be $A_+$. Write an old pair of edge matrices as a column $Y:A_-\to W_1\oplus W_2$, with a column $v:T\to W_2$ if the extra line is present. Here $T=0$ off the diagonal and $T=E$ on it. A new pair is a row $X:W_1\oplus W_2\to A_+$ with a row $v':W_2\to T$. Keep all other edge matrices fixed and take the unnormalized Fourier transform
+\[
+             \widehat\Psi(Y,v')=\sum_{v:T\to W_2}
+                        \psi(\operatorname{tr}(v'v))\Psi(Y,v).
+\]
+Let $\chi=(\chi_{A_-W_1}\chi_{A_-W_2})^{-1}$ and fix the actual coordinate bijection $A_-\oplus A_+\simeq W_1\oplus W_2$. Define
+\[
+ \Psi_{\rm new}(X,v')=
+ \begin{cases}
+ \chi(\det\gamma)\widehat\Psi(\gamma|_{A_-},v'),
+               &X=(\gamma^{-1})|^{A_+},\quad\gamma\in\mathrm{GL}(W_1\oplus W_2,R_\xi),\\
+ 0,&\text{if there is no such }\gamma.
+ \end{cases}
+\]
+Here $\gamma|_{A_-}$ denotes its first columns and $(\gamma^{-1})|^{A_+}$ its last rows. If two choices of $\gamma$ have the same last inverse rows, their first columns differ by an invertible right factor $h$, and their determinants differ by $\det h$. The old node equivariance gives $\widehat\Psi(Yh,v')=\chi(\det h)^{-1}\widehat\Psi(Y,v')$, proving independence of the choice.
+
+If $\widehat\Psi(Y,v')\ne0$, at least one summand of its Fourier sum is nonzero. An old twist-bearing block of $Y$ then has a left inverse, so $Y$ itself is split injective. Over $R_\xi$, a product of local principal Artinian rings, such a matrix extends to an invertible matrix: complete a basis of its direct-summand image at each local factor and apply the Chinese remainder theorem. Thus these functions have exactly the complementary-column and complementary-row support required for matched data.
+
+Under a node change $g$, the Fourier column is replaced by $g_{W_2}^{-1}v$, its row by $v'g_{W_2}$, and their trace is unchanged. Multiplication of $\gamma$ by the block matrix on $W_1\oplus W_2$ supplies its determinant factor. For a change at the new node take $\gamma'=\gamma\operatorname{diag}(I,g_{A_+})$: its first columns are unchanged, its last inverse rows are $g_{A_+}^{-1}X$, and its determinant gains $\det g_{A_+}$. Thus the new coefficient gains $\chi(\det g_{A_+})$. The incoming edge product at that node is $\chi^{-1}$; together with the kept-edge factors this gives $\chi_{\Gamma_{\rm new}}(g)^{-1}$. This proves the required new equivariance.
+
+The twist-bearing support remains split injective. For an invertible $\gamma$, a split-injective row block of its first columns implies a split-injective opposite column block of its last inverse rows. Indeed the first-column image is the kernel of the last inverse rows. Its projection onto that row block is split injective, so quotienting embeds the opposite coordinate block as a direct summand. This gives the asserted left inverse. On the diagonal, adjoining the row $v'$ preserves a left inverse by extending it by zero on the extra row. Untouched edges keep their old support.
+
+Every nonzero new coefficient is one root of unity times a sum over $q_\xi^{\dim W_2\dim T}$ old coefficients multiplied by roots of unity. Its bound is therefore $q_\xi^{\dim W_2\dim T}B$. No Haar factor belongs in this coefficient transform; the normalized Weil factor is computed next.
+\end{proof}
+
+\begin{lemma}[Reversal of the actual diagonal line]\label{int:lem:actual-diagonal-flip}
+Put $S_j=Y[j+1,j]$, $d_j=\dim S_j=r+(2j+1)t_0$ and $\epsilon_j=(-1)^{j+1}$. There are a signed transpose $\tau_j$ on polynomials, independent of $\xi$, a primitive additive character $\psi_{j,\xi}$ of $R_\xi$, and $c_{\rm line,j}(\xi)\ne0$ such that
+\begin{align*}
+ &\theta^{E_{-\epsilon_j},S_j}_{1,a_{0,j}}
+       [\delta_v,P](u_\xi^j,g)\\
+ &\quad=c_{\rm line,j}(\xi)
+       \sum_{v'\in\operatorname{Hom}_{R_\xi}(S_j,E)}
+       \psi_{j,\xi}(\operatorname{tr}(v'v))
+       \theta^{S_j,E_{\epsilon_j}}_{a_{1,j},\upsilon}
+                [\delta_{v'},\tau_jP](g,u_\xi^{j+1}),
+       \qquad
+ |c_{\rm line,j}(\xi)|^2q_\xi^{d_j}=1.
+\end{align*}
+Here $u_\xi=\overline{t_\xi\alpha}/(t_\xi\alpha)$, with $t_\xi$ generating $\mathfrak m_\xi$. The formula includes the character and finite-point changes on the line.
+\end{lemma}
+\begin{proof}
+Let $s_h$ be the signs of $S_j$ in its prescribed frame. The real change of coordinates is the signed transpose
+\[
+        \tau_j(X_{\tau,h,1})=-s_h\epsilon_jX_{\tau,1,h}.
+\]
+It carries the Fock vacuum to the vacuum and conjugates each creation operator into the indicated signed creation operator. Applying it to a product of creation operators therefore gives exactly $\tau_jP$. At the finite places use the fixed unit $c_{-1}$ with $\bar c_{-1}c_{-1}=-1$, and put $c_0=c_{-1}^{\epsilon_j}$. Adjoint followed by multiplication by $-c_0\alpha/\bar\alpha$ carries the line of sign $-\epsilon_j$ to that of sign $\epsilon_j$. It interchanges the position and momentum subgroups of the finite Heisenberg group. On their residue coordinates the resulting transform is
+\[
+ (\mathcal F_jD)(v')=
+       \sum_{v\in\operatorname{Hom}_{R_\xi}(E,S_j)}
+       \psi_{j,\xi}(\operatorname{tr}(v'v))D(v),\qquad
+ \psi_{j,\xi}(x)=\psi_{\mathfrak m_\xi}(-\bar c_0x).
+\]
+The multiplier $-\bar c_0$ is a unit, so this additive character is primitive even at the higher powers of the chosen primes. Orthogonality of its characters gives
+\[
+ \sum_{v'}\psi_{j,\xi}(\operatorname{tr}(v'(v-w)))
+       =q_\xi^{d_j}\one[v=w],\qquad
+ \|\mathcal F_jD\|_2^2=q_\xi^{d_j}\|D\|_2^2.
+\]
+To determine the coefficient in the theta identity, retain both the finite vacuum factor and the theta-functional phase. For an integral lift of $v$, translate the vacuum by $-\alpha v/t_\xi$ at the places of $\mathfrak m_\xi$, and by zero elsewhere; denote this vector by $T_v$. The finite scalar $u_0=\bar t_\xi/t_\xi$ sends it to
+\[
+ \omega_{1,a_{0,j}}((1,u_0),1)T_v
+       =A_\xi\,\operatorname{Schr}(\delta_v)V_0,
+                        \qquad |A_\xi|^2=q_\xi^{d_j}.
+\]
+Indeed, in the split Schr\"odinger model the moved integral box is the residue class of $v$, and its half-density is $q_\xi^{d_j/2}$. Its remaining character multiplier has modulus one and is independent of $v$. The adjoint change of frame sends $T_v$ to the vector named by $v'\mapsto\psi_{j,\xi}(\operatorname{tr}(v'v))$. It preserves the vacuum and intertwines the rational Heisenberg actions. Lemma~\ref{lem:cm-model-comparison} therefore compares the two mean-square-normalized theta functionals by a phase $\zeta_\xi$, with $|\zeta_\xi|=1$. With its orientation fixed by the old-to-new intertwiner, the kernel identity is
+\[
+ \zeta_\xi A_\xi\,\theta_{\rm old}[\delta_v,P]
+       =\sum_{v'}\psi_{j,\xi}(\operatorname{tr}(v'v))
+                        \theta_{\rm new}[\delta_{v'},\tau_jP].
+\]
+The line point in this identity is multiplied by
+$u_0\bar\alpha/\alpha=u_\xi$. Set
+$C_j(\xi)=(\zeta_\xi A_\xi)^{-1}$. Then
+$|C_j(\xi)|^2=q_\xi^{-d_j}$. Heisenberg covariance and the creation-operator calculation make the same coefficient valid for every $D,P,g$, by expanding $D$ in its residue indicators.
+
+For clarity, the character obtained directly from this flip on the $S_j$ side is $a_{0,j}^{-1}\upsilon^{d_j}$. Replacing it by the required $a_{1,j}$ multiplies the kernel by
+\[
+ \mu_j(\det g_{\rm line}),\qquad
+ \mu_j=a_{0,j}^{-1}\upsilon^{d_j}/a_{1,j},\qquad
+ g_{\rm line}=(1,u_\xi^{j+1}).
+\]
+This factor has modulus one. The finite adjoint calculation sends the old point $(1,u_\xi^j)$ to $(1,u_\xi^{j+1})$, so it is constant throughout the period. Take $c_{\rm line,j}=C_j\mu_j(\det g_{\rm line})$. Substituting $D=\delta_v$ in the transform gives the displayed formula and its squared modulus.
+\end{proof}
+
+\begin{proposition}[Transport through every prescribed turn]\label{int:prop:actual-grid-transport}
+The first path datum is carried to a last path datum by the $m^2$ prescribed turns. If a coefficient initially contains at most $B_0(\xi)$ roots of unity, a last-path coefficient contains at most
+\[
+                    q_\xi^{2n_m m^2}B_0(\xi)
+\]
+roots of unity. There are nonzero scalars $c(\xi)$, obtained from the signed exchange identities, for which backward transport of periods divides by $c(\xi)$ and multiplies only by constants independent of the twist and of the two forms. Their ratio satisfies
+\[
+ \left|\frac{c(\xi)}{c(1)}\right|^2
+ =\operatorname{Nm}\mathfrak q(\xi)^{m^2t_0^2+mr+m^2t_0}
+                 \prod_{0\le i,j<m}\rho^{\rm turn}_{ij}(\xi)^2.
+\]
+The backward assertion means that if all periods on the later path, as functions of $(\xi,y',\phi)$, lie on a fixed line $\C\Xi$, then those on the earlier path lie on $\C(\Xi/c)$. It includes all real translates of the period.
+\end{proposition}
+\begin{proof}
+For a square with lower corner $[a,b]$ in array $z$, put
+\[
+ \nu_{ab}=\mu^0_{a+1}\mu^0_{b+1},\qquad
+ s_{zab}=\begin{cases}b+1,&z=0,\\a+1,&z=1.\end{cases}
+\]
+Its old common space has rank $n_z(a,b)$, its new common space rank $n_z(a,b)+2t_0$, and its kept sum has their total rank. Their negative indices add to the negative index of the kept sum. Moreover the kept sum has at least two more positive signs than negative signs, and
+\[
+ \dim(U_1\oplus U_2)\le4n_m
+       \le2(w_{a+1}+w_{b+1})+2q_s
+\]
+at each real place, since $n_m\le\Delta/2\le w_l$. These are the signed rank and weight inequalities of the complementary exchange. By the full edge characters in Lemma~\ref{int:lem:actual-grid-edges}, the product of the two kept characters is
+\[
+ (\nu_{ab}\xi^{s_{zab}})
+                \upsilon^{\dim(U_1\oplus U_2)/2}.
+\]
+The exchange character is consequently $(\nu_{ab}\xi^{s_{zab}})^{-1}$. The tame part $\chi_M^{a+b+2}$ is ramified at every chosen place, because its chosen order exceeds $8m$ and $2\le a+b+2\le2m$. The twist power is ramified at each twist place by the definition of an $m$-fold twist. Thus the character has exactly the required nonempty split tame support.
+
+At a chosen prime the datum is read modulo $\varpi^{b_{\rm lev}}$, while the tame character factors through $\varpi$. This is allowed in Lemma~\ref{lem:ex-residue-lift}: invertible residue matrices lift to invertible integral matrices, and refinement of a residue indicator is its disjoint sum of finer indicators with the same coefficients. The complementary-column determinant relation is preserved, and the identical finite function has the same Schr\"odinger vector. There is no additional averaging or Haar factor. A tame multiplicative character need not be primitive at the deeper modulus. The primitive character used in Lemma~\ref{int:lem:actual-diagonal-flip} is additive and is supplied by the self-dual finite model. Hence the finite data of Lemma~\ref{int:lem:actual-turned-datum} satisfy the matching relation at the actual modulus, including its deep chosen-prime factors.
+
+Theorem~\ref{thm:ex-complementary-complete}, with the joint harmonic types of Lemma~\ref{int:lem:actual-grid-edges}, gives a fixed scalar $\kappa_{zab}$ and a nonzero scalar $c^\square_{zab}(\xi)$ such that
+\[
+ \sum_Y\Psi(Y)L_-(Y)
+       =\frac{\kappa_{zab}}{c^\square_{zab}(\xi)}
+                           \sum_X\Psi_{\rm new}(X)L_+(X).
+\]
+Here $L_-$ is the transpose followed by the lift through the old corner, and $L_+$ is the lift followed by the transpose through the new corner. We verify that the real scalar is independent of the finite datum, forms and twist. For fixed forms on the kept corners, let $\Lambda_x(Q)$ be the pairing of the two lifts through the new corner with finite datum $x$ and polynomial real vector $Q$. Write $P^0=P_1^0\otimes P_2^0$ for their prescribed joint harmonics. For $Q=Q_1\otimes Q_2$, harmonic projection expresses the two lifted functions as $R(\alpha_{Q_1})F$ and $R(\alpha_{Q_2})F'$, for compactly supported real convolution functions $\alpha_{Q_1},\alpha_{Q_2}$, where $R(e)F=F$ and $R(e)F'=F'$. Here $\pi$ is the prescribed real representation, $v$ is its unit lowest-type vector, and $e=d_\pi\overline{\psi_\pi}$. The compact convolution calculation gives
+\begin{align*}
+ \Lambda_x(Q)&=\langle R(\alpha_{Q_1})F,R(\alpha_{Q_2})F'\rangle\\
+ &=\langle F,R(e*\alpha_{Q_1}^**\alpha_{Q_2}*e)F'\rangle\\
+ &=\left\langle v,\pi(\alpha_{Q_1}^**\alpha_{Q_2})v\right\rangle
+                                      \Lambda_x(P^0).
+\end{align*}
+The coefficient depends only on $Q$ and the fixed real type. Finite sums of products span the polynomial vectors. If $\mathcal J$ indexes all forms, finite data and twists, their image under $Q\mapsto(\Lambda_x(Q))_{\mathcal J}$ therefore lies in the line spanned by $(\Lambda_x(P^0))_{\mathcal J}$. The mixed-model slice estimates make these period functionals continuous in the Schwartz topology. Polynomial Fock density and closedness of this line in the product topology extend the same assertion to the real Schwartz vector supplied by the exchange theorem. This proves the claimed uniformity of $\kappa_{zab}$. It permits $\kappa_{zab}=0$ and never divides by that scalar.
+
+Write
+\[
+ \mathcal L_{C\cup Q}(\beta,t_0)=
+       \left(\prod_{w\in C\cup Q}Nw\right)^{t_0^2}
+                         \prod_{a=1}^{t_0}|L^{C\cup Q}(a,\beta)|^2.
+\]
+The same theorem gives
+\[
+ |c^\square_{zab}(\xi)|^2
+      =C_{zab}\mathcal L_{C\cup Q}
+             ((\nu_{ab}\xi^{s_{zab}})^{-1},t_0),\qquad C_{zab}>0,
+\]
+where $C$ is the chosen set and $Q$ the twist set. Dividing by the trivial-twist identity gives a conductor exponent $t_0^2$. In the first array the indices of the turn are $(i,j)=(a,b)$; in the second they are $(i,j)=(b,a)$. In both cases this quotient is exactly
+\[
+ \left|c^\square_{zab}(\xi)/c^\square_{zab}(1)\right|^2
+      =\operatorname{Nm}\mathfrak q(\xi)^{t_0^2}
+                                  \rho^{\rm turn}_{ij}(\xi)^2.
+\]
+
+Off the diagonal, insert this square identity into the finite path sum. The other edge matrices are fixed during the replacement. Their theta lifts supply the form and functional on the two kept corners, and Lemma~\ref{int:lem:actual-turned-datum} supplies the new matching datum. Thus the backward period assertion follows with $c_{ij}=c^\square_{zab}$ and without a Fourier factor.
+
+On the diagonal use the prescribed isometries
+\begin{align*}
+ Z[j,j]&=Y[j,j]\perp E_{(-1)^j},\\
+ Z[j,j+1]&\simeq S_j=Y[j+1,j],\\
+ Z[j+1,j+1]&=Y[j+1,j+1]\perp E_{(-1)^{j+1}}.
+\end{align*}
+These are fixed sign-preserving permutations of the standard bases. Their existence follows from the displayed ranks and negative indices; at $j=0$ the first is the literal inclusion with its added line. Use the same permutations on finite matrix rows and columns and on the real polynomial alphabets throughout.
+In the first identity the finite point on the line is $u_\xi^j$, and in the last it is $u_\xi^{j+1}$. The rank parities give
+\[
+ a_{0,j}(\dim Z[j,j])=a_{0,j}(\dim Y[j,j]),\qquad
+ a_{1,j}(\dim Z[j+1,j+1])
+      =a_{1,j}(\dim Y[j+1,j+1])\upsilon.
+\]
+Consequently, cutting the old edge matrix into columns $(Y,v)$ and the new one into rows $(X,v')$ gives exact kernel factorizations
+\begin{align*}
+ \theta^{Z[j,j],S_j}[\delta_{(Y,v)},AB]
+       ((h,u_\xi^j),g)
+   &=\theta^{E_{(-1)^j},S_j}[\delta_v,B](u_\xi^j,g)
+                          \theta^{Y[j,j],S_j}[\delta_Y,A](h,g),\\
+ \theta^{S_j,Z[j+1,j+1]}[\delta_{(X,v')},AB]
+       (g,(h,u_\xi^{j+1}))
+   &=\theta^{S_j,E_{(-1)^{j+1}}}[\delta_{v'},B](g,u_\xi^{j+1})
+                          \theta^{S_j,Y[j+1,j+1]}[\delta_X,A](g,h).
+\end{align*}
+The characters in these identities are the full edge characters already displayed. Point indicators factor as products of their block indicators, the real creation operators have disjoint alphabets, and the pair character factors by the two parity equalities. Hence the identities follow term by term from the direct-sum oscillator model.
+
+Let $I_j^{\rm col}(z,P;\xi,y',\phi)$ be the period on $S_j$ with the old column-line kernel of polynomial $P$ inserted as a weight, the two other factors being the forms reaching $S_j$ through the old square and the unchanged second half of the path. Define $I_j^{\rm row}$ by the new row-line kernel and new square. Fubini, the line flip and the square identity give
+\[
+ I_j^{\rm col}(z,P;\xi,y',\phi)
+   =c_{\rm line,j}(\xi)\frac{\kappa_{0jj}}{c^\square_{0jj}(\xi)}
+                I_j^{\rm row}(z,\tau_jP;\xi,y',\phi).
+\]
+The finite sum on the right is exactly the unnormalized column Fourier sum in Lemma~\ref{int:lem:actual-turned-datum}. Absolute convergence here follows from rapid decay of the two forms of the fitted types; the line theta kernel is a moderate weight, so the same weighted slice majorant applies after insertion of any polynomial and any compact real translate.
+
+We explain why these weighted periods determine the required unweighted path periods. The polynomial algebra on the old edge is spanned by products $A(X)B(z)$ in its two column alphabets. The first kernel factorization and Fubini write their periods as real convolutions of $I_j^{\rm col}(z,B)$. The harmonic projection on the remaining edge expresses every such convolution using its fixed highest vector. If all the column periods lie on one line in the space of functions of $(\xi,y',\phi)$, this is therefore true for every polynomial on the old edge. Density of polynomial Fock vectors and continuity of each weighted period extend it to every real translate of the actual edge vector. Conversely, if all new-path periods lie on $\C\Xi$, the second factorization with $AP$ and the same convolution argument put every $I_j^{\rm row}(z,P)$ on $\C\Xi$. The coefficients of these real convolutions depend on $z,P$ and the fixed real types only. Combining the two implications with the displayed equality proves backward transport at the diagonal with
+\[
+                 c_{jj}(\xi)=c^\square_{0jj}(\xi)/c_{\rm line,j}(\xi).
+\]
+No nonzero value of a harmonic projection scalar has been assumed. If its value is zero, the relevant period functional is zero and the same containment in a line still holds.
+
+The diagonal reversal contributes the additional exponent $d_j$ to the squared ratio, since
+\[
+ \left|c_{\rm line,j}(1)/c_{\rm line,j}(\xi)\right|^2
+     =\left(\frac{|R_\xi|}{|R_1|}\right)^{d_j}
+     =\operatorname{Nm}\mathfrak q(\xi)^{d_j}.
+\]
+Thus $e_{ij}=t_0^2$ off the diagonal and $e_{jj}=t_0^2+r+(2j+1)t_0$. The first and last boundary paths of the $m\times m$ square are connected by successively adding one outer corner to the set of crossed cells. Above the diagonal the cell belongs to the first array, below it to the second array with reversed coordinates, and on the diagonal the simultaneous replacement just proved joins the two halves. Every pair $(i,j)$ is crossed once. Multiplying the nonzero $c_{ij}(\xi)$ gives $c(\xi)$, and
+\[
+ \sum_{0\le i,j<m}e_{ij}
+   =m^2t_0^2+\sum_{j=0}^{m-1}(r+(2j+1)t_0)
+   =m^2t_0^2+mr+m^2t_0.
+\]
+At every turn the coefficient count is multiplied by at most $q_\xi^{2n_m}$, because $d_j\le2n_m$; off the diagonal this is an upper bound for the unchanged count. Composition of the backward line containments divides by the product of the $c_{ij}$ and proves the remaining assertions.
+\end{proof}
+
+\subsubsection{The first column, its transpose and the restriction map}
+\label{int:sec:first-path}
+
+Write $\mathfrak a=(\pi_M)$ and $\mathfrak b=\mathfrak a^b$, where
+$b$ is the positive integer used for the deep level.  Choosing the
+conjugate half of the places gives the same principal unitary levels,
+by Proposition~\ref{det-hyp:det-levels}.  For a twist $\xi$ of modulus
+$Q$ put
+\[
+ \mathfrak m_0=\mathfrak a Q,\qquad
+ \mathfrak m=\mathfrak b Q,\qquad
+ R_0=\mathcal O_E/\mathfrak m_0,\quad
+ R_b=\mathcal O_E/\mathfrak b,\quad
+ R=\mathcal O_E/\mathfrak m.
+\]
+Here and below $Q$ is the product of the specified places, including
+every retained place in the modulus convention.  It is prime to
+$\mathfrak a\bar{\mathfrak a}$.  Denote the two first columns by
+\[
+ Y_i=Y_i^0,\qquad Z_i=\widetilde Y_0^i\quad(0\le i\le m),
+ \qquad d_i=r+it_0,\quad \widetilde d_i=r+1+i(t_0-1).
+\]
+Thus $Z_0=Y_0\perp\langle1\rangle$.  At every node use the signed
+parameter, full pair character and highest harmonic of
+Propositions~\ref{c9:grid-matching} and
+\ref{hyp:real-harmonic}.  We keep their scalars and their quotient
+Haar measures.
+
+Let $\mathcal F_i^\flat$ be the full space of forms on $Z_i$ at its
+prescribed kernel and principal level $\mathfrak b$.  Its complex
+conjugate space has the conjugate kernel.  The forward lifts in the
+second column act on these conjugate spaces; their transposes act on
+$\mathcal F_i^\flat$.  This distinction is necessary because a
+transposed theta integral is a bilinear transpose before conjugation.
+Set
+\[
+ N_i(\xi)=|\operatorname{GL}_{d_i}(R_0)|,\qquad
+ \widetilde N_i=|\operatorname{GL}_{\widetilde d_i}(R_b)|.
+\]
+In either column both directions of the edge with smaller endpoint
+$i$ are multiplied by its displayed group order.  This is exactly the
+conversion from the integral maximal level of volume one to the
+principal source level of volume one.
+Inside a quotient integral we use the scalar automorphic realization
+of $\Theta_\xi$, before the fixed algebraic value identification at
+the definite endpoint.  Thus these formulas use the same weighted
+theta maps as the class-metric formulas.
+
+\begin{lemma}[Levels and the exact transpose]
+\label{int:lem:first-path-levels}
+Every weighted transposed edge has principal level $\mathfrak m_0$
+at its target in the $Y$ column, and principal level $\mathfrak b$
+at its target in the $Z$ column.  Every nonempty weighted forward
+chain has the corresponding principal level at its final node.
+If $A_{z,i}$ and $T_{z,i}$ are the weighted forward and transposed
+edges in column $z$, then
+\[
+ \int_{[U(V_{z,i+1})]} F\, A_{z,i}y
+   =\int_{[U(V_{z,i})]} (T_{z,i}F)y,
+ \qquad V_{0,i}=Y_i,\quad V_{1,i}=Z_i.
+\]
+The same identity holds for the composites, with no further scalar.
+In particular $\Theta^\flat=T_{1,0}\cdots T_{1,m-1}$ is a map
+$\mathcal F_m^\flat\to\mathcal F_0^\flat$ independent of $\xi$.
+\end{lemma}
+\begin{proof}
+The finite datum of an edge is the indicator of the standard inclusion
+matrix modulo the column modulus, with the vacuum at the other
+places.  If $u,u'$ are integral and reduce to one modulo that
+modulus, the transformation $X\mapsto u'^{-1}Xu$ fixes this datum.
+The full determinant characters are trivial on these principal
+units: their tame parts factor through the residue ring and the
+splitting character is unramified.  Their finite absolute-value
+factors are one on integral units.  Thus the full pair action, not
+only its change-of-variable part, fixes the datum under $(u,1)$ and
+$(1,u')$.  Changing variables in the theta integral gives the two
+level assertions.  For a chain, apply this argument to its last
+edge.  All characters in the $Z$ column are untwisted, and its
+modulus is $\mathfrak b$, so the maps in that column are independent
+of $Q$ and $\xi$.
+
+For the transpose, write the two integrals as the double integral of
+$F(h)\theta(g,h)y(g)$.  The fitted-pair cusp and weighted
+Schwartz estimates in Proposition~\ref{hyp:real-harmonic} and
+Lemma~\ref{ss:absolute-transpose} give absolute integrability.
+Fubini therefore interchanges the integrations.  The same positive
+integer $N_i(\xi)$, or $\widetilde N_i$, multiplies both directions,
+so it does not change the identity.  Induction on the number of
+edges proves the composite formula.  The conjugate kernels of the
+two paired forms are those in the stated bilinear identity; no
+identification with an adjoint between the wrong real types is used.
+\end{proof}
+
+\begin{lemma}[Injectivity on the full deep-level base]
+\label{int:lem:first-path-injective}
+The weighted forward chain in the $Z$ column is injective on
+$\overline{\mathcal F_0^\flat}$.  The corresponding weighted chain
+in the $Y$ column is injective on the full principal-level space $P$.
+\end{lemma}
+\begin{proof}
+We prove the assertion for both signed triangles.  Put $z=0$ for
+the $Y$ triangle and $z=1$ for the $Z$ triangle.  Their base rank and
+block length are
+\[
+ R_z=r+z,\qquad t_z=t_0-z,
+\]
+so their first target rank is $R_z+t_z=6r$.  In particular
+$6r>2R_z$ and, for the standing sufficiently large $x$, $r\ge4$.
+The base space $V_z$ is $P$ for $z=0$ and
+$\overline{\mathcal F_0^\flat}$ for $z=1$.  It consists of all
+forms of the indicated type and level.  Its forms are cuspidal and
+the space is finite dimensional by the argument in
+Proposition~\ref{det-hyp:det-levels}; that argument applies unchanged
+to the conjugate parameter and to its successive opposite-space
+copies.  Write $j_i$ for the isometric identification with the
+empty-interval node of row $i$.
+
+\par\medskip\noindent\emph{The first arrow of every row.}\quad
+Its datum is the inclusion cell modulo $\mathfrak m_0$ if $z=0$
+and modulo $\mathfrak b$ if $z=1$.  Let $\mathfrak c$ denote this
+modulus, $C$ its support, and
+\[
+ H=|\mathcal O_E/\mathfrak c|^{6rR_z},\qquad
+ N_0=|\operatorname{GL}_{R_z}(\mathcal O_E/\mathfrak c)|.
+\]
+The datum is sharp at the entire indicated depth.  Indeed, if both
+$X$ and $Xg$ reduce to the inclusion modulo a prime power dividing
+$\mathfrak c$, their top $R_z\times R_z$ blocks are invertible
+integral matrices congruent to one.  Hence $g$ and $g^{-1}$ are
+integral and $g\equiv1$ modulo that prime power.  Conversely these
+principal units fix the inclusion cell and its determinant
+character.  Its mass is the reciprocal of the number of residue
+matrices, namely $H^{-1}$, and the source principal-level volume is
+$N_0^{-1}$.  This proves the exact sharp factor $(HN_0)^{-1}$.
+
+Apply the convergent doubling calculation of
+Theorem~\ref{astra:c3:global-norm}, with its arbitrary-signature
+first-triangle argument preceding
+\eqref{eq:triangle-actual-first}.  The small-rank parameter in
+that argument is now $R_z$ and the target rank is $6r$.
+If $w$ is the target Witt index, then
+$6r-w\ge3r>R_z$, so the same convergent Siegel--Weil range applies.
+The full-column-rank support, graph-orbit elimination and real
+integrability use only this range, not definiteness of the target.
+The real source contraction is positive for these actual signed
+harmonics by Proposition~\ref{hyp:real-harmonic}.  We obtain,
+for the unweighted first arrow $a_{i,0}$,
+\[
+ \langle a_{i,0}j_ix,a_{i,0}j_iy\rangle
+  =\frac{c_i}{HN_0}\langle x,\mathcal R_i y\rangle,
+ \qquad c_i>0.
+\]
+The constant includes the original target quotient volume and real
+formal-degree factors.  The operator $\mathcal R_i$ is the
+spherical vacuum convolution off $C$, with the original full
+unitary source character.  We next check its invertibility on the
+full base, so this step does not require a good finite type.
+
+At a finite place outside $C$, put $q=|k_v|$.  The lattice count in
+Proposition~\ref{o55:prop:spherical-local}, with source rank
+$R_z$ and target rank $6r$, gives
+\[
+ \|\mathcal R_{i,v}-1\|\le\varepsilon_v,
+ \quad
+ \varepsilon_v=\begin{cases}
+ (1-q^{-(3r-R_z+1)})^{-2R_z}-1,&v\text{ split},\\
+ (1-q^{-2(3r-2R_z+1)})^{-R_z}-1,&v\text{ inert}.
+ \end{cases}
+\]
+There are no ramified finite places of $E/F$, by
+Lemma~\ref{lem:unramified-splitting}.  For completeness the
+count underlying this estimate is as follows.  The number of
+sublattices of a rank-$R_z$ integral lattice of index $q^a$ is at
+most $\binom{a+R_z-1}{R_z-1}q^{(R_z-1)a}$, by triangular normal
+forms.  At a split place apply this to the intersection with the
+standard lattice and then to the over-lattice, giving the generating
+series $(1-X)^{-2R_z}$.  At an inert place the residue field has
+order $q^2$; self-duality puts every possible over-lattice inside
+the dual of the intersection.  Its possible complements are at
+most $(q^2)^{R_za}$, giving $(1-X)^{-R_z}$ with the second exponent.
+Multiply these counts by the vacuum coefficient
+$[L:L\cap gL]^{-3r}$.  The unitary determinant character has modulus
+one and is trivial on the maximal compact subgroup, so the same
+estimate holds for the full coefficient.
+
+For $R_z\le r+1$ and $r\ge4$, these expressions satisfy
+\[
+ 0\le\varepsilon_v\le4(r+1)q^{-(2r-2)}\le\tfrac12,
+ \qquad \sum_v\varepsilon_v<\infty.
+\]
+For example, apply $(1-u)^{-N}-1\le2Nu$ when
+$Nu\le1/4$: here the worst inert case has
+$N=r+1$, $u\le2^{-(2r-2)}$, and the split case is smaller.
+The elementary inequality follows from
+$-\log(1-u)\le u/(1-u)$ and the power series for the exponential
+on this interval.  The last sum converges because at most $f$
+places lie above a rational prime and $2r-2\ge6$.
+Each $\mathcal R_{i,v}$ is self-adjoint and has spectrum in
+$[1-\varepsilon_v,1+\varepsilon_v]$.  These operators commute,
+preserve the finite-dimensional base level, and their product
+converges in operator norm.  Its least eigenvalue is at least
+$\prod_v(1-\varepsilon_v)>0$.  Thus $\mathcal R_i$ is invertible
+on the entire $V_z$.  The displayed norm identity proves
+injectivity of $a_{i,0}j_i$.
+
+\par\medskip\noindent\emph{Return to the base.}\quad
+Choose the first descent $d_{i,0}$ as the actual transposed left
+edge, with the opposite-space character and the conjugated finite
+datum fixed by the first-edge adjunction.  The signed reversal and
+harmonic projection in Proposition~\ref{hyp:real-harmonic}
+give, for every source-type test $x$,
+\[
+ \langle d_{i,0}a_{i,0}j_iy,j_{i+1}x\rangle
+    =\langle a_{i,0}j_iy,a_{i,0}j_ix\rangle.
+\]
+Since the sharp convolution preserves the base level, the norm
+identity identifies this descent with
+\[
+ d_{i,0}a_{i,0}j_i y
+   =j_{i+1}\frac{c_i}{HN_0}\mathcal R_i y.
+\]
+The identity is tested against the full real-type space; its
+nondegenerate Petersson pairing gives equality of forms.  One can
+also see preservation of the base level directly: an integral
+$u$ on the source has an integral lift reducing to
+$\operatorname{diag}(u,1)$ on the first target.  The pair fixes the
+inclusion cell up to a unitary determinant scalar.  This scalar
+cancels in the Gram form, so the first ascent--descent composite
+commutes with every source level element.  The composite is
+therefore a map of $V_z$ into its next signed copy and is injective.
+
+\par\medskip\noindent\emph{Passage through the triangle.}\quad
+Extend the first descent datum by the complementary-row operation
+of Proposition~\ref{hyp:chain-identity}.  At depth
+$\mathfrak c$ this operation uses the full finite ring and its
+unnormalized sums.  The comparison is the tame-character exchange
+at this modulus; it does not assert that a tame character is
+primitive modulo a higher prime power.  Put
+$w_n=|\operatorname{GL}_{R_z+nt_z}(\mathcal O_E/\mathfrak c)|$.
+The raw square identity, before dividing by any real harmonic
+scalar, is
+\[
+ w_n a_{i+1,n}d_{i,n}
+   =s_{i,n}w_{n+2}d_{i,n+1}a_{i,n+1}.
+\]
+Its nonzero exchange denominator and finite modulus factors are
+those retained in the matched-partner exchange.  We do not need
+to assume $s_{i,n}\ne0$.  For
+$X_{i,n}=w_{n-1}a_{i,n-1}\cdots w_0a_{i,0}$, successive
+substitution gives
+\[
+ X_{i+1,n}d_{i,0}a_{i,0}
+  =\frac{w_{n+1}}{w_1w_0}
+     \left(\prod_{h=0}^{n-1}s_{i,h}\right)d_{i,n}X_{i,n+1}.
+\]
+Induct on $n$, uniformly over $i+n\le m$.  The length-zero chain
+on the base is the isometry $j_i$.  If
+$X_{i,n+1}j_i y=0$, the last identity shows that the length-$n$
+chain of row $i+1$ kills $d_{i,0}a_{i,0}j_i y$, which is in its
+base copy.  Induction makes this composite zero, and first-edge
+injectivity gives $y=0$.  This proves every row's injectivity,
+including the two first columns claimed.  If the base is nonzero,
+the same argument also shows that every square scalar used here
+is nonzero; this conclusion was not needed as an extra premise.
+\end{proof}
+
+\begin{proposition}[Onto descent and a single restriction map]
+\label{int:prop:first-path-restriction}
+The map $\Theta^\flat:\mathcal F_m^\flat\to
+\mathcal F_0^\flat$ is onto.  For the fixed real point $\omega$ of
+Theorem~\ref{det-thm:919}, the map
+\[
+ r=R(e_\lambda)A_JR_\omega\Theta^\flat,
+ \qquad J=K_{H_0}(M),
+\]
+has range $P$, and for every allowed twist $\xi$, every
+$\phi\in\mathcal F_m^\flat$ and every source-type form $y$ at
+principal level $\mathfrak m_0$,
+\[
+ \langle y,r\phi\rangle
+  =\int_{[U(Y_0)]}\overline{y(h)}
+       (\Theta^\flat\phi)((h\oplus1)\omega)\,dh.
+\]
+The same $\omega$ and the same linear map $r$ work for all twists.
+\end{proposition}
+\begin{proof}
+The initial and terminal level spaces are finite dimensional.
+Let $z\in\mathcal F_0^\flat$ be orthogonal to the range of
+$\Theta^\flat$, put $y=\bar z$, and let $U$ be its weighted
+forward chain.  Lemma~\ref{int:lem:first-path-levels} gives
+$\bar U\in\mathcal F_m^\flat$, and its exact transpose gives
+\[
+ \|U\|^2
+  =\int_{[U(Z_0)]}\bar z\,\Theta^\flat(\bar U)
+  =\langle z,\Theta^\flat(\bar U)\rangle=0.
+\]
+Lemma~\ref{int:lem:first-path-injective} implies $y=0$ and hence
+$z=0$.  The range has zero orthogonal complement, proving it is
+all of $\mathcal F_0^\flat$.
+
+For $u=R_\omega\Theta^\flat\phi$, boundedness, continuity and
+automorphy follow from those of the form being restricted and the
+rational block embedding.  At the finite places above $M$, $u$
+is fixed by the principal level $\mathfrak b$; outside them it is
+fixed by the full integral level.  To verify the former assertion
+in the chosen frames, if $k\equiv1\pmod{\mathfrak b}$ on $Y_0$,
+then $\operatorname{diag}(k,1)\equiv1\pmod{\mathfrak b}$ on
+$Z_0$; all entries outside the first block equal those of the
+identity.  The finite block translation commutes with the real
+translate $\omega$.
+
+Both $A_J$ and $R(e_\lambda)$ are self-adjoint projections in
+$L^2([U(Y_0)])$; the two commute because they act at disjoint
+sets of places.  Since $e_\lambda\in L^1$, their composite on
+$u$ is bounded, continuous, automorphic, fixed by $J$ and of
+type $e_\lambda$.  It therefore belongs to $P$.
+Factor $J=J_MJ^M$, where $J_M$ is supported above $M$ and $J^M$
+away from $M$.  The test $y$ is fixed by $J_M$, whereas $u$ is
+fixed by $J^M$.  Consequently
+\[
+ \langle y,A_Ju\rangle
+ =\langle y,A_{J_M}A_{J^M}u\rangle
+ =\langle A_{J_M}y,u\rangle
+ =\langle y,u\rangle.
+\]
+Moving the real projection to $y$ proves the asserted pairing.
+This verifies the statement even when $y$ has additional level
+at $Q$; no average at $Q$ has been moved onto $y$.
+
+Finally suppose $y\in P$ is orthogonal to the range of $r$.
+The pairing formula and the surjectivity of $\Theta^\flat$
+make it orthogonal to the restrictions of every form in
+$\mathcal F_0^\flat$.  Proposition~\ref{det-hyp:det-levels}
+puts every test series of Theorem~\ref{det-thm:919} in this
+full space.  Its deep-level threshold holds for the prescribed
+$b$, as checked immediately after that theorem.  Thus $y=0$.
+Finite dimensionality now gives $r(\mathcal F_m^\flat)=P$.
+\end{proof}
+
+\subsubsection{The actual finite first-path datum}
+
+For a first-column edge $e=(V_{z,i},V_{z,i+1})$, let
+$\mathcal A_e=M_{n_{z,i+1}\times n_{z,i}}(R)$, where
+$n_{0,i}=d_i$ and $n_{1,i}=\widetilde d_i$.  Let $J_e$ be the
+standard inclusion matrix and put
+\[
+ p_e(S_e)=\begin{cases}
+ \mathbf1_{S_e\bmod\mathfrak m_0=J_e},&z=0,\\
+ \mathbf1_{S_e\bmod\mathfrak b=J_e},&z=1,
+ \end{cases}
+ \qquad \Psi^1(S)=\prod_e p_e(S_e).
+\]
+The matrices on the two columns are independent.  Denote by
+$\mathcal J_\omega(S;y',\phi)$ the bilinear diagonal period of
+the two unweighted single-matrix transposed chains, with
+$y'$ the conjugate-type form on $Y_m$.  Thus the period is taken
+on $Y_0$, after embedding it in $Z_0$ and translating by
+$\omega$.
+
+\begin{proposition}[Finite averaging and its fixed scalar]
+\label{int:prop:first-path-datum}
+There are actual first-path data $\Psi_\xi$ whose values are sums
+of at most $\mathcal N_\xi^{2m}$ roots of unity, where
+$\mathcal N_\xi$ bounds the number of matrices on an edge of
+the grid.  They have the required node equivariance and vanish
+unless every twisted edge matrix has a left inverse.  With the
+unnormalized path period
+\[
+ I_{\Gamma_0}(\Psi_\xi;y',\phi)
+    =\sum_S\Psi_\xi(S)\mathcal J_\omega(S;y',\phi),
+\]
+the exact identity is
+\[
+ \int_{[U(Y_m)]}y'(h)\Theta_\xi(r\phi)(h)\,dh
+   =\alpha\,I_{\Gamma_0}(\Psi_\xi;y',\phi),
+ \qquad
+ \alpha=\left(\frac{|\mathcal O_E/\mathfrak a|}
+ {|\mathcal O_E/\mathfrak b|}\right)^{\sum_{i=0}^{m-1}d_i^2}>0.
+\]
+In particular $\alpha$ is independent of the twist.
+\end{proposition}
+\begin{proof}
+The node level modulo $\mathfrak m$ is trivial on $Y_i$ and is
+the kernel of reduction to $\operatorname{GL}_{\widetilde d_i}(R_b)$
+on $Z_i$.  Denote these levels by $L_{0,i}$ and $L_{1,i}$.
+Form the finite product of coset spaces
+\[
+ \mathcal X_\xi=
+ \prod_{z=0}^1\prod_{i=0}^{m-1}
+       \operatorname{GL}_{n_{z,i}}(R)/L_{z,i}.
+\]
+For $x\in\mathcal X_\xi$, choose representatives at all these
+nodes and set the representatives at the two endpoints $i=m$
+equal to one.  Replace the representative at $Z_0$ by the block
+sum of that at $Y_0$ with one.  Call the resulting family $d(x)$.
+Thus the $Z_0$ coset in $x$ does not act, but is still counted.
+This repeated multiplicity is part of the native normalization.
+
+If $e$ runs from $p$ to $q$, let $\chi_e$ be its full residue
+character, with the orientation of the transposed edge, and set
+\begin{gather*}
+ (d\cdot S)_e=d_q^{-1}S_ed_p,\qquad
+ \chi_\Gamma(d)=\prod_e\chi_e(\det d_q/\det d_p),\\
+ \Psi_\xi(S)=\sum_{x\in\mathcal X_\xi}
+      \chi_\Gamma(d(x))\Psi^1(d(x)\cdot S).
+\end{gather*}
+These are finite sums, with no division by a group order.
+Their independence of the chosen coset representatives follows
+from the following direct level calculation.  At a $Y$ node the
+residue level is the identity.  At a $Z$ node a level element
+reduces to one modulo $\mathfrak b$.  It therefore fixes the
+inclusion indicators adjacent to the node, and each adjacent
+character is untwisted and factors through $\mathfrak b$, so
+its character value is one.  Thus a family in the node levels
+fixes $\Psi^1$ with its character multiplier.
+
+An admissible family $g$ has its endpoint components in those
+levels and satisfies $g_{Z_0}=\operatorname{diag}(g_{Y_0},1)$.
+Left multiplication by its components permutes the cosets in
+$\mathcal X_\xi$.  If $\sigma_gx$ is the resulting coset tuple,
+then $d(\sigma_gx)^{-1}g\,d(x)$ is in the node levels at every
+first-column node.  At $Z_0$ this assertion follows from the
+corresponding assertion at $Y_0$ and the block condition; at
+the endpoints it is the endpoint assumption.  The preceding
+level calculation and reindexing the finite sum give
+\[
+ \chi_\Gamma(g)\Psi_\xi(g\cdot S)=\Psi_\xi(S).
+\]
+This is precisely the required path-data equivariance.
+
+If $\Psi_\xi(S)\ne0$, some summand has $\Psi^1(d(x)\cdot S)\ne0$.
+On a twisted edge its matrix $T$ reduces to the inclusion modulo
+$\mathfrak m_0$.  The kernel of $R\to R_0$ is nilpotent, since
+$\mathfrak m$ and $\mathfrak m_0$ have the same prime divisors.
+Hence $J_e^{\mathsf T}T$, which reduces to one, is invertible in
+$R$.  The matrix
+$(J_e^{\mathsf T}T)^{-1}J_e^{\mathsf T}$ is a left inverse for
+$T$.  Multiplication by the two invertible endpoint matrices
+gives a left inverse for $S_e$ itself.  Each value of $\Psi^1$
+is zero or one and each nonzero multiplier is a root of unity.
+For each of the nodes being averaged, its next node has at
+least the same rank, and therefore
+\[
+ |\operatorname{GL}_{n_{z,i}}(R)/L_{z,i}|
+ \le |\operatorname{GL}_{n_{z,i}}(R)|
+ \le |R|^{n_{z,i}^2}
+ \le |R|^{n_{z,i}n_{z,i+1}}
+ \le\mathcal N_\xi.
+\]
+There are $2m$
+factors in $\mathcal X_\xi$, proving the coefficient bound.
+
+We next compute its period.  The covariance of a single
+transposed edge follows by changing variables in the Weil
+action.  Move the integral lift of $d_p$ across that edge and
+then across the next one.  The endpoint translates are one;
+all internal translates cancel.  At the two corners the
+remaining translates are $(u,\operatorname{diag}(u,1))$ and
+are removed by $h\mapsto hu$ in the diagonal period.  This
+gives the exact identity
+\[
+ \mathcal J_\omega(d(x)\cdot S;y',\phi)
+  =\chi_\Gamma(d(x))\mathcal J_\omega(S;y',\phi).
+\]
+It contains no scalar from the real translate, since the latter
+commutes with every finite element.  Reindex $S$ by $d(x)\cdot S$
+in each summand to obtain
+\[
+ \sum_S\Psi_\xi(S)\mathcal J_\omega(S;y',\phi)
+  =|\mathcal X_\xi|
+       \sum_S\Psi^1(S)\mathcal J_\omega(S;y',\phi).
+\]
+
+Expanding each inclusion indicator in the basis of single
+matrix indicators and using the linearity of each theta lift
+gives a factor $N_i(\xi)$ or $\widetilde N_i$ from each edge.
+The bilinear transpose of Lemma~\ref{int:lem:first-path-levels},
+followed by Proposition~\ref{int:prop:first-path-restriction},
+therefore identifies the left side in the proposition with
+\[
+ \left(\prod_{i=0}^{m-1}N_i(\xi)\widetilde N_i\right)
+   \sum_S\Psi^1(S)\mathcal J_\omega(S;y',\phi).
+\]
+The source test appearing after transposition has principal
+level $\mathfrak m_0$, by Lemma~\ref{int:lem:first-path-levels},
+so this is within the exact scope of the restriction identity.
+
+The reduction to $R_b$ is onto on general linear groups, by
+the Chinese remainder theorem and invertible matrix lifting.
+Consequently
+\[
+ |\mathcal X_\xi|=
+   \prod_{i=0}^{m-1}|\operatorname{GL}_{d_i}(R)|\,
+                         \widetilde N_i.
+\]
+In particular the unused $Z_0$ coset supplies the factor
+$\widetilde N_0$, which cancels the corresponding weight in
+the transposed auxiliary chain.  Lastly $R\to R_0$ is onto
+with nilpotent kernel.  A matrix over $R$ is invertible exactly
+when its reduction is invertible; every matrix over $R_0$
+has $(|R|/|R_0|)^{d_i^2}$ lifts.  Thus
+\[
+ \frac{N_i(\xi)}{|\operatorname{GL}_{d_i}(R)|}
+  =\left(\frac{|R_0|}{|R|}\right)^{d_i^2}
+  =\left(\frac{|\mathcal O_E/\mathfrak a|}
+               {|\mathcal O_E/\mathfrak b|}\right)^{d_i^2}.
+\]
+The factor $|\mathcal O_E/Q|$ cancels exactly.  Taking the
+product proves the asserted positive, twist-independent
+$\alpha$.
+\end{proof}
+
+\subsubsection{The finite good action on the actual final level}
+
+\begin{lemma}[Integral translations and the good projector]
+\label{int:lem:first-path-good-action}
+Let $H=\prod_{w\mid\mathfrak a}\operatorname{GL}_r(k_w)$
+be the finite translate group.  For every $s\in H$ and every
+allowed twist $\xi$, there is an integral finite unitary element
+$k_\xi(s)$ on $Y_m$ such that
+\[
+ \Theta_\xi(R(s)y)=R(k_\xi(s))\Theta_\xi y.
+\]
+Its reduction at $w\mid\mathfrak a$ is
+$\operatorname{diag}(s_w,I_{mt_0})$, and at every place of $Q$
+it is one.  These elements define an action of $H$ on the final
+level and character space, preserve its integral Weyl lattices
+at every finite embedding, and preserve its class metric.
+For the good central idempotent $e_0$,
+\[
+ \Theta_\xi(|H|e_0R(s)y)(g)
+   =\sum_{t\in H}|H|e_0(t)\,
+          (\Theta_\xi y)(gk_\xi(ts)).
+\]
+In particular this operation preserves simultaneous integrality
+and costs at most $|H|^4$ in squared conjugate class norms.
+\end{lemma}
+\begin{proof}
+At a chosen split place, lift $s_w$ to an integral invertible
+$r\times r$ matrix and form its block sum with the identity.
+Use its inverse transpose at the conjugate place and use the
+identity elsewhere.  This constructs an integral unitary
+finite point with the stated reductions.  The places of $Q$
+are disjoint from the chosen places, so the same construction
+is available for every twist.  At each intermediate node use
+the same first block and an identity on all added blocks.
+
+The inclusion matrix of each edge is fixed by the simultaneous
+source and target block transformations.  In the full pair
+character the first-block determinant cancels between source
+and target; the splitting-character factors are trivial on
+integral units.  Equivalently, the general block-triangular
+transformation formula leaves only the tame characters of
+the added diagonal blocks, and every such block here is the
+identity.  At the twist places both transformations are the
+identity.  The one-edge covariance therefore has scalar
+exactly one.  Induction through the $m$ edges proves the
+displayed chain equivariance, including the fixed real
+normalization and all level weights.
+
+The final level is principal at the chosen places and is
+block upper triangular, with blocks $(r,t_0,\ldots,t_0)$, at
+the twist places.  Conjugation by $k_\xi(s)$ preserves it:
+principal congruence subgroups are normal in the integral
+group at the chosen places, while at $Q$ the reduction of
+$k_\xi(s)$ is one.  The final character is a product of tame
+characters of the added diagonal-block determinants, so it
+is preserved as well.  Different integral lifts of the same
+$s$ differ by an element in the kernel of all these residue
+maps, on which that character is one.  The same holds for
+$k_\xi(s_1)k_\xi(s_2)k_\xi(s_1s_2)^{-1}$.  Thus right
+translation defines an actual group action of $H$ on the
+final level space, not merely a set of unrelated translates.
+
+For any finite embedding $\iota$, the value gauge of a
+translated algebraic form satisfies
+\[
+ R(A_\iota(g^{-1}))\,\iota(\phi(gk))
+   =R(A_\iota(k))\,
+        R(A_\iota((gk)^{-1}))\,\iota(\phi(gk)).
+\]
+Both $k$ and $k^{-1}$ preserve the integral finite frames.
+Their polynomial Weyl actions are therefore integral; every
+determinant twist, including a negative one, is an integral
+unit.  The two translations preserve the integral value
+lattice in both directions.  This applies independently at
+$\iota$ and $\bar\iota$.  The translation permutes the final classes and their stabilizers. Changing the rational class representative also applies a rational CM Weyl matrix and a unit character scalar. The CM Gram calculation preceding Lemma~\ref{lem:comparison-projection} applies here: every conjugate of the rational unitary matrix remains unitary, its polynomial Weyl action preserves the rational Gram matrix, and the determinant and level-character factors have modulus one. Therefore the translation is an isometry for each conjugate class metric.
+
+Expand the group-algebra action.  If $\mathcal X_0$ is the
+set of irreducible characters retained by $e_0$, its coefficients
+satisfy
+\[
+ |H|e_0(t)=\sum_{\chi\in\mathcal X_0}
+                 \chi(1)\chi(t^{-1}).
+\]
+They are algebraic integers and, for every complex embedding,
+have absolute value at most
+$\sum_{\chi\in\mathcal X_0}\chi(1)^2\le|H|$.
+Applying the chain equivariance term by term gives the stated
+formula.  Integrality follows from the nonarchimedean triangle
+inequality, including at primes dividing $|H|$.  At a complex
+embedding it is a sum of $|H|$ isometric translates with
+coefficients of modulus at most $|H|$, so its operator norm
+is at most $|H|^2$ and its squared norm cost is at most $|H|^4$.
+\end{proof}
+
+The terminal auxiliary level is principal of depth $b$ at
+both chosen residue characteristics and full integral elsewhere.
+Its rank is $r+1+m(t_0-1)$; the target of the lower chain has
+rank $r+mt_0$.  Hence Lemma~\ref{lem:free-level} applies to
+these actual outer levels.  The weight and dual-Weyl computations
+for the outer nodes give the value lattices used in
+Proposition~\ref{prop:completion-short-forms}; the preceding
+proofs supply the first-column injectivity, onto restriction,
+exact first-path normalization and finite action needed in its
+transport to the final level.
+
+\begin{proposition}[Integral last-path comparison]\label{hyp:completion-last-path}
+For the actual path data of Proposition~\ref{hyp:completion-path-data}, the signed period identity \eqref{eq:completion-reading} holds with one scalar $\beta'$ and the actual dual pairing. There is a positive integer $h_\vee$ with $h_\vee P_{\rm dual}^{-1}$ integral, and a positive integer $N_{\rm clear}$ independent of the twist, such that the last-path kernel and middle branching denominators are cleared by $N_{\rm clear}$ away from $\operatorname{Nm}\mathfrak q(\xi)$. At the trivial twist the point evaluation bound of the last path is
+\[
+ |\sigma\Xi_1(\Psi_1;\delta_g(v),\phi)|
+ \le e^{x^{200}b^2}\|\sigma v\|_{\vee}\,B_\phi^{1/2},
+ \qquad B_\phi=\max_c\|\phi(g_c)\|_\sigma^2,
+\]
+with $\log N_{\rm clear}$ and $\log h_\vee$ at most $x^{99}b^2$. The norm $\|\cdot\|_\vee$ is dual to the value norm in the rational pairing of \eqref{eq:completion-reading}, including its scale; if the scale is incorporated into $h_\vee$, use that same $h_\vee$ in the bound. The class count and norm on the final target and its good projection are the ones used in Section~\ref{sec:twisted-lattices}.
+\end{proposition}
+\begin{proof}
+
+Use the signed square comparisons of Proposition~\ref{hyp:completion-path-data}. We compute the definite integral and quantitative assertions at their last path. Put
+\[
+ R=2n_m,\qquad B=br^4,\qquad N_b=M^b,
+ \qquad \mathfrak m_\xi=(\pi_M^b)\mathfrak q(\xi),\qquad
+ q_\xi=\operatorname{Nm}\mathfrak q(\xi).
+\]
+The moduli are used with the chosen split factors, so $q_\xi N_b\in\mathfrak m_\xi$. The two arms of the last path have $m$ edges each. Their nodes have ranks at most $R$ and are positive definite. The level is the principal level of $\mathfrak m_\xi$ at the outer $Y_m$ node and the principal level of $(\pi_M^b)$ at the other nodes. All are contained in the chosen levels at both $p_0$ and $p_1$, and Lemma~\ref{lem:free-level} gives trivial rational stabilizers.
+
+\paragraph{The actual weights and the middle pairing.}
+Along either arm write $\kappa_z$ for the common column multiplicities and $e_{z,j}$ for the determinant exponent at node $j$. They can be read directly from the doubled parameters. In decreasing order, adjacent entries of a doubled parameter differ by twice a nonnegative column multiplicity plus two; its last entry determines the determinant exponent. Above the initial rank of the arm, the nonzero columns have precisely the successive node heights; their multiplicity is $\Delta-t_0-z$, where $z=0,1$ specifies the arm. There are no columns strictly between successive node ranks. The endpoint characters therefore satisfy the lift-weight identities
+\[
+ e_{z,j}=w_{z,j}^{\rm upper}+\kappa_z(n_{z,j}),\qquad
+ e_{z,j+1}=w_{z,j}^{\rm lower}.
+\]
+This constructs one diagram family for each arm, rather than choosing unrelated diagrams at its nodes. The absolute values of its doubled parameter entries are at most $\lceil20b\rceil$. Reading the last entry and summing row lengths gives
+\[
+ |e_{z,j,\tau}|\le\lceil20b\rceil,\qquad
+ \sum_{\tau}\sum_{h<n_{z,j}}h\kappa_z(\tau,h)
+ \le fR\lceil20b\rceil\le B.
+\]
+For the last inequality, the standing parameters give $f=O_d(x^{11}\log x)$, $R=O(x^{11/2})$ and $r\ge x^5$; hence $21fR\le r^4$ for sufficiently large $x$. The count $B$ is a total over all embeddings.
+
+At the common end the ranks are $n$ and $n+1$. Let $\lambda_0$ be the highest weight of parameter dual to the smaller endpoint. The interlacing of the grid parameters is equivalent to
+\[
+ e_\tau+\lambda_{\tau,i+1}
+ \le e_{0,\tau}+\lambda_{0,\tau,i}
+ \le e_\tau+\lambda_{\tau,i}\qquad(1\le i\le n).
+\]
+The quantities between consecutive bounds specify a horizontal strip: if a column of height $h$ loses its bottom box, count it in $\gamma_\tau(h)$, and put the other columns in $\kappa_{1,\tau}(h)$. Then
+\[
+ \gamma+\kappa_1=\kappa,\quad
+ \kappa_0(\tau,h)=\kappa_1(\tau,h)+\gamma(\tau,h+1),\quad
+ e_{0,\tau}=e_\tau+\kappa_1(\tau,n).
+\]
+The integral branching map of Theorem~\ref{thm:integral-branching} for this horizontal strip, followed by the integral dual pairing, is an integer matrix $B_{\rm mid}$. The scalar on the added line is
+\[
+ L_\tau=e_\tau+\sum_{h\ge1}\gamma_\tau(h),\qquad
+ |L_\tau|\le B+\lceil20b\rceil.
+\]
+Thus for block matrices its pairing satisfies
+\begin{equation}\label{int:eq:last-middle-equivariance}
+ (R_-(g)v_-)^{\mathsf T}B_{\rm mid}
+       R_+(\operatorname{diag}(g,u))v_+
+ =\left(\prod_\tau\tau(u)^{L_\tau}\right)
+                         v_-^{\mathsf T}B_{\rm mid}v_+.
+\end{equation}
+The branching estimate and the isometry of the dual pairing give
+\begin{equation}\label{int:eq:last-middle-size}
+ |v_-^{\mathsf T}B_{\rm mid}v_+|
+ \le (B^B)^3\|v_-\|\|v_+\|.
+\end{equation}
+The same statement holds after any complex embedding: the matrix is integral and the Gram matrices are rational. Integration over the compact real group gives a scalar multiple of this branching pairing. Multiplicity one for the horizontal strip shows that this scalar depends only on the fixed real translate and the two weights. It does not depend on the twist or on the finite points. The finite measure is the class measure with the specified level given volume one; its conversion to the ambient measure contributes exactly the reciprocal level index.
+
+\paragraph{The edge denominator.}
+An edge of ranks $n,n'$ uses the Schur derivative at scale $j_*$ of the normalized finite vacuum indicator of its residue matrix $S$. Expanding that indicator by finite character orthogonality expresses it as a sum of translated normalized vacua. Multiplication by
+\[
+                         N_b^{2fnn'}
+\]
+puts it in the standard-data module $S_{N_b}$ of Section~\ref{sec:native-standard-gauge} away from $q_\xi$. To verify the denominator, the Fourier coefficient is the reciprocal order of the finite additive matrix group; the part of that order supported away from $q_\xi$ divides $\operatorname{Nm}_{E/\Q}(N_b)^{nn'}=N_b^{2fnn'}$. All phases are roots of unity. Every translation is killed by $\mathfrak m_\xi$, and $q_\xi N_b\in\mathfrak m_\xi$ makes $N_b$ times that translation integral above any prime not dividing $q_\xi$. This verifies both requirements of $S_{N_b}$, including its actual algebraic vacuum normalization.
+
+For a diagram of $q$ boxes the integral derivative comparison of Theorem~\ref{hyp:cm-product} contributes $(N_bd)^q$, since the derivative scale here is $1\cdot j_*$. Lemma~\ref{nat:lem:diagonal-transport}, with diagonal matrix one, transports this entry estimate to every pair of finite points. Consequently the single integer
+\begin{equation}\label{int:eq:last-edge-denominator}
+ d_{\rm edge}=N_b^{2fR^2}(N_bd)^B
+\end{equation}
+clears every edge on either arm, uniformly in the twist and in the matrix $S$. This argument uses the entire Schur matrix and its determinant weights; no dimension factor is introduced.
+
+\paragraph{The middle flip.}
+Let $t_\xi$ be a finite idele generating $\mathfrak m_\xi$ and let $\alpha$ be the fixed CM idele for which $q_1\alpha$ and $\alpha^{-1}$ are integral. The middle point on the larger group is
+\[
+ \operatorname{diag}(g,u_\xi^m),\qquad
+ u_\xi=\frac{\overline{t_\xi\alpha}}{t_\xi\alpha}.
+\]
+The adele $q_\xi N_bq_1u_\xi$ is integral, since it is the product of the three integral adeles
+\[
+ (q_\xi N_b)t_\xi^{-1},\qquad
+ \overline{t_\xi(q_1\alpha)},\qquad \alpha^{-1}.
+\]
+Its conjugate $q_\xi N_bq_1u_\xi^{-1}$ is integral as well. Hence, for every integer $l$ and every embedding above a prime not dividing $q_\xi$,
+\[
+ \left|(N_bq_1)^{m|l|}\,\iota_\tau(u_\xi)^{ml}\right|_\ell\le1.
+\]
+Apply \eqref{int:eq:last-middle-equivariance} with $g^{-1}$ and $u_\xi^{-m}$. If $w_-,w_+$ are the two transported vectors, then
+\[
+ w_-^{\mathsf T}B_{\rm mid}w_+
+   =\left(\prod_\tau\iota_\tau(u_\xi)^{-mL_\tau}\right)
+                              \iota(v_-^{\mathsf T}B_{\rm mid}v_+).
+\]
+Its left side is integral whenever both transported vectors are integral. Thus
+\begin{equation}\label{int:eq:last-middle-denominator}
+ N_{\rm mid}=\prod_{\tau\in\Phi}(N_bq_1)^{m|L_\tau|}
+\end{equation}
+clears the middle pairing. The argument handles both signs of $L_\tau$ and all embeddings with the same positive integer.
+
+\paragraph{The finite sum and its common clearer.}
+The path datum $\Psi_\xi(S)$ is a sum of boundedly many roots of unity. Its node-character equivariance cancels the node characters of the product of the edge kernels. This matters before expanding a class integral: an individual fixed-$S$ term need not have the node level, whereas the sum over $S$ does. At an internal node, change its representative by a level element and simultaneously replace its incident residue matrices by their left or right products. This permutes the finite matrix tuples. The two edge characters and the character of $\Psi_\xi$ multiply to one. The aggregate integrand is therefore invariant. Repeating this at every node makes the two chains and the final integral a common finite class sum. Stabilizers are trivial, so this expansion contains no reciprocal class orders.
+
+Induction on the depth $j$ now gives an exact integral statement: after $j$ edges, $d_{\rm edge}^j$ times every reached vector has integral transported coordinates if the initial vector does. Applying \eqref{int:eq:last-middle-denominator} to the two vectors reached after $m$ edges proves that
+\begin{equation}\label{int:eq:last-common-clearer}
+ N_{\rm clear}=N_{\rm mid}d_{\rm edge}^{2m}
+\end{equation}
+makes the full finite sum integral away from $q_\xi$. Every coefficient is an algebraic integer there, so arbitrary finite sums preserve the assertion.
+
+The logarithm of the edge denominator is, exactly,
+\begin{equation}\label{int:eq:last-denominator-log}
+ \log d_{\rm edge}=2fR^2b\log M+B(b\log M+\log d).
+\end{equation}
+In particular its derivative contribution is quadratic in $b$. For a direct bound use, for sufficiently large $x$,
+\[
+ f,q_1\le x^{12},\quad m,r,R\le x^6,\quad
+ \log M\le22L,\quad L\le x^{1/100},\quad \log d\le\log x.
+\]
+Together with $B\le bx^{24}$ and $|L_\tau|\le B+21b$, these give
+\[
+ \log d_{\rm edge}\le x^{27}b^2,\qquad
+ \log N_{\rm mid}
+ \le fm(B+21b)(22bL+12\log x)\le x^{45}b^2.
+\]
+It follows from \eqref{int:eq:last-common-clearer} that
+\[
+ \log N_{\rm clear}\le x^{46}b^2\le x^{99}b^2.
+\]
+All thresholds here depend only on the fixed $d,\varepsilon$ and the fixed CM normalization.
+
+\paragraph{The conjugate norm bound.}
+At the trivial twist put $G=\exp(x^{99}b^2)$. Lemma~\ref{lem:completion-class-count} applies to each last-path level, which contains the principal level of $N_b\mathcal O_E$. Its displayed general estimate bounds every class number by $G$: the additional logarithm is at most $2fR^2b\log M$, and the full-level contribution is polynomial in $x$.
+
+Each single-edge vacuum indicator is one admissible normalized vacuum datum. The general Schur derivative bound of Section~\ref{sec:native-upper-size}, before its specialization to the upper-chain scale, applied with $c=1$ and growth parameter one gives the operator bound
+\[
+ \exp\left(C_d(q_1nn'+1)^2+fnn'\log4+
+   \frac12\sum_{\tau,i}\{l_{\tau i}+\log(l_{\tau i}!)+l_{\tau i}\log\Omega_E^{-1}\}\right).
+\]
+Here $l_{\tau i}$ are the row lengths read on the source alphabet. Their sum is at most $B$, every $l_{\tau i}\le B$, and $x^{-13}\le\Omega_E\le1$. Thus the last sum is at most
+\[
+                 B(1+\log B+13\log x)/2.
+\]
+The preceding polynomial bounds make the entire exponential at most $G$. This argument applies to every $\sigma\in\operatorname{Aut}(\C)$ with the same constant, as required by the normalized-vacuum conjugate estimate.
+
+Let $Q=|\mathcal O_E/\mathfrak m_1|$. There are at most $Q^{R^2}$ residue matrices on any edge and $Q^R$ vectors at any turn. The original two-arm datum has at most $Q^{2mR^2}$ terms, and the $m^2$ turns add at most $Q^{Rm^2}$ root terms. Summing over the final $2m$ edge matrices gives total multiplicity at most
+\[
+ J_{\rm root}\le Q^{Rm^2+4mR^2},\qquad
+ \log Q\le2fb\log M.
+\]
+There are $2m+1$ class indices. The two lifted vectors cost at most $G^m$ each, and \eqref{int:eq:last-middle-size} costs $(B^B)^3$. Consequently, if the two initial pointwise norm bounds are $B_-^{1/2}$ and $B_+^{1/2}$, the triangle inequality gives
+\begin{align*}
+ |\sigma\Xi_1|
+ &\le J_{\rm root}(B^B)^3G^{4m+1} B_-^{1/2}B_+^{1/2}\\
+ &\le \exp(x^{200}b^2)B_-^{1/2}B_+^{1/2}.
+\end{align*}
+For the last inequality, the first two logarithms are at most fixed polynomials in $x$ times $bL$, while $(4m+1)x^{99}b^2\le x^{106}b^2$ for large $x$. No assumption on the cardinality of a twist modulus enters this trivial-twist norm bound.
+
+\paragraph{Duality and point reading.}
+Take the complementary-column duality of the weight on $Y_m$, normalized at its highest vector, and write $P_{\rm dual}$ for its invariant bilinear pairing matrix. It is integral. The integral differential reproduction identity gives an integer matrix $C_\vee$ with
+\[
+                  C_\vee P_{\rm dual}=h_\vee I,
+ \qquad 1\le h_\vee\le(B^B)^3.
+\]
+Thus $h_\vee P_{\rm dual}^{-1}$ is integral and $\log h_\vee\le x^{99}b^2$. The duality is an isometry for the two Gram norms: for every $w$ in the original value space there is a dual vector $w^\vee$ of the same norm such that $v^{\mathsf T}P_{\rm dual}w=\langle w^\vee,v\rangle$. This follows either from the complementary-column signed isometry or by evaluating its Gram identity. Hence its dual norm is the norm $\|\cdot\|_\vee$ in the statement, with no additional scale.
+
+The dual point form $\delta_g(v)$ is supported on the class of $g$. The free-level condition gives its value there as $v$, without a stabilizer multiplier. Finite characters have unit conjugates, and the rational unitary weight matrices remain unitary after permuting the CM embeddings. Therefore every conjugate value of this point form has norm at most $\|\sigma v\|_\vee$. It is integral if $v$ is integral in its transported frame. Apply the bound just proved with $B_-^{1/2}=\|\sigma v\|_\vee$ and $B_+=B_\phi$.
+
+Finally, compact Schur orthogonality and the finite class sum give the exact evaluation identity
+\[
+ [K_0:K_\xi]\int\delta_g(v)(x)\Theta_\xi(r\phi)(x)\,dx
+ =\frac{v^{\mathsf T}P_{\rm dual}\Theta_\xi(r\phi)(g)}{\dim W_{Y_m}}.
+\]
+The same level index occurs in the last-path period obtained by the signed turns of Proposition~\ref{hyp:completion-path-data}; its value is $\beta\Xi_\xi/c(\xi)$, where the compact real branching scalar $\beta$ is twist independent. The indices cancel, so with
+\[
+ \gamma(\xi)=c(\xi)/c(1),\qquad
+ \beta'=\dim(W_{Y_m})\,\beta/c(1)
+\]
+we obtain \eqref{eq:completion-reading}, including its phase. This proves the common identity and all the asserted denominator, pointwise norm and normalization bounds.
+
+\end{proof}
+
+\begin{proposition}[Simultaneous integral completion]\label{prop:auxiliary-forms}
+Under the real and initial-level hypotheses of Theorem~\ref{det-thm:919}, with the normalized chain, there is a spanning family $z$ of the good space $V$ satisfying
+\[
+ \gamma(\xi)\Theta_\xi z\in\Lambda_{\xi,\iota},\qquad
+ \|z\|_\sigma^2\le e^{2x_1^2b^2}
+\]
+for every allowed twist, finite embedding $\iota$, and complex automorphism $\sigma$. The same $\gamma$ in \eqref{eq:completion-gamma-ratio} works for every vector.
+\end{proposition}
+\begin{proof}
+Take the short integral spanning family of the outer definite space from Proposition~\ref{prop:completion-short-forms}, and the common constants of Proposition~\ref{hyp:completion-last-path}. To construct the common normalizing scalar, if $\beta'\ne0$, put $s=h_\vee N_{\rm clear}/\beta'$ and $\epsilon_0=1$. If $\beta'=0$, put $s=1$ and $\epsilon_0=0$. In both cases $s\ne0$ and $s\beta'=\epsilon_0 h_\vee N_{\rm clear}$. The scalar is fixed for all twists and all vectors. The period formula then holds with the factor $\epsilon_0 h_\vee N_{\rm clear}$ on its right-hand side. The following integrality and size estimates are unchanged, since $\epsilon_0$ is integral and $|\sigma\epsilon_0|\le1$. For each member $\phi$, multiply \eqref{eq:completion-reading} by $s$. With $w=\gamma(\xi)\Theta_\xi(sr\phi)(g)$ the finite coordinate identities give
+\[
+ P_{\rm dual}w\in h_\vee\mathcal O_\iota^q,
+ \qquad w=(h_\vee P_{\rm dual}^{-1})(h_\vee^{-1}P_{\rm dual}w)\in\mathcal O_\iota^q,
+\]
+where $q$ now denotes the number of value coordinates at $g$. Apply this calculation at every finite frame and at both $\iota$ and $\bar\iota$; no scalar is chosen separately for a test vector. At the trivial twist $\gamma(1)=1$. By duality and \eqref{eq:completion-short-size},
+\[
+ \|\sigma\Theta_1(sr\phi)(g)\|^2
+ \le (h_\vee N_{\rm clear})^2 e^{2x^{200}b^2+1000x^{32}bL}.
+\]
+Summing over the final classes in the fixed norm and applying the integral multiple $|H|e_0$ of the good projector produces the stated family. Lemma~\ref{int:lem:first-path-good-action} gives coefficients bounded at every conjugate by $|H|$ for $|H|e_0$ itself. The conjugate translations preserve the rational class metric. Thus the squared norm cost is at most $|H|^4$. The class count, finite index and $\log|H|=O(fr^2\log M)$ contribute a fixed polynomial in $x$ times $bL$. All these losses, together with the displayed bound, are at most $x^{202}b^2$ in the logarithm for large $x$. Since $x^{202}\le 2x_1^2$, the claimed size follows. Surjectivity \eqref{eq:completion-surjectivity} and the fact that $|H|e_0$ has range $V$ prove spanning.
+\end{proof}
+
+\begin{lemma}\label{lem:auxiliary-height}
+Under the assumptions of Proposition~\ref{prop:auxiliary-forms}, the basis completion in Theorem~\ref{thm:twisted-determinant} has
+\begin{equation}\label{eq:target-auxiliary}
+ b_s\le2x_1^2b^2,\qquad b_d\le b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Successively choose members of the spanning family outside the span of the list already chosen until we obtain a basis. This uses no linear combinations. Proposition~\ref{prop:auxiliary-forms} gives $b_s$ and integrality. In the family $(\overline{\gamma(\xi_\iota)}\gamma(\xi_\iota))^{-1}$ the level power has finite absolute value one at $\iota$. By the ramified-pair height bound of Section~\ref{sec:regular-specialization}, each inverse turn ratio has height at most $t_0x_1$. Lemma~\ref{lem:height-calculus} bounds the height of their squared inverse product by $2m^2t_0x_1\le b$ for large $x$.
+\end{proof}

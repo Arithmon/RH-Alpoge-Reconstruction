@@ -1,0 +1,102 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.16in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype,needspace,enumitem,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\reviewneedspace}{\Needspace{5\baselineskip}}
+\AddToHook{env/theorem/before}{\reviewneedspace}
+\AddToHook{env/lemma/before}{\reviewneedspace}
+\AddToHook{env/proposition/before}{\reviewneedspace}
+\AddToHook{env/corollary/before}{\reviewneedspace}
+\AddToHook{env/hypothesis/before}{\reviewneedspace}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Main}{\mathcal M}
+\newcommand{\Dset}{\mathscr D}
+\newcommand{\Ex}{E_x}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small J. Adriazola}
+\fancyhead[R]{\small Theta lifts and automorphic covolumes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\hypersetup{pdftitle={Theta lifts, automorphic covolumes and the Riemann hypothesis},pdfauthor={Jimmie Adriazola}}
+\title{Theta lifts, automorphic covolumes\\and the Riemann hypothesis}
+\author{Jimmie Adriazola\\[4pt]
+\small School of Mathematical and Statistical Sciences, Arizona State University\\[-1pt]
+\small Simon A. Levin Mathematical, Computational and Modeling Sciences Center}
+\date{December 19, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We develop a covolume argument for the Riemann hypothesis. A one-sided
+criterion for weighted prime sums with nonnegative Fourier coefficients
+reduces the analytic problem to an arithmetic inequality
+\(m\R\le128fa(\log b)^4\). A product-formula argument obtains this
+inequality from an upper covolume bound, integral carrying matrices, a
+bounded completion and a signed determinant height, all attached to the
+same family of Hermitian forms. We construct the arithmetic parameters,
+develop integral theta kernels and their exchange identities, and study
+regular twists, local divisibility, orbit estimates and the comparison of
+composed lifts. The final implication keeps the hypotheses on this common
+automorphic construction explicit.
+\end{abstract}
+
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.5em}}
+\makeatother
+\setcounter{tocdepth}{1}
+\clearpage
+\pdfbookmark[0]{Contents}{contents}
+\tableofcontents
+\clearpage
+\input{sections/01_introduction}
+\input{sections/02_a_positive_definite_prime_criterion}
+\input{sections/03_arithmetic_parameters_and_prime_power_sums}
+\input{sections/04_heights_and_hermitian_covolumes}
+\input{sections/05_the_covolume_budget}
+\input{sections/06_integral_representations_and_hermitian_pairings}
+\input{sections/07_complex_multiplication_and_theta_kernels}
+\input{sections/08_coherent_weil_models_and_arithmetic_pairings}
+\input{sections/09_exchange_identities_and_global_nonvanishing}
+\input{sections/10_absolute_bounds_and_transport_of_periods}
+\input{sections/11_periods_and_integral_images_of_theta_lift_chains}
+\input{sections/12_real_coefficient_estimates}
+\input{sections/13_bessel_kernels_and_poincar_e_series}
+\input{sections/14_the_common_integral_seesaw}
+\input{sections/15_character_measures_and_galois_representations}
+\input{sections/16_auxiliary_primes_descent_and_regular_specialization}
+\input{sections/17_integral_period_rings_and_crystalline_estimates}
+\input{sections/18_the_common_regular_family_and_signed_heights}
+\input{sections/19_local_divisibility_and_integral_carrying_matrices}
+\input{sections/20_integral_source_frames_and_the_upper_kernel}
+\input{sections/21_rational_orbits_and_moment_estimates}
+\input{sections/22_near_spanning_and_the_upper_covolume}
+\input{sections/23_integral_completion_of_the_selected_family}
+\input{sections/24_glued_forms_and_determinant_heights}
+\input{sections/25_covolume_comparison_and_the_arithmetic_conclusion}
+\input{references}
+\end{document}

@@ -1,0 +1,642 @@
+\section{Integral representations and Hermitian pairings}\label{sec:integral-representations}
+
+\subsection{Polynomial representations and their integral duals}\label{sec:weyl-polynomials}
+
+Fix a positive integer $u$ and use row and column indices $0,\ldots,u-1$. Write $[h]=\{0,\ldots,h-1\}$, with $[0]=\varnothing$. A diagram $\lambda$ consists of a finite set $\mathcal C_\lambda$ of labelled columns $c$ of heights $0\le h_c<u$. In this subsection every column product or sum ranges over $\mathcal C_\lambda$, and a filling $T$ assigns a row set $T_c$ to each $c\in\mathcal C_\lambda$. We order the columns by nonincreasing height, keeping a fixed order among columns of equal height. Write $\lambda(h)=\#\{c:h_c=h\}$ and $|\lambda|=\sum_{c\in\mathcal C_\lambda} h_c$. Columns of height zero contribute the factor one to every product below. A filling $T$ chooses a strictly increasing sequence $T_c$ of $h_c$ row indices for each column. Let $\mathcal F_\lambda$ denote all fillings and, for a $u\times u$ array $Y$, put
+\[
+ p_T(Y)=\prod_{c\in\mathcal C_\lambda}\det Y_{T_c,[h_c]},\qquad
+ f_\lambda(Y)=\prod_{c\in\mathcal C_\lambda}\det Y_{[h_c],[h_c]}.
+\]
+For a commutative ring $A$, let $\mathcal P_\lambda(A)$ denote the $A$-span of the polynomials $p_T$ in $A[Y]$. If $\beta$ is upper triangular, the minor formula gives
+\begin{equation}\label{eq:column-character}
+ p_T(Y\beta)=p_T(Y)\prod_{i=0}^{u-1}\beta_{ii}^{\lambda_i},\qquad
+ \lambda_i=\#\{c:h_c>i\}.
+\end{equation}
+In particular $\lambda_i$ is the length of row $i$ of the diagram. The notation $\lambda_i$ for row lengths and $\lambda(h)$ for column counts will remain distinct.
+
+By the standard bitableau theorem \cite{DEP,ABW}, the standard bitableaux form a $\Z$-basis of $\Z[Y]$. Here the right tableau has column $[h_c]$ for each $c\in\mathcal C_\lambda$. Straightening gives a basis indexed by $\mathcal S_\lambda\subset\mathcal F_\lambda$, the fillings with strictly increasing columns and weakly increasing rows:
+\[
+ \mathcal P_\lambda(\Z)=\bigoplus_{U\in\mathcal S_\lambda}\Z p_U
+ \subseteq \Z[Y]_{|\lambda|}.
+\]
+The standard bitableaux of degree $|\lambda|$ form an integral basis of the ambient homogeneous component. The flag-minor products above form a subset of that basis. Projection to this subset defines an integral retraction of the displayed inclusion, and tensoring the direct sum decomposition with $A$ gives the basis over $A$. If
+\[
+ D_{\alpha U}:=[Y^\alpha]p_U(Y)\quad (|\alpha|=|\lambda|,\ U\in\mathcal S_\lambda),
+\]
+then the retraction, written in the monomial basis, is a matrix $D^-$ over $\Z$ with $D^-D=I_{\mathcal S_\lambda}$. This integral left inverse will allow us to extract standard coefficients from polynomials in two independent arrays.
+
+Let $T^0$ denote the filling with $T^0_c=[h_c]$ for every column. It belongs to $\mathcal S_\lambda$ and $p_{T^0}=f_\lambda$. The content of a filling records the number of occurrences of every row index among its columns.
+
+\begin{lemma}\label{lem:canonical-content}
+Only $T^0$ has the content of $T^0$. Moreover $p_T(I_u)=\one_{T=T^0}$.
+\end{lemma}
+\begin{proof}
+The number of entries equal to $i$ in the canonical filling is $\lambda_i=\#\{c\in\mathcal C_\lambda:h_c>i\}$. Suppose a filling has those counts. For $i=0$ every nonempty column must contain zero. Inductively, suppose $T_c\cap[i]=[\min(i,h_c)]$ for all $c$. The count for row $i$ then gives
+\[
+ \sum_{c:h_c>i}\one_{\{i\in T_c\}}=\lambda_i=\#\{c:h_c>i\},
+\]
+so each column of height greater than $i$ contains $i$. This establishes the induction through $i=u-1$, hence $T=T^0$. Evaluation at the identity gives
+\[
+ p_T(I_u)=\prod_{c\in\mathcal C_\lambda}\one_{\{T_c=[h_c]\}}=\one_{\{T=T^0\}}.
+\]
+\end{proof}
+
+Write $E_\lambda$ for the integral matrix of coefficients in the standard basis:
+\[
+ p_T=\sum_{U\in\mathcal S_\lambda}(E_\lambda)_{TU}p_U.
+\]
+The standard fillings give the identity submatrix of $E_\lambda$. Put $\Pi_\lambda:\Z^{\mathcal F_\lambda}\to\Z^{\mathcal S_\lambda}$ for the coordinate projection; thus $\Pi_\lambda E_\lambda=I_{\mathcal S_\lambda}$. Define
+\begin{equation}\label{eq:weyl-lattice}
+ \mathcal W_\lambda=\operatorname{Hom}_{\Z}(\mathcal P_\lambda(\Z),\Z)=\Z^{\mathcal S_\lambda},
+ \qquad G_\lambda=E_\lambda^{\mathsf T}E_\lambda.
+\end{equation}
+Here the equality identifies a functional with its values on the standard polynomials. We call $\mathcal W_\lambda$ the Weyl value lattice. It differs in general from the polynomial lattice $\mathcal P_\lambda(\Z)$. Its complexification has Hermitian form $\langle v,w\rangle_\lambda=v^*G_\lambda w$.
+
+For each array $Y$ let $\operatorname{ev}_Y=(p_U(Y))_{U\in\mathcal S_\lambda}$. The vectors $\operatorname{ev}_Y$ span $\C^{\mathcal S_\lambda}$ because the standard polynomials are linearly independent over $\C$. Define the polynomial associated with a value vector $v$ by
+\begin{equation}\label{eq:associated-polynomial}
+ \mathcal P(v)(X)=\sum_{U\in\mathcal S_\lambda}(G_\lambda v)_U p_U(X).
+\end{equation}
+For matrices $A$ of size $u$, define $S_\lambda(A)$ by the identities $p_U(AY)=\sum_{V\in\mathcal S_\lambda} S_\lambda(A)_{UV}p_V(Y)$. Cauchy--Binet and straightening give integer polynomials in the entries of $A$ for the entries of $S_\lambda(A)$. Indeed, for each $U\in\mathcal S_\lambda$,
+\[
+ p_U(ABY)=\sum_{V\in\mathcal S_\lambda} S_\lambda(A)_{UV}
+      \sum_{W\in\mathcal S_\lambda}S_\lambda(B)_{VW}p_W(Y).
+\]
+Comparison of the standard coefficients gives $S_\lambda(AB)=S_\lambda(A)S_\lambda(B)$.
+
+\begin{lemma}\label{lem:polynomial-kernel}
+The kernel
+\[
+ K_\lambda(X,Y)=\prod_{c\in\mathcal C_\lambda}\det(Y^{\mathsf T}X)_{[h_c],[h_c]}
+\]
+satisfies $K_\lambda(X,Y)=\operatorname{ev}_X^{\mathsf T}G_\lambda\operatorname{ev}_Y$.
+\end{lemma}
+\begin{proof}
+For each column $c$, Cauchy--Binet gives
+\[
+ \det(Y^{\mathsf T}X)_{[h_c],[h_c]}
+ =\sum_{\substack{I\subseteq[u]\\ |I|=h_c}}\det Y_{I,[h_c]}\det X_{I,[h_c]}.
+\]
+Multiply over the labelled columns:
+\begin{align*}
+ K_\lambda(X,Y)
+ &=\sum_{T\in\mathcal F_\lambda}p_T(X)p_T(Y)\\
+ &=\sum_{U,V\in\mathcal S_\lambda}
+ \left(\sum_{T\in\mathcal F_\lambda}(E_\lambda)_{TU}(E_\lambda)_{TV}\right)p_U(X)p_V(Y)\\
+ &=\operatorname{ev}_X^{\mathsf T}G_\lambda\operatorname{ev}_Y.
+\end{align*}
+\end{proof}
+
+\Needspace{9\baselineskip}
+\begin{corollary}\label{cor:weyl-adjoint}
+The matrix $G_\lambda$ is integral and positive definite. For all $A$,
+\[
+ G_\lambda S_\lambda(A)=S_\lambda(A^{\mathsf T})^{\mathsf T}G_\lambda,
+ \qquad \mathcal P(S_\lambda(A)v)(X)=\mathcal P(v)(A^{\mathsf T}X).
+\]
+In particular $S_\lambda(A)$ is unitary for $G_\lambda$ when $A^*A=I_u$.
+\end{corollary}
+\begin{proof}
+The rows of $E_\lambda$ at standard fillings form the identity. In particular,
+\[
+ v^*G_\lambda v=\|E_\lambda v\|_2^2\ge\|v\|_2^2.
+\]
+Since $S_\lambda(A)\operatorname{ev}_Y=\operatorname{ev}_{AY}$, Lemma~\ref{lem:polynomial-kernel} gives
+\begin{align*}
+ \operatorname{ev}_X^{\mathsf T}G_\lambda S_\lambda(A)\operatorname{ev}_Y
+ &= K_\lambda(X,AY)=K_\lambda(A^{\mathsf T}X,Y)\\
+ &=\operatorname{ev}_X^{\mathsf T}S_\lambda(A^{\mathsf T})^{\mathsf T}G_\lambda\operatorname{ev}_Y.
+\end{align*}
+The evaluation vectors span, so $G_\lambda S_\lambda(A)=S_\lambda(A^{\mathsf T})^{\mathsf T}G_\lambda$. In particular,
+\begin{align*}
+ \mathcal P(S_\lambda(A)v)(X)
+ &=\operatorname{ev}_X^{\mathsf T}G_\lambda S_\lambda(A)v\\
+ &=\operatorname{ev}_{A^{\mathsf T}X}^{\mathsf T}G_\lambda v
+ =\mathcal P(v)(A^{\mathsf T}X).
+\end{align*}
+The entries of $S_\lambda$ are integer polynomials. Consequently, for $A^*A=I_u$,
+\[
+ S_\lambda(A)^*G_\lambda S_\lambda(A)=G_\lambda S_\lambda(A^*)S_\lambda(A)=G_\lambda.
+\]
+\end{proof}
+
+For an integer $e$, the representation with weight $(\lambda,e)$ has matrices
+\begin{equation}\label{eq:weight-rep}
+ R_{\lambda,e}(A)=\det(A)^e S_\lambda(A)\qquad(A\in\operatorname{GL}_u).
+\end{equation}
+Its highest weight is $(e+\lambda_i)_{0\le i<u}$. For $A\in\operatorname{GL}_u$, Corollary~\ref{cor:weyl-adjoint} gives
+\begin{align*}
+ G_\lambda R_{\lambda,e}(A)
+ &=\det(A)^e S_\lambda(A^{\mathsf T})^{\mathsf T}G_\lambda
+ =R_{\lambda,e}(A^{\mathsf T})^{\mathsf T}G_\lambda,\\
+ \mathcal P(R_{\lambda,e}(A)v)(X)
+ &=\det(A)^e\mathcal P(S_\lambda(A)v)(X)\\
+ &=\det(A)^e\mathcal P(v)(A^{\mathsf T}X).
+\end{align*}
+If $A^*A=I_u$, then $|\det A|=1$ and
+\[
+ R_{\lambda,e}(A)^*G_\lambda R_{\lambda,e}(A)
+ =|\det A|^{2e}S_\lambda(A)^*G_\lambda S_\lambda(A)=G_\lambda.
+\] Over any valuation ring, $R_{\lambda,e}(A)$ and its inverse have integral entries if $A$ and $A^{-1}$ do, including when $e<0$. At the complex places of $E$ we take tensor products of these representations; their Gram matrices are the tensor products of the $G_\lambda$.
+
+For the special case of a diagram with $v_0$ columns of height one and all remaining columns of height zero, the basis consists of monomials $Y^\alpha$ in the first column, where $\alpha=(\alpha_0,\ldots,\alpha_{u-1})$ has $|\alpha|=v_0$. The multinomial theorem gives
+\begin{equation}\label{eq:one-row-weyl}
+ G_\lambda=\operatorname{diag}\left(\frac{v_0!}{\alpha!}\right)_\alpha,
+ \qquad \mathcal P(v)=\sum_{|\alpha|=v_0}\frac{v_0!}{\alpha!}v_\alpha Y^\alpha,
+ \qquad \alpha!=\prod_{i=0}^{u-1}\alpha_i!.
+\end{equation}
+Let $C_{v_0}(A)$ denote the coefficient matrix of the substitution $Y_j\mapsto\sum_{i=0}^{u-1} A_{ij}Y_i$ on homogeneous polynomials of degree $v_0$. Then $S_\lambda(A)=C_{v_0}(A^{\mathsf T})^{\mathsf T}$, and Corollary~\ref{cor:weyl-adjoint} gives
+\[
+ G_\lambda S_\lambda(A)=C_{v_0}(A)G_\lambda.
+\]
+Thus the value lattice corresponds to the span of the multinomial multiples of the monomials in \eqref{eq:one-row-weyl}, not the span of the monomials themselves. We will use this distinction at primes dividing $v_0!$.
+
+\subsection{The differential pairing and the cost of removing a line}\label{sec:branching}
+
+On the polynomial ring in the entries of an array $Y$ define the bilinear differential pairing
+\[
+ [p,q]=p(\partial)q\big|_{Y=0},\qquad [Y^\alpha,Y^\beta]=\delta_{\alpha\beta}\alpha!.
+\]
+The pairing $[\bar p,q]$ is positive definite on complex polynomials. If $A$ takes one row space to another, then
+\begin{equation}\label{eq:differential-adjoint}
+ [p(Y),q(AY)]=[p(A^{\mathsf T}Y'),q(Y')],
+\end{equation}
+where the two arrays have the same number of columns and the respective numbers of rows. To verify the identity, first take $q(Y')=\langle w,Y'\rangle_0^d$, where $\langle w,Y'\rangle_0=\sum_{i,j}w_{ij}Y'_{ij}$ is the bilinear coordinate pairing. Substitution gives $q(AY)=\langle A^{\mathsf T}w,Y\rangle_0^d$. For the homogeneous degree-$d$ component $p_d$ of $p$,
+\begin{align*}
+ [p(Y),q(AY)]&=d!p_d(A^{\mathsf T}w),\\
+ [p(A^{\mathsf T}Y'),q(Y')]&=d!p_d(A^{\mathsf T}w).
+\end{align*}
+The monomial identity behind both equalities is $[Y^\alpha,\langle b,Y\rangle_0^d]=d!b^\alpha$ when $|\alpha|=d$, and zero otherwise. Powers of linear forms span each homogeneous component over $\C$, so bilinearity proves \eqref{eq:differential-adjoint}.
+
+Put $h_\lambda=[f_\lambda,f_\lambda]$ and let $F_\lambda=([p_U,p_V])_{U,V\in\mathcal S_\lambda}$. We use the positive integer $h_\lambda$ to estimate the difference between the Weyl lattice and the polynomial lattice.
+
+\begin{lemma}\label{lem:reproduction}
+For $q\in\mathcal P_\lambda(\C)$,
+\[
+ [K_\lambda(\cdot,Y),q]=h_\lambda q(Y),\qquad G_\lambda F_\lambda=h_\lambda I.
+\]
+\end{lemma}
+\begin{proof}
+Since $K_\lambda(X,Y)=f_\lambda(Y^{\mathsf T}X)$, \eqref{eq:differential-adjoint} gives
+\[
+ [K_\lambda(\cdot,Y),q]=[f_\lambda(W),q(YW)].
+\]
+Apply Cauchy--Binet and straightening to expand $q(YW)$ in the variable $W$:
+\[
+ q(YW)=\sum_{U\in\mathcal S_\lambda}a_U(Y)p_U(W).
+\]
+At $W=I_u$, Lemma~\ref{lem:canonical-content} gives $a_{T^0}(Y)=q(Y)$. Polynomials of distinct row-degree vectors pair to zero; only $T^0$ has the row-degree vector of $f_\lambda$. Hence
+\begin{align*}
+ [f_\lambda(W),q(YW)]
+ &=\sum_U a_U(Y)[f_\lambda,p_U]\\
+ &=a_{T^0}(Y)[f_\lambda,f_\lambda]=h_\lambda q(Y).
+\end{align*}
+For $q=p_V$, expand the kernel by Lemma~\ref{lem:polynomial-kernel}:
+\[
+ h_\lambda p_V(Y)=\sum_{U,W\in\mathcal S_\lambda}
+ p_U(Y)(G_\lambda)_{UW}(F_\lambda)_{WV}.
+\]
+Linear independence gives $G_\lambda F_\lambda=h_\lambda I$.
+\end{proof}
+
+\begin{lemma}[The differential normalization]\label{astra:a1:hook}
+Let $d_0=|\lambda|$, and regard $\lambda$ as a partition by its row lengths. If $f^\lambda$ is the dimension of the Specht module of the symmetric group on $d_0$ letters, then
+\[
+ h_\lambda=\frac{d_0!}{f^\lambda}=\prod_{(i,j)\in\lambda}\operatorname{hook}_\lambda(i,j).
+\]
+In particular $h_\lambda$ divides $d_0!$. Here the empty diagram has hook product one.
+\end{lemma}
+\begin{proof}
+Take $V=\C^u$ with its standard orthonormal basis. For a column of height $h_c$, let $v_c$ be the unit alternating tensor
+\[
+ v_c=(h_c!)^{-1/2}\sum_{\pi\in S_{h_c}}\operatorname{sgn}(\pi)
+ e_{\pi(0)}\otimes\cdots\otimes e_{\pi(h_c-1)},
+\]
+where the permutation group acts on $[h_c]$; use the scalar $1$ for an empty column. Put $v=\bigotimes_c v_c$. Then $v$ is a unit highest-weight vector of weight $\lambda$, and expansion of each determinant gives
+\[
+ f_\lambda(Y)=\langle v,Y^{\otimes d_0}v\rangle.
+\]
+For ordered index lists $I,J$ of length $d_0$, expand the coefficient as
+\[
+ f_\lambda(Y)=\sum_{I,J}\bar v_Iv_J\prod_aY_{i_a j_a}.
+\]
+The pairing of two such monomials counts permutations matching their ordered pairs, including repetitions: zero for distinct monomials and $\alpha!$ for a monomial of exponent $\alpha$. Thus, denoting permutation of tensor positions by $P_\pi$,
+\[
+ [f_\lambda,f_\lambda]=[\bar f_\lambda,f_\lambda]
+ =\sum_{\pi\in S_{d_0}}|\langle v,P_\pi v\rangle|^2.
+\]
+Schur--Weyl duality \cite[Section~9.1]{GW} decomposes $V^{\otimes d_0}$ orthogonally as the tensor products of irreducible polynomial $\mathrm{GL}(V)$ representations and Specht modules. The highest-weight vector $v$ belongs to the highest-weight line of the $\lambda$ factor tensored with its Specht module. It is $e_\lambda\otimes w$ with both factors unit. Consequently the sum above is $\sum_\pi|\langle w,\pi w\rangle|^2=d_0!/f^\lambda$ by the finite-group matrix coefficient orthogonality relation. The hook-length formula gives the asserted product. The case $d_0=0$ is immediate from $f_\lambda=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:polynomial-denominator}
+For every $q\in\mathcal P_\lambda(\Z)$ the polynomial $h_\lambda q$ belongs to $\mathcal P(\mathcal W_\lambda)$. Also $1\le h_\lambda\le |\lambda|!$.
+\end{corollary}
+\begin{proof}
+Write $q=\sum_U a_U p_U$. The vector $F_\lambda a$ has integral entries, and Lemma~\ref{lem:reproduction} gives $G_\lambda F_\lambda a=h_\lambda a$. The numerical assertion is Lemma~\ref{astra:a1:hook}.
+\end{proof}
+
+For each filling $T$ let $e_T$ denote its coordinate vector in $\Z^{\mathcal F_\lambda}$ and put $\eta_T=h_\lambda G_\lambda^{-1}E_\lambda^{\mathsf T}e_T$. The next identity will give short integral spanning vectors without an inverse-Gram denominator.
+
+\begin{corollary}\label{cor:tight-frame}
+The vectors $\eta_T$ belong to $\mathcal W_\lambda$, satisfy $\|\eta_T\|_\lambda\le h_\lambda$, and obey
+\[
+ \sum_{T\in\mathcal F_\lambda}\eta_T(\eta_T^*G_\lambda v)=h_\lambda^2v.
+\]
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:reproduction} gives $h_\lambda G_\lambda^{-1}=F_\lambda\in M_{\mathcal S_\lambda}(\Z)$. Thus $\eta_T=F_\lambda E_\lambda^{\mathsf T}e_T$ belongs to $\mathcal W_\lambda$. Put $P=E_\lambda G_\lambda^{-1}E_\lambda^{\mathsf T}$. Since $P=P^{\mathsf T}$ and
+\[
+ P^2=E_\lambda G_\lambda^{-1}(E_\lambda^{\mathsf T}E_\lambda)G_\lambda^{-1}E_\lambda^{\mathsf T}=P,
+\]
+$P$ is an orthogonal projection. It follows that
+\[
+ \|\eta_T\|_\lambda^2=h_\lambda^2e_T^{\mathsf T}Pe_T\le h_\lambda^2.
+\]
+Finally, $\eta_T^*G_\lambda v=h_\lambda e_T^{\mathsf T}E_\lambda v$. Thus
+\begin{align*}
+ \sum_T\eta_T(\eta_T^*G_\lambda v)
+ &=h_\lambda^2G_\lambda^{-1}E_\lambda^{\mathsf T}\left(\sum_Te_Te_T^{\mathsf T}\right)E_\lambda v\\
+ &=h_\lambda^2G_\lambda^{-1}G_\lambda v=h_\lambda^2v.
+\end{align*}
+\end{proof}
+
+The bound $|\lambda|!$ in Corollary~\ref{cor:polynomial-denominator} is too large for the restriction at rank $n_m$. We need an estimate that counts only boxes below an initial set of rows. For $0\le p<u$, remove the first $\min(h_c,p)$ boxes from every column of $\lambda$ to obtain a diagram $\lambda^{(p)}$ on $u-p$ rows. For a filling $Q$ of $\lambda^{(p)}$, write $Q^+$ for the filling of $\lambda$ that inserts the first $\min(h_c,p)$ rows into column $c$ and shifts the other row indices by $p$.
+
+\Needspace{10\baselineskip}
+\begin{lemma}[Removal of initial rows]\label{lem:leading-rows}
+For every filling $Q$ of $\lambda^{(p)}$,
+\[
+ h_{\lambda^{(p)}}p_{Q^+}\in\mathcal P(\mathcal W_\lambda).
+\]
+\end{lemma}
+\begin{proof}
+For $p=0$ use Corollary~\ref{cor:polynomial-denominator}. For $p>0$, put $D_p(Y)=\det Y_{[p],[p]}$, $J=\{p,\ldots,u-1\}$ and let
+\[
+ Y'=Y_{J,J}-Y_{J,[p]}Y_{[p],[p]}^{-1}Y_{[p],J},\qquad
+ D(Y)=\prod_c D_{\min(h_c,p)}(Y).
+\]
+We use $D_0=1$ and first work over the rational function field of $Y$. The block determinant formula gives
+\begin{equation}\label{eq:leading-product}
+ p_{Q^+}(Y)=D(Y)p_Q(Y').
+\end{equation}
+For a square array $Z$ on $u-p$ rows, put $\widetilde Z=\operatorname{diag}(I_p,Z)$. The same block determinant formula gives
+\begin{equation}\label{eq:leading-kernel}
+ K_\lambda(Y,\widetilde Z)=D(Y)K_{\lambda^{(p)}}(Y',Z).
+\end{equation}
+The minors of $\widetilde Z$ vanish unless the rows of each column of a filling contain the first $\min(h_c,p)$ rows. Moreover $p_{Q^+}(\widetilde Z)=p_Q(Z)$. Define the integral coordinate inclusion $J_0$ by $J_0 e_Q=e_{Q^+}$ on the filling-indexed coordinate spaces. We then have
+\[
+ E_\lambda\operatorname{ev}_{\widetilde Z}=J_0 E_{\lambda^{(p)}}\operatorname{ev}_Z.
+\]
+The integral matrix $A_0=\Pi_\lambda J_0 E_{\lambda^{(p)}}$ satisfies $A_0\operatorname{ev}_Z=\operatorname{ev}_{\widetilde Z}$. By \eqref{eq:leading-kernel} and Lemma~\ref{lem:polynomial-kernel}, the equality
+\[
+ \mathcal P(A_0v)(Y)=D(Y)\mathcal P^{(p)}(v)(Y')
+\]
+holds for $v=\operatorname{ev}_Z$, where $\mathcal P^{(p)}$ denotes the map \eqref{eq:associated-polynomial} for the truncated diagram. The evaluation vectors span, so the equality holds for every $v$. Corollary~\ref{cor:polynomial-denominator} gives an integral $v$ with $\mathcal P^{(p)}(v)=h_{\lambda^{(p)}}p_Q$. Equation~\eqref{eq:leading-product} now gives the claim with the integral vector $A_0v$. The equality over the rational function field gives an equality of polynomials because both final expressions are polynomials.
+\end{proof}
+
+We next construct the branching map. Start with a diagram $\lambda$ on $u+1$ rows, the last row with label $*$. Divide its labelled columns into a family $\Gamma$ of columns from which we remove one box and a family $\mathcal K$ of columns that keep their height. Every column of $\Gamma$ has positive height. Let $\mu$ have column heights $h_c-1$ for $c\in\Gamma$ and $h_c$ for $c\in\mathcal K$, on $u$ rows. Suppose $1\le q\le u$, that every column of $\mathcal K$ of positive height has height at least $q$, and that no column of $\mathcal K$ has height $u$. Put $p=q-1$ and $c_B=h_{\mu^{(p)}}$. For a square array $X$ on $u$ rows and an array $Z$ on $u+1$ rows, let $Z_0$ denote the first $u$ rows of $Z$. Form the array $M(X,Z)$ with rows $Z_*$ and $X^{\mathsf T}Z_0$, in that order, and put
+\begin{equation}\label{eq:branch-kernel}
+ K_B(X,Z)=\prod_{c\in\Gamma}\det M(X,Z)_{(*,0,\ldots,h_c-2),[h_c]}
+            \prod_{c\in\mathcal K}\det (X^{\mathsf T}Z_0)_{[h_c],[h_c]}.
+\end{equation}
+Here the label $*$ refers to the first row of $M$; the other labels refer to the rows of $X^{\mathsf T}Z_0$. We use the empty determinant convention throughout.
+
+For each $T\in\mathcal F_\lambda$, let $m_T(X)=0$ unless all columns of $\Gamma$ contain $*$ and all columns of $\mathcal K$ omit $*$. In the latter case remove $*$ from the columns of $\Gamma$ to obtain a filling $T^-$ of $\mu$, and define $m_T(X)=\epsilon_T p_{T^-}(X)$, with the sign $\epsilon_T$ from sorting the rows $(*,S)$ into their order in $T$ in each column of $\Gamma$. Cauchy--Binet in \eqref{eq:branch-kernel} gives
+\begin{equation}\label{eq:branch-expansion}
+ K_B(X,Z)=\sum_T m_T(X)p_T(Z),\qquad
+ \sum_T m_T(X)m_T(X')=K_\mu(X,X').
+\end{equation}
+Indeed, for $c\in\Gamma$ the individual factor expands as
+\[
+ \sum_{\substack{S\subset [u]\\|S|=h_c-1}}
+ \det X_{S,[h_c-1]}\det Z_{(*,S),[h_c]},
+\]
+whereas for $c\in\mathcal K$ the factor expands as
+\[
+ \sum_{\substack{S\subset [u]\\|S|=h_c}}\det X_{S,[h_c]}\det Z_{S,[h_c]}.
+\]
+Multiply these factors to obtain the first identity. Removal of $*$ gives a bijection between the fillings with $m_T\ne0$ and $\mathcal F_\mu$. Hence
+\[
+ \sum_Tm_T(X)m_T(X')=\sum_{Q\in\mathcal F_\mu}p_Q(X)p_Q(X')=K_\mu(X,X').
+\]
+
+Since $G_\mu$ is invertible, a unique rational matrix $B_0$ satisfies
+\begin{equation}\label{eq:branch-map}
+ \mathcal P_\mu(B_0v)(X)=c_B\sum_T m_T(X)(E_\lambda v)_T.
+\end{equation}
+Here $\mathcal P_\mu$ denotes the polynomial map in \eqref{eq:associated-polynomial}, with the subscript indicating the diagram. In particular $\mathcal P_\mu(B_0\operatorname{ev}_Z)=c_B K_B(\cdot,Z)$.
+
+\begin{theorem}[Integral branching]\label{thm:integral-branching}
+The matrix $B_0$ is integral and nonzero. For $g\in\operatorname{GL}_u$, $s\ne0$ and $e\in\Z$,
+\[
+ B_0 R_{\lambda,e}(\operatorname{diag}(g,s))=s^{|\Gamma|+e} R_{\mu,e}(g)B_0,
+ \qquad \|B_0 v\|_\mu\le c_B\|v\|_\lambda.
+\]
+\end{theorem}
+\begin{proof}
+First prove integrality. In an array $W$ on $u$ rows define
+\[
+ P(W)=\prod_{c\in\Gamma}\det W_{\{1,\ldots,h_c-1\},[h_c-1]}
+      \prod_{c\in\mathcal K}\det W_{[h_c],[h_c]}.
+\]
+The permutation of the first $p+1$ rows that sends $1,\ldots,p$ to $0,\ldots,p-1$ and $0$ to $p$ takes the row sets of this filling to sets containing the first $\min(h'_c,p)$ rows, where $h'_c$ is the height of column $c$ of $\mu$. Indeed every positive-height column of $\mathcal K$ has height at least $p+1$, and the column of $\Gamma$ contains $1,\ldots,h'_c$. Lemma~\ref{lem:leading-rows} and the integral substitution identity of Corollary~\ref{cor:weyl-adjoint} therefore give a vector $v_0\in\mathcal W_\mu$ with $\mathcal P_\mu(v_0)=c_B P$.
+
+Take $Z$ to have indeterminate entries, let $a=Z_{*,0}$ and use the upper triangular $(u+1)\times(u+1)$ matrix $\beta$ whose diagonal entries equal $a$, whose $(0,j)$ entry for $j>0$ equals $-Z_{*,j}$, and whose other entries equal zero. The row $*$ of $Z\beta$ equals $(a^2,0,\ldots,0)$. Put $Z'=Z\beta$ and let $g_0$ denote the square $u\times u$ block of its first $u$ rows and columns. Equation~\eqref{eq:column-character} gives
+\[
+ K_B(X,Z')=a^{|\lambda|}K_B(X,Z).
+\]
+Expand the factors for $\Gamma$ along the row $*$ in \eqref{eq:branch-kernel}. This gives
+\begin{equation}\label{eq:branch-polynomial-clearing}
+ c_B a^{|\lambda|}K_B(X,Z)=a^{2|\Gamma|}\mathcal P_\mu(v_0)(g_0^{\mathsf T}X)
+ =\mathcal P_\mu\bigl(a^{2|\Gamma|} S_\mu(g_0)v_0\bigr)(X).
+\end{equation}
+The vector inside the final polynomial map belongs to $\mathcal W_\mu\otimes\Z[Z]$. Write
+\[
+ c_BK_B(X,Z)=\sum_\alpha C_\alpha(X) Z^\alpha
+ =\sum_U p_U(Z)\mathcal P_\mu(B_0e_U)(X).
+\]
+Since $a^{|\lambda|}$ is a monomial, coefficient comparison in \eqref{eq:branch-polynomial-clearing} gives $C_\alpha\in\mathcal P_\mu(\mathcal W_\mu)$ for every $\alpha$.
+
+Let $D_{\alpha U}=[Z^\alpha]p_U(Z)$ and choose an integral left inverse $D^-$, using the straightening theorem. Then
+\[
+ C_\alpha=\sum_U D_{\alpha U}\mathcal P_\mu(B_0e_U),\qquad
+ \mathcal P_\mu(B_0e_U)=\sum_\alpha D^-_{U\alpha}C_\alpha.
+\]
+Injectivity of $\mathcal P_\mu$ now gives $B_0e_U\in\mathcal W_\mu$.
+
+For nonvanishing, specialize $Z=Z^{(0)}$ with $Z^{(0)}_{*,0}=1$, $Z^{(0)}_{*,j}=0$ for $j>0$ and $Z^{(0)}_{ij}=\delta_{ij}$ for $0\le i,j<u$. Then
+\[
+ K_B(X,Z^{(0)})=P(X),\qquad
+ \mathcal P_\mu(B_0\operatorname{ev}_{Z^{(0)}})=c_B P(X).
+\]
+The polynomial $P$ is a product of nonzero generic minors, so $B_0\ne0$.
+
+For equivariance, direct substitution in \eqref{eq:branch-kernel} gives
+\[
+ K_B(X,\operatorname{diag}(g,s)Z)=s^{|\Gamma|}K_B(g^{\mathsf T}X,Z).
+\]
+For $A=\operatorname{diag}(g,s)$, \eqref{eq:branch-map} and Corollary~\ref{cor:weyl-adjoint} give
+\begin{align*}
+ \mathcal P_\mu(B_0 S_\lambda(A)\operatorname{ev}_Z)(X)
+ &=c_B K_B(X,AZ)\\
+ &=s^{|\Gamma|}c_B K_B(g^{\mathsf T}X,Z)\\
+ &=s^{|\Gamma|}\mathcal P_\mu(S_\mu(g)B_0\operatorname{ev}_Z)(X).
+\end{align*}
+Injectivity of $\mathcal P_\mu$ and the spanning property of evaluation vectors give $B_0S_\lambda(A)=s^{|\Gamma|}S_\mu(g)B_0$. Since $\det A=s\det g$,
+\[
+ B_0 R_{\lambda,e}(A)=s^{|\Gamma|+e}R_{\mu,e}(g)B_0.
+\]
+
+Finally, \eqref{eq:branch-expansion} shows that $\operatorname{ev}_X\mapsto (m_T(X))_T$ extends to a linear isometry $J_B$ from the Hermitian space with Gram matrix $G_\mu$ into the Euclidean filling-coordinate space $\C^{\mathcal F_\lambda}$. To verify well-definedness, any linear combination of evaluation vectors of norm zero gives a linear combination of the corresponding $m(X)$ of norm zero by the second identity of \eqref{eq:branch-expansion}. The first identity and \eqref{eq:branch-map} give
+\[
+ \langle\operatorname{ev}_X,B_0v\rangle_\mu=c_B\langle J_B\operatorname{ev}_X,E_\lambda v\rangle_2.
+\]
+The spanning property implies $B_0=c_B J_B^*E_\lambda$. Since $J_B$ and $E_\lambda$ are isometries, $\|B_0v\|_\mu\le c_B\|v\|_\lambda$.
+\end{proof}
+
+Corollary~\ref{cor:polynomial-denominator} gives the estimate
+\begin{equation}\label{eq:branch-cost}
+ 1\le c_B\le b_B!,\qquad b_B=\sum_{h\ge q}h\mu(h).
+\end{equation}
+The size estimate uses only the truncated diagram:
+\[
+ |\mu^{(p)}|=\sum_{h>p}(h-p)\mu(h)\le\sum_{h\ge q}h\mu(h)=b_B.
+\]
+For the uniqueness of the branching map, write $h'_c=h_c-\one_{\{c\in\Gamma\}}$. Then the row lengths satisfy, for $0\le i<u$,
+\[
+ \lambda_{i+1}=\sum_{c\in\mathcal C_\lambda}\one_{\{h_c>i+1\}}
+ \le\sum_{c\in\mathcal C_\lambda}\one_{\{h'_c>i\}}=\mu_i
+ \le\lambda_i.
+\]
+Adding $e$ to each term gives the interlacing inequalities for the highest weights of $R_{\lambda,e}$ and $R_{\mu,e}$. The classical multiplicity-one branching rule for the complex groups $\operatorname{GL}_{u+1}\supset\operatorname{GL}_u$ \cite{GW} applies to these finite-dimensional irreducible highest-weight representations. It gives
+\[
+ \dim_\C\operatorname{Hom}_{\operatorname{GL}_u}(R_{\lambda,e}|_{\operatorname{GL}_u},R_{\mu,e})=1.
+\]
+Thus $B_0$ spans the space of maps with the stated equivariance. The branching rule gives uniqueness over $\C$; Theorem~\ref{thm:integral-branching} gives the integral map and its norm.
+
+\subsection{The estimate at the terminal rank}\label{sec:terminal-branching}
+
+Use the parameters of \eqref{eq:rank-parameters}, and put $u=n_m-1$. We will apply Theorem~\ref{thm:integral-branching} to a positive definite Hermitian space $X_m=E^{n_m}$ with its standard form and the subspace $Y_m=E^{n_m-1}$ of vectors whose last coordinate vanishes. At each $\tau\in\Phi$, write $\lambda_\tau$ for the diagram of the weight on $X_m$ and $e_\tau$ for its determinant exponent. For clarity we state the numerical requirements on the weights at this application. The theta-chain application requires these conditions for the weights of its kernels.
+
+For $1\le h<n_m$, the number of columns that retain height $h$ is
+\begin{equation}\label{eq:terminal-kept}
+ K(h)=\begin{cases}
+ (\Delta-t_0-1)/2,& h\ge k,\ h\equiv k\pmod{t_0+1},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The remaining $\lambda_\tau(h)-K(h)$ columns lose one box. We need $0\le K(h)\le\lambda_\tau(h)$ for every $h$. Since $r$ and $t_0$ are odd and $\Delta=2r^8$, the nonzero value in \eqref{eq:terminal-kept} is a positive integer. Moreover $K(n_m-1)=0$ by the congruence in \eqref{eq:terminal-kept}. The diagram on $Y_m$ has column counts
+\begin{equation}\label{eq:terminal-mu}
+ \mu_\tau(h)=K(h)+\lambda_\tau(h+1)-K(h+1)\qquad(1\le h<u).
+\end{equation}
+For the numerical estimate we use the terminal bounds and branch exponents
+\begin{equation}\label{eq:terminal-weight-conditions}
+ \mu_\tau(h)\le\Delta\quad(h\ge k),\qquad
+ n_\tau=e_\tau+\sum_{h=1}^{n_m-1}(\lambda_\tau(h)-K(h))=a_\tau-m\Delta/2.
+\end{equation}
+The notation $n_\tau$ denotes the exponent for the last line, not the rank $n_j$ of a stage. For these terminal diagrams we also write $b_\tau=n_\tau$ for this branching exponent. In particular \eqref{eq:terminal-weight-conditions} gives $\sum_{\tau\in\Phi} n_\tau=|A|a-fm\Delta/2$.
+
+At each complex place use the map of Theorem~\ref{thm:integral-branching} with $q=k$, and write $\mathcal B$ for the tensor product of these integral matrices. Denote by $\|\cdot\|_X$ and $\|\cdot\|_Y$ the two tensor product Gram norms. From \eqref{eq:branch-cost} and \eqref{eq:terminal-weight-conditions}, the sum of the counts $b_B$ over $\Phi$ is at most
+\[
+ T_0=f n_m^2\Delta.
+\]
+Lemma~\ref{lem:scale-bounds} gives
+\[
+ T_0=f n_m^2\Delta\le x^{12}(72x^{11/2})^2(2\cdot3^8x^{40})=O(x^{63}).
+\]
+Hence $2T_0\log T_0\le x^{70}$ for sufficiently large $x$. At each $\tau$, let $b_{B,\tau}$ denote the count in \eqref{eq:branch-cost}. The norm bound of Theorem~\ref{thm:integral-branching} gives
+\begin{align*}
+ \|\mathcal B\|_{\rm op}^2
+ &\le \prod_{\tau\in\Phi}(b_{B,\tau}!)^2
+ \le \left(\left(\sum_{\tau\in\Phi} b_{B,\tau}\right)!\right)^2\\
+ &\le (T_0!)^2\le e^{2T_0\log T_0}\le e^{x^{70}}.
+\end{align*}
+
+Take the element $\pi_N\in\mathcal O_E$ of Proposition~\ref{prop:level-N}, and define
+\begin{equation}\label{eq:terminal-restriction}
+ c_N=\prod_{\tau\in\Phi}\tau(\overline{\pi_N})^{n_\tau},\qquad
+ (\operatorname{Res}\phi)(h)=c_N^{-1}\mathcal B\phi(\operatorname{diag}(h,1)).
+\end{equation}
+Here $\phi$ is a function with values in the representation on $X_m$ and $h$ belongs to the finite adelic unitary group of $Y_m$. Every embedding of the CM field $E$ commutes with complex conjugation. Therefore $|\sigma(\tau(\bar\pi_N))|^2=N$ for every $\sigma\in\operatorname{Aut}(\C)$, including automorphisms that act nontrivially on $K$. It follows that
+\begin{equation}\label{eq:terminal-scalar}
+ |\sigma(c_N^{-1})|^2=N^{-\sum_{\tau\in\Phi} n_\tau}.
+\end{equation}
+
+\begin{proposition}[Restriction bound]\label{prop:terminal-restriction}
+For the diagrams satisfying \eqref{eq:terminal-kept}--\eqref{eq:terminal-weight-conditions},
+\[
+ \|\sigma((\operatorname{Res}\phi)(h))\|_Y^2
+ \le e^{x^{70}}N^{-\sum_{\tau\in\Phi} n_\tau}\|\sigma(\phi(\operatorname{diag}(h,1)))\|_X^2
+\]
+for every $h$ and $\sigma\in\operatorname{Aut}(\C)$.
+\end{proposition}
+\begin{proof}
+The integral entries of $\mathcal B$ give
+\[
+ \sigma((\operatorname{Res}\phi)(h))=\sigma(c_N^{-1})\mathcal B\sigma(\phi(\operatorname{diag}(h,1))).
+\]
+The norm bound for $\mathcal B$ and \eqref{eq:terminal-scalar} now give the assertion.
+\end{proof}
+
+For later use we record the numerical effect of Proposition~\ref{prop:terminal-restriction} on a finite sum of products of linear maps. Let $\mathcal J$ be a finite set with $|\mathcal J|\le e^{mx^{30}}$ and $\mathcal D$ a finite set of translation parameters with complex coefficients $\Psi(t)$ satisfying $\sum_{t\in\mathcal D}|\sigma\Psi(t)|\le e^{x^{60}}$ for all $\sigma$. For each $(\mathbf j,t)$ choose an initial vector $v_{\mathbf j,t}$ with squared conjugate norms at most $e^{B_s}$ and a sequence of $m$ linear maps $T_i(\mathbf j,t)$ between the successive weight spaces. Suppose nonnegative real numbers $R_i$ satisfy
+\begin{equation}\label{eq:chain-norm-inputs}
+ \|\sigma(T_i(\mathbf j,t))\|_{\mathrm{op}}\le e^{x^{50}+R_i/2},\qquad
+ \sum_{i=0}^{m-1}R_i\le c_s+\tfrac12faL^3.
+\end{equation}
+The operator norms use the respective Gram matrices. Put
+\[
+ v=\sum_{\mathbf j\in\mathcal J}\sum_{t\in\mathcal D}\Psi(t)\,T_{m-1}(\mathbf j,t)\cdots T_0(\mathbf j,t)v_{\mathbf j,t}.
+\]
+The following estimate assumes \eqref{eq:chain-norm-inputs}, the two stated bounds on the finite sums and the terminal representation. An application to theta kernels requires these same bounds.
+
+\begin{proposition}\label{prop:restricted-sum}
+Under the preceding assumptions, for sufficiently large $x$,
+\[
+ \|\sigma(c_N^{-1}\mathcal B v)\|_Y^2\le
+ \exp\left(B_s+\Main-m\R+2\sum_p\operatorname{gain}(p)\log p+faL^3\right).
+\]
+\end{proposition}
+\begin{proof}
+The triangle inequality and \eqref{eq:chain-norm-inputs} give
+\[
+ \|\sigma v\|_X\le\exp\left(mx^{30}+x^{60}+mx^{50}+\tfrac12\sum_{i=0}^{m-1} R_i+\tfrac12 B_s\right).
+\]
+Multiply the squared bound by $e^{x^{70}}N^{-\sum_{\tau\in\Phi} n_\tau}$. By \eqref{eq:terminal-weight-conditions} and Proposition~\ref{prop:level-compensation}, the logarithm of the bound is at most
+\begin{align*}
+ &B_s+\Main-m\R+2\sum_p\operatorname{gain}(p)\log p+\tfrac12faL^3\\
+ &\qquad+x^{70}+fm(\Delta/2)\log N+2(mx^{30}+x^{60}+mx^{50})+32faL.
+\end{align*}
+Proposition~\ref{prop:level-N} gives $\log N\le25mL$. The bounds of Lemma~\ref{lem:scale-bounds} show that $fm\Delta\log N=O(x^{53}L)$, while $b\ge e^{x^\varepsilon}$ and $a=xb$. Every polynomial term in the second line is $o(faL^3)$, and $32faL=o(faL^3)$. Consequently the second line is at most $faL^3/2$ for large $x$.
+\end{proof}
+
+\subsection{Integral pairings for definite unitary groups}\label{sec:integral-petersson}
+
+We now specify the coordinate conventions that give \eqref{eq:paired-module-integrality}. Let $F=E^+$ denote the maximal totally real subfield of the CM field $E$, and let $U_u$ denote the unitary group of the form $\bar v^{\mathsf T}w$ on $E^u$. Thus $g\in U_u(F)$ satisfies $\bar g^{\mathsf T}g=I_u$. Write $\mathbb A_{F,f}$ for the finite adeles of $F$ and $\widehat{\mathcal O}_E=\prod_{w<\infty}\mathcal O_{E_w}$. Let $\mathcal U$ be an open compact subgroup of $U_u(\mathbb A_{F,f})$ consisting of integral matrices with integral inverses at every finite place. Consider the double coset space
+\[
+ \mathcal C_\mathcal U=U_u(F)\backslash U_u(\mathbb A_{F,f})/\mathcal U.
+\]
+We recall a proof of finiteness. First take the full integral level. A finite adelic point $g$ gives the lattice $L_g=E^u\cap g\widehat{\mathcal O}_E^u$, with trace form $t(v,w)=\operatorname{Tr}_{E/\Q}(\bar v^{\mathsf T}w)$. The completions of $L_g$ are $g_w\mathcal O_{E_w}^u$, so $t$ is integral on $L_g$. At each rational prime the unitary action gives an isometry of the local trace lattice with the trace lattice of $\mathcal O_E^u$. Thus every trace Gram determinant has the same prime valuations as that of $\mathcal O_E^u$. Positivity of the determinants gives equality over $\Q$.
+
+For clarity, let $r_*=u[E:\Q]$ and $d_*>0$ be the common rank and trace Gram determinant. If $\mu_1\le\cdots\le\mu_{r_*}$ are the successive minima for $t(v,v)^{1/2}$, Minkowski's second theorem and integrality give
+\[
+ 1\le\mu_i\le\mu_{r_*}\le\prod_{j=1}^{r_*}\mu_j\le C_{r_*}\sqrt{d_*}.
+\]
+Choose independent vectors $v_1,\ldots,v_{r_*}\in L_g$ with these bounds on their lengths. The integer Gram matrix $H_*=(t(v_i,v_j))_{1\le i,j\le r_*}$ has entries of absolute value at most $C_{r_*}^2d_*$. If $L'=\sum_{i=1}^{r_*}\Z v_i$, then
+\[
+ [L_g:L']^2=\frac{\det H_*}{d_*}\le\frac{(C_{r_*}^2d_*)^{r_*}}{d_*}.
+\]
+Only finitely many matrices $H_*$ and indices $I=[L_g:L']$ can occur. For each, the inclusions $L'\subseteq L_g\subseteq I^{-1}L'$ identify the possible overlattices with subgroups of the finite group $I^{-1}L'/L'$. Hence the trace lattices have finitely many integral isometry classes.
+
+On a fixed trace lattice, multiplication by $\alpha\in\mathcal O_E$ satisfies
+\[
+ t(\alpha v,\alpha v)
+ =\sum_{\tau:E\hookrightarrow\C}|\tau(\alpha)|^2\|\tau(v)\|_2^2
+ \le\max_\tau|\tau(\alpha)|^2\,t(v,v).
+\]
+Only finitely many integral matrices satisfy this operator norm bound in a fixed lattice basis. Apply the argument to a finite set of ring generators of $\mathcal O_E$. We obtain finitely many $\mathcal O_E$-module structures on each trace lattice.
+
+The trace form and the module structure determine the Hermitian form, since
+\[
+ t(v,\alpha w)=\operatorname{Tr}_{E/\Q}(\alpha\bar v^{\mathsf T}w)
+ \qquad(\alpha\in\mathcal O_E)
+\]
+and the field trace pairing is nondegenerate. Hence there are finitely many $E$-linear unitary equivalence classes of $L_g$. These classes correspond to the double cosets at full integral level. Compactness and openness give finite index for $\mathcal U$ in that level, so the double coset space at level $\mathcal U$ is finite.
+
+Choose representatives $g_a$ for its elements and write
+\[
+ d_a=\#(U_u(F)\cap g_a\mathcal U g_a^{-1}).
+\]
+The stabilizer is finite: its rational elements lie in a compact subset of the full adelic group, using definiteness at infinity, and the rational group is discrete there.
+
+For each $\tau\in\Phi$ take a weight $(\lambda_\tau,e_\tau)$ as in \eqref{eq:weight-rep} and put $R=\bigotimes_{\tau\in\Phi}R_{\lambda_\tau,e_\tau}$ and $G=\bigotimes_{\tau\in\Phi}G_{\lambda_\tau}$. In the following convention the action on value vectors at a rational element $\gamma$ is $R((\tau(\bar\gamma))_\tau)$. The use of the conjugate embeddings here fixes the finite-coordinate convention as well. If one uses the embeddings $\tau$ instead, one must change the finite action below to the same embeddings.
+
+A form of this weight and level, with a finite-order character $\chi$ of $\mathcal U$, is a function $\phi:U_u(\mathbb A_{F,f})\to\C^{\mathcal S}$ satisfying
+\begin{equation}\label{eq:form-equivariance}
+ \phi(\gamma gk)=R((\tau(\bar\gamma))_\tau)\phi(g)\chi(k)
+ \quad(\gamma\in U_u(F),\ k\in\mathcal U).
+\end{equation}
+Here $\mathcal S=\prod_{\tau\in\Phi}\mathcal S_{\lambda_\tau}$. We call a form algebraic if its values at the class representatives have algebraic coordinates. Because the representation is unitary on the rational group and $\chi$ has absolute value one, the Hermitian product
+\begin{equation}\label{eq:definite-petersson}
+ \langle\phi,\psi\rangle=\sum_{a\in\mathcal C_\mathcal U}\frac{\phi(g_a)^*G\psi(g_a)}{d_a}
+\end{equation}
+for two forms of the same weight and character does not depend on the representatives. Equation~\eqref{eq:definite-petersson} fixes the normalization of the Petersson pairing throughout the definite case. We do not insert an additional volume of the level. The rational matrix on the direct sum of value spaces is $\operatorname{diag}(d_a^{-1}G)_a$.
+
+Let $\iota\in\mathscr I$ lie above $\ell$. Each embedding $\iota\circ\tau\circ c_E:E\to\C_\ell$, with $c_E$ denoting conjugation on $E$, extends continuously to a homomorphism $E\otimes_\Q\Q_\ell\to\C_\ell$ through one of the finite completions of $E$. Write $\lambda_{\tau,\iota}$ for this homomorphism, and for a finite adelic point $g$ put
+\[
+ A_\iota(g)=(\lambda_{\tau,\iota}(g_\ell))_{\tau\in\Phi},
+\]
+where $g_\ell$ denotes its component in matrices over $E\otimes_\Q\Q_\ell$. We use the supremum norm of the coordinates over $\C_\ell$. A value $v$ at $g$ is integral at $\iota$ if every coordinate of
+\begin{equation}\label{eq:transported-value}
+ R(A_\iota(g^{-1}))\iota(v)
+\end{equation}
+belongs to the valuation ring of $\C_\ell$. A form is integral at $\iota$ if it satisfies this condition at every finite adelic point. This definition uses the inverse of the finite matrix and the full Weyl value lattice, not a lattice of monomial coefficients.
+
+\begin{lemma}\label{lem:paired-definite}
+If $v$ and $w$ at $g$ are integral at $\bar\iota$ and $\iota$, respectively, then $|v^*Gw|_\iota\le1$.
+\end{lemma}
+\begin{proof}
+For every $\tau$, the equality $c_0\tau=\tau c_E$ gives $\lambda_{\tau,\bar\iota}\circ c_E=\lambda_{\tau,\iota}$ on $E$, hence on the corresponding finite algebra by continuity. The unitary equation then gives $A_{\bar\iota}(g^{-1})=A_\iota(g)^{\mathsf T}$, where transposition acts on each component. Put $A=A_\iota(g)$,
+\[
+ v'=R(A^{\mathsf T})\iota(\bar v),\qquad w'=R(A^{-1})\iota(w).
+\]
+The two vectors have integral coordinates by \eqref{eq:transported-value}. Corollary~\ref{cor:weyl-adjoint} and \eqref{eq:weight-rep} give
+\[
+ R(A^{\mathsf T})^{\mathsf T}GR(A^{-1})=G.
+\]
+Consequently
+\[
+ (v')^{\mathsf T}Gw'=\iota(\bar v)^{\mathsf T}G\iota(w)=\iota(v^*Gw).
+\]
+Since $G$ is integral, the left side belongs to the valuation ring of $\C_\ell$.
+\end{proof}
+
+In particular, if an integer $J_\mathcal U$ is a common multiple of the stabilizer orders $d_a$, then $J_\mathcal U\langle\phi,\psi\rangle$ belongs to $\mathcal O_\iota$ for forms integral at $\bar\iota$ and $\iota$. If no stabilizer has order greater than one, then $J_\mathcal U=1$ suffices.
+
+\begin{lemma}\label{lem:finite-coordinate-max}
+For a form satisfying \eqref{eq:form-equivariance}, the supremum over $g$ of the norm of \eqref{eq:transported-value} equals its maximum over the representatives $g_a$. If the form is nonzero, a complex scalar multiple has maximum one.
+\end{lemma}
+\begin{proof}
+Write $g=\gamma g_a k$. Equation~\eqref{eq:form-equivariance} gives
+\begin{align*}
+ R(A_\iota(g^{-1}))\iota(\phi(g))
+ &=R(A_\iota(k^{-1}g_a^{-1}\gamma^{-1}))
+ R(A_\iota(\gamma))\iota(\phi(g_a))\iota(\chi(k))\\
+ &=\iota(\chi(k))R(A_\iota(k^{-1}))
+ R(A_\iota(g_a^{-1}))\iota(\phi(g_a)).
+\end{align*}
+Both $R(A_\iota(k^{-1}))$ and its inverse have integral entries by \eqref{eq:weight-rep}. They preserve the supremum norm, and $|\iota(\chi(k))|_\ell=1$. Thus the transported norm is constant on each double coset.
+
+A nonzero form has a nonzero representative value. Every nonzero element of $\C_\ell$ has absolute value in $\ell^{\Q}$: a sufficiently close approximant in $\overline\Q_\ell$ has the same absolute value. Hence the maximum equals $\ell^{a_0/b_0}$ for integers $a_0$ and $b_0>0$. Choose $c\in\C^\times$ with $c^{b_0}=\ell^{a_0}$. Then
+\[
+ |c|_\iota\ell^{a_0/b_0}=\ell^{-a_0/b_0}\ell^{a_0/b_0}=1.
+\]
+\end{proof}
+
+\begin{lemma}[Trivial stabilizers]\label{lem:free-level}
+Suppose $\mathcal U$ imposes principal congruence conditions at finite places of two distinct rational residue characteristics. Then $d_a=1$ for all $a$.
+\end{lemma}
+\begin{proof}
+The finite group $H_a=U_u(F)\cap g_a\mathcal U g_a^{-1}$ embeds, after conjugation by $g_{a,w}^{-1}$, into the principal congruence group at either chosen place $w$. Write
+\[
+ K_j(w)=1+\mathfrak p_w^jM_u(\mathcal O_{E_w})\quad(j\ge1),
+ \qquad \bigcap_{j\ge1}K_j(w)=\{I_u\}.
+\]
+Put $k_w=\mathcal O_{E_w}/\mathfrak p_w$. If $\mathfrak p_w=(\varpi_w)$, multiplication modulo $\mathfrak p_w^{j+1}$ gives
+\[
+ (I_u+\varpi_w^jA)(I_u+\varpi_w^jB)
+ \equiv I_u+\varpi_w^j(A+B)\pmod{\mathfrak p_w^{j+1}},
+ \qquad K_j(w)/K_{j+1}(w)\simeq(M_u(k_w),+).
+\]
+Every quotient has order a power of the residue characteristic $p_w$. Finiteness of $H_a$ and the trivial intersection give some $J$ for which $H_a$ injects into $K_1(w)/K_J(w)$; hence $|H_a|$ is a power of $p_w$. Applying this same argument at the two chosen places makes $|H_a|$ a power of two distinct primes, so $d_a=|H_a|=1$.
+\end{proof}
+
+At levels with the two principal congruence conditions, \eqref{eq:definite-petersson} has rational coordinate matrix $I_{\mathcal C_\mathcal U}\otimes G$. Lemma~\ref{lem:paired-definite} establishes \eqref{eq:paired-module-integrality} for the integral modules of these definite spaces. In particular the two distinct primes $p_0,p_1$ of Proposition~\ref{prop:level-pair} allow such a choice of level; the pairing application requires the principal conditions at both primes for every space and twist involved.
+
+For a nonstandard realization, let $L_1,L_2$ denote its integral modules at $\bar\iota,\iota$, with the first coordinates already conjugate. Let $L_{\rm std}$ denote the standard integral Weyl value module. Suppose the coordinate maps $T_1,T_2$ satisfy
+\[
+ T_1L_1\subseteq L_{\rm std},\qquad T_2L_2\subseteq L_{\rm std},
+\]
+and the matrix of the bilinear mixed pairing equals $T_1^{\mathsf T}GT_2$. Then for $u\in L_1$, $v\in L_2$,
+\[
+ u^{\mathsf T}(T_1^{\mathsf T}GT_2)v=(T_1u)^{\mathsf T}G(T_2v)\in\mathcal O_{\C_\ell}.
+\]
+If $T_j^{-1}L_{\rm std}\subseteq L_j$ also holds, then $T_jL_j=L_{\rm std}$ for $j=1,2$. A scalar $\lambda$ in the pairing changes its valuation by $v_\ell(\lambda)$ whenever the pairing is nonzero. An application to a nonstandard realization therefore requires verification of its coordinate maps and full pairing matrices.

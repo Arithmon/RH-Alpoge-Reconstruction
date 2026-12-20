@@ -1,0 +1,1854 @@
+\section{Absolute bounds and transport of periods}\label{sec:period-transport}
+
+\begingroup
+\begingroup
+\subsection{Absolute bounds for theta slices}\label{f1:sec:ex-slices}
+We derive the reduction and rapid bounds for intrinsic Fourier slices of the common signed model. Proposition~\ref{hyp:ex-analytic} specifies their application to the adapted mixed data. Let $S$ and $T$ be framed Hermitian spaces of ranks $n$ and $r$, let $\mathsf W=\operatorname{Hom}_E(S,T)$ with the Hermitian form $h_{\mathsf W}(X,Y)=\operatorname{tr}(X^\dagger Y)$, where $X^\dagger=J_S^{-1}X^*J_T$ is the adjoint, $h_S(X^\dagger t,s)=h_T(t,Xs)$, and let $\langle X,Y\rangle=\operatorname{Tr}_{E/F}(\jmath\,h_{\mathsf W}(X,Y))$. Let $(\rho,\mathscr S)$, $\mathcal T$ and $\omega=\omega_{S,T}$ be the Heisenberg representation, the theta functional and the pair operator of Theorem~\ref{f1:thm:pair-model}, so that $\omega(g,h)\rho(Y)\omega(g,h)^{-1}=\rho(hYg^{-1})$. Put $f=[F:\Q]$. The law \eqref{f1:eq:heisenberg-law} gives
+\begin{equation}\label{f1:eq:sl-commute}
+ \rho(X)\rho(Y)=\psi_F(\langle X,Y\rangle)\,\rho(Y)\rho(X),\qquad \rho(X)\rho(Y)=\rho(X+Y)\ \text{ if }\langle X,Y\rangle=0 .
+\end{equation}
+
+\subsubsection*{Seminorms}
+Let $\mathsf W_\infty=\mathsf W\otimes_{\Q}\mathbb R$, fix a basis $(b_i)$ of this real vector space, and write $|Z|=\sum_i|z_i|$ for $Z=\sum_iz_ib_i$. Let $\langle X,Z\rangle_\mathbb R$ denote the trace to $\mathbb R$ of the archimedean component of $\langle X,Z\rangle$, so that $\psi_F(\langle X,Z\rangle)=e^{-2\pi i\langle X,Z\rangle_\mathbb R}$ for $X,Z\in\mathsf W_\infty$. Choose $c_0$ with $2\pi|\langle b_i,Z\rangle_\mathbb R|\le c_0|Z|$ for all $i$ and $Z$. A vector $v$ of $\mathscr S_\infty=\otimes_{\tau}\mathscr S_\tau$ is \emph{smooth} if $Z\mapsto\rho_\infty(Z)v$ is a smooth map. For a smooth vector put $d\rho(X)v=\frac{d}{dt}\rho_\infty(tX)v|_{t=0}$ and
+\[
+ p_j(v)=\max\bigl\{\|d\rho(b_{i_1})\cdots d\rho(b_{i_m})v\|:0\le m\le j,\ i_1,\ldots,i_m\bigr\}.
+\]
+A finite vector $\phi_f\in\mathscr S_f$ is \emph{smooth} if $\rho(Y)\phi_f=\phi_f$ for all $Y$ in an open subgroup of $\mathsf W(\mathbb A_{F,f})$. The Schwartz--Bruhat vectors are the finite sums of vectors $v\otimes\phi_f$ with $v$ and $\phi_f$ smooth.
+
+\begin{lemma}\label{f1:lem:sl-seminorms}
+Let $v\in\mathscr S_\infty$ be smooth and $Z\in\mathsf W_\infty$.
+\begin{enumerate}
+\item $d\rho(X)\rho_\infty(Z)=\rho_\infty(Z)\bigl(d\rho(X)-2\pi i\langle X,Z\rangle_\mathbb R\bigr)$ and $p_j(\rho_\infty(Z)v)\le(1+c_0|Z|)^jp_j(v)$.
+\item $p_j\bigl((1-\rho_\infty(Z))v\bigr)\le|Z|\,(1+c_0|Z|)^j\,p_{j+1}(v)$.
+\item Let $U$ be a unitary operator on $\mathscr S_\infty$ with $U\rho_\infty(X)U^{-1}=\rho_\infty(\gamma X)$ for an $\mathbb R$-linear automorphism $\gamma$ of $\mathsf W_\infty$, and let $\|\gamma^{-1}\|=\max_i|\gamma^{-1}b_i|$. Then $Uv$ is smooth and $p_j(Uv)\le\max(1,\|\gamma^{-1}\|)^jp_j(v)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By \eqref{f1:eq:sl-commute}, $\rho_\infty(tX)\rho_\infty(Z)=e^{-2\pi it\langle X,Z\rangle_\mathbb R}\rho_\infty(Z)\rho_\infty(tX)$, and the derivative at $t=0$ is the identity in (1). Hence $d\rho(b_{i_1})\cdots d\rho(b_{i_m})\rho_\infty(Z)v=\rho_\infty(Z)\prod_s\bigl(d\rho(b_{i_s})-2\pi i\langle b_{i_s},Z\rangle_\mathbb R\bigr)v$. The expansion of the product has $\binom ml$ terms with $l$ scalar factors, each of norm at most $(c_0|Z|)^lp_{m-l}(v)$, which gives the bound in (1). For (2) write $(1-\rho_\infty(Z))v=-\int_0^1\rho_\infty(tZ)\,d\rho(Z)v\,dt$ and $d\rho(Z)=\sum_iz_id\rho(b_i)$. Part (1) for $tZ$ gives $p_j(\rho_\infty(tZ)d\rho(b_i)v)\le(1+c_0|Z|)^jp_{j+1}(v)$. In (3) the relation $\rho_\infty(tX)U=U\rho_\infty(t\gamma^{-1}X)$ gives $d\rho(X)U=U\,d\rho(\gamma^{-1}X)$ on smooth vectors. Writing $\gamma^{-1}b_i=\sum_kc_{ik}b_k$ with $\sum_k|c_{ik}|\le\|\gamma^{-1}\|$ and expanding gives $\|d\rho(b_{i_1})\cdots d\rho(b_{i_m})Uv\|\le\|\gamma^{-1}\|^mp_m(v)$.
+\end{proof}
+
+\begin{lemma}[Continuity of the theta functional]\label{f1:lem:sl-theta}
+Let $j_0=3nrf$ and let $\phi_f$ be a smooth finite vector. There is a constant $C$ with $|\mathcal T(v\otimes\phi_f)|\le C\,p_{j_0}(v)$ for every smooth $v$.
+\end{lemma}
+\begin{proof}
+Choose a decomposition $\mathsf W=\mathsf X\oplus\mathsf Y$ into Lagrangian subspaces over $F$. The Schr\"odinger representation on $L^2(\mathsf Y(\mathbb A_F))$,
+\[
+ \rho'(x+y)\phi(t)=\psi_F\bigl(\langle t,x\rangle+\tfrac12\langle y,x\rangle\bigr)\phi(t+y)\qquad(x\in\mathsf X(\mathbb A_F),\ y\in\mathsf Y(\mathbb A_F)),
+\]
+satisfies \eqref{f1:eq:heisenberg-law}, and the functional $\delta(\phi)=\sum_{\xi\in\mathsf Y(F)}\phi(\xi)$ on Schwartz--Bruhat functions is invariant under $\rho'(a)$ for $a\in\mathsf W(F)$, because $\psi_F$ is trivial on $F$. By the Stone--von Neumann theorem there is a unitary intertwiner $I$ from $\rho$ to $\rho'$, a tensor product of local intertwiners, and by the uniqueness of $\mathcal T$ \cite[\S\S20--30]{WeilRep} we have $\mathcal T=c\,\delta\circ I$ with a constant $c$. A finite vector fixed by $\rho(\mathfrak L)$ for a lattice $\mathfrak L\subset\mathsf W(\mathbb A_{F,f})$ goes to a function on $\mathsf Y(\mathbb A_{F,f})$ that is invariant under translation by $\mathfrak L\cap\mathsf Y$ and under multiplication by the characters $t\mapsto\psi_F(\langle t,x\rangle)$, $x\in\mathfrak L\cap\mathsf X$. Such a function is locally constant and has compact support. Let $\phi'_f=I\phi_f$, let $M$ bound $|\phi'_f|$, and let $\Lambda'\subset\mathsf Y_\infty$ be a lattice that contains every $\xi\in\mathsf Y(F)$ in the support of $\phi'_f$. With $u=Iv$ and $D=\dim_\mathbb R\mathsf Y_\infty=nrf$,
+\[
+ |\mathcal T(v\otimes\phi_f)|\le|c|M\sum_{\xi\in\Lambda'}|u(\xi)|\le|c|M\Bigl(\sum_{\xi\in\Lambda'}(1+|\xi|^2)^{-D}\Bigr)\sup_t(1+|t|^2)^D|u(t)| .
+\]
+In the model $\rho'$ the operators $d\rho'(y)$ and $d\rho'(x)$ are the derivative along $y$ and the multiplication by $-2\pi i\langle t,x\rangle_\mathbb R$. The Sobolev inequality on $\mathbb R^D$ bounds the supremum of a function by a constant times the sum of the $L^2$ norms of its derivatives of order at most $D$. For the function $(1+|t|^2)^Du$ these derivatives are sums of products of polynomials of degree at most $2D$ with derivatives of $u$ of order at most $D$, so the supremum is at most a constant times $p_{3D}(v)$.
+\end{proof}
+
+\subsubsection*{Slices}
+Let $k:E^p\to S$ be an isotropic frame, $p\ge0$, and let $k^\perp$ be the orthogonal complement of its image. Put
+\[
+ \mathsf A=\{Y\in\mathsf W:Y|_{k^\perp}=0\},\qquad\mathsf N=\{Y\in\mathsf W:Yk=0\}.
+\]
+For $Y\in\mathsf N$ the image of $Y^\dagger$ lies in $k^\perp$, so $h_{\mathsf W}(Y,Y')=\operatorname{tr}(Y'Y^\dagger)=0$ for $Y'\in\mathsf A$. The dimensions of $\mathsf A$ and $\mathsf N$ over $E$ are $pr$ and $(n-p)r$, hence $\mathsf N$ is the orthogonal complement of $\mathsf A$ for $\langle\cdot,\cdot\rangle$, and $\mathsf A$ is isotropic. Fix an $E$-linear map $\pi_k:S\to E^p$ with $\pi_kk=1$ and put $Y_x=x\pi_k$ for $x\in\operatorname{Hom}_E(E^p,T)$. We use the probability measure on the compact group $[\mathsf A]=\mathsf A(\mathbb A_F)/\mathsf A(F)$. For a Schwartz--Bruhat vector $\phi$ put
+\begin{equation}\label{f1:eq:sl-def}
+ \tau_0(\phi)=\int_{[\mathsf A]}\mathcal T(\rho(Y)\phi)\,dY,\qquad\tau_x(\phi)=\tau_0(\rho(Y_x)\phi)\quad(x\in\operatorname{Hom}_E(E^p,T)).
+\end{equation}
+The integrand is a function on $[\mathsf A]$ by \eqref{f1:eq:sl-commute} and the invariance of $\mathcal T$ under $\rho(\mathsf A(F))$. For $p=0$ we have $\mathsf A=0$ and $\tau_0=\mathcal T$.
+
+\begin{proposition}[Slice expansion]\label{f1:prop:sl-expansion}
+Let $j_1=j_0+2prf+2$.
+\begin{enumerate}
+\item $\tau_0\circ\rho(Y)=\tau_0$ for $Y\in\mathsf A(\mathbb A_F)$ and for $Y\in\mathsf N(F)$, and $\tau_x\circ\rho(Y)=\tau_x$ for $Y\in\mathsf N(F)$. The functional $\tau_x$ does not depend on the choice of $\pi_k$.
+\item $\tau_x(\phi)=\int_{[\mathsf A]}\psi_F(\langle Y,Y_x\rangle)\,\mathcal T(\rho(Y)\phi)\,dY$, and the characters $Y\mapsto\psi_F(\langle Y,Y_x\rangle)$, $x\in\operatorname{Hom}_E(E^p,T)$, are the characters of $[\mathsf A]$, each occurring once.
+\item For every smooth finite vector $\phi_f$ there is a constant $C$ with
+\[
+ \sum_{x\in\operatorname{Hom}_E(E^p,T)}|\tau_x(v\otimes\phi_f)|\le C\,p_{j_1}(v),\qquad\mathcal T(v\otimes\phi_f)=\sum_x\tau_x(v\otimes\phi_f)
+\]
+for every smooth $v$.
+\item $\tau_{\gamma x}\circ\omega(1,\gamma)=\tau_x$ for $\gamma\in U(T)(F)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) For $Y_0\in\mathsf A(\mathbb A_F)$ we have $\rho(Y)\rho(Y_0)=\rho(Y+Y_0)$, and the measure is invariant. For $Y_0\in\mathsf N(F)$ the operators $\rho(Y)$ and $\rho(Y_0)$ commute by \eqref{f1:eq:sl-commute}, and $\mathcal T\circ\rho(Y_0)=\mathcal T$. For $Y\in\mathsf N(F)$ the number $\langle Y_x,Y\rangle$ is rational, so $\tau_x\circ\rho(Y)=\tau_0\circ\rho(Y)\rho(Y_x)=\tau_x$. Two choices of $\pi_k$ give maps $Y_x$ that differ by an element of $\mathsf N(F)$.
+
+(2) By \eqref{f1:eq:sl-commute} and the invariance of $\mathcal T$ under $\rho(Y_x)$,
+\[
+ \mathcal T(\rho(Y)\rho(Y_x)\phi)=\psi_F(\langle Y,Y_x\rangle)\mathcal T(\rho(Y_x)\rho(Y)\phi)=\psi_F(\langle Y,Y_x\rangle)\mathcal T(\rho(Y)\phi).
+\]
+The pairing $(Y,x)\mapsto\langle Y,Y_x\rangle$ of $\mathsf A$ with $\operatorname{Hom}_E(E^p,T)$ is nondegenerate over $F$, because $Y\mapsto Yk$ identifies $\mathsf W/\mathsf N$ with $\operatorname{Hom}_E(E^p,T)$ and $\mathsf N$ is the orthogonal complement of $\mathsf A$. The self-duality of $\mathbb A_F/F$ for $\psi_F$ gives the statement on characters.
+
+(3) Let $\mathfrak L_{\mathsf A}$ be an open compact subgroup of $\mathsf A(\mathbb A_{F,f})$ with $\rho(Y)\phi_f=\phi_f$ for $Y\in\mathfrak L_{\mathsf A}$, and let $\mathfrak D\subset\mathsf A_\infty$ be a compact fundamental domain for the lattice $\mathsf A(F)\cap\mathfrak L_{\mathsf A}$.
+
+Since $\mathsf A(\mathbb A_F)=\mathsf A(F)+\mathsf A_\infty+\mathfrak L_{\mathsf A}$, every class of $[\mathsf A]$ has a representative $Y_\infty+Y_f$ with $Y_\infty\in\mathfrak D$ and $Y_f\in\mathfrak L_{\mathsf A}$, and then $\rho(Y)(v\otimes\phi_f)=(\rho_\infty(Y_\infty)v)\otimes\phi_f$.
+
+Lemma~\ref{f1:lem:sl-theta} and Lemma~\ref{f1:lem:sl-seminorms}(1) give
+\begin{equation}\label{f1:eq:sl-sup}
+ |\tau_x(v\otimes\phi_f)|\le\sup_{Y_\infty\in\mathfrak D}|\mathcal T(\rho_\infty(Y_\infty)v\otimes\phi_f)|\le C_1\,p_{j_0}(v)
+\end{equation}
+for all $x$. The integrand in (2) is invariant under $\mathfrak L_{\mathsf A}$, so $\tau_x(v\otimes\phi_f)=0$ unless the character of $x$ is trivial on $\mathfrak L_{\mathsf A}$. These $x$ form a lattice $M$ in the real vector space $\operatorname{Hom}_E(E^p,T)\otimes_\Q\mathbb R$ of dimension $2prf$.
+
+Let $a\in\mathsf A_\infty$. The estimate \eqref{f1:eq:sl-sup} holds for every smooth finite vector and shows that $\tau_0$ is continuous for the seminorm $p_{j_0}$, and Lemma~\ref{f1:lem:sl-seminorms}(2) shows that $t^{-1}(\rho_\infty(ta)-1)v'$ tends to $d\rho(a)v'$ in every seminorm $p_j$. The invariance in (1) therefore gives $\tau_0(d\rho(a)v'\otimes\phi'_f)=0$ for all smooth $v'$ and $\phi'_f$.
+
+With Lemma~\ref{f1:lem:sl-seminorms}(1) for $Z=Y_x$ we get
+\[
+ \tau_x(d\rho(a)v\otimes\phi_f)=\tau_0\bigl((d\rho(a)+2\pi i\langle a,Y_x\rangle_\mathbb R)\rho_\infty(Y_x)v\otimes\rho_f(Y_x)\phi_f\bigr)=2\pi i\langle a,Y_x\rangle_\mathbb R\,\tau_x(v\otimes\phi_f).
+\]
+Let $(a_i)$ be a basis of $\mathsf A_\infty$, $\Delta=\sum_id\rho(a_i)^2$ and $q(x)=4\pi^2\sum_i\langle a_i,Y_x\rangle_\mathbb R^2$, a positive definite quadratic form in $x$ by (2). Then $\tau_x((1-\Delta)^mv\otimes\phi_f)=(1+q(x))^m\tau_x(v\otimes\phi_f)$, and \eqref{f1:eq:sl-sup} gives
+\[
+ |\tau_x(v\otimes\phi_f)|\le C_1(1+q(x))^{-m}p_{j_0}((1-\Delta)^mv)\le C_2(1+q(x))^{-m}p_{j_0+2m}(v).
+\]
+For $m=prf+1$ the sum of $(1+q(x))^{-m}$ over $M$ converges. This is the first assertion. The function $Y\mapsto\mathcal T(\rho(Y)\phi)$ on $[\mathsf A]$ is continuous and its Fourier series converges absolutely, so its value at $Y=0$ is the sum of its Fourier coefficients.
+
+(4) The operator $\omega(1,\gamma)$ satisfies $\omega(1,\gamma)\rho(Y)=\rho(\gamma Y)\omega(1,\gamma)$ and $\mathcal T\circ\omega(1,\gamma)=\mathcal T$ by Theorem~\ref{f1:thm:pair-model}(1). The map $Y\mapsto\gamma Y$ preserves $\mathsf A$ and the measure of $[\mathsf A]$, and $\gamma Y_x=Y_{\gamma x}$. Hence $\tau_0\circ\omega(1,\gamma)=\tau_0$ and $\tau_{\gamma x}\circ\omega(1,\gamma)=\tau_0\circ\omega(1,\gamma)\rho(Y_x)=\tau_x$.
+\end{proof}
+In a mixed model in which $\rho(Y)$ multiplies the slice at $x$ by $\psi_F(-\langle Y,Y_x\rangle)$, Fourier orthogonality identifies its theta evaluation with $\tau_x$. Reversing the character replaces $x$ by $-x$. The absolute bound is unchanged by that permutation. The signed constant-term identity requires the actual choice of character and slice normalization in Proposition~\ref{hyp:ex-analytic}.
+
+\subsubsection*{Heights and reduction}
+Let $q_T$ be the Witt index of $T$. Fix vectors $e_1,\ldots,e_{q_T},e_1^\vee,\ldots,e_{q_T}^\vee$ of $T$ with $h_T(e_i,e_j)=h_T(e_i^\vee,e_j^\vee)=0$ and $h_T(e_i,e_j^\vee)=\delta_{ij}$, and let $T_0$ be the orthogonal complement of their span. For $a=(a_1,\ldots,a_{q_T})$ with $a_i>0$ let $\mathbf a\in U(T)(F_\infty)$ be the element that maps $e_i$ to $a_ie_i$ and $e_i^\vee$ to $a_i^{-1}e_i^\vee$ and fixes $T_0$, at every archimedean place, and put $\|a\|=\max_i\max(a_i,a_i^{-1})$, with $\|a\|=1$ if $q_T=0$.
+
+Fix a norm on $T_\infty=T\otimes_\Q\mathbb R$ and a lattice $L_T$ in $T\otimes_F\mathbb A_{F,f}$, and define, for $h\in U(T)(\mathbb A_F)$,
+\[
+ \lambda(h)=\min\{|h_\infty^{-1}\xi|:\xi\in T,\ \xi\ne0,\ h_f^{-1}\xi\in L_T\},\qquad H(h)=\max\bigl(1,\lambda(h)^{-1}\bigr).
+\]
+Then $H(\gamma h)=H(h)$ for $\gamma\in U(T)(F)$. For $g\in U(S)(\mathbb A_F)$ let $\varrho(g)$ be the larger of the operator norms of $g_\infty$ and $g_\infty^{-1}$ on $S_\infty$ for a fixed norm.
+
+The elements $\mathbf a$ are the connected component of the real points of a maximal $\Q$-split torus of the restriction of scalars of $U(T)$. Reduction theory in its adelic form \cite{f1:SpringerReduction}, \cite[I.2.1]{f1:MW}, which goes back to Borel, Harish-Chandra and Godement \cite{BorelReduction}, gives a compact set $\Omega_T\subset U(T)(\mathbb A_F)$ with
+\begin{equation}\label{f1:eq:sl-reduction}
+ U(T)(\mathbb A_F)=\bigl\{\gamma\,\mathbf a\,z:\gamma\in U(T)(F),\ a\in\mathbb R_{>0}^{q_T},\ z\in\Omega_T\bigr\}.
+\end{equation}
+Indeed a Siegel set consists of products $\nu\mathbf a\kappa$ with $\nu$ in a compact subset of the adelic points of the minimal parabolic subgroup that fixes the flag of the $e_i$, with $\kappa$ in a compact set, and with the roots bounded below on $\mathbf a$. The elements $\mathbf a^{-1}\nu\mathbf a$ then remain in a compact set, and $\nu\mathbf a\kappa=\mathbf a(\mathbf a^{-1}\nu\mathbf a)\kappa$.
+
+\begin{lemma}\label{f1:lem:sl-height}
+There are constants $c_1,c_2>0$ with $c_1\|a\|\le H(\gamma\mathbf az)\le c_2\|a\|$ for all $\gamma\in U(T)(F)$, $a\in\mathbb R_{>0}^{q_T}$ and $z\in\Omega_T$.
+\end{lemma}
+\begin{proof}
+By rational invariance of $H$, we may take $\gamma=1$. Compactness of $\Omega_T$ gives lattices $L'\subset L''$ in $T\otimes_F\mathbb A_{F,f}$ and a constant $c\ge1$ such that, for $z\in\Omega_T$,
+\[
+ L'\subset z_f L_T\subset L'',\qquad
+ \max(\|z_\infty\|,\|z_\infty^{-1}\|)\le c.
+\]
+Suppose first that $q_T\ge1$. Among the vectors $e_i,e_i^\vee$ choose $d$ with $\mathbf a^{-1}d=\|a\|^{-1}d$. Choose a positive integer $m$ with $me_i,me_i^\vee\in L'$ for $1\le i\le q_T$. The vector $md$ is admissible in the minimum defining $\lambda$, so
+\[
+ \lambda(\mathbf a z)\le |z_\infty^{-1}\mathbf a^{-1}md|
+ \le cm|d|\,\|a\|^{-1}.
+\]
+Conversely, every admissible nonzero $\xi$ belongs to $T\cap L''$. There is a constant $c'>0$ depending on the norm such that
+\[
+ |z_\infty^{-1}\mathbf a^{-1}\xi|\ge c^{-1}c'\|a\|^{-1}|\xi|.
+\]
+Since $T\cap L''$ is a lattice, the minimum of $|\xi|$ on its nonzero vectors is positive. The two bounds give $H(\mathbf a z)\asymp \|a\|$, uniformly in $a,z$. If $q_T=0$, the same lower bound with $\|a\|=1$ bounds $H(z)$ from above; its lower bound is one.
+\end{proof}
+
+\begin{proposition}[Moderate growth]\label{f1:prop:sl-moderate}
+Let $\phi_f$ be a smooth finite vector, let $B_S\subset U(S)(\mathbb A_{F,f})$ be compact, and put $A=j_1$. There is a constant $C$ such that
+\[
+ \sum_x|\tau_x(\omega(g,h)(v\otimes\phi_f))|\le C\,\bigl(\varrho(g)H(h)\bigr)^{A}\,p_{A}(v)
+\]
+for all $h\in U(T)(\mathbb A_F)$, all $g=g_\infty g_f$ with $g_f\in B_S$, and all smooth $v$. Moreover, for $h=\gamma\mathbf az$ as in \eqref{f1:eq:sl-reduction} the finite vectors $\omega_f(g_f,z_f)\phi_f$ belong to a finite set, and $p_j(\omega_\infty(g_\infty,\mathbf az_\infty)v)\le C_j(\varrho(g)H(h))^jp_j(v)$ for every $j$.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{f1:prop:sl-expansion}(4) permits us to replace $h$ by $\gamma^{-1}h$, so assume $h=\mathbf az$. Every smooth finite vector is a finite sum of translates $\rho_f(Y)V_{0,f}$. By covariance and Theorem~\ref{hyp:cm-model}(i), each such translate is fixed by an open subgroup of $U(S)(\mathbb A_{F,f})\times U(T)(\mathbb A_{F,f})$. Thus
+\[
+ \mathcal F_0:=\{\omega_f(g_f,z_f)\phi_f:g_f\in B_S,
+                        \ z\in\Omega_T\}
+\]
+is finite, because the orbit map is locally constant on a compact set.
+
+For the real action use $\omega(g,\mathbf az)=\omega(1,\mathbf a)\omega(g,z)$. The inverse maps on $\mathsf W_\infty$ of the two factors are $Y\mapsto\mathbf a^{-1}Y$ and $Y\mapsto z_\infty^{-1}Yg_\infty$. Their norms are bounded by fixed multiples of $\|a\|$ and $\varrho(g)$, respectively. Lemmas~\ref{f1:lem:sl-seminorms}(3) and \ref{f1:lem:sl-height} therefore give
+\begin{align*}
+ p_j(\omega_\infty(g_\infty,\mathbf az_\infty)v)
+ &\le C'_j(\varrho(g)\|a\|)^j p_j(v)\\
+ &\le C_j(\varrho(g)H(h))^j p_j(v).
+\end{align*}
+Apply Proposition~\ref{f1:prop:sl-expansion}(3) with the finite vectors in $\mathcal F_0$ and take the largest of their finitely many constants.
+\end{proof}
+
+\subsubsection*{Vanishing of averaged slices}
+For a nonzero isotropic vector $d\in T$ and $c\in k^\perp$ put $Y_c=d\,h_S(c,\cdot)\in\mathsf W$, and let $\mathsf L_d=\{Y_c:c\in k^\perp\}$. Since $h_S(c,k)=0$ we have $\mathsf L_d\subset\mathsf N$. The adjoint is $Y_c^\dagger t=c\,h_T(d,t)$, so $h_{\mathsf W}(Y_c,Y_{c'})=\operatorname{tr}(Y_{c'}Y_c^\dagger)=h_S(c',c)h_T(d,d)=0$ and $\mathsf L_d$ is isotropic. For $g\in U(S)(\mathbb A_F)$ and $h\in U(T)(\mathbb A_F)$,
+\begin{equation}\label{f1:eq:sl-moved}
+ \rho(Y_c)\,\omega(g,h)=\omega(g,h)\,\rho\bigl((h^{-1}d)\,h_S(g^{-1}c,\cdot)\bigr)\qquad(c\in k^\perp\otimes_F\mathbb A_F).
+\end{equation}
+Let $v_0$ be a finite place of $F$ that splits in $E$ into $w_0,\bar w_0$. Then $\mathsf W_{v_0}=\mathsf W_{w_0}\oplus\mathsf W_{\bar w_0}$ is a decomposition into Lagrangian subspaces. In the realization of $\rho_{v_0}$ on $L^2(\mathsf W_{w_0})$ of Theorem~\ref{hyp:cm-model}(iii) the elements of $\mathsf W_{w_0}$ act by translations, the elements $a\in\mathsf W_{\bar w_0}$ act by multiplication by characters $Z\mapsto\psi_{F_{v_0}}(\epsilon\langle Z,a\rangle)$ with a fixed sign $\epsilon$, and the smooth vectors are the locally constant functions with compact support. We say that a smooth finite vector $\phi_f$ and an element $g_f\in U(S)(\mathbb A_{F,f})$ satisfy the \emph{support condition} at $w_0$ for the frame $k$ if $\phi_f$ is a finite sum of vectors $\phi_{v_0}\otimes\phi^{v_0}$ such that
+\begin{equation}\label{f1:eq:sl-support}
+ Z\,g_{w_0}^{-1}\bigl(k^\perp\otimes_EE_{w_0}\bigr)=T\otimes_EE_{w_0}\qquad\text{for every }Z\text{ in the support of }\phi_{v_0}.
+\end{equation}
+For $p=0$ the condition says that every $Z$ in the support is surjective, and it does not involve $g_f$. In general it depends on $g_{w_0}$ through the subspace $g_{w_0}^{-1}k^\perp$, and it holds for $g_f$ if it holds for $1$ and $g_{w_0}$ preserves $k^\perp\otimes_EE_{w_0}$.
+
+\begin{lemma}[Vanishing]\label{f1:lem:sl-vanish}
+Let $d\in T$ be a nonzero isotropic vector and let $\ell$ be a linear functional on the Schwartz--Bruhat vectors with $\ell\circ\rho(Y)=\ell$ for all $Y\in\mathsf L_d(\mathbb A_F)$. If $\phi_f$ and $g_f$ satisfy the support condition at $w_0$, then $\ell(\omega(g,h)(v\otimes\phi_f))=0$ for all $g_\infty$, all $h\in U(T)(\mathbb A_F)$ and all smooth $v$.
+\end{lemma}
+\begin{proof}
+Let $c\in k^\perp\otimes_FF_{v_0}$ have the components $(c_w,0)$ at $(w_0,\bar w_0)$. The component of $h_S(c,s)=c^*J_Ss$ at $w_0$ involves the component of $c$ at $\bar w_0$, so it vanishes, and $Y_c$ belongs to $\mathsf W_{\bar w_0}$. Put $d'=h_{v_0}^{-1}d$, $c'=g_{v_0}^{-1}c$ and $Y'=d'h_S(c',\cdot)\in\mathsf W_{\bar w_0}$. For $Z\in\mathsf W_{w_0}$ we have $h_{\mathsf W}(Z,Y')=\operatorname{tr}(Y'Z^\dagger)=h_T(Zc',d')$, and therefore
+\[
+ \langle Z,Y'\rangle=\jmath_{\bar w_0}\,(Zc'_w)^{\mathsf T}J_{T,\bar w_0}d'_{\bar w_0}=:\beta_c(Z)\in F_{v_0},
+\]
+with $c'_w=g_{w_0}^{-1}c_w$. The vector $d'_{\bar w_0}$ is not zero. By \eqref{f1:eq:sl-moved} and the hypothesis on $\ell$, the functional $\ell'=\ell\circ\omega(g,h)$ is invariant under $\rho(Y')$, which multiplies the component at $v_0$ by the function $\psi_{F_{v_0}}(\epsilon\beta_c)$. Let $\phi_{v_0}\otimes\phi^{v_0}$ be one of the terms of $\phi_f$ and let $Z_0$ be a point of the support of $\phi_{v_0}$. By \eqref{f1:eq:sl-support} the vectors $Z_0g_{w_0}^{-1}c_w$, $c_w\in k^\perp\otimes E_{w_0}$, fill $T\otimes E_{w_0}$, so there is $c_w$ with $\beta_c(Z_0)\ne0$, and after multiplying $c_w$ by a scalar we have $\psi_{F_{v_0}}(\epsilon\beta_c(Z_0))\ne1$. This function of $Z$ is locally constant. The support of $\phi_{v_0}$ is therefore a finite disjoint union of compact open sets $D_i$ with elements $c^{(i)}$ such that $\psi_{F_{v_0}}(\epsilon\beta_{c^{(i)}})$ equals a constant $\zeta_i\ne1$ on $D_i$. The invariance gives
+\[
+ \ell'\bigl(v\otimes\one_{D_i}\phi_{v_0}\otimes\phi^{v_0}\bigr)=\zeta_i\,\ell'\bigl(v\otimes\one_{D_i}\phi_{v_0}\otimes\phi^{v_0}\bigr)=0,
+\]
+and the sum over $i$ is $\ell'(v\otimes\phi_{v_0}\otimes\phi^{v_0})=0$.
+\end{proof}
+
+\subsubsection*{The absolute bound}
+\begin{theorem}[Absolute slice bound]\label{f1:thm:sl-bound}
+Let $k$ be an isotropic frame of rank $p\ge0$ in $S$, let $\phi_f$ be a smooth finite vector and $B_S\subset U(S)(\mathbb A_{F,f})$ a compact set such that $\phi_f$ and every $g_f\in B_S$ satisfy the support condition \eqref{f1:eq:sl-support} at a split place $w_0$. Let $A=3nrf+2prf+2$. For every integer $N\ge0$ there is a constant $C_N$ such that
+\[
+ \sum_{x\in\operatorname{Hom}_E(E^p,T)}\bigl|\tau_x\bigl(\omega(g,h)(v\otimes\phi_f)\bigr)\bigr|\le C_N\,\varrho(g)^{N+2A}\,H(h)^{-N}\,p_{N+2A}(v)
+\]
+for all $h\in U(T)(\mathbb A_F)$, all $g=g_\infty g_f$ with $g_f\in B_S$, and all smooth $v\in\mathscr S_\infty$. The constant depends on $S$, $T$, $k$, $N$, $B_S$ and $\phi_f$. It does not depend on $v$, and the exponent $A$ depends on the ranks and on $[F:\Q]$ alone.
+\end{theorem}
+\begin{proof}
+Let $C$ be the constant of Proposition~\ref{f1:prop:sl-moderate}. If $q_T=0$, then $H(h)\le c_2$ by Lemma~\ref{f1:lem:sl-height} and the moderate bound gives the assertion with $C_N=Cc_2^{A+N}$. Let $q_T\ge1$. Both sides are invariant under $h\mapsto\gamma h$, $\gamma\in U(T)(F)$, so let $h=\mathbf az$ with $z\in\Omega_T$, and let $d$ be the vector among the $e_i,e_i^\vee$ with $\mathbf a^{-1}d=\|a\|^{-1}d$. It is isotropic.
+
+Let $B$ be a finite set of maps $x$, let $u_x$ be numbers of absolute value one, and put $\ell=\sum_{x\in B}u_x\tau_x$. By Proposition~\ref{f1:prop:sl-expansion}(1) each $\tau_x$ is invariant under $\rho(\mathsf N(F))$, which contains $\rho(\mathsf L_d(F))$, and so is $\ell$. For a Schwartz--Bruhat vector $\phi$ the function $Y\mapsto\ell(\rho(Y)\phi)$ on $\mathsf L_d(\mathbb A_F)$ is continuous by \eqref{f1:eq:sl-sup} and invariant under $\mathsf L_d(F)$ by \eqref{f1:eq:sl-commute}. Put
+\[
+ (P\ell)(\phi)=\int_{[\mathsf L_d]}\ell(\rho(Y)\phi)\,dY
+\]
+with the probability measure. Since $\mathsf L_d$ is isotropic, $\rho$ is a homomorphism on $\mathsf L_d(\mathbb A_F)$, the functional $P\ell$ is invariant under $\rho(\mathsf L_d(\mathbb A_F))$, and Lemma~\ref{f1:lem:sl-vanish} gives $(P\ell)(\Phi)=0$ for $\Phi=\omega(g,h)(v\otimes\phi_f)$. Consequently, for every $j\ge1$,
+\begin{equation}\label{f1:eq:sl-differences}
+ \ell(\Phi)=\int_{[\mathsf L_d]^j}\ell\Bigl(\prod_{i=1}^j\bigl(1-\rho(Y_i)\bigr)\Phi\Bigr)\,dY_1\cdots dY_j .
+\end{equation}
+Indeed the expansion of the product is a sum over subsets $I$ of $\{1,\ldots,j\}$ of the terms $(-1)^{|I|}\ell(\rho(\sum_{i\in I}Y_i)\Phi)$, and for $I\ne\varnothing$ the integral of this term over one variable $Y_i$, $i\in I$, is $(-1)^{|I|}(P\ell)(\rho(Y')\Phi)=(-1)^{|I|}(P\ell)(\Phi)=0$, where $Y'$ is the sum of the other $Y_{i'}$, $i'\in I$.
+
+We choose representatives. The vector $\phi_f$ is fixed by $\rho(\mathfrak L)$ for an open subgroup $\mathfrak L$ of $\mathsf W(\mathbb A_{F,f})$. The map $(z_f,g_f,c_f)\mapsto(z_f^{-1}d)h_S(g_f^{-1}c_f,\cdot)$ is continuous and additive in $c_f$, and $\Omega_{T,f}\times B_S$ is compact, so there is an open compact subgroup $M_f$ of $k^\perp\otimes_F\mathbb A_{F,f}$ that this map sends into $\mathfrak L$ for all $z\in\Omega_T$, all $g_f\in B_S$ and each of the $2q_T$ vectors $d$. Let $R$ bound the norm on a compact fundamental domain of the lattice $k^\perp\cap M_f$ in $k^\perp\otimes_\Q\mathbb R$. Every class of $[\mathsf L_d]$ is the class of $Y_c$ with $c=c_\infty+c_f$, $c_f\in M_f$ and $|c_\infty|\le R$. For such $c$, by \eqref{f1:eq:sl-moved},
+\begin{align*}
+ \rho(Y_c)\Phi&=\omega(g,h)\bigl(\rho_\infty(Y'_\infty)v\otimes\phi_f\bigr),\qquad Y'_\infty=(z_\infty^{-1}\mathbf a^{-1}d)\,h_S(g_\infty^{-1}c_\infty,\cdot),\\
+ |Y'_\infty|&\le c_3\,\varrho(g)\,\|a\|^{-1}=:\varepsilon,
+\end{align*}
+with a constant $c_3$ that depends on $\Omega_T$, $R$ and the norms. The moved elements again lie in an isotropic subspace, so with representatives $Y_{c_i}$ of this kind
+\[
+ \prod_{i=1}^j\bigl(1-\rho(Y_{c_i})\bigr)\Phi=\omega(g,h)\bigl(v_j\otimes\phi_f\bigr),\qquad v_j=\prod_{i=1}^j\bigl(1-\rho_\infty(Y'_{i,\infty})\bigr)v .
+\]
+Lemma~\ref{f1:lem:sl-seminorms}(2), applied $j$ times, gives $p_A(v_j)\le\varepsilon^j(1+c_0\varepsilon)^{j(A+j)}p_{A+j}(v)$. The integrand of \eqref{f1:eq:sl-differences} depends on the classes of the $Y_i$ alone, and its absolute value is at most $\sum_x|\tau_x(\omega(g,h)(v_j\otimes\phi_f))|$. Proposition~\ref{f1:prop:sl-moderate} therefore gives
+\[
+ |\ell(\Phi)|\le C\bigl(\varrho(g)H(h)\bigr)^A\varepsilon^j(1+c_0\varepsilon)^{j(A+j)}p_{A+j}(v).
+\]
+Take $j=N+A$. If $\varepsilon\le1$, then Lemma~\ref{f1:lem:sl-height} gives $\varepsilon\le c_2c_3\varrho(g)H(h)^{-1}$, and the right side is at most a constant times $\varrho(g)^{N+2A}H(h)^{-N}p_{N+2A}(v)$. If $\varepsilon>1$, then $H(h)\le c_2\|a\|<c_2c_3\varrho(g)$, and Proposition~\ref{f1:prop:sl-moderate} gives directly
+\[
+ |\ell(\Phi)|\le C\varrho(g)^AH(h)^{A+N}H(h)^{-N}p_A(v)\le C(c_2c_3)^{A+N}\varrho(g)^{N+2A}H(h)^{-N}p_A(v).
+\]
+The constants do not depend on $B$ or on the numbers $u_x$. Choose $u_x$ with $u_x\tau_x(\Phi)=|\tau_x(\Phi)|$ and take the supremum over $B$.
+\end{proof}
+
+\begin{corollary}[Theta integrals]\label{f1:cor:sl-integrals}
+In the setting of Theorem~\ref{f1:thm:sl-bound} let $\xi$ be a bounded measurable function on $[U(T)]$.
+\begin{enumerate}
+\item The function $h\mapsto\sum_x|\tau_x(\omega(g,h)(v\otimes\phi_f))|$ is invariant under $U(T)(F)$ and bounded by $C_0\varrho(g)^{2A}p_{2A}(v)$, the quotient $[U(T)]$ has finite volume, and
+\[
+ \int_{[U(T)]}\mathcal T\bigl(\omega(g,h)(v\otimes\phi_f)\bigr)\xi(h)\,dh=\int_{[U(T)]}\sum_x\tau_x\bigl(\omega(g,h)(v\otimes\phi_f)\bigr)\xi(h)\,dh .
+\]
+For every $N$ the function $H(h)^N\sum_x|\tau_x(\omega(g,h)(v\otimes\phi_f))|$ is bounded on $U(T)(\mathbb A_F)$.
+\item For $p=0$ and a finite vector whose component at $v_0$ is supported on surjective maps, the integral $I(g)=\int_{[U(T)]}\mathcal T(\omega(g,h)(v\otimes\phi_f))\xi(h)\,dh$ converges absolutely for every $g\in U(S)(\mathbb A_F)$, uniformly for $g$ in compact sets, and $I$ is a continuous function of $g$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The invariance is Proposition~\ref{f1:prop:sl-expansion}(4), the bound is the case $N=0$ of the theorem, and the volume of $[U(T)]$ is finite \cite{BorelReduction}, because $U(T)$ has no nontrivial character defined over $F$. The displayed equality is Proposition~\ref{f1:prop:sl-expansion}(3). In (2) the support condition does not involve $g$, so the theorem applies to every compact set $B_S$. The operators $\omega_\infty(g_\infty,1)$ are strongly continuous, and with Lemma~\ref{f1:lem:sl-seminorms}(3) this gives the continuity of $g_\infty\mapsto\omega_\infty(g_\infty,1)v$ in every seminorm $p_j$. The finite part $g_f\mapsto\omega_f(g_f,1)\phi_f$ is locally constant. Hence the integrand is continuous in $g$ for each $h$ by Lemma~\ref{f1:lem:sl-theta}, and dominated convergence gives the continuity of $I$.
+\end{proof}
+
+\begin{theorem}[Reduction and support in the adapted frames]\label{rsix:thm:intrinsic-reduction}
+Let $\phi_f$ be a smooth finite vector, let $B_S\subset U(S)(\mathbb A_{F,f})$ be compact, and let $\varrho(g)$, $H(h)$, the seminorms $p_j$, the elements $\mathbf a$, the set $\Omega_T$ and the slice functionals $\tau_x$ be those of Section~\ref{f1:sec:ex-slices}, so that $t_x(g,h;\phi)=\tau_x(\omega(g,h)\phi)$. Put $A=3nrf+2prf+2$, where $n$ and $r$ are the ranks of $S$ and $T$ and $f=[F:\Q]$.
+\begin{enumerate}
+\item Every $h\in U(T)(\mathbb A_F)$ has the form $h=\delta^{-1}\mathbf az$ with $\delta\in U(T)(F)$ and $z\in\Omega_T$, and $c_1\|a\|\le H(h)\le c_2\|a\|$ with constants $c_1,c_2>0$. For $g=g_\infty g_f$ with $g_f\in B_S$ the finite vectors $\omega_f(g_f,z_f)\phi_f$ belong to a finite set, and
+\begin{align*}
+ p_j\bigl(\omega_\infty(g_\infty,\mathbf az_\infty)v\bigr)&\le C_j\bigl(\varrho(g)H(h)\bigr)^jp_j(v),\\
+ \sum_x|t_x(g,h;v\otimes\phi_f)|&\le C\bigl(\varrho(g)H(h)\bigr)^Ap_A(v).
+\end{align*}
+\item Suppose that $T$ is isotropic. For $h=\delta^{-1}\mathbf az$ there is a vector $d$ among the $2q_T$ isotropic vectors $e_i,e_i^\vee$ such that $\delta^{-1}d$ has moved length $|h_\infty^{-1}\delta^{-1}d|\le c_4H(h)^{-1}$ and moved finite coordinates $h_f^{-1}\delta^{-1}d=z_f^{-1}d$ in a fixed lattice. There is a lattice in $k^\perp$, with an $E$-basis $c_1,\ldots,c_s$ of $k^\perp$ in it, such that for every $c$ in this lattice the finite component of the moved map $(h^{-1}\delta^{-1}d)\,h_S(g^{-1}c,\cdot)$ fixes $\phi_f$ and $|g_\infty^{-1}c_j|\le c_5\varrho(g)$. If $\phi_f$ and $g_f$ satisfy the support condition \eqref{f1:eq:sl-support} at a split place $w_0$, then for every $Z$ in the support of the component of $\phi_f$ at $w_0$ the modulation pairings of $Z$ with the moved maps of $\delta^{-1}d$ and $c\in k^\perp\otimes E_{w_0}$ do not all vanish.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (1) is \eqref{f1:eq:sl-reduction}, Lemma~\ref{f1:lem:sl-height} and Proposition~\ref{f1:prop:sl-moderate}. Part (2) is contained in the proofs of Lemma~\ref{f1:lem:sl-vanish} and Theorem~\ref{f1:thm:sl-bound}, applied to $\delta h$.
+\end{proof}
+Theorem~\ref{f1:thm:sl-bound} is intrinsic: its proof uses the
+slice expansion, the moderate estimate and the vanishing of
+averaged slices established in this subsection. Lemma~\ref{lem:ex-abs}
+is its mixed-model application, after identification by
+Theorem~\ref{f1:thm:mx-model} and verification of
+\eqref{f1:eq:sl-support} on the stated source domain.
+
+\endgroup
+\endgroup
+
+\begingroup
+\begingroup
+\subsection{Adapted elements, shears and straightening}\label{f1:sec:ex-adapted}
+We compute the elements $n_\pm$, $z_D$, $z_A$ in \eqref{eq:ex-commutator} and the corresponding Fourier coefficients for an equivariant lift. Let $\mathscr X$ be a Hermitian space over $E$ with form $h$, conjugate-linear in the first variable, and with an orthogonal decomposition
+\[
+ \mathscr X=(Eu\oplus Eu')\oplus\Bigl(\bigoplus_{i=1}^pEk_i\oplus\bigoplus_{i=1}^pEk_i^\vee\Bigr)\oplus\mathscr X_0,
+\]
+in which $u,u',k_i,k_i^\vee$ are isotropic, $h(u,u')=1$, $h(k_i,k_j^\vee)=\delta_{ij}$, and all other pairings among these vectors vanish. Put $m=\dim\mathscr X$ and $G=U(\mathscr X)$. We write $k$ and $k^\vee$ for the rows $(k_1,\ldots,k_p)$ and $(k_1^\vee,\ldots,k_p^\vee)$, and $kc=\sum_ik_ic_i$ for a column $c$. For vectors $x,y$ with $h(x,x)=h(y,y)=h(x,y)=0$ let
+\[
+ E(x,y)v=v+x\,h(y,v)-y\,h(x,v).
+\]
+A direct expansion gives $h(E(x,y)v,E(x,y)v')=h(v,v')$, so $E(x,y)\in G$, and $gE(x,y)g^{-1}=E(gx,gy)$ for $g\in G$. For rows $a,b,\beta$ of length $p$, a matrix $S\in M_p$ with $S^*=-S$, a scalar $\sigma$ with $\bar\sigma=-\sigma$, a scalar $t\ne0$ and $\gamma\in\operatorname{GL}_p$, with entries in $E$ or in $\mathbb A_E$, define elements of $G$ that fix $\mathscr X_0$ by
+\begin{align*}
+ n_+(a)&=E(-ka^*,u'): & u&\mapsto u-ka^*, & k_j^\vee&\mapsto k_j^\vee+a_ju',\\
+ n_-(b)&=E(-kb^*,u): & u'&\mapsto u'-kb^*, & k_j^\vee&\mapsto k_j^\vee+b_ju,\\
+ r(\beta)&=E(u,k^\vee\beta^*): & k_j&\mapsto k_j+u\beta_j, & u'&\mapsto u'-k^\vee\beta^*,\\
+ z(S)&: & k_j^\vee&\mapsto k_j^\vee+kSe_j, & z_A(\sigma)&:\ u'\mapsto u'+u\sigma,\\
+ m(t,\gamma)&: & u&\mapsto ut,\quad u'\mapsto u'\bar t^{-1}, & k&\mapsto k\gamma,\quad k^\vee\mapsto k^\vee(\gamma^*)^{-1}.
+\end{align*}
+Each element fixes the basis vectors that its line does not mention. For a matrix $M\in M_p$ put $z_D(M)=z(M-M^*)$. Let $Y$ be the span of $u,k_1,\ldots,k_p$ and $Y^\vee$ the span of $u',k_1^\vee,\ldots,k_p^\vee$. For a skew-Hermitian matrix $\Sigma$ of size $p+1$ let $z_Y(\Sigma)$ fix $Y$ and $\mathscr X_0$ and map the row $(u',k^\vee)$ to $(u',k^\vee)+(u,k)\Sigma$.
+
+\begin{lemma}\label{f1:lem:ex-elements}
+The elements above belong to $G$ and satisfy the following relations.
+\begin{enumerate}
+\item The maps $a\mapsto n_+(a)$, $b\mapsto n_-(b)$, $\beta\mapsto r(\beta)$, $S\mapsto z(S)$ and $\sigma\mapsto z_A(\sigma)$ are homomorphisms. The elements $z(S)$ commute with $n_\pm$ and with $z_A(\sigma)$, the elements $z_A(\sigma)$ commute with $n_-(b)$ and $r(\beta)$, and
+\[
+ n_+(a)n_-(b)=z_D(-a^*b)\,n_-(b)n_+(a).
+\]
+\item For $P=m(t,\gamma)$ and $t'=\bar t^{-1}$,
+\begin{align*}
+ P^{-1}n_+(a)P&=n_+(a_P),\quad a_P^*=\gamma^{-1}a^*t,\qquad
+ P^{-1}n_-(b)P=n_-(b_P),\quad b_P^*=\gamma^{-1}b^*t',\\
+ P^{-1}z(S)P&=z\bigl(\gamma^{-1}S(\gamma^*)^{-1}\bigr).
+\end{align*}
+\item If $\Sigma=\left(\begin{smallmatrix}\sigma&-c^*\\c&S\end{smallmatrix}\right)$, then $z_Y(\Sigma)=z_A(\sigma)\,n_-(-c^*)\,z(S)$.
+\item Let $q\in G$ preserve $Y$ and $Y^\vee$, with $q(u,k)=(u,k)G_q$. Then $q^{-1}z_Y(\Sigma)q=z_Y(G_q^{-1}\Sigma(G_q^*)^{-1})$. For $q=r(\beta)$ the matrix is $G_q=\left(\begin{smallmatrix}1&\beta\\0&1\end{smallmatrix}\right)$, and $G_q^*\left(\begin{smallmatrix}0&0\\0&T\end{smallmatrix}\right)G_q=\left(\begin{smallmatrix}0&0\\0&T\end{smallmatrix}\right)$ for every $T\in M_p$.
+\item The element $n_+(a)m(t,\gamma)$ preserves $Y$ and $Y^\vee$ and acts on $(u,k)$ by the matrix $\left(\begin{smallmatrix}t&0\\-a^*t&\gamma\end{smallmatrix}\right)$. The element $n_-(b)m(t,\gamma)$ preserves the spans of $(u',k)$ and of $(u,k^\vee)$ and acts on $(u',k)$ by $\left(\begin{smallmatrix}t'&0\\-b^*t'&\gamma\end{smallmatrix}\right)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The formulas for $E(x,y)$ follow by applying the Hermitian pairing to the basis vectors; for example, $h(ka^*,k_j^\vee)=a_j$. The matrices $S$ and $\sigma$ are skew-Hermitian, and $(\gamma^*)^{-1}$ acts on the dual frame. These facts give preservation of the form by $z(S),z_A(\sigma)$ and $m(t,\gamma)$ and the asserted homomorphism and commutation properties.
+
+For (1), both products send $u$ to $u-ka^*$ and $u'$ to $u'-kb^*$, and fix $k$. On the dual vectors they act by
+\begin{align*}
+ n_+(a)n_-(b)k_j^\vee
+   &= k_j^\vee+a_ju'+b_j(u-ka^*),\\
+ n_-(b)n_+(a)k_j^\vee
+   &= k_j^\vee+b_ju+a_j(u'-kb^*).
+\end{align*}
+The difference is $k(-a^*b+b^*a)e_j$, which gives the commutator in (1).
+
+For (2), conjugation of an Eichler map satisfies
+\[
+ P^{-1}E(x,y)P=E(P^{-1}x,P^{-1}y),\qquad
+ E(x,yc)=E(x\bar c,y).
+\]
+Consequently
+\begin{align*}
+ P^{-1}n_+(a)P
+ &=E(-k\gamma^{-1}a^*,u'\bar t)\\
+ &=E(-k\gamma^{-1}a^*t,u').
+\end{align*}
+For $n_-(b)$ use the same identity with $P^{-1}u=ut^{-1}$. The action on $k^\vee$ is
+\[
+ z(S)Pk^\vee=k^\vee(\gamma^*)^{-1}+kS(\gamma^*)^{-1},
+\]
+which gives the conjugation law for $z(S)$.
+
+In (3), both expressions fix $(u,k)$ and send the remaining basis vectors to
+\[
+ u'+u\sigma+kc,\qquad k_j^\vee-u\bar c_j+kSe_j.
+\]
+For (4), $q$ acts on $(u',k^\vee)$ by $(G_q^*)^{-1}$. Thus
+\[
+ q^{-1}z_Y(\Sigma)q(u',k^\vee)
+ =(u',k^\vee)+(u,k)G_q^{-1}\Sigma(G_q^*)^{-1}.
+\]
+For $q=r(\beta)$ the matrix $G_q$ is upper unitriangular and direct multiplication gives the stated identity for $0\oplus T$. The actions in (5) are the restrictions of the displayed basis actions to the indicated subspaces.
+\end{proof}
+
+Let $\psi_E=\psi_F\circ\operatorname{Tr}_{E/F}$, and write $\operatorname{Tr}(M)=\operatorname{Tr}_{E/F}(\operatorname{tr}M)$ for a matrix $M$, so that $\psi(\operatorname{Tr}(TM))$ in the notation of this section is $\psi_E(\operatorname{tr}(TM))$. For skew-Hermitian $T$ and $S$ the number $\operatorname{tr}(TS)$ belongs to $\mathbb A_F$, and $\psi_F(\operatorname{tr}(T(M-M^*)))=\psi_E(\operatorname{tr}(TM))$. Let $f$ be a continuous function on $G(F)\backslash G(\mathbb A_F)$. For a skew-Hermitian matrix $T\in M_p(E)$, rows $a,b\in\mathbb A_E^{1\times p}$ and $g\in G(\mathbb A_F)$ put
+\begin{align*}
+ f_T(g)&=\int_{[S]}f(z(S)g)\psi_F(\operatorname{tr}(TS))\,dS,\\
+ U_g(a)&=\int_{[b]}f_T(n_-(b)n_+(a)g)\,db,\qquad
+ V_g(b)=\int_{[a]}f_T(n_+(a)n_-(b)g)\,da,
+\end{align*}
+with probability measures on the compact quotients of adelic skew-Hermitian matrices and adelic rows by rational ones. Then $f_T(z_D(M)g)=\psi(-\operatorname{Tr}(TM))f_T(g)$, and $f_T$ is invariant on the left under $n_\pm$ and $z_A$ at rational arguments, by Lemma~\ref{f1:lem:ex-elements}(1). These are the functions $f_T$, $U_g$ and $V_g$ of Lemma~\ref{lem:ex-opposite}. For a skew-Hermitian matrix $\Xi\in M_{p+1}(E)$ put $f_\Xi(g)=\int_{[\Sigma]}f(z_Y(\Sigma)g)\psi_F(\operatorname{tr}(\Xi\Sigma))\,d\Sigma$.
+
+\begin{lemma}\label{f1:lem:ex-bordered}
+Let $f$ be a continuous function on $G(F)\backslash G(\mathbb A_F)$ and let $T\in M_p(E)$ be skew-Hermitian. For every $g\in G(\mathbb A_F)$,
+\[
+ f_{0\oplus T}(g)=\int_{[\sigma]}U_{z_A(\sigma)g}(0)\,d\sigma,\qquad
+ f_{0\oplus T}(r(\beta_0)g)=f_{0\oplus T}(g)\quad(\beta_0\in E^{1\times p}).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{f1:lem:ex-elements}(3) the group of the $z_Y(\Sigma)$ is the product of the three commuting groups $z_A(\sigma)$, $n_-(b)$ and $z(S)$, and $\operatorname{tr}((0\oplus T)\Sigma)=\operatorname{tr}(TS)$. Fubini's theorem on the compact quotients gives the first formula. For rational $q$ as in Lemma~\ref{f1:lem:ex-elements}(4), the invariance of $f$ under $q$ and the substitution $\Sigma\mapsto G_q\Sigma G_q^*$, which preserves the probability measure, give $f_\Xi(qg)=f_{G_q^*\Xi G_q}(g)$. For $q=r(\beta_0)$ the index $0\oplus T$ is unchanged.
+\end{proof}
+
+We now fix the integral data. Let $S_0$ be a set of finite places of $F$, and for $v\in S_0$ let $c_v\in F_v^\times$, a unit for almost all $v$, and let $L_{0,v}$ be a lattice in $\mathscr X_{0,v}$. Put
+\[
+ L_v=\mathcal O_vu\oplus c_v\mathcal O_vu'\oplus\bigoplus_i\mathcal O_vk_i\oplus\bigoplus_ic_v\mathcal O_vk_i^\vee\oplus L_{0,v},\qquad
+ K_v=\operatorname{Stab}_{G(F_v)}(L_v),
+\]
+where $\mathcal O_v$ is the maximal order of $E_v=E\otimes_FF_v$. Let $d_v\in E_v^\times$ generate the module of all $x$ with $\psi_E(x\mathcal O_v)=1$, and put $\delta_v=c_vd_v$. Then
+\begin{equation}\label{f1:eq:ex-integral}
+\begin{aligned}
+ n_+(a)\in K_v&\iff a\in\mathcal O_v^{1\times p},\qquad
+ n_-(b)\in K_v\iff c_vb\in\mathcal O_v^{1\times p},\\
+ z(S)\in K_v&\iff c_vS\in M_p(\mathcal O_v),
+\end{aligned}
+\end{equation}
+by the displayed actions on the basis of $L_v$. Every element of $\operatorname{GL}_{p+1}(\mathcal O_v)$, acting on $Y_v$ in the basis $(u,k)$, on $Y_v^\vee$ by the dual matrix and trivially on $\mathscr X_{0,v}$, belongs to $K_v$, and the same holds for the span of $(c_vu',k)$ and its dual span of $(u,c_vk^\vee)$.
+
+Let $v_0\notin S_0$ be a finite place of $F$ that splits in $E$ into $w_0,\bar w_0$. The projection to the component at $w_0$ identifies $G(F_{v_0})$ with $\operatorname{GL}(\mathscr X_{w_0})$. Fix $c_{v_0}\in F_{v_0}^\times$ and a lattice $L_{0,w_0}$ in $\mathscr X_{0,w_0}$, and use the basis $u,c_{v_0}u',k,c_{v_0}k^\vee$ together with a basis of $L_{0,w_0}$ to identify $\mathscr X_{w_0}$ with $E_{w_0}^m$. Let $\mathcal O=\mathcal O_{w_0}$, $\varpi=\varpi_{w_0}$, and let $l_0\in M_{p,m}(\mathcal O)$ be the matrix of the coordinates along $c_{v_0}k_1^\vee,\ldots,c_{v_0}k_p^\vee$. Thus $l_0u=0$. Let $\mathsf C=M_{m,p}(E_{w_0})$, with the action $(x\cdot\Psi)(y)=\Psi(x^{-1}y)$ of $\operatorname{GL}_m(E_{w_0})$ on functions on $\mathsf C$, and let $\eta$ be a character of $\mathcal O^\times$, extended by zero to $\mathcal O$. The \emph{standard vector} is
+\[
+ \Psi_0(y)=\one_{M_{m,p}(\mathcal O)}(y)\,\eta(\det l_0y).
+\]
+A \emph{$u$-shear} is an element $e=1+uc''$ of $\operatorname{GL}_m(E_{w_0})$, where $c''$ is a row with $c''u=0$. The components at $v_0$ of $z_A(\sigma)$, of $n_-(b)$ for $b$ supported at $w_0$, and of $r(\beta)$ for $\beta$ supported at $w_0$ are $u$-shears, because they add to each basis vector a multiple of $u$ and fix $u$. Let $\mathsf C^\circ$ be the open set of all $y\in\mathsf C$ with $\det(l_0y)\ne0$. It contains the supports of $\Psi_0$ and of the function $p_0$ of Lemma~\ref{f1:lem:ex-gauss}. For a locally constant function $\Psi$ with compact support on $\mathsf C$, a point $g\in G(\mathbb A_F)$ is \emph{$\Psi$-admissible} if $\det(l_0g_{w_0}y)\ne0$ for every $y$ in the support of $\Psi$. This is an open condition on $g_{w_0}$. If the support of $\Psi$ lies in $\mathsf C^\circ$, then every $g$ with $l_0g_{w_0}=l_0$ is $\Psi$-admissible. The equality $l_0g_{w_0}=l_0$ holds when $g_{v_0}k_j=k_j$ for all $j$, because $l_0$ is a scalar multiple of the row of the functionals $h(k_j,\cdot)$. Every $g$ with $l_0g_{w_0}-l_0\in\varpi M_{p,m}(\mathcal O)$ is $\Psi_0$-admissible. We say admissible when $\Psi$ is fixed. Left multiplication by $n_\pm$, $z$, $z_A$ and by $u$-shears at $v_0$ preserves admissibility, because these elements do not change the coordinates along $k^\vee$.
+
+\begin{definition}\label{f1:def:ex-lift}
+An \emph{equivariant lift} at $w_0$ is a linear map $\mathcal D$ from a space $\mathscr S_0$ of locally constant compactly supported functions on $\mathsf C$, stable under $\operatorname{GL}_m(E_{w_0})$ and containing the specific tests used below, including $\Psi_0$ whenever it is invoked, to the space of continuous functions on $G(F)\backslash G(\mathbb A_F)$ that are invariant on the right under $K_v$ for every $v\in S_0$, such that
+\[
+ \mathcal D(x\cdot\Psi)(g)=\mu(x)\,\mathcal D(\Psi)(gx)\qquad(x\in\operatorname{GL}_m(E_{w_0}),\ g\in G(\mathbb A_F))
+\]
+for a function $\mu$ with values in $\C^\times$ and with $\mu(x)=1$ for unipotent $x$.
+\end{definition}
+When the set $R$ of Section~\ref{sec:theta-integrals} has several places, $w_0$ is one of them, and a lift defined on products of functions over the places of $R$ gives an equivariant lift at $w_0$ for each choice of the factors at the other places of $R$. The statements below are applied in this way at one place of $R$ at a time.
+
+For an equivariant lift $\mathcal D$ and $\Psi\in\mathscr S_0$ we write $U^\Psi_g$, $V^\Psi_g$ for the means of $f=\mathcal D(\Psi)$. If $e\in\operatorname{GL}_m(E_{w_0})$ is unipotent and $x=g_{w_0}$, then $eg=g\,(x^{-1}ex)$ in $G(\mathbb A_F)$, and the equivariance gives
+\begin{equation}\label{f1:eq:ex-left-right}
+ \mathcal D(\Psi)(neg)=\mathcal D\bigl((x^{-1}ex)\cdot\Psi\bigr)(ng)\qquad(n\in G(\mathbb A_F)).
+\end{equation}
+
+\begin{lemma}[Shear invariance]\label{f1:lem:ex-shear}
+Let $\mathcal D$ be an equivariant lift at $w_0$, let $T\in M_p(E)$ be skew-Hermitian, let $\Psi\in\mathscr S_0$, and let $g\in G(\mathbb A_F)$ be $\Psi$-admissible. For every $u$-shear $e$ at $w_0$ the means of $f=\mathcal D(\Psi)$ satisfy $U_{eg}(0)=U_g(0)$. The same statement holds for $V$ and the shears $1+u'c''$ with $c''u'=0$, when $u$ and $u'$ exchange their roles.
+\end{lemma}
+\begin{proof}
+Put $x=g_{w_0}$, $k_1=x^{-1}u$, $l=l_0x$ and $\mathcal F(\Phi)=U^\Phi_g(0)$ for $\Phi\in\mathscr S_0$. Then $lk_1=l_0u=0$. For a row $w\in E_{w_0}^{1\times p}$ the $u$-shear $1+uwl_0$ is the component at $v_0$ of $n_-(b')$, where $b'$ equals $c_{v_0}^{-1}w$ at $w_0$ and zero at all other places. By \eqref{f1:eq:ex-left-right} and the translation invariance of the measure on $[b]$,
+\[
+ \mathcal F(\Phi\circ S_w)=U^\Phi_{n_-(b')g}(0)=\mathcal F(\Phi),\qquad S_w=1-k_1wl,
+\]
+for every $\Phi\in\mathscr S_0$. Let $e=1+uc''$ and $c'=c''x$, so that $c'k_1=0$ and $x^{-1}e^{-1}x=1-k_1c'=:S$. By \eqref{f1:eq:ex-left-right} we have to prove $\mathcal F(\Psi\circ S)=\mathcal F(\Psi)$. The matrices $S_w$ and $S$ commute, and $S_wS=1-k_1(c'+wl)$. If $y\in\mathsf C$ and $ly$ is invertible, then $S_wSy=S_{w'}y$ with $w'=w+c'y(ly)^{-1}$. By admissibility the matrix $lz=l_0g_{w_0}z$ is invertible for every $z$ in the support of $\Psi$, and this support is compact. Choose a lattice $D\subset E_{w_0}^{1\times p}$ that contains $c'z(lz)^{-1}$ for all these $z$. Suppose that $\Psi(S_wy)\ne0$ or $\Psi(S_wSy)\ne0$ for some $w$, and let $z$ be the argument. Since $lk_1=0$ and $c'k_1=0$, we have $ly=lz$ and $c'y=c'z$, hence $ly$ is invertible and $c'y(ly)^{-1}\in D$. Translation invariance of the Haar measure of $D$ gives
+\[
+ \int_D\Psi(S_wSy)\,dw=\int_D\Psi(S_wy)\,dw
+\]
+for such $y$, and both sides vanish for all other $y$. The map $w\mapsto\Psi\circ S_w$ is locally constant, because an open subgroup of $\operatorname{GL}_m(\mathcal O)$ fixes $\Psi$. Both integrals are therefore finite sums of translates of $\Psi\circ S$ and of $\Psi$. Applying $\mathcal F$ and its invariance under every $S_w$ gives $\operatorname{vol}(D)\mathcal F(\Psi\circ S)=\operatorname{vol}(D)\mathcal F(\Psi)$. The proof for $V$ is the same with $n_+(a')$ in place of $n_-(b')$.
+\end{proof}
+
+\begin{proposition}[Radical invariance]\label{f1:prop:ex-radical}
+Let $\mathcal D$ be an equivariant lift at $w_0$, let $\Psi\in\mathscr S_0$ and $f=\mathcal D(\Psi)$, let $T\in M_p(E)$ be skew-Hermitian, and let $g\in G(\mathbb A_F)$ be $\Psi$-admissible. Then
+\[
+ U_{z_A(\sigma)g}(0)=U_g(0),\qquad f_{0\oplus T}(g)=U_g(0),\qquad U_{r(\beta)g}(0)=U_g(0)
+\]
+for every adelic skew scalar $\sigma$ and every $\beta\in\mathbb A_E^{1\times p}$ whose components at $w_0$ and $\bar w_0$ vanish. The same statements hold for $V_g(0)$, with $u'$ in place of $u$, with $r'(\beta)=E(u',k^\vee\beta^*)$ in place of $r(\beta)$ and with the index $0\oplus T$ for the frame $(u',k)$.
+\end{proposition}
+\begin{proof}
+The skew scalars of $E$ form a line over $F$, and $F+F_{v_0}$ is dense in $\mathbb A_F$. Write $\sigma=\sigma_0+\sigma_1+\sigma_2$ with $\sigma_0$ rational, $\sigma_1$ supported at $v_0$ and $\sigma_2$ with vanishing component at $v_0$. Rational invariance of $f_T$ under $z_A(\sigma_0)$ and Lemma~\ref{f1:lem:ex-shear} at the admissible point $z_A(\sigma_2)g$ give $U_{z_A(\sigma)g}(0)=U_{z_A(\sigma_2)g}(0)$. The decomposition exists with $\sigma_2$ in any prescribed neighborhood of zero, and $U_{z_A(\sigma_2)g}(0)$ is a continuous function of $\sigma_2$. This proves the first formula, and Lemma~\ref{f1:lem:ex-bordered} gives the second.
+
+Let $\beta$ be as in the statement. The point $r(\beta)g$ has the component $g_{v_0}$ at $v_0$, so it is admissible and $U_{r(\beta)g}(0)=f_{0\oplus T}(r(\beta)g)$. The group $E^{1\times p}+E_{w_0}^{1\times p}$ is dense in $\mathbb A_E^{1\times p}$. Write $\beta=\beta_0+\beta_1+\beta_2+\beta_3$ with $\beta_0$ rational, $\beta_1$ supported at $w_0$, $\beta_2$ supported at $\bar w_0$ and $\beta_3$ with vanishing components at $w_0$ and $\bar w_0$, where $\beta_2$ and $\beta_3$ lie in a prescribed neighborhood of zero. The elements $r(\beta_i)$ commute. Put $g''=r(\beta_2)r(\beta_3)g$. The component of $r(\beta_2)$ at $w_0$ maps $c_{v_0}u'$ to $c_{v_0}u'-c_{v_0}k^\vee\epsilon$ and fixes the other basis vectors, where the column $\epsilon$ tends to zero with $\beta_2$. Let $\lambda_{u'}$ be the coordinate along $c_{v_0}u'$. Hence $l_0g''_{w_0}=l_0g_{w_0}-\epsilon\lambda_{u'}g_{w_0}$, and $g''$ is admissible when $\beta_2$ is small, because the support of $\Psi$ is compact. The same holds for $z_A(\sigma)g''$. Lemma~\ref{f1:lem:ex-bordered}, the relation $z_A(\sigma)r(\beta_1)=r(\beta_1)z_A(\sigma)$ and Lemma~\ref{f1:lem:ex-shear} for the $u$-shear $r(\beta_1)$ give
+\[
+ f_{0\oplus T}(r(\beta)g)=f_{0\oplus T}(r(\beta_1)g'')=\int_{[\sigma]}U_{r(\beta_1)z_A(\sigma)g''}(0)\,d\sigma=f_{0\oplus T}(g'').
+\]
+The function $f_{0\oplus T}$ is continuous and $g''$ tends to $g$ when $\beta_2$ and $\beta_3$ tend to zero. Hence $f_{0\oplus T}(r(\beta)g)=f_{0\oplus T}(g)=U_g(0)$.
+\end{proof}
+
+Let $\Psi\in\mathscr S_0$. A point $P\in G(\mathbb A_F)$ is \emph{straight} if it is $\Psi$-admissible and $P_v=m(t_v,\gamma_v)\,g_{0,v}$ for every $v\in S_0$, where $g_{0,v}\in U(\mathscr X_0)(F_v)$ acts as the identity on $u,u',k,k^\vee$. The elements $g_{0,v}$ commute with $n_\pm$, $z$, $z_A$, $r$, $m$ and with the elements of $K_v$ that fix $\mathscr X_{0,v}$ pointwise, and Lemma~\ref{f1:lem:ex-elements}(2) holds for $P=m(t,\gamma)g_0$. For a straight point and a skew-Hermitian $T\in\operatorname{GL}_p(E)$ put $B_P=\delta^{-1}\gamma^*T\gamma$, a matrix with components at the places of $S_0$.
+
+\begin{proposition}[Straightening]\label{f1:prop:ex-straight}
+Let $\mathcal D$ be an equivariant lift at $w_0$, let $\Psi\in\mathscr S_0$ and $f=\mathcal D(\Psi)$, let $T\in\operatorname{GL}_p(E)$ be skew-Hermitian, and let $P$ be a straight point with factors $t,\gamma$ and $t'=\bar t^{-1}$.
+\begin{enumerate}
+\item If $f_T(n_-(b)n_+(a)P)\ne0$ for some adelic rows $a,b$, then $B_P\in M_p(\mathcal O_v)$ for every $v\in S_0$, and $\det B_P$ is a unit at almost all $v\in S_0$.
+\item Let $a\in\mathbb A_E^{1\times p}$. There are a straight point $P'$ with factors $t'',\gamma'$ and, for each $v\in S_0$, a matrix $\left(\begin{smallmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{smallmatrix}\right)\in\operatorname{GL}_{p+1}(\mathcal O_v)$ with
+\[
+ -a^*t=\gamma'a_{21},\qquad\gamma=\gamma'a_{22},\qquad U_{P'}(0)=U_P(a).
+\]
+Consequently $B_P=a_{22}^*B_{P'}a_{22}$ and $\gamma^{-1}a^*t=-a_{22}^{-1}a_{21}$.
+\item Let $b\in\mathbb A_E^{1\times p}$. There are a straight point $P'$ with factors $t'',\gamma'$ and matrices as in (2) with
+\[
+ -c_vb^*t'=\gamma'a_{21},\qquad\gamma=\gamma'a_{22},\qquad V_{P'}(0)=V_P(b).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $S\in M_p(E_v)$ be skew-Hermitian with $c_v\gamma^{-1}S(\gamma^*)^{-1}$ integral. By Lemma~\ref{f1:lem:ex-elements}(1),(2) and \eqref{f1:eq:ex-integral}, the element $z(S)$ commutes with $n_-(b)n_+(a)$ and $P^{-1}z(S)P\in K_v$. The right invariance of $f_T$ under $K_v$ gives $\psi_F(\operatorname{tr}(TS))=1$ when $f_T(n_-(b)n_+(a)P)\ne0$. For $S=\gamma c_v^{-1}(M-M^*)\gamma^*$ with $M\in M_p(\mathcal O_v)$ this reads $\psi_E(c_v^{-1}\operatorname{tr}(\gamma^*T\gamma M))=1$, so $c_v^{-1}\gamma^*T\gamma\in d_vM_p(\mathcal O_v)$. This is the integrality in (1). At almost all $v$ the point $P_v$ lies in $K_v$, so $\gamma_v\in\operatorname{GL}_p(\mathcal O_v)$, and $\delta_v^{-1}T$ is a unit matrix.
+
+For (2), let $v\in S_0$. By Lemma~\ref{f1:lem:ex-elements}(5) the component at $v$ of $n_+(a)P$ is the product of $g_{0,v}$ and the element of $\operatorname{GL}(Y_v)$ with the matrix $G_Y=\left(\begin{smallmatrix}t&0\\-a^*t&\gamma\end{smallmatrix}\right)$, acting on $Y_v^\vee$ by the dual matrix. The Iwasawa decomposition of $\operatorname{GL}_{p+1}(E_v)$ for the block upper triangular subgroup gives
+\[
+ G_Y=\begin{pmatrix}1&\beta\\0&1\end{pmatrix}\begin{pmatrix}t''&0\\0&\gamma'\end{pmatrix}\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix},
+\]
+with the last factor in $\operatorname{GL}_{p+1}(\mathcal O_v)$. At almost all $v$ the matrix $G_Y$ lies in $\operatorname{GL}_{p+1}(\mathcal O_v)$, and we take $\beta=0$, $t''=1$, $\gamma'=1$. The three factors are the components at $v$ of $r(\beta)$, of $m(t'',\gamma')$ and of an element $\kappa_v\in K_v$. Let $P'$ have the components $m(t''_v,\gamma'_v)g_{0,v}$ at $v\in S_0$ and the components of $n_+(a)P$ at the other places. Then $n_+(a)P=r(\beta)P'\kappa$ with $\beta$ supported on $S_0$ and $\kappa\in\prod_{v\in S_0}K_v$, and $P'$ is admissible. The bottom rows of the matrix identity are the first two relations. Lemma~\ref{lem:ex-opposite}, the right invariance under $\kappa$ and Proposition~\ref{f1:prop:ex-radical} give $U_P(a)=U_{n_+(a)P}(0)=U_{r(\beta)P'}(0)=U_{P'}(0)$. The formulas for $B_P$ and $\gamma^{-1}a^*t$ follow from the two relations. The proof of (3) is the same for the frame $(c_vu',k)$, in which $n_-(b)P$ has the matrix $\left(\begin{smallmatrix}t'&0\\-c_vb^*t'&\gamma\end{smallmatrix}\right)$, with $r'$ in place of $r$.
+\end{proof}
+
+\begin{corollary}[Minimal index]\label{f1:cor:ex-minimal}
+Let $\mathcal D$ be an equivariant lift at $w_0$, let $\Psi\in\mathscr S_0$ and $f=\mathcal D(\Psi)$, and let $T\in\operatorname{GL}_p(E)$ be skew-Hermitian. Suppose that $f_T(n_-(b)n_+(a)P)\ne0$ for some straight point $P$ and some adelic rows $a,b$. Then there is a straight point $P_*$ with $U_{P_*}\ne0$ for which $B_{P_*}\in\operatorname{GL}_p(\mathcal O_v)$ at every $v\in S_0$.
+\end{corollary}
+\begin{proof}
+The numbers $U_P(a_0+a)$, for rational rows $a_0$, are the Fourier coefficients of the continuous function $b\mapsto f_T(n_-(b)n_+(a)P)$ on $[b]$, by the proof of Lemma~\ref{lem:ex-opposite}, so $U_P\ne0$. For a straight point $Q$ with $U_Q\ne0$, Proposition~\ref{f1:prop:ex-straight}(1) makes $I(Q)=\prod_{w}q_w^{v_w(\det B_Q)}$, with the product over the places $w$ of $E$ above $S_0$, a positive integer. Choose $P_*$ with $U_{P_*}\ne0$ and $I(P_*)$ minimal, with factors $t,\gamma$. Let $U_{P_*}(a)\ne0$ and let $P'$ be the point of Proposition~\ref{f1:prop:ex-straight}(2). Then $U_{P'}(0)\ne0$ and $I(P_*)=I(P')\prod_wq_w^{2v_w(\det a_{22})}$, because $v_w(\det a_{22}^*)=v_{\bar w}(\det a_{22})$ and the places above $S_0$ are stable under conjugation. Minimality gives $a_{22}\in\operatorname{GL}_p(\mathcal O_v)$, hence $\gamma^{-1}a^*t\in\mathcal O_v^p$ at every $v\in S_0$. The same argument with Proposition~\ref{f1:prop:ex-straight}(3) and $V_{P'}(0)\ne0$, which implies $U_{P'}\ne0$, gives $c_v\gamma^{-1}b^*t'\in\mathcal O_v^p$ when $V_{P_*}(b)\ne0$.
+
+Let $v\in S_0$ and let $x\in E_v^p$ be a column with $B_{P_*}x$ integral. Let $a$ be the row supported at $v$ with $a^*=\gamma x(t')^*$. Then $\gamma^{-1}a^*t=x$. For $b$ with $V_{P_*}(b)\ne0$ put $y=c_v\gamma^{-1}b^*t'$, an integral column. Then $b=c_v^{-1}(t')^{-*}y^*\gamma^*$ and
+\[
+ \operatorname{tr}(Ta^*b)=c_v^{-1}\,y^*\gamma^*T\gamma x=d_v\,y^*B_{P_*}x\in d_v\mathcal O_v,
+\]
+so $\psi(\operatorname{Tr}(-Ta^*b))=1$. Lemma~\ref{lem:ex-opposite} gives $V_{n_+(a)P_*}=V_{P_*}$, hence $U_{n_+(a)P_*}=U_{P_*}$, which is $U_{P_*}(a'+a)=U_{P_*}(a')$ for all $a'$. Take $a'$ with $U_{P_*}(a')\ne0$. Both $\gamma^{-1}a'^*t$ and $\gamma^{-1}(a'+a)^*t$ are integral at $v$, so $x$ is integral. Applied to the columns of $B_{P_*}^{-1}$ this shows that $B_{P_*}^{-1}$ is integral at $v$.
+\end{proof}
+
+\begin{lemma}[Central shear and Gauss projection]\label{f1:lem:ex-gauss}
+Let $\mathcal D$ be an equivariant lift at $w_0$, let $T\in M_p(E)$ be skew-Hermitian, and let $g\in G(\mathbb A_F)$ be a point whose component at $v_0$ commutes with $z(S)$ for every skew-Hermitian $S\in M_p(E_{v_0})$. This holds if $g_{v_0}=1$ and if $g_{v_0}$ is a product of elements $n_\pm$, $z_A$ and $z$. Let $L\in M_{m,p}(\mathcal O)$ be the matrix of the columns $k_1,\ldots,k_p$, let $d'$ generate the module of all $x\in F_{v_0}$ with $\psi_F(x\mathcal O_{F_{v_0}})=1$, and put $\tau=(c_{v_0}d')^{-1}T\in M_p(E_{w_0})$.
+\begin{enumerate}
+\item For $r\in M_p(E_{w_0})$ and $\Psi\in\mathscr S_0$,
+\[
+ \mathcal D\bigl(\Psi\circ(1+Lrl_0)\bigr)_T(g)=\psi_F\bigl(d'\operatorname{tr}(\tau r)\bigr)\,\mathcal D(\Psi)_T(g).
+\]
+\item If $\mathcal D(\Psi_0)_T(g)\ne0$, then $\tau\in M_p(\mathcal O)$.
+\item Suppose that $\eta$ is trivial on $1+\varpi\mathcal O$ and nontrivial, and let $p_0=\sum_r\eta(\det r)\,\Psi_0\circ(1+L\varpi^{-1}\tilde rl_0)$, where $r$ runs over $M_p(\mathcal O/\varpi)$ with lifts $\tilde r$. Then $\mathcal D(p_0)_T(g)=0$ unless $\tau\in\operatorname{GL}_p(\mathcal O)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $S$ be the skew-Hermitian matrix over $E_{v_0}$ with component $c_{v_0}^{-1}r$ at $w_0$. The component at $w_0$ of $z(S)$ is $1+Lrl_0$, so $\Psi\circ(1+Lrl_0)=z(S)^{-1}\cdot\Psi$, and the equivariance with $\mu=1$ gives $\mathcal D(\Psi\circ(1+Lrl_0))(g')=\mathcal D(\Psi)(g'z(-S))$. The element $z(-S)$ commutes with $g$ and with the elements $z(S')$, and $\mathcal D(\Psi)_T(z(-S)g)=\psi_F(\operatorname{tr}(TS))\mathcal D(\Psi)_T(g)$. The component of $\operatorname{tr}(TS)$ in $F_{v_0}=E_{w_0}$ is $c_{v_0}^{-1}\operatorname{tr}(Tr)$. This is (1). For integral $r$ the matrix $1+Lrl_0$ lies in $\operatorname{GL}_m(\mathcal O)$ and $l_0(1+Lrl_0)=l_0$, so $\Psi_0\circ(1+Lrl_0)=\Psi_0$. With (1) this gives $\psi_F(d'\operatorname{tr}(\tau r))=1$ for all integral $r$ when $\mathcal D(\Psi_0)_T(g)\ne0$, which is (2). In (3) the sum does not depend on the lifts, and we may assume that $\tau$ is integral by (2). Then (1) gives $\mathcal D(p_0)_T(g)=G(\bar\tau)\mathcal D(\Psi_0)_T(g)$, where $G(\bar\tau)=\sum_r\eta(\det r)\psi_0(\operatorname{tr}(\bar\tau r))$ for the nontrivial character $\psi_0(x)=\psi_F(d'\varpi^{-1}x)$ of the residue field. The sum $G(\bar\tau)$ vanishes when $\bar\tau$ is singular, by the computation that follows Lemma~\ref{lem:ex-cyclic}.
+\end{proof}
+
+\begin{proposition}[Theta integrals as equivariant lifts]\label{f1:prop:ex-lifts}
+Let $\mathscr X$, $S_0$ and $v_0$ be as above, with a frame of $\mathscr X$ whose lattice at each $v\in S_0$ is $L_v$, and let $\mathscr V'$ be a framed Hermitian space of rank $p$. Let $W'=\operatorname{Hom}_E(\mathscr X,\mathscr V')$ with the pair operator $\omega=\omega_{\mathscr X,\mathscr V'}$, and realize the Heisenberg representation of $W'_{v_0}$ on functions on $\mathsf C=\operatorname{Hom}(\mathscr V'_{w_0},\mathscr X_{w_0})$, the adjoints of the elements of $W'_{\bar w_0}$. Let $\phi^{v_0}$ be a Schwartz--Bruhat vector away from $v_0$ whose components at the places of $S_0$ are the vectors $V_{0,v}$, and let $\xi$ be a continuous character of $U(\mathscr V')(F)\backslash U(\mathscr V')(\mathbb A_F)$. Suppose that
+\[
+ \mathcal D(\Psi)(g)=\int_{[U(\mathscr V')]}\mathcal T\bigl(\omega(g,h)(\Psi\otimes\phi^{v_0})\bigr)\xi(h)\,dh
+\]
+converges absolutely and locally uniformly in $g$ for every $\Psi$ in a $\operatorname{GL}_m(E_{w_0})$-stable space $\mathscr S_0\ni\Psi_0$ on which the specified tests are defined. Then $\mathcal D$ is an equivariant lift at $w_0$ with
+\[
+ \mu(x)=\upsilon_{w_0}(\det x)^{-p}\,|\det x|_{w_0}^{p/2}.
+\]
+Let $\mathscr V$ be a framed Hermitian space of rank $a'$, let $\Phi$ run through functions on $\operatorname{Hom}(\mathscr X_{w_0},\mathscr V_{w_0})$ in the model at $w_0$ of the pair $(\mathscr X,\mathscr V)$, let $\phi_1^{v_0}$ be a Schwartz--Bruhat vector away from $v_0$ for this pair, and let $\xi_V$ and $\gamma_X$ be continuous characters of $U(\mathscr V)(\mathbb A_F)$ and $U(\mathscr X)(\mathbb A_F)$ that are trivial on rational points. Suppose that
+\[
+ \mathcal L(\Phi)(g)=\gamma_X(g)\int_{[U(\mathscr V)]}\mathcal T\bigl(\omega_{\mathscr X,\mathscr V}(g,h)(\Phi\otimes\phi_1^{v_0})\bigr)\xi_V(h)\,dh
+\]
+converges in the same sense. Then, for $x\in\operatorname{GL}(\mathscr X_{w_0})$ and $h_0\in\operatorname{GL}(\mathscr V_{w_0})$, with $d=\det x$,
+\begin{align*}
+ \mathcal L(\Phi(\cdot\,x))(g)&=\frac{\upsilon_{w_0}(d)^{-a'}|d|_{w_0}^{-a'/2}}{\gamma_X(x)}\,\mathcal L(\Phi)(gx),\\
+ \mathcal L(\Phi(h_0^{-1}\cdot))&=\frac{\upsilon_{w_0}(\det h_0)^{m}|\det h_0|_{w_0}^{m/2}}{\xi_V(h_0)}\,\mathcal L(\Phi).
+\end{align*}
+In particular \eqref{eq:ex-target-covariance} holds for the character $\chi_0=\widetilde\nu|\cdot|^{m/2}$ when $\xi_V(h_0)=\upsilon_{w_0}(\det h_0)^m\widetilde\nu(\det h_0)^{-1}$ on $\operatorname{GL}(\mathscr V_{w_0})$, and for $a'+p=m$ the map $\Phi\mapsto\chi_0(d)\Phi(\cdot\,x)$ has the multiplier $\mu(x)$ of the first lift when $\gamma_X(x)=\widetilde\nu(d)\upsilon_{w_0}(d)^{-(a'-p)}$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{f1:thm:pair-model}(1) gives $\mathcal T\circ\omega(\gamma,\delta)=\mathcal T$ at rational points, so $\mathcal D(\Psi)$ is invariant on the left under $G(F)$, and it is continuous by the uniform convergence. For $v\in S_0$ and $\kappa\in K_v$ the element $\iota(\kappa,1)$ preserves the lattice of $W'_v$, and Theorem~\ref{hyp:cm-model}(i) gives $\omega(\kappa,1)V_{0,v}=V_{0,v}$. Hence $\mathcal D(\Psi)$ is invariant on the right under $K_v$. In the model on $\mathsf C$ the element $\iota(x,1)$ acts by $y\mapsto xy$, with determinant $(\det x)^p$ on $W'_{\bar w_0}$. Theorem~\ref{hyp:cm-model}(iii), applied with $\bar w_0$ in the role of $w$, and $\upsilon_{\bar w_0}=\upsilon_{w_0}^{-1}$ on $F_{v_0}^\times$ give $\omega(x,1)\Psi=\upsilon_{w_0}(\det x)^p|\det x|_{w_0}^{-p/2}\,x\cdot\Psi$. Since $\omega(g,h)\omega(x,1)=\omega(gx,h)$, this is the equivariance with the stated $\mu$, and $\mu=1$ on unipotent elements. In the model at $w_0$ of the pair $(\mathscr X,\mathscr V)$ the element $\iota(x,h_0)$ acts on $\operatorname{Hom}(\mathscr X_{w_0},\mathscr V_{w_0})$ by $Z\mapsto h_0Zx^{-1}$ with determinant $(\det h_0)^m(\det x)^{-a'}$, and Theorem~\ref{hyp:cm-model}(iii) gives
+\[
+ \omega(x,h_0)\Phi(Z)=\upsilon_{w_0}(\det h_0)^{-m}\upsilon_{w_0}(d)^{a'}|\det h_0|_{w_0}^{-m/2}|d|_{w_0}^{a'/2}\,\Phi(h_0^{-1}Zx).
+\]
+The first formula for $\mathcal L$ follows from $\omega(g,h)\omega(x,1)=\omega(gx,h)$ and $\gamma_X(g)=\gamma_X(gx)\gamma_X(x)^{-1}$. The second follows from the substitution $h\mapsto hh_0^{-1}$ in the integral over $[U(\mathscr V)]$. The last two assertions compare these factors with $\chi_0$ and $\mu$.
+\end{proof}
+
+\begin{proposition}[Twists of the two integrals]\label{f1:prop:ex-twists}
+In the setting of Proposition~\ref{f1:prop:ex-lifts} let $\gamma'_X$ be a continuous character of $U(\mathscr X)(\mathbb A_F)$, trivial on rational points, and let $\mathcal D'=\gamma'_X\cdot\mathcal D$ be the small integral with this source twist. Write $d=\det G$ for $G\in\operatorname{GL}_m(E_{w_0})$.
+\begin{enumerate}
+\item $\mathcal D'$ is an equivariant lift at $w_0$ with $\mu'(x)=\upsilon_{w_0}(\det x)^{-p}|\det x|_{w_0}^{p/2}\gamma'_X(x)^{-1}$, so that
+\[
+ \mathcal D'\bigl(\Psi(G\,\cdot)\bigr)(g)=\upsilon_{w_0}(d)^{p}\,|d|_{w_0}^{-p/2}\,\gamma'_X(G)\,\mathcal D'(\Psi)(gG^{-1}).
+\]
+\item For $a'+p=m$ and $\xi_V=(\nu^{-1}\tilde\lambda^{-m/2})\circ\det$ the large integral satisfies \eqref{eq:ex-target-covariance}, and it has the multiplier $\mu'$ on matched data when $\gamma_X(x)=\gamma'_X(x)\,\widetilde\nu(\det x)\,\upsilon_{w_0}(\det x)^{-(a'-p)}$ on $\operatorname{GL}(\mathscr X_{w_0})$.
+\item The twists $\gamma'_X=\tilde\lambda^{p}\circ\det$ and $\gamma_X=(\nu\tilde\lambda^{m/2})\circ\det$ satisfy the condition in (2). For them the multiplier of $\Psi\mapsto\Psi(G\,\cdot)$ is $\upsilon_{w_0}(d)^{-p}|d|_{w_0}^{-p/2}$ for both integrals, and
+\[
+ \mathcal L\bigl(\Phi(\cdot\,G^{-1})\bigr)(g)=(\widetilde\nu^{-1}\upsilon_{w_0}^{p})(d)^{-1}\,|d|_{w_0}^{a'/2}\,\mathcal L(\Phi)(gG^{-1}).
+\]
+These are the expressions that follow \eqref{eq:ex-target-covariance}, with $a=a'$ and $b=p$.
+\item The twists $\gamma'_X=1$ and $\gamma_X=(\nu\tilde\lambda^{(a'-p)/2})\circ\det$ also satisfy the condition in (2). The integrals of (3) are those of (4) multiplied by the character $\tilde\lambda^{p}\circ\det$ of $U(\mathscr X)(\mathbb A_F)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part (1) follows by multiplying the transformation formula of Proposition~\ref{f1:prop:ex-lifts} by $\gamma'_X(gx)=\gamma'_X(g)\gamma'_X(x)$. If $(\Phi,\Psi)$ is matched, so is $(\chi_0(\det x)\Phi(\cdot\,x),x\cdot\Psi)$. Writing $d=\det x$, the factor for the large integral is
+\begin{align*}
+ \chi_0(d)\upsilon_{w_0}(d)^{-a'}|d|_{w_0}^{-a'/2}\gamma_X(x)^{-1}
+ &=\widetilde\nu(d)\upsilon_{w_0}(d)^{-a'}
+     |d|_{w_0}^{p/2}\gamma_X(x)^{-1},
+\end{align*}
+since $m-a'=p$. Condition (2) identifies this with $\mu'(x)$.
+
+At the split place identify $d$ with the norm-one element $(d,d^{-1})$. From the defining characters,
+\[
+ (\tilde\lambda\circ\det)(x)=\upsilon_{w_0}(d)^{-2},\qquad
+ (\nu\circ\det)(x)=\widetilde\nu(d).
+\]
+Substitution gives both choices of twist in (3) and (4), whose common multiplier is $\tilde\lambda^p\circ\det$.
+\end{proof}
+The twists of Proposition~\ref{f1:prop:ex-twists}(3) give the transformation formulas following \eqref{eq:ex-target-covariance}. For the actual difference $\mathcal D_C$ we require these characters to agree with those of Sections~\ref{sec:local-galois} and \ref{sec:seesaw}. The two choices in parts (3) and (4) differ by a nonvanishing character; Theorem~\ref{rsix:thm:equivariant-comparisons} and Corollary~\ref{f1:cor:ex-minimal} consequently apply to either choice. As $\det z(S)=1$, the same character multiplies each central coefficient:
+\[
+ \mathcal D_C^{(3)}(\Psi)_T(g)=\tilde\lambda(\det g)^p
+                          \mathcal D_C^{(4)}(\Psi)_T(g).
+\]
+At $\tau\in\Phi$ we have $\tilde\lambda_\tau(t)=t^{-1}$ for $|t|=1$. Thus the compact action in (3) is the action in (4) multiplied by $(\det\kappa)^{-p}$, for $\kappa\in K_{\mathscr X,\tau}$. In the notation of Corollary~\ref{f1:cor:stage-weights}, if the weight in (4) is $(\lambda_i)_i$, the weight in (3) is $(\lambda_i-p)_i$. At the finite places of $S_0$ the character is unramified, so the $K_v$-invariance is unchanged. For $p=0$ the two choices coincide.
+
+Corollary~\ref{f1:cor:sl-integrals}(2), applied at $\bar w_0$ and $w_0$, proves convergence for locally constant compactly supported $\Psi$ on the injective maps and $\Phi$ on the surjective maps, respectively. These spaces are stable under $\operatorname{GL}_m(E_{w_0})$ and multiplication by indicators of compact open sets.
+
+\begin{proposition}[Right invariance at equal rank]\label{f1:prop:ex-equal-rank}
+In the setting of Proposition~\ref{f1:prop:ex-lifts} let $\mathscr V$ have rank $m$, identify $\operatorname{Hom}(\mathscr X_{w_0},\mathscr V_{w_0})$ with $M_m(E_{w_0})$, and let $\Phi$ be a locally constant function with compact support contained in $\operatorname{GL}_m(E_{w_0})$. Let $\gamma_X=\gamma\circ\det$ and $\xi_V=\xi\circ\det$ for continuous characters $\gamma,\xi$ of the group of ideles of $E$ of norm one. Then
+\[
+ \mathcal L(\Phi)(gx)=(\gamma\xi)_{v_0}(\det x)\,\mathcal L(\Phi)(g)\qquad(x\in\operatorname{GL}_m(E_{w_0}),\ g\in U(\mathscr X)(\mathbb A_F)),
+\]
+where $\det x\in E_{w_0}^\times$ is identified with the element $(\det x,(\det x)^{-1})$ of norm one in $E_{v_0}^\times$. In particular $\mathcal L(\Phi)$ is invariant on the right under $\operatorname{SL}_m(E_{w_0})$. If the components of $\phi_1^{v_0}$ at the places of $S_0$ are the vectors $V_{0,v}$ and $\gamma$ is unramified there, then $\mathcal L(\Phi)$ is invariant on the right under $K_v$ for $v\in S_0$.
+\end{proposition}
+\begin{proof}
+Put $t(h_0)=\upsilon_{w_0}(\det h_0)^m|\det h_0|_{w_0}^{m/2}\xi_V(h_0)^{-1}$, a continuous character of $\operatorname{GL}_m(E_{w_0})$, so that $\mathcal L(\Phi(h_0^{-1}\cdot))=t(h_0)\mathcal L(\Phi)$ by Proposition~\ref{f1:prop:ex-lifts}.
+
+Choose an open subgroup $K'$ of $\operatorname{GL}_m(\mathcal O)$ on which $t$ is trivial and such that $\Phi$ is a finite sum of multiples of the indicator functions $\one_{zK'}$. Since $\one_{zK'}=\one_{K'}(z^{-1}\cdot)$, we get $\mathcal L(\one_{zK'})=t(z)\mathcal L(\one_{K'})$.
+
+Let $x\in\operatorname{GL}_m(E_{w_0})$ and $K''=K'\cap xK'x^{-1}$. The decompositions of $K'$ and of $xK'x^{-1}$ into cosets $\kappa K''$ give
+\[
+ \mathcal L(\one_{K'})=[K':K'']\,\mathcal L(\one_{K''}),\qquad\mathcal L(\one_{xK'x^{-1}})=[xK'x^{-1}:K'']\,\mathcal L(\one_{K''}),
+\]
+because $t$ is trivial on both groups. The two indices are equal, because $K'$ and $xK'x^{-1}$ have the same Haar measure in the unimodular group $\operatorname{GL}_m(E_{w_0})$. Now $\one_{zK'}(Zx)=\one_{xK'x^{-1}}\bigl((zx^{-1})^{-1}Z\bigr)$, hence
+\[
+ \mathcal L\bigl(\one_{zK'}(\cdot\,x)\bigr)=t(z)t(x)^{-1}\mathcal L(\one_{xK'x^{-1}})=t(x)^{-1}\mathcal L(\one_{zK'}),
+\]
+and $\mathcal L(\Phi(\cdot\,x))=t(x)^{-1}\mathcal L(\Phi)$ by linearity.
+
+The first formula of Proposition~\ref{f1:prop:ex-lifts}, with $a'=m$ and $d=\det x$, now gives
+\[
+ \mathcal L(\Phi)(gx)=\upsilon_{w_0}(d)^m|d|_{w_0}^{m/2}
+             \gamma_X(x)t(x)^{-1}\mathcal L(\Phi)(g).
+\]
+Substitution of $t(x)$ yields the asserted character.
+
+For $v\in S_0$ and $\kappa\in K_v$, Theorem~\ref{hyp:cm-model}(i) gives $\omega_{\mathscr X,\mathscr V}(\kappa,1)V_{0,v}=V_{0,v}$, and $\gamma_X(\kappa)=1$.
+\end{proof}
+For the square determinant datum, Proposition~\ref{f1:prop:ex-equal-rank}
+provides the selected-place right invariance used in
+Theorem~\ref{f1:thm:tl-constant}. Constancy also uses the isotropic
+source and the trivial product of source and target characters,
+verified for the exchange tower in
+Lemma~\ref{lem:ex-actual-constant}. The selected-place invariance
+alone does not imply independence of the line Levi parameter.
+
+\begin{theorem}[Adapted coefficient comparisons]\label{rsix:thm:equivariant-comparisons}
+Let $\mathscr X$, $S_0$, $v_0$, $w_0$ and $\Psi_0$ be as in Section~\ref{f1:sec:ex-adapted}, let $\mathcal D$ be an equivariant lift at $w_0$ in the sense of Definition~\ref{f1:def:ex-lift}, let $\Psi\in\mathscr S_0$ and $f=\mathcal D(\Psi)$, and let $T\in\operatorname{GL}_p(E)$ be skew-Hermitian. Admissible and straight points are those defined for $\Psi$ in Section~\ref{f1:sec:ex-adapted}.
+\begin{enumerate}
+\item The commutation law \eqref{eq:ex-commutator} holds. For every admissible $g$ and every $u$-shear $e$ at $w_0$ the mean satisfies $U_{eg}(0)=U_g(0)$, and the corresponding statement holds for $V$ and the shears $1+u'c''$. If the component of $g$ at $v_0$ commutes with the elements $z(S)$ and $r\in M_p(E_{w_0})$, then
+\[
+ \mathcal D\bigl(\Psi\circ(1+Lrl_0)\bigr)_T(g)=\psi_F\bigl(d'\operatorname{tr}(\tau r)\bigr)\mathcal D(\Psi)_T(g),\qquad\tau=(c_{v_0}d')^{-1}T .
+\]
+\item For every admissible $g$, every adelic skew scalar $\sigma$ and every adelic row $\beta$ with vanishing components above $v_0$,
+\[
+ U_{z_A(\sigma)g}(0)=U_{r(\beta)g}(0)=U_g(0)=f_{0\oplus T}(g).
+\]
+For a straight point $P$ with factors $t,\gamma$ on $(u,k)$ and $t'=\bar t^{-1},\gamma$ on $(u',k)$ and for adelic rows $a,b$ there are straight points $P',P''$ with second factors $\gamma',\gamma''$ and, at each $v\in S_0$, integral matrices $a_{21},a_{22}$ and $b_{21},b_{22}$ with
+\begin{align*}
+ -a^*t&=\gamma'a_{21}, & \gamma&=\gamma'a_{22}, & U_{P'}(0)&=U_P(a),\\
+ -c_vb^*t'&=\gamma''b_{21}, & \gamma&=\gamma''b_{22}, & V_{P''}(0)&=V_P(b).
+\end{align*}
+\item If $f_T(n_-(b)n_+(a)P)\ne0$ at a straight point $P$, then $\delta^{-1}\gamma^*T\gamma$ is integral at every $v\in S_0$. If $\eta$ is a nontrivial character of $\mathcal O^\times$ trivial on $1+\varpi\mathcal O$, if the component of $g$ at $v_0$ commutes with the elements $z(S)$ and $\mathcal D(p_0)_T(g)\ne0$ for the primitive projection $p_0$ of Lemma~\ref{f1:lem:ex-gauss}, then $\tau\in\operatorname{GL}_p(\mathcal O)$. If $v$ is a finite place of $F$ and $B\in\operatorname{GL}_p(\mathcal O_v)$ is Hermitian, there is $\kappa\in\operatorname{GL}_p(\mathcal O_v)$ with $\kappa^*B\kappa=1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (1) is Lemma~\ref{f1:lem:ex-elements}(1), Lemma~\ref{f1:lem:ex-shear} and Lemma~\ref{f1:lem:ex-gauss}(1). Part (2) is Proposition~\ref{f1:prop:ex-radical} and Proposition~\ref{f1:prop:ex-straight}(2),(3). The first two assertions of (3) are Proposition~\ref{f1:prop:ex-straight}(1) and Lemma~\ref{f1:lem:ex-gauss}(3). For the last assertion, at a place $v$ that splits into $w,\bar w$ write $B=(B_w,B_{\bar w})$ and take $\kappa=(1,(B_w^{\mathsf T})^{-1})$, for which the component of $\kappa^*B\kappa$ at $w$ is $\kappa_{\bar w}^{\mathsf T}B_w\kappa_w=1$. At a nonsplit place the extension $E_v/F_v$ is unramified, and the induction in the proof of Lemma~\ref{lem:finite-frames} gives an orthonormal basis of the unimodular lattice with Gram matrix $B$.
+\end{proof}
+Propositions~\ref{f1:prop:ex-lifts} and \ref{f1:prop:ex-twists}
+construct the two integrals with the stated determinant characters.
+For the matched difference, Proposition~\ref{f1:prop:mx-domain}
+supplies a common equivariant domain for compactly supported
+full-rank data. Each particular projected test must belong to this
+domain. Corollary~\ref{f1:cor:ex-minimal} was proved directly from
+the opposite means and the adapted-element calculations, with an
+arbitrary scale $c_v$; Theorem~\ref{thm:ex-minimum} applies that
+corollary to the actual normalized data.
+
+\endgroup
+\endgroup
+
+\begingroup
+\begingroup
+\subsection{Partner transport and the prescribed lower vector}\label{sec:ex-partner-transport}
+
+We give the finite and character reductions for the actual complementary
+theta integrals. These reductions use the full pair action. In particular,
+the modulus in a nonintegral split change of variables must be retained
+even though it is invisible on residue matrices.
+
+Let $W,V,U$ have ranks $n,a,b$, with $n=a+b$ even. Put
+$\gamma=\nu^{-1}\upsilon_1^{n/2}$ and, for a character $\beta$ of the
+norm-one idele class group, write
+\[
+ \beta[r](z)=\beta(z/\bar z)\upsilon(z)^{-r}.
+\]
+Thus $\gamma[n]=\widetilde\nu^{-1}$. Choose characters $\alpha,\alpha'$
+such that
+\begin{equation}\label{eq:ex-full-character-condition}
+ \alpha[a]\alpha'[b]=\widetilde\nu^{-1}.
+\end{equation}
+For fixed real Schwartz vectors $x,y$, define the row and column integrals
+\begin{align*}
+ \mathcal I_X(\Phi)(g)
+ &=\int_{[U(V)]}\Theta^{W,V}_{\gamma,\alpha}
+                 (x\otimes\Phi)(g,h)\,dh,\\
+ \mathcal I_Y(\Psi)(g)
+ &=\int_{[U(U)]}\Theta^{U,W}_{\alpha',\gamma}
+                 (y\otimes\Psi)(h,g)\,dh.
+\end{align*}
+Here the finite functions are read at $R$, with the vacuum elsewhere.
+We use the notation $E_R,O_R,X(k),Y(k)$ of the matched-data subsection,
+and set
+\[
+ \chi(z)=\widetilde\nu(z),\qquad
+ \eta(z)=\chi(z)|z|_R^{n/2}\quad(z\in E_R^\times).
+\]
+The character $\eta$ is $\chi_0$ in that subsection. All the integrals
+below are on compactly supported full-rank finite data; their convergence
+and continuity follow from Corollary~\ref{f1:cor:sl-integrals}(2).
+
+\begin{proposition}[The full pair covariance]\label{prop:ex-full-pair-covariance}
+For $h\in\operatorname{GL}_a(E_R)$ and
+$l\in\operatorname{GL}_b(E_R)$,
+\begin{equation}\label{eq:ex-integrated-covariances}
+ \eta(\det h)\mathcal I_X(\Phi(h\,\cdot))=\mathcal I_X(\Phi),
+ \qquad
+ \eta(\det l)\mathcal I_Y(\Psi(\cdot\,l))=\mathcal I_Y(\Psi).
+\end{equation}
+For $s\in\operatorname{GL}_n(E_R)$, viewed as a finite unitary point
+supported on $R\cup\bar R$, put
+\[
+ m_X(s)=\alpha[a](\det s)^{-1}|\det s|_R^{a/2},\qquad
+ m_Y(s)=\alpha'[b](\det s)|\det s|_R^{-b/2}.
+\]
+Then
+\begin{align}
+ \mathcal I_X(\Phi)(gs)
+   &=m_X(s)\mathcal I_X(\Phi(\cdot\,s))(g),\notag\\
+ \mathcal I_Y(\Psi)(gs)
+   &=m_Y(s)\mathcal I_Y(\Psi(s^{-1}\,\cdot))(g),\label{eq:ex-exterior-covariances}\\
+ m_X(s)/m_Y(s)&=\eta(\det s).\notag
+\end{align}
+Consequently, on the column projection $M$ of the same-section pairs
+\eqref{eq:ex-matched}, the expression
+\[
+ \mathcal D_c(\Psi)=\mathcal I_X(\Phi)-c\mathcal I_Y(\Psi)
+\]
+is independent of the row partner $\Phi$, is linear, and satisfies
+\begin{equation}\label{eq:ex-actual-difference-covariance}
+ \mathcal D_c(\Psi(s^{-1}\,\cdot))(g)
+     =m_Y(s)^{-1}\mathcal D_c(\Psi)(gs).
+\end{equation}
+In particular its kernel is stable under the full semilocal linear group.
+For the canonical characters $(\alpha,\alpha')=(1,\gamma)$,
+$\mathcal D_c(\Psi)$ has the standard integral right level away from
+$R\cup\bar R$, so it is an equivariant lift of
+Definition~\ref{f1:def:ex-lift} at each chosen split place.
+\end{proposition}
+\begin{proof}
+For a pair of ranks $r,s$, a split finite point $(g,h)$ acts on the
+matrix space by $Z\mapsto hZg^{-1}$. Its determinant is
+$(\det h)^r(\det g)^{-s}$. Apply
+\eqref{eq:cm-split-action} and multiply by the pair character
+$A(\det h)B(\det g)^{-1}$. In the chosen split coordinates this gives
+\begin{equation}\label{eq:ex-split-pair-action}
+ \omega^{r,s}_{A,B}(g,h)f(Z)
+  =\frac{A[r](\det h)}{B[s](\det g)}
+       \frac{|\det g|_R^{s/2}}{|\det h|_R^{r/2}}
+       f(h^{-1}Zg).
+\end{equation}
+The characters in this formula include their unramified values on
+uniformizers. Thus it holds for nonintegral $g,h$ as well as for units.
+
+Apply \eqref{eq:ex-split-pair-action} to the integrated factor of the
+first pair, using $\gamma[n]=\chi^{-1}$. It gives
+\[
+ \omega^{W,V}_{\gamma,\alpha}(1,h^{-1})\Phi
+       =\eta(\det h)\Phi(h\,\cdot).
+\]
+Right invariance of the measure on $[U(V)]$ proves the first formula in
+\eqref{eq:ex-integrated-covariances}. On the integrated factor of the
+second pair the formula is
+\[
+ \omega^{U,W}_{\alpha',\gamma}(l,1)\Psi
+       =\eta(\det l)\Psi(\cdot\,l),
+\]
+which proves the second. The two exterior formulas follow by applying
+\eqref{eq:ex-split-pair-action} to $(s,1)$ and $(1,s)$ respectively.
+Since $a+b=n$, condition~\eqref{eq:ex-full-character-condition} gives
+\[
+ \frac{m_X(s)}{m_Y(s)}
+ =\bigl(\alpha[a]\alpha'[b]\bigr)(\det s)^{-1}
+                       |\det s|_R^{(a+b)/2}
+ =\chi(\det s)|\det s|_R^{n/2}.
+\]
+
+The finite-coset decomposition following
+\eqref{eq:ex-target-covariance}, now with its covariance proved by
+\eqref{eq:ex-integrated-covariances}, gives
+$\mathcal I_X(\Phi)=\mathcal I_X(P\Phi)$. For every primitive row
+$X=X(k_X)$ the value of $P\Phi$ is
+$\eta(\det k_X)\mathcal S\Psi(Y(k_X))$; hence it depends on $\Psi$
+alone. This proves the asserted factorization and linearity. A
+same-section pair is carried to the same-section pair
+\[
+ \bigl(\eta(\det s)\Phi(\cdot\,s),\,
+                  \Psi(s^{-1}\,\cdot)\bigr),
+\]
+as one sees by evaluating \eqref{eq:ex-matched} at $s^{-1}k$.
+Thus $M$ is stable. Apply \eqref{eq:ex-exterior-covariances} to this
+pair and use $\eta(\det s)/m_X(s)=1/m_Y(s)$ to obtain
+\eqref{eq:ex-actual-difference-covariance}. For a determinant-one
+unipotent $s$ its multiplier is one.
+
+At an unchosen finite place the datum is the vacuum. An integral
+unitary element fixes this vacuum, and both $\nu$ and $\upsilon$ are
+unramified there. Its determinant therefore has character value one
+for the canonical pair characters. This gives the asserted right
+level for each integral and hence for their difference. Rational
+invariance of theta and the quotient measure give left rational
+invariance. The absolute locally uniform bounds already stated give
+continuity. These verify all parts of
+Definition~\ref{f1:def:ex-lift}.
+\end{proof}
+
+\begin{lemma}[Adjoints and the opposite space]\label{lem:ex-adjoint-phase}
+Use the common normalization of the theta functional. The constant in
+Theorem~\ref{f1:thm:tl-exchange} has absolute value one. Negation of
+one space also admits an antiunitary transport with a theta constant
+of absolute value one. Consequently, with
+$\delta=\nu\upsilon_1^{n/2}$, there is a scalar $d_\nu$ of absolute
+value one such that
+\begin{equation}\label{eq:ex-adjoint-integral}
+ \gamma(\det g)
+ \int_{[U(U^-)]}\Theta^{W,U^-}_{\delta,\upsilon_1^b}
+       (y^\dagger\otimes\Psi^{\mathsf T})(g,h)\,dh
+   =d_\nu\mathcal I_Y(\Psi)(g).
+\end{equation}
+Here $\mathcal I_Y$ has characters $(\gamma,\gamma)$,
+$\Psi^{\mathsf T}$ is read at the conjugate places, and
+$y^\dagger$ is a fixed norm-preserving transform of $y$, independent
+of $\nu$. The same $d_\nu$ works for all matched partners $\Psi$.
+\end{lemma}
+\begin{proof}
+For a rational symplectic space $\mathscr V$, the normalization in
+Section~\ref{sec:coherent-realization} gives
+\begin{equation}\label{eq:ex-theta-mean-square}
+ \int_{\mathscr V(\mathbb A_F)/\mathscr V(F)}
+       |\mathcal T(\rho(v)f)|^2\,dv=\|f\|^2,
+\end{equation}
+with probability quotient measure. The theta-normalization
+calculation in the proof of
+Theorem~\ref{astra:c3:global-norm} proves this identity for every
+Schwartz--Bruhat vector in a rational polarization. It uses only
+additive Fourier orthogonality, self-dual measures and the
+mean-square normalization of the unit vacuum, all fixed here.
+Unitary model transport gives the displayed formula for $\mathscr V$.
+
+The rational adjoint map induces a measure-preserving bijection of
+these additive quotients. Write the assertion of
+Theorem~\ref{f1:thm:tl-exchange} as
+$\mathcal T'(Jf)=d\overline{\mathcal T(f)}$. Apply it to $\rho(v)f$
+and use $J\rho(v)=\rho'(v^\dagger)J$. Integrating absolute squares
+and using \eqref{eq:ex-theta-mean-square} gives
+\[
+ \|Jf\|^2=|d|^2\|f\|^2.
+\]
+Since $J$ is antiunitary, $|d|=1$. This argument precedes the choice
+of pair characters. The identity on the rational Hom space reverses
+the symplectic form upon negating one of its forms; it gives an
+antiunitary transport in the same way. We specify the composite
+adjoint transport, including the finite scale, rather than choose
+its two phases separately.
+
+Let $\alpha_f$ be the fixed finite scale in the Weil data, and choose
+an integral unit $\varepsilon$ with
+$\varepsilon\bar\varepsilon=-1$. Put
+\[
+ d=(1,\varepsilon\alpha_f/\bar\alpha_f)\in\mathbb A_E^\times.
+\]
+Give $U^-$ the rational form $-J_U$ and the normalized frame
+$x_{U^-}=\bar d\,x_U$. At infinity its sign matrix is the negative
+of that for $U$; at finite places the frame is orthonormal since
+$d\bar d=-1$. In the global normalized coordinates the adjoint
+change is
+\[
+ Z\longmapsto d\,J_W^{\rm std}Z^*J_U^{\rm std}.
+\]
+In the self-dual finite coordinates its expression is simply
+$Z\mapsto\varepsilon Z^*$: the factors $\alpha_f$ and
+$\bar\alpha_f$ cancel in passing from global to self-dual
+coordinates. This map preserves the finite vacuum, and its real
+part preserves the Gaussian. It induces a linear unitary map $M$
+from the model of $(U,W)$ to that of $(W,U^-)$.
+
+The rational lattice is carried to the rational adjoint lattice:
+in unnormalized rational coordinates the map is
+$Z\mapsto J_U^{-1}Z^*J_W$. Thus the two theta functionals are
+proportional, and \eqref{eq:ex-theta-mean-square} shows that the
+constant has absolute value one. If another normalized point for
+the same opposite rational form is prescribed, write
+$x_{U^-}l=\bar d\,x_U$ with a fixed unitary point $l$. Translation
+by $l$ identifies the rational quotients and adds only the unit
+character value at $\det l$. All these choices precede $\nu$.
+
+We also verify the pair characters. The complementary-minor
+identity
+$\det G_{--}=\det G\,\overline{\det G_{++}}$ and the unchanged
+finite lattice indices give
+\[
+ \overline{\Delta(G)}=\upsilon_1(\det G)\Delta(G^-).
+\]
+Transposition and inversion in the adjoint change therefore send
+the pair characters $(A,B)$ for $(U,W)$ to
+$(B^{-1}\upsilon_1^n,A^{-1}\upsilon_1^b)$ for $(W,U^-)$. For
+$(A,B)=(\gamma,\gamma)$ this gives
+\[
+ M\omega^{U,W}_{\gamma,\gamma}(h,g)
+   =\gamma(\det g)
+       \omega^{W,U^-}_{\delta,\upsilon_1^b}(g,h)M,
+ \qquad \delta=\gamma^{-1}\upsilon_1^n.
+\]
+Its theta constant has absolute value one and is independent of the
+pair characters, apart from the explicitly unitary point factor
+when $l$ is used. For every matched column,
+\[
+ \Psi(\varepsilon Y)=\chi(\varepsilon)^{-b}\Psi(Y).
+\]
+Indeed this is its right covariance under
+$\varepsilon I_b\in\operatorname{GL}_b(O_R)$.
+Hence the named transpose datum equals
+$\chi(\varepsilon)^b$ times the transported datum. This additional
+factor has absolute value one, is independent of the partner, and
+is the only character dependence in this finite identification.
+Integrate over the common unitary quotient to obtain
+\eqref{eq:ex-adjoint-integral}.
+\end{proof}
+
+\paragraph{The integral tests in the common domain.}
+On $O_R^\times$ the modulus is one, so $\eta=\chi$. For an integral
+matrix $P\in M_{b,n}(O_R)$, the two standard data are
+\[
+ \Phi_P(X)=\one_{M_{a,n}(O_R)}(X)
+       \chi^{-1}\!\left(\det\binom{P}{X}\right),\qquad
+ \Psi_P(Y)=\one_{M_{n,b}(O_R)}(Y)\chi^{-1}(\det PY),
+\]
+with the chosen ordering of the rows and with the determinant character
+extended by zero on nonunits. The complementary-minor identity
+\[
+ \det\binom{P}{X(k)}\det k=\det(PY(k))
+\]
+proves integral matching. Both supports are primitive: the stacked
+matrix supplies a right inverse of $X$, and $(PY)^{-1}P$ is an integral
+left inverse of $Y$. Lemma~\ref{lem:ex-match} therefore makes them a
+same-section pair, so $\Psi_P\in M$.
+
+Every central shear, scalar dilation, and integral translate used in
+the primitive projection is a translate by
+$\operatorname{GL}_n(E_R)$. Each finite Gauss projection is a finite
+linear combination of such translates. The compact averages in
+Lemma~\ref{lem:ex-cyclic} are also finite linear combinations, because
+the finite datum and its scalar weight are locally constant on a
+compact group. They all lie in $M$. Thus their membership follows from
+the stable domain just constructed; it does not require that arbitrary
+compact-open restrictions of a matched column possess row partners.
+When the finite frame, Fourier scale and source domain are those of
+Section~\ref{f1:sec:ex-adapted}, the shear, central-multiplier and
+straightening assertions of
+Theorem~\ref{rsix:thm:equivariant-comparisons} now apply to the actual
+matched difference.
+
+\begin{lemma}[The retained-frame rank test]\label{lem:ex-retained-rank}
+Let $(K,I,L)$ be an integral invertible frame and let $P$ be its row
+block dual to $L$. On the support of $\Phi_P$, the restriction
+$X(K\mid I)$ is invertible. On the support of $\Psi_P$, the conjugate
+row matrix $Y^*$ has invertible restriction to the retained block
+$P^*$, since $Y^*P^*=(PY)^*$. These properties are unchanged by
+invertible changes of the retained frames or by the fixed integral
+units in the opposite-space identification.
+\end{lemma}
+\begin{proof}
+Multiply the invertible stacked matrix $(P;X)$ by the integral frame
+matrix. Its first block row is $(0,0,1)$. Expansion in that block row
+shows that $\det X(K\mid I)$ is a unit. For the second assertion
+$\det PY$ is a unit by the definition of $\Psi_P$; conjugate transpose
+preserves invertibility. Multiplication on either side by an
+invertible matrix preserves rank.
+\end{proof}
+In particular the finite support cancellation required for the top
+row and conjugate-column tests is a rank statement about their actual
+determinant blocks. For a fixed source point in the frame parabolic,
+the retained frame changes by an invertible triangular matrix, so the
+same assertion applies to the translated test. The lower row data in
+the line calculation have full row rank because their stacked matrix
+is invertible. These are the finite support checks for the uses of the
+absolute slice bound at these points.
+
+\begin{lemma}[Passage from residue functions]\label{lem:ex-residue-lift}
+Let $\mathfrak m$ have nonempty support $R$, with
+$R\cap\bar R=\varnothing$, and put $A=\mathcal O_E/\mathfrak m$.
+Suppose the residue character $\bar\chi$ pulls back to $\chi$ on
+$O_R^\times$. If $\bar\Phi,\bar\Psi$ are matched over $A$, their
+pullbacks to integral matrices, extended by zero outside the integral
+matrices, are locally constant compactly supported matched functions
+over $O_R$. The associated finite theta vectors are exactly the
+vectors named by $\bar\Phi,\bar\Psi$ modulo $\mathfrak m$.
+\end{lemma}
+\begin{proof}
+The Chinese remainder map $\pi:O_R\to A$ is surjective and its kernel
+lies in the product of the maximal ideals. Every invertible matrix
+over $A$ lifts to an invertible matrix over $O_R$: lift its entries,
+and observe in each local factor that its determinant has nonzero
+residue. Its inverse reduces to the inverse of the given matrix.
+If an integral column reduces to a primitive column, it is primitive
+over $O_R$. Indeed in each local factor one of its maximal minors is a
+unit, so elementary row operations give an integral left inverse and
+complete its columns to an integral basis. The row assertion is the
+transpose of this argument. Consequently the pulled-back functions
+vanish off the requisite primitive loci.
+
+For $k\in\operatorname{GL}_n(O_R)$ the identities
+$\pi(X(k))=X(\pi(k))$ and $\pi(Y(k))=Y(\pi(k))$ give
+\[
+ \Phi(X(k))=\bar\chi(\det\pi(k))\Psi(Y(k))
+            =\chi(\det k)\Psi(Y(k)).
+\]
+The kernels of reduction on the finite matrix spaces are compact open;
+the pullbacks are therefore locally constant and compactly supported.
+Finally, refining a residue class gives a disjoint sum of its finer
+class indicators, each with the same coefficient. Both definitions of
+the finite vector apply the same linear Schr\"odinger naming map to
+this identical finite function and use the same vacuum away from $R$.
+There is no change of Haar measure or averaging factor in this step.
+\end{proof}
+
+\begin{lemma}[Hecke values in the descent range]\label{lem:ex-integer-range}
+Let the infinite angular weights of $\widetilde\nu$ be
+$2\mu_\tau$, with $\mu_\tau\ge k\ge0$ at every infinite place
+and at least one $\mu_\tau>0$. Suppose its finite ramification is
+exactly $C_R$. The function $L^{C_R}(s,\nu)$ is holomorphic on
+$\operatorname{Re}s>-k$ and is nonzero at every integer $j>-k$.
+\end{lemma}
+\begin{proof}
+The removed Euler factors are precisely the ramified factors, which
+are one in the primitive finite Hecke function. Tate's continuation
+and functional equation apply to this nontrivial unitary character
+\cite[\S2.5, Theorem 4.4.1 and \S4.5]{f1:Tate}. In the complex
+local integral, the angular factor $(z/|z|)^{2\mu_\tau}$ pairs with
+$\bar z^{2\mu_\tau}e^{-2\pi|z|^2}$. Polar coordinates give a
+nonzero constant times
+$(2\pi)^{-(s+\mu_\tau)}\Gamma(s+\mu_\tau)$.
+Consequently the completed function has the form
+\[
+ \Lambda(s)=A^{s/2}
+       \prod_{\tau\in\Phi}\Gamma_{\C}(s+\mu_\tau)
+       L^{C_R}(s,\nu),\qquad A>0,
+\]
+and its functional equation relates it, by a nonzero scalar, to the
+completed function of the inverse character at $1-s$. There are no
+poles from a trivial character, since the infinite weight is nonzero.
+This proves the stated holomorphy.
+
+For an integer $j\ge1$, nonvanishing follows from the Euler product
+when $j>1$ and from Lemma~\ref{lem:hecke-one-nonzero} when $j=1$.
+If $-k<j\le0$, then $j+\mu_\tau>0$ at every infinite place, so
+every gamma factor at $j$ is finite and nonzero. The reflected integer
+$1-j$ is at least one, and the same is true of the inverse character
+there. The functional equation therefore gives
+$L^{C_R}(j,\nu)\ne0$. This argument uses integer values only; it
+makes no assertion about zeros at nonintegral points of the critical
+strip.
+\end{proof}
+
+\begin{proposition}[Descent of all-vector vanishing]\label{prop:ex-vanishing-descent}
+Let $W$ have even rank $n$, let $V$ have rank $r$, and put
+$e=r-n/2\ge-k$, with the weights as in
+Lemma~\ref{lem:ex-integer-range}. Use adapted splittings
+$W'=H_0\perp W$, $V'=H_0\perp V$.
+Assume the grouped line identity of
+Proposition~\ref{prop:ex-line-hol} and the cone identity
+\eqref{eq:ex-cone-positive} for the determinant data of these
+splittings. If every upper theta integral vanishes, for every real
+Schwartz vector and every integral standard determinant datum, the
+same assertion holds for the lower pair.
+\end{proposition}
+\begin{proof}
+Fix a lower Schwartz vector $v$, an integral standard row datum and
+an exterior point $g$, and denote their lower integral by $I$.
+The direct cone construction gives an upper vector $v'$ and an
+entire function $B(s)$ with $B(x)>0$ for every real $x$, such that
+the lower integral of its direct cone at $x>0$ is $B(x)I$.
+The grouped line integral of $v'$ is an entire function
+$\mathcal Z(s)$. Its value at $s=e+1$ is the constant term of the
+upper theta integral at line parameter one. On
+$\operatorname{Re}s>1$ the finite line calculation gives
+\begin{equation}\label{eq:ex-vanishing-product}
+ \mathcal Z(s)=\epsilon_+ P(s)L^{C_R}(s,\nu)B(s)I,
+ \quad
+ P(s)=|\alpha_0|^s\prod_{w\in R}q_w^{s-1/2},
+\end{equation}
+where $\epsilon_+\ne0$. All factors other than the Hecke function
+are entire, and $P(x)>0$ for real $x$. The two sides of
+\eqref{eq:ex-vanishing-product} are holomorphic on the connected
+half-plane $\operatorname{Re}s>-k$. The identity theorem extends
+their equality to that half-plane.
+
+The integer $e+1$ satisfies $e+1>-k$. The upper vanishing assumption
+gives $\mathcal Z(e+1)=0$: the upper determinant row is the chosen
+lower row composed with the integral projection to the retained
+frame, hence is among the assumed data. Evaluation of
+\eqref{eq:ex-vanishing-product} gives
+\[
+ 0=\epsilon_+P(e+1)L^{C_R}(e+1,\nu)B(e+1)I.
+\]
+The first factor is nonzero, the second and fourth are positive, and
+the third is nonzero by Lemma~\ref{lem:ex-integer-range}. Therefore
+$I=0$. The lower vector, row and exterior point were arbitrary.
+The proof also covers $e<0$ by continuation of the direct cone
+identity; no assertion about a reflected cone preimage is used.
+\end{proof}
+
+\begin{proposition}[Prescribing the small real vector]\label{prop:ex-prescribed-core}
+Assume the top coefficient comparison, separation by the two
+signature tests, and the signed one-plane comparisons of this
+section for their actual determinant data throughout the tower below.
+Let $q(W)=q(V)+q(U)$ and $n=a+b$ be even, and put $Y=H_0\perp W$.
+For every real Schwartz vector $z$ on $(Y,Y)$ and every prescribed
+real Schwartz vector $y$ on $(U,W)$ there are a real Schwartz vector
+$x$ on $(W,V)$ and a real number $B$, chosen before the tame character,
+such that for every tame $\nu$ of the fixed weight there is $c_\nu$
+with
+\begin{align}
+ B|c_\nu|^2
+    &=L_*(a-n/2)\mathcal R^Y_\nu(z),\notag\\
+ \mathcal I_X(\Phi)&=c_\nu\mathcal I_Y(\Psi)
+       \quad\hbox{for every matched pair }(\Phi,\Psi),
+       \label{eq:ex-prescribed-core}
+\end{align}
+where initially $(\alpha,\alpha')=(1,\gamma)$ and
+$\mathcal R^Y_\nu(z)=|I^Y_0(z)|^2/L_*(n/2+1)$.
+No positivity of $B$ and no nonvanishing of $c_\nu$ is required for
+this assertion.
+\end{proposition}
+\begin{proof}
+First pass to the opposite space $U^-$ by
+Lemma~\ref{lem:ex-adjoint-phase}. Its real transform sends the
+prescribed $y$ to a fixed Schwartz vector $y^\dagger$ on $(W,U^-)$.
+Formula~\eqref{eq:ex-adjoint-integral} accounts for both the full pair
+characters and the unit factor in the finite transpose. It changes
+the scalar by absolute value one and preserves the quotient measure,
+so it does not change the first equation of
+\eqref{eq:ex-prescribed-core}.
+
+Let $A_1$ be the canonical splitting of $Y=H_0\perp W$ over $W$.
+In its real mixed model extend $y^\dagger$ to a
+Schwartz vector $w$ whose zero slice is $y^\dagger$: tensor with a
+Schwartz function of the removed variables having value one at zero,
+and apply inverse partial Fourier transformation. Use the top
+comparison for
+\[
+ X=H_0^b\perp Y,\qquad V_+=U^-\perp Y,\qquad U^-.
+\]
+Let $D$ be the canonical splitting of $X$ over $Y$ and let
+$D^{\mathrm{op}}$ interchange its two isotropic frames. The real
+chart construction prescribes the zero slice along $D^{\mathrm{op}}$
+of the small vector to be $w$. It supplies vectors $x_+,y_+$ for which the
+matching-sign coefficients are proportional, with $y_+$ having
+that zero slice and with the top scalar measured by
+$\mathcal R^Y_\nu(z)$. The incorrect-sign coefficients vanish.
+Apply Proposition~\ref{prop:ex-two-tests}, including its
+residual-translate hypothesis, to obtain the standard-data
+comparison. Its cyclic-span conclusion and
+Lemma~\ref{lem:ex-cyclic} give that comparison for every integral
+standard row, with the same scalar and the same two real vectors.
+Thus it applies in particular to all the padded rows in the
+following descent. These are the two uses of coefficient separation
+in the assumptions of the proposition.
+
+There are $b+1$ planes between $X$ and $W$. The large target has
+\[
+ \operatorname{rk}V_+=b+n+2=a+2(b+1),\qquad
+ q(V_+)=(b-q(U))+(q(W)+1)=q(V)+b+1.
+\]
+It therefore has precisely the rank and signatures of $H_0^{b+1}\perp V$.
+With the prescribed local integral normalizations, the Hermitian
+isometry comparison identifies these spaces and transports the
+measures and vacua. Use the composite source splitting
+$A=D^{\mathrm{op}}\circ A_1$; both factors are adapted, and its
+retained inclusion is the original inclusion of $W$ into $X$.
+Remove its $b+1$ planes successively. On the large
+side use the direct or reflected cone according to the sign of the
+current excess; on the small side take the zero slice in this same
+splitting. In a
+composite mixed model, zero evaluation in separate variables satisfies
+\[
+ (f[0]_{D^{\mathrm{op}}})[0]_{A_1}=f[0]_{A}.
+\]
+This follows first on Schwartz tensors and then for all Schwartz
+vectors by continuity of restriction and partial Fourier
+transformation. Thus the final small vector is exactly
+$y^\dagger$, as prescribed, and return by adjoint coordinates gives
+exactly $y$.
+
+The standard finite datum at a plane step is obtained by composing its
+row $P$ with the integral projection to the retained frame. The
+integral inverse of the adapted frame shows that this is again an
+integral row. The nonzero determinant blocks and the full-row support
+needed in each comparison are those of
+Lemma~\ref{lem:ex-retained-rank}. All real extensions, bumps and cone
+operators are chosen using the spaces and the fixed infinite weight.
+Their choices precede $\nu$.
+
+At every removal, the ratio of the squared line scalars is
+$L_*(e+1)/L_*(e)$, with $e$ the lower excess, by
+\eqref{eq:ex-line-products}. These ratios telescope from the top
+excess $n/2+1$ to the final excess $a-n/2$, including negative values.
+The remaining real and measure factors give the single real $B$ in
+\eqref{eq:ex-prescribed-core}. This proves the identity for all
+standard pairs. Proposition~\ref{prop:ex-full-pair-covariance} makes
+its difference an equivariant lift. Its kernel contains a standard
+column, so Lemma~\ref{lem:ex-cyclic}, in its all-partners form, puts
+every matched column in that kernel. This proves the second equation
+for every matched pair.
+\end{proof}
+
+\begin{corollary}[The final character and residue reductions]\label{cor:ex-final-reductions}
+Suppose the hypotheses of Proposition~\ref{prop:ex-prescribed-core}
+hold and a real vector $z$ has
+$\mathcal R^Y_\nu(z)=R_0>0$ for every tame character of the fixed
+weight. Then for every prescribed $y$ there are $x$ and $C>0$, chosen
+before the modulus and tame character, such that for every matching
+residue pair
+\[
+ \mathcal I_X(\bar\Phi)=c_\nu\mathcal I_Y(\bar\Psi),\qquad
+ c_\nu\ne0,\qquad |c_\nu|^2=C L_*(a-n/2).
+\]
+The same $c_\nu$ works for every choice of $\alpha,\alpha'$
+satisfying \eqref{eq:ex-full-character-condition}.
+\end{corollary}
+\begin{proof}
+If the character family is nonempty, the first equation of
+\eqref{eq:ex-prescribed-core} and positivity of $L_*$ give
+$B|c_\nu|^2>0$. Hence $B>0$ and $c_\nu\ne0$, and one may take
+$C=R_0/B$. In the empty-family case choose any $C>0$; the assertion
+about characters is vacuous. Lemma~\ref{lem:ex-residue-lift} gives
+the asserted finite residue identity without a further scalar.
+
+From \eqref{eq:ex-full-character-condition},
+$(\alpha\alpha')^{\rm bc}=\gamma^{\rm bc}$, because $a+b=n$.
+Adelic Hilbert 90 makes the map $z\mapsto z/\bar z$ onto the
+norm-one ideles, so $\alpha\alpha'=\gamma$. On the row side,
+changing the pair characters from $(\gamma,1)$ to
+$(\gamma,\alpha)$ multiplies the kernel by
+$\alpha(\det g)^{-1}$. On the column side, changing them from
+$(\gamma,\gamma)$ to $(\alpha',\gamma)$ multiplies the kernel by
+\[
+ (\alpha'/\gamma)(\det g)=\alpha(\det g)^{-1}.
+\]
+Both multipliers are independent of the integrated variable, and are
+identical. The scalar $c_\nu$ therefore stays the same, for all
+choices of the pair characters.
+\end{proof}
+
+The results of this subsection prove the matching, finite depth and
+character reductions. Section~\ref{sec:ex-actual-data} verifies the
+analytic top and line comparisons at their prescribed determinant
+data, and proves the all-vector vanishing needed for a positive
+equal-rank ratio. This separates the elementary transport argument
+from the concrete verification of its analytic premises.
+
+\endgroup
+\endgroup
+
+\begingroup
+\begingroup
+\subsection{The comparisons for the prescribed determinant data}
+\label{sec:ex-actual-data}
+
+We now check the domains and the signed comparisons used above. Throughout
+this subsection an adapted frame is formed in the fixed normalized
+adelic coordinates: its columns are orthonormal for the positive
+Euclidean metric at infinity and its matrix and inverse are integral at
+the finite places. This qualification applies to both splittings at a
+plane step. A rational hyperbolic decomposition alone does not impose it.
+
+\begin{lemma}[Support on the coefficient domain]
+\label{lem:ex-actual-support}
+Let $X=H_0^b\perp Y$, with adapted isotropic columns $K,L$, residual
+columns $I$, and $P=L^\vee$ in the ordering $(L,K,I)$. In the top
+comparison the large row datum and the conjugate small column datum
+satisfy the support condition \eqref{f1:eq:sl-support} at every source
+point in the parabolic stabilizing $K$. They also satisfy it at every
+point whose component at one selected split place is the identity.
+Consequently their intrinsic slices have the absolute, continuous
+integrals used in \eqref{eq:ex-top-unfold}, including every residual
+radical translate and every residual Levi point.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:ex-retained-rank} makes $Z(K\mid I)$ invertible
+on the large row support.
+Since $(K,I)$ spans $K^\perp$, its restriction to $K^\perp$
+is onto the large target. For the small column $C$, the same
+lemma gives $C^*P^*=(PC)^*$ invertible. Here $P$ is a fixed
+nonzero scalar times $K^*J_X$, so in the conjugate row
+polarization $ZK$ differs from $(PC)^*$ by fixed invertible
+metric factors. Thus the restriction to $K$ is onto the small
+target.
+
+A source parabolic element preserves both $K$ and $K^\perp$;
+an arbitrary target element preserves surjectivity by left
+multiplication. These rank assertions therefore hold after the
+specified actions. At a point with identity selected component
+they hold without a source change at that place.
+
+These are exactly the retained-rank assertions in
+\eqref{f1:eq:sl-support}. The source heights and reduction estimates
+are supplied by Theorem~\ref{rsix:thm:intrinsic-reduction}; the
+intrinsic and signed mixed slices are identified by
+Theorem~\ref{f1:thm:mx-model}. Theorem~\ref{f1:thm:sl-bound} now
+gives absolute integrability, locally uniformly in the source
+variables. The parabolic elements include $n(c,z)m(q)g$ for arbitrary
+residual $c,z,q,g$. Hence the claim includes, rather than omits, the
+residual translations in coefficient separation. At each fixed
+finite stage the bound is a continuous seminorm in the real vector.
+\end{proof}
+
+\begin{lemma}[The actual adapted difference]
+\label{lem:ex-actual-separation}
+For the canonical complementary characters, the adapted comparisons
+of Proposition~\ref{hyp:ex-separation} apply to the actual matched
+difference and to the finite Gauss projections used to test it.
+The coefficient reduction requires values with identity real and
+selected-place components; all other finite components are free.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:ex-full-pair-covariance} constructs the
+equivariant lift on the linear space $M$ of column members of
+same-section pairs. This space contains every integral standard
+column $\Psi_P$ and is stable under the full semilocal linear group.
+The central Gauss projections and all compact averages in the
+comparison are finite sums of translates of these vectors. Thus
+they belong to $M$. No closure under arbitrary support restrictions
+is being inferred from the matching relation.
+
+For the adapted notation of Section~\ref{f1:sec:ex-adapted}, the
+chosen row $l_0$ is the dual row of $K$, with its prescribed scalar.
+The support of $\Psi_0$ is contained in $\det(l_0C)\ne0$.
+The Gauss projection precomposes with matrices $1+Lrl_0$ with
+$l_0L=0$; these leave $l_0C$ unchanged. Hence its support has the
+same property. At an initial coefficient point the selected
+component is the identity. More generally, if that component fixes
+$K$, then $l_0g=l_0$, so the point is admissible in
+Definition~\ref{f1:def:ex-lift} and the preceding definition of
+admissibility. A Levi matrix preserving $K$ replaces $l_0$ by an
+invertible left multiple, which also preserves admissibility.
+
+The elements $n_\pm,z,z_A$ fix $K$ and therefore preserve this
+domain. The $u$-shears supported at the chosen component satisfy
+$l_0u=0$ and preserve $l_0C$ exactly. In the approximation step for
+a complementary radical, a small component at the conjugate place
+can change $l_0$; it is handled by openness, not by claiming that
+this change is zero. Indeed on the compact support of the current
+finite vector the matrices $l_0gC$ are invertible, and their
+determinants have a positive lower bound in the local absolute
+value. A sufficiently small perturbation of $g$ preserves that
+lower bound. This verifies both admissible endpoints in the proof
+of Proposition~\ref{f1:prop:ex-radical}. Straightening uses right
+integral elements only at $S_0$, so it leaves the selected component
+and this admissibility condition unchanged.
+
+Theorem~\ref{rsix:thm:equivariant-comparisons} consequently applies
+to these actual tests: its shear averaging gives the two partial
+means, its bordered coefficient gives the radical invariance, and
+its integral frame calculation gives the two bottom-row identities
+used in Theorem~\ref{thm:ex-minimum}. In these actual finite frames
+$K^*J_XL=1$, and the frame and its inverse are integral. Thus their
+lattice is
+$O u\oplus O u'\oplus O k\oplus O k^\vee\oplus L_0$:
+the lattice parameter $c_v$ of Section~\ref{f1:sec:ex-adapted}
+is $1$. Its self-dual trace calculation therefore uses the
+unchanged scale $\delta$ of the finite action, and the unscaled
+bottom-row formulas in Theorem~\ref{thm:ex-minimum} are precisely
+this specialization. At the selected
+places the Gauss projector eliminates singular indices. At $S_0$
+the equivariant domain, admissible endpoints and integral level
+just verified are the hypotheses of
+Corollary~\ref{f1:cor:ex-minimal}; that corollary is proved from
+the adapted-element computations independently of this application.
+The integral Hermitian normalization is the split or unramified
+lattice argument given before Theorem~\ref{thm:ex-top}; it also
+applies in residue characteristic two.
+
+In the internal row--column normalization the difference is
+$\theta_{\rm large}-c\theta_{\rm small}$. The original row and
+column integrals of Proposition~\ref{prop:ex-full-pair-covariance}
+give this difference multiplied by $\gamma(\det g)$ and a fixed
+unit phase from Lemma~\ref{lem:ex-adjoint-phase}. All the unipotent
+elements in the comparison have determinant one. Thus their means
+and zero sets are unchanged, and the unramified right level on
+$S_0$ is unchanged as well.
+
+Finally the extension from the normalized coefficient points to
+arbitrary adelic points is valid with these exact domains. Let $g$
+be arbitrary. Weak approximation for the rational unitary group at
+the real and selected places gives rational $\gamma_j$ for which
+$(\gamma_jg)$ tends to $1$ at those places. Put $s_j$ equal to
+$(\gamma_jg)$ there and to $1$ elsewhere. Then $s_j\to1$ adelically
+and $h_j=\gamma_jg s_j^{-1}$ has identity selected and real
+components. The other components of $h_j$ are allowed to vary.
+If the coefficient argument gives zero at every such $h_j$, rational
+invariance gives $f(gs_j^{-1})=f(h_j)=0$, and continuity gives
+$f(g)=0$. For completeness, the weak approximation used here
+follows from the Cayley parametrization
+$A\mapsto(1-A)(1+A)^{-1}$ of the unitary group by skew-adjoint
+matrices on its open domain. Rational approximation in that vector
+space gives density on the Cayley open set, and this set is dense
+in every local unitary group.
+\end{proof}
+
+\begin{lemma}[Constancy on the auxiliary equal-rank pair]
+\label{lem:ex-actual-constant}
+Let $Y=H_0\perp W$ have even rank and let the pair characters on
+$(Y,Y)$ both be $\gamma=\nu^{-1}\upsilon_1^{\operatorname{rk}Y/2}$.
+For the standard square determinant datum the function
+$I^Y_v(g)$ is constant in $g$, for every real Schwartz vector $v$.
+\end{lemma}
+\begin{proof}
+The datum at each selected split place is
+$\chi^{-1}(\det Z)\one_{\operatorname{GL}_{\operatorname{rk}Y}(O)}(Z)$.
+It is locally constant and compactly supported inside the full-rank
+locus. The full pair character is
+$\gamma(\det h)\gamma(\det g)^{-1}$. Thus the two characters
+called $\xi$ and $\gamma$ in
+Theorem~\ref{f1:thm:tl-constant} are here $\gamma$ and
+$\gamma^{-1}$, whose product is one. The source contains $H_0$
+and has rank at least two. All the hypotheses of that theorem
+are therefore satisfied. This proves constancy for every auxiliary
+equal-rank space used in the exchange tower. No constancy assertion
+for a definite source is needed in the two integrations in
+Theorem~\ref{thm:ex-ratio}.
+\end{proof}
+
+\begin{proposition}[The orbit comparison with all residual variables]
+\label{prop:ex-actual-top}
+Take $X=H_0^b\perp Y$, $V_+=U\perp Y$, with $Y$ as in
+Lemma~\ref{lem:ex-actual-constant}. The vectors constructed in
+\eqref{eq:ex-real-slices} give the matching-sign coefficient of
+Theorem~\ref{thm:ex-top} at every source point
+$n(c,z)m(q)g$, for arbitrary residual variables $c,z,g$ and the
+normalized frame $q$ in that theorem. They have zero coefficients
+at every other nonsingular real signature. Thus the two-test
+comparison applies on its full required domain.
+\end{proposition}
+\begin{proof}
+The real chart calculation in Proposition~\ref{prop:real-exchange}
+is an equality of Schwartz vectors in the residual tensor model:
+after the block adjustment $p=p(h)$ it reads
+\begin{equation}\label{eq:ex-universal-real-vector}
+ \omega_{n/2-\mu}(1,ph)\Phi_1[(ph)^{-1}x_0B]
+   =\frac{\rho(h)}{\widetilde\nu(z_B)|z_B|^{n/2}}
+                  \Lambda[B]\boxtimes v_1.
+\end{equation}
+The equality is established before applying a theta functional.
+It can therefore be tested by any continuous linear functional,
+including every Heisenberg translation and every residual Weil
+operator. We spell out the resulting test, since the identity only
+at $c=z=0$ would not suffice.
+
+Put $\gamma=\nu^{-1}\upsilon_1^{n/2}$. For an arbitrary character
+$\beta$, finite vector $f$ on $\operatorname{Hom}(Y,U)$,
+adelic matrix $x\in\operatorname{Hom}(Y,U)$, and points
+$g\in U(Y)(\mathbb A_F)$, $y\in U(U)(\mathbb A_F)$, the tensor
+factorization of the common Heisenberg model gives
+\begin{align}
+ &\Theta^{Y,U\perp Y}_{\gamma,\gamma\beta}
+   \bigl(\rho((x,0))\omega(g,(y,u))
+          [(v\otimes f)\boxtimes(v_1\otimes f_{\det})]\bigr)
+       \notag\\
+ &\qquad=
+ \Theta^{Y,U}_{\gamma,\beta}
+       \bigl(\rho(x)\omega(g,y)(v\otimes f)\bigr)
+ \Theta^{Y,Y}_{\gamma,\gamma}
+       \bigl(\omega(g,u)(v_1\otimes f_{\det})\bigr).
+       \label{eq:ex-universal-tensor}
+\end{align}
+The source determinant factors multiply to $(\gamma\beta)^{-1}$;
+the two target factors are both $\gamma$. This verifies the full
+pair characters in the tensor equality. The rational lattice is
+the direct sum of the two rational Hom lattices, so its theta sum
+factors with the same normalization. The Heisenberg element
+$(x,0)$ acts only on the first factor. Integrating in $u$ replaces
+the second factor by $I^Y_0(v_1)$, independently of $g$, by
+Lemma~\ref{lem:ex-actual-constant}. This proves the real period
+identity for every $B,\beta,f,x,g,y$.
+
+The finite slice calculation preceding Theorem~\ref{thm:ex-top}
+applies to its actual determinant datum: integral frame completion
+places every contributing finite target point in
+$(U(U)\times U(Y))K_f$, and the full pair action of $K_f$ fixes
+the datum. On that block locus the finite residual vector is
+$\epsilon\chi^{-1}(\det B_f)\,V_{0,(Y,U)}\boxtimes f_{\det}$;
+the corresponding small vector has scalar
+$\chi^{-1}(\overline{\det B_f})$ and the same first vacuum.
+Their ratio is $\epsilon\widetilde\nu_f(\det B_f)^{-1}$.
+Combining this with \eqref{eq:ex-universal-real-vector} and
+\eqref{eq:ex-universal-tensor} gives the asserted orbit integral,
+with its scalar in \eqref{eq:ex-top-scalar}.
+
+For a source radical element the mixed-model formula is a phase
+depending on the Gram matrix of the slice, followed by a residual
+Heisenberg translation. At a frame $(x_0B,0)$ that translation is
+of the form $(x,0)$. The two phases agree because their Gram
+matrices agree, and the remaining translation is exactly one of
+the arbitrary $x$ in \eqref{eq:ex-universal-tensor}. A residual
+Levi point gives the arbitrary $g$ in that formula. A frame Levi
+change replaces the Gram matrix by congruence. This proves the
+identity for all $c,z,q,g$ asserted in the statement. Absolute
+integrability and the required quotient Fubini are justified by
+Lemma~\ref{lem:ex-actual-support}.
+
+The chart supporting $\Phi_1$ consists of planes with the signature
+of $U$; multiplying its frame on the right by an invertible matrix
+does not change this signature. Every nonsingular real Gram matrix
+of a different signature therefore has zero large slice, also
+after the parabolic changes just described. The small space $U$
+does not represent such a full-rank Gram matrix, so its coefficient
+is zero as well. This proves the second test for the constructed
+vectors, for arbitrary signatures of $U$. The stronger all-vector
+assertion when $U$ is negative definite is proved next.
+\end{proof}
+
+\begin{lemma}[The signed circle in the wrong-sign coefficient]
+\label{lem:ex-actual-negative}
+In the all-vector vanishing argument with negative definite small
+space of rank $b$, the signed rotation law of
+Lemma~\ref{lem:ex-negative} is the law of the actual residual model.
+If its residual source has rank $n$ and $q_t$ negative signs, its
+target has $b+q_t$ negative signs, and
+$n/2-\mu_\tau<n-q_t$, every wrong-sign nonsingular coefficient is
+zero for every real Schwartz vector.
+\end{lemma}
+\begin{proof}
+Write $t,s$ for the sign matrices of the residual source and target,
+and put $\lambda_\tau=n/2-\mu_\tau$. The upper source rank is
+$n+2b$. Its rank twist is
+$\nu^{-1}\upsilon_1^{n/2+b}$. The source mixed slice removes the
+factor $\upsilon_1^b$, leaving determinant weight
+$\lambda_\tau$ on the residual target. Thus this is the weight to
+use in the signed Fock operator, rather than the upper rank twist.
+
+A nonsingular Gram matrix which is not negative definite at a real
+place has a positive direction. Move that direction to a positive
+coordinate by a real unitary isometry. For a unit vector $r$ in the
+negative target subspace, let $P_r$ be the orthogonal projection on
+its line and put
+$c_\eta=1+(\bar\eta-1)P_r$, $|\eta|=1$.
+The positive block of $c_\eta$ is the identity and its negative
+block has determinant $\bar\eta$. On the Hom space the negative
+block affected by this circle has one copy for each positive
+source coordinate. The real vacuum coefficient is consequently
+$\eta^{p_t}$, where $p_t=n-q_t$. Multiplication by the full target
+character gives $\bar\eta^{\lambda_\tau}$, so the actual factor is
+\[
+                         \eta^{p_t-\lambda_\tau}.
+\]
+The signed holomorphic coordinates conjugate the raw Hom coordinate
+when its Hom sign is negative. Therefore the substitution on the
+projection along $r$ is multiplication by $\eta$ in a
+positive-source column and by $\bar\eta$ in a negative-source
+column. These statements follow as well by applying the operator
+to each coordinate monomial and multiplying by its vacuum factor.
+
+These are the rotation laws of Lemma~\ref{lem:ex-negative}
+with $\mu_{\rm real}=\lambda_\tau$ and $p_t=n-q_t$; the
+assumed inequality gives $p_t-\lambda_\tau>0$.
+
+The unfolded coefficient functional is continuous by
+Lemma~\ref{lem:ex-actual-support}. It is invariant under the
+compact stabilizer of the frame: right translation preserves the
+quotient measure because the modular character is trivial on a
+compact group. The proof of Lemma~\ref{lem:ex-negative} uses
+exactly this compact invariance, and therefore kills the functional
+on every real Schwartz vector. If there is no rational frame of
+the specified Gram matrix, the coefficient is an empty sum and
+is already zero.
+\end{proof}
+
+\begin{proposition}[The two actual plane constant terms]
+\label{prop:ex-actual-plane}
+Let $W^+=H_0\perp W$ and $V^+=H_0\perp V$ be supplied with
+adapted splittings, put $n=\operatorname{rk}W$, $r=\operatorname{rk}V$,
+and suppose $n\ge r$. For the padded standard row and conjugate
+column data the signed line comparisons hold at source line
+parameter $u=1$, for both Poisson polarizations. At equal rank they
+hold for arbitrary $u$. Their finite scalar is the common scalar
+of Proposition~\ref{c9:finite-line}, and their squared one-plane
+factor is $L_*(e+1)/L_*(e)$, where $e=r-n/2$.
+The small-side constant term is its fixed nonzero vacuum factor
+times the lower small integral with the opposite zero slice of its
+real vector.
+\end{proposition}
+\begin{proof}
+First consider the large row. Its prescribed row is
+$P^+=P\operatorname{pr}_W$, so $P^+K=0$ for the removed source
+line. If $Z$ belongs to its support, the matrix $\binom{P^+}{Z}$
+is invertible. Hence $ZK\ne0$. More strongly, compactness of this
+finite support makes $ZK$ avoid a neighborhood of zero. This
+property survives the source residual group, which fixes $K$, and
+the compact target action. It gives $L(0)=0$ for the line function
+of Proposition~\ref{f1:prop:tl-function} in every rank $n\ge r$.
+
+The upper finite datum is supported on surjections and
+$n+2\ge r+2$. Proposition~\ref{f1:prop:tl-function}(1),(2)
+therefore gives the other two assertions in these unequal ranks:
+$L$ is uniformly Schwartz in the line variable over the residual
+target and compact group, and $\int L=0$. Its proof establishes
+both the residual surjectivity and the target-line cancellation
+under exactly these hypotheses.
+
+Thus both zero terms in Poisson summation vanish for the actual
+padded datum. The proof of Theorem~\ref{f1:thm:tl-unfold} now
+applies with these verified zero terms: the grouped line sum is
+rapidly decreasing in both norm directions, and the group quotient
+integral is absolutely convergent. It can be exchanged with the
+compact source radical integral. In the two absolute Mellin
+half-planes the termwise unfolding is legitimate; on the boundary
+and between them Proposition~\ref{prop:ex-line-hol} supplies the
+grouped continuation. This is the precise continuation used here.
+
+We record the complete character calculation. Set $N=n+2$,
+$R'=r+2$, and $\gamma_N=\nu^{-1}\upsilon_1^{N/2}$.
+The bare line formula of Proposition~\ref{f1:prop:tl-line}, including
+the target Iwasawa measure, contributes
+\[
+ \upsilon(u)^{R'}|u|^{R'/2}\,
+ \upsilon(a)^{-N}|a|^{N/2-R'}
+ \tilde\lambda(\det h_1\kappa).
+\]
+Multiplying by the full pair character at the line Levis contributes
+$\gamma_N(a/\bar a)\gamma_N(u/\bar u)^{-1}$.
+With $b=u/a$ their product in the line variables is
+\begin{equation}\label{eq:ex-actual-line-factor}
+ \upsilon(u)^{R'-N}|u|^{(N-R')/2}\,
+       \widetilde\nu(b)|b|^{R'-N/2}
+ =\upsilon(u)^{r-n}|u|^{(n-r)/2}\,
+       \widetilde\nu(b)|b|^{e+1}.
+\end{equation}
+The first factor is one when $u=1$ or $n=r$, which is the stated
+scope. The residual target factor is
+$\gamma_N\tilde\lambda=\nu^{-1}\upsilon_1^{n/2}$.
+The second assertion of Proposition~\ref{f1:prop:tl-line} gives
+the inverse of this same character on the residual source. The
+remaining kernel therefore has exactly the lower full pair
+characters. Proposition~\ref{c9:finite-line} identifies its actual
+finite datum in both polarizations, with the same $\gamma_R$ and
+the original scale $a_0$; Corollary~\ref{c9:finite-line-kernel}
+removes the finite target compact action with no extra scalar.
+Partial Fourier inversion in the common mixed model gives
+\eqref{eq:ex-poisson-line} with its fixed sign and self-dual measure.
+
+The real line values have Schwartz bounds in every residual
+Schwartz seminorm. For $s>0$ their angular-character weighted
+integrals against $|a_\infty|^s\,d^\times a_\infty$ converge in
+that Schwartz space. Indeed each radial integral is bounded by
+\[
+ \int_0^1 t^{2s-1}\,dt+
+       \int_1^\infty t^{2s-1}(1+t)^{-M}\,dt<\infty
+       \quad(M>2s).
+\]
+The same bound holds for every residual derivative and polynomial
+weight. Denote the operators from the first and second Poisson
+polarizations by $\mathcal C_{1,s}$ and $\mathcal C_{0,s}$.
+Their angular character is
+$\prod_\tau(a_\tau/|a_\tau|)^{2\mu_\tau}$, and the compact
+target action has weight $N/2-\mu$. Both operators are chosen
+before the tame character. If $e\ge0$ use
+$\mathcal C_{1,e+1}$; if $e=-k<0$ use
+$\mathcal C_{0,k}$. The finite factors in
+\eqref{eq:ex-finite-mellin}, their reflected counterparts, and
+$|\gamma_R|^2=Q_R^{-1}$ give exactly
+$L_*(e+1)/L_*(e)$ as in \eqref{eq:ex-line-products}.
+
+On the small side the prescribed column is $\Psi_{P\operatorname{pr}_W}$,
+read on transposes at the conjugate chosen places. In an adapted
+source mixed slice its finite function depends only on the retained
+columns. The dual-inclusion identity
+\[
+ (\operatorname{pr}_W)_R=(I_{\bar R})^{\mathsf T}
+\]
+shows this directly in the two conjugate coordinates. Evaluation
+of the removed coordinates gives the integral indicator of the
+slice frame, multiplied by the fixed nonzero vacuum factor, and
+leaves exactly $\Psi_P$ in the residual model. At slice zero the
+real vector is its opposite zero slice and the indicator is one.
+
+Every nonzero rational source-line term is zero. A nonisotropic
+frame is killed by the central average. For a nonzero isotropic
+frame $x$ in the small target, choose a rational complementary
+hyperbolic line and consider the target zero-term functional on
+the residual model. At an arbitrary target point $h$, pull the
+functional back through its Weil action. It is invariant under
+all Heisenberg translations with image in $E h^{-1}x$. The
+residual finite datum is supported on full-row-rank matrices $Z$,
+and therefore $(h^{-1}x)^*Z\ne0$ in the conjugate chosen
+coordinates. These translations act there by modulation through
+this nonzero row.
+Apply Lemma~\ref{f1:lem:sl-vanish} with source frame rank zero:
+before pullback its invariant line is the rational line $Ex$,
+and full row rank is the required finite support condition.
+The lemma allows the arbitrary target point $h$ and gives zero.
+Hence only the zero source-line term remains, with the
+vacuum factor stated in the proposition. The compact radical
+integral may be interchanged with the target integral by the
+full-rank bound. This completes both sides of the plane step.
+\end{proof}
+
+\begin{lemma}[Adapted towers and change of framed space]
+\label{lem:ex-actual-towers}
+All source and target splittings in
+Proposition~\ref{prop:ex-prescribed-core} can be chosen adapted
+before the modulus and tame character. Replacing a framed space by
+another one with the same signatures and standard finite local
+forms changes its theta integrals only by a fixed change of source
+point and character factors of absolute value one. These factors
+are uniform in the real and finite test vectors.
+\end{lemma}
+\begin{proof}
+Start with the fixed canonical hyperbolic-sum model $H_0^d\perp V$.
+Its removal frame is orthonormal at infinity and integral with
+integral inverse at finite places. A permutation matching its signs
+to any prescribed ordering preserves both properties. Successively
+separating the $d$ pairs of hyperbolic columns gives the required
+one-plane splittings. The matrix for a composite splitting is the
+product of these block frame matrices. It remains orthonormal at
+infinity and integral with integral inverse at the finite places.
+This gives adapted source and target splittings simultaneously.
+
+Landherr's local--global theorem \cite[p.~247]{Landherr}, as stated in
+Proposition~\ref{prop:ex-two-tests}, identifies a space with these
+signatures and standard finite local forms with the specified
+rational space. More explicitly, if $J,J_1$ are their rational forms
+and $x,x_1$ their normalized points, choose a rational isometry
+$c$ with $c^*J_1c=J$. Then
+\[
+                 x=c^{-1}x_1k
+\]
+for an adelic unitary point $k$. The isometry and $k$ depend only
+on these framed spaces. For a target change use similarly
+$x_V=c_V^{-1}x_{V_1}k_V$. In rational Hom coordinates the change is
+$Z\mapsto c_V Zc^{-1}$; it carries the rational Hom lattice onto
+the other rational Hom lattice. In normalized coordinates the
+data and the Heisenberg actions depend only on the common signs.
+Their theta kernels therefore obey the exact change-of-point law
+\[
+ \Theta^{W,V}_{A,B}(f)(g,h)
+  =\frac{B(\det k)}{A(\det k_V)}
+       \Theta^{W_1,V_1}_{A,B}(f)(kg,k_Vh),
+\]
+up to the one fixed common theta-normalization phase, which has
+modulus one by \eqref{eq:ex-theta-mean-square}. Left translation
+by $k_V$ identifies the rational target quotients: their rational
+subgroups are conjugate by $k_V$. It preserves the compatible
+quotient Haar measures. The same formula therefore holds after
+target integration, with a unit factor independent of $f$ and $g$.
+For a target change alone there is no source translation. Thus
+each large target can first be replaced by an adapted copy of
+$H_0\perp V$ before applying Proposition~\ref{prop:ex-actual-plane}.
+
+Finally zero slices compose in the stated order. In the tensor
+mixed model restriction in separate variables satisfies
+$(f[0]_{H_0^{d-1}})[0]_{H_0}=f[0]_{H_0^d}$. The partial Fourier
+transform in disjoint dual variables commutes with these successive
+restrictions. This proves the equality first for Schwartz tensors
+and then for all Schwartz vectors by continuity. Permuting the
+hyperbolic columns only permutes these zero variables. The prescribed
+small vector is consequently retained exactly through the tower.
+\end{proof}
+
+\begin{theorem}[Closure for the exchange data]
+\label{thm:ex-actual-closure}
+For the standard determinant data and the plane towers used in
+Proposition~\ref{prop:ex-prescribed-core} and
+Theorems~\ref{thm:ex-ratio}--\ref{thm:ex-nonzero}, the analytic,
+coefficient, top and plane comparisons required there hold. The
+plane formula is used at $u=1$ except in the equal-rank constancy
+argument, where arbitrary $u$ is valid.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:ex-actual-support} verifies the finite support
+condition for the established intrinsic reduction and slice bounds.
+Lemma~\ref{lem:ex-actual-separation} verifies the actual
+equivariant-lift domain and the admissible endpoints in the two
+coefficient comparisons. Proposition~\ref{prop:ex-actual-top}
+proves the matching test and the support vanishing at every other
+real signature, including all residual radical and Levi variables.
+The auxiliary equal-rank pair in that proposition contains a
+hyperbolic plane, so Lemma~\ref{lem:ex-actual-constant} applies.
+The two finite slice characters and the integral target transport
+were computed before Theorem~\ref{thm:ex-top}.
+
+For the all-vector vanishing step the small space is negative
+definite. Its residual source is $Y_1=H_0\perp J_1$, where
+$\operatorname{rk}J_1=2k$ and $J_1$ is positive definite. Thus
+$n=2k+2$, $q_t=1$, and
+$n/2-\mu_\tau=k+1-\mu_\tau<2k+1=n-q_t$ whenever
+$\mu_\tau\ge k\ge1$. Lemma~\ref{lem:ex-actual-negative}
+therefore proves wrong-sign vanishing for all real vectors. At
+the matching sign, if $I^Y_0$ vanishes on every real vector, the
+universal tensor identity \eqref{eq:ex-universal-tensor} kills
+every finite sum of tensor vectors. Such sums are dense in the
+residual Schwartz space and the unfolded functional is continuous;
+it is zero on every vector. This is the all-vector premise used
+by Proposition~\ref{prop:ex-vanishing-descent}.
+
+Proposition~\ref{prop:ex-actual-plane} proves both signed large
+line terms and the exact small zero term. Lemma~\ref{lem:ex-actual-towers}
+supplies the adapted splittings at every step. The inequalities
+$n\ge r$ are preserved during simultaneous removal of one plane
+from source and large target. The negative-excess vanishing
+argument uses analytic continuation and the integer nonvanishing
+of Lemma~\ref{lem:ex-integer-range}, rather than absolute termwise
+integration at a nonpositive exponent. All the frame choices,
+real cone operators and vacuum and measure factors were made from
+the spaces and fixed infinite weight. They are independent of the
+tame modulus and character, as required.
+\end{proof}
+
+\begin{proposition}[A positive equal-rank ratio for every required signature]
+\label{prop:ex-general-positive-ratio}
+Let $W$ have rank $n=2k+2q$ and $q$ negative signs at every infinite
+place, where $k\ge1$ and $\mu_\tau\ge k$. There are a real
+Schwartz vector $z$ for $(H_0\perp W,H_0\perp W)$ and $R_0>0$,
+chosen before the tame character, such that
+\[
+ \frac{|I^{H_0\perp W}_0(z)|^2}{L_*(n/2+1)}=R_0
+\]
+for every split-tame character of the given weight.
+\end{proposition}
+\begin{proof}
+Theorems~\ref{thm:ex-ratio} and \ref{thm:ex-nonzero}, whose
+comparison premises are verified by
+Theorem~\ref{thm:ex-actual-closure}, prove this for
+$Y_1=H_0\perp J_1$ with $J_1$ positive definite of rank $2k$.
+We show that adding one adapted hyperbolic plane multiplies such
+a ratio by a fixed positive number.
+
+Let $Y$ have rank $2d$ and let $Y^+=H_0\perp Y$. For a given
+real vector $v$ on $(Y,Y)$, the positive cone construction supplies
+$v^+$ for $(Y^+,Y^+)$ whose cone integral at $d+1$, tested by
+every lower standard-data theta integral, is a fixed positive
+scalar $B(d+1)$ times that integral on $v$. This is the functional
+identity proved in \eqref{eq:ex-cone-positive}; equality of the
+two Schwartz vectors themselves is not needed. Divide $v^+$ by
+that scalar.
+Proposition~\ref{prop:ex-actual-plane} then gives
+\[
+ \operatorname{CT}I^{Y^+}(v^+)=\kappa_\nu I^Y(v),
+ \qquad |\kappa_\nu|^2=C_0
+                \frac{L_*(d+1)}{L_*(d)},\quad C_0>0,
+\]
+where $C_0$ is independent of the tame character. The upper
+equal-rank integral is constant by
+Lemma~\ref{lem:ex-actual-constant}; its constant term, with
+probability radical measure, is its value. Hence
+\[
+ \frac{|I^{Y^+}_0(v^+)|^2}{L_*(d+1)}
+      =C_0\frac{|I^Y_0(v)|^2}{L_*(d)}.
+\]
+Iterate this identity $q$ times. The resulting space
+$H_0^{q+1}\perp J_1$ has the rank and signatures of $H_0\perp W$
+and the same standard finite local forms. Apply
+Lemma~\ref{lem:ex-actual-towers}. Its fixed source point change
+does not alter a constant equal-rank integral, and its scalar has
+absolute value one. Thus its ratio is the same as the ratio on
+$H_0\perp W$. The product of the $q$ positive constants and the
+positive first ratio is the required $R_0$.
+\end{proof}
+
+\begin{theorem}[Complementary exchange]
+\label{thm:ex-complementary-complete}
+Under the rank, signature and weight conditions at the beginning of
+Section~\ref{sec:exchange}, the complementary exchange identity
+displayed there holds with its stated quantifier order, for every
+matching residue pair. The same nonzero scalar works for every
+choice of partner space characters whose product is
+$\widetilde\nu^{-1}$ in the space-character convention.
+\end{theorem}
+\begin{proof}
+Put $k=n/2-q$. The lower rank inequality gives $k\ge1$, and the
+upper inequality gives $k\le\mu_\tau$. Proposition~\ref{prop:ex-general-positive-ratio}
+supplies $z$ and $R_0>0$ for $Y=H_0\perp W$. The comparison
+premises of Proposition~\ref{prop:ex-prescribed-core} are verified
+by Theorem~\ref{thm:ex-actual-closure}. Apply that proposition with
+the small real vector prescribed, and then apply
+Corollary~\ref{cor:ex-final-reductions}. Since
+$a_1-n/2=e\ge0$, its factor $L_*(a_1-n/2)$ is exactly
+$Q_R^{e^2}\prod_{j=1}^e|L^{C_R}(j,\nu)|^2$.
+\end{proof}
+
+\endgroup
+\endgroup

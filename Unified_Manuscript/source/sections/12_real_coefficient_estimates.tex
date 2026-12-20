@@ -1,0 +1,492 @@
+\section{Real coefficient estimates}\label{sec:real-coefficient-estimates}
+
+\subsection{Initial Hermitian spaces and discrete-series coefficients}\label{det-sec:setting}
+
+\paragraph{Groups.} For signs $\varepsilon=(\varepsilon_1,\dots,\varepsilon_{n_{\mathrm{det}}})\in\{\pm1\}^{n_{\mathrm{det}}}$ put $J=\mathrm{diag}(\varepsilon)$ and $U(J)=\{g\in\mathrm{GL}_{n_{\mathrm{det}}}(\mathbb C):g^*Jg=J\}$. Then $U(J)$ is closed under $g\mapsto g^*$ and $g^{-1}=Jg^*J$, so $\lVert g^{-1}\rVert=\lVert g\rVert\ge1$ for the operator norm. We write $\lVert\cdot\rVert_F$ for the Frobenius norm. $K=U(J)\cap U({n_{\mathrm{det}}})$ is the group of unitary matrices that are block diagonal for $\varepsilon$. For a matrix $g$, $a_g$ denotes its block-diagonal part (the entries $g_{ij}$ with $\varepsilon_i=\varepsilon_j$). Haar measures on $U(J)$ are fixed arbitrarily; every statement below is a ratio or is stated relative to $\mathrm{vol}(B_1)$, where
+\[
+B_\rho=\{h\in U(J):\lVert h-1\rVert\le\rho\}.
+\]
+The Haar probability measure on $K$ is $dk$.
+
+\paragraph{Parameters.} In the local coefficient estimates and the Gaussian calculation only, $L$ denotes an upper bound for the absolute Harish--Chandra coordinates, rather than $\log b$. A parameter is $\lambda\in(\tfrac{{n_{\mathrm{det}}}-1}2+\mathbb Z)^{n_{\mathrm{det}}}$ with distinct entries. Its gap is $\gamma(\lambda)=\min\{\lvert\lambda_i-\lambda_j\rvert:\varepsilon_i\ne\varepsilon_j\}$, with the minimum of the empty set interpreted as $+\infty$ in the definite case. Put $\rho_i=\tfrac12(\#\{j:\lambda_j<\lambda_i\}-\#\{j:\lambda_j>\lambda_i\})$, let $\rho_{c,i}$ be the same count over the $j$ with $\varepsilon_j=\varepsilon_i$, and set $\mu=\lambda+\rho\in\mathbb Z^{n_{\mathrm{det}}}$ and $\Lambda=\mu-2\rho_c$, the lowest $K$-type. If $L\ge\max_i\lvert\lambda_i\rvert$ then $\lvert\mu_i\rvert,\lvert\Lambda_i\rvert\le L+{n_{\mathrm{det}}}$.
+
+\paragraph{Weight minors.} For $S\subset\{1,\dots,{n_{\mathrm{det}}}\}$ let $\Delta_S(Z)=\det(Z_{ij})_{i,j\in S}$, with $\Delta_\emptyset=1$. For $w\in\mathbb Z^{n_{\mathrm{det}}}$ put
+\[
+m_w(Z)=\prod_{\min(0,\min_i w_i)<t\le\max(0,\max_i w_i)}\Delta_{\{i:w_i\ge t\}}(Z)\,(\det Z)^{-[t\le0]},
+\]
+a finite product. On $K$, $m_\Lambda$ is the coefficient of a unit highest-weight vector of the irreducible representation of $K$ of highest weight $\Lambda$, so $\lvert m_\Lambda\rvert\le1$ on $K$; put $c_\Lambda=\int_K\lvert m_\Lambda(k)\rvert^2\,dk>0$.
+
+\paragraph{Flensted-Jensen's function.} For $p,q\in K$ and $z\in U(J)$ positive definite,
+\begin{equation}\label{det-eq:FJ}
+\psi_\lambda(pzq^{-1})=c_\Lambda^{-1}\int_K\frac{m_\Lambda(pu)\,\overline{m_\Lambda(qu)}}{m_{-\mu}(u^*zu)}\,du .
+\end{equation}
+Every $g\in U(J)$ has a polar decomposition $g=kz$ with $k\in K$ and $z$ positive definite in $U(J)$.
+
+\subsection{Decay of the lowest compact-type coefficient}\label{det-sec:A1}
+
+\begin{lemma}\label{det-lem:minors}
+Let $y\in U(J)$ be positive definite.
+\begin{itemize}
+\item[(i)] $\det y=1$, and $\Delta_S(y)=\Delta_{S^c}(y)\ge1$ for every $S$.
+\item[(ii)] Let $B_1,\dots,B_s$ be consecutive intervals partitioning an ordering of the indices, each of constant sign, and $T_j=B_1\cup\dots\cup B_j$. Then $\prod_{j=1}^{s-1}\Delta_{T_j}(y)^2\ge\det(a_y)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) $\det y>0$ and $\lvert\det y\rvert=1$. Jacobi's complementary-minor identity gives $\Delta_{S^c}(y^{-1})=\Delta_S(y)/\det y$, and $y^{-1}=Jy^*J=JyJ$ has the same principal minors as $y$. Fischer's inequality $\det y\le\Delta_S(y)\Delta_{S^c}(y)=\Delta_S(y)^2$ gives $\Delta_S(y)\ge1$.
+
+(ii) Put $U_j=B_j\cup\dots\cup B_s$, so $T_j^c=U_{j+1}$, $T_j\cup U_j$ is everything and $T_j\cap U_j=B_j$. By (i), $\Delta_{T_j}^2=\Delta_{T_j}\Delta_{U_{j+1}}$, so
+\[
+\prod_{j=1}^{s-1}\Delta_{T_j}^2=\Delta_{T_1}\Bigl(\prod_{j=2}^{s-1}\Delta_{T_j}\Delta_{U_j}\Bigr)\Delta_{U_s}\ge\prod_{j=1}^s\Delta_{B_j},
+\]
+by the Koteljanskii inequality $\Delta_{S\cup T}\Delta_{S\cap T}\le\Delta_S\Delta_T$ for positive definite matrices \cite[Theorem~7.8.9]{HJ13} and $T_1=B_1$, $U_s=B_s$. The same inequality with disjoint sets (Fischer) gives $\prod_{B_j\subset P}\Delta_{B_j}\ge\Delta_P(y)$ for the set $P$ of positive indices and likewise for the negative ones, and $\Delta_P(y)\Delta_N(y)=\det(a_y)$.
+\end{proof}
+
+\begin{proposition}[Coefficient decay]\label{det-prop:A1}
+Let $\lambda$ be a parameter with $\gamma(\lambda)\ge c\ge0$. For every $g\in U(J)$,
+\[
+\lvert\psi_\lambda(g)\rvert^2\,\lvert\det a_g\rvert^{c}\le1 .
+\]
+Consequently $\lvert\psi_\lambda(g)\rvert\le(2/\lVert g\rVert)^{c}$, $\lvert\psi_\lambda(g)\rvert^4\le(1+\lVert g-a_g\rVert_F^2)^{-c}$, and $\lvert\psi_\lambda\rvert\le1$.
+\end{proposition}
+
+\begin{proof}
+Write $g=kz$ with $k\in K$, $z$ positive definite. Since $k$ is block diagonal, $a_g=ka_z$ and $\lvert\det a_g\rvert=\det a_z$. For $u\in K$ put $y=u^*zu$, positive definite in $U(J)$ with $a_y=u^*a_zu$, so $\det a_y=\det a_z$. Order the indices by increasing $\mu$, and write $[k]$ for the first $k$. Since $\det y=1$,
+\[
+m_{-\mu}(y)=\prod_{k=1}^{{n_{\mathrm{det}}}-1}\Delta_{[k]}(y)^{d_k},\qquad d_k=\mu_{(k+1)}-\mu_{(k)}=\lambda_{(k+1)}-\lambda_{(k)}+1 ,
+\]
+because $\{i:-\mu_i\ge t\}=\{i:\mu_i\le-t\}$ runs through the sets $[k]$, each $d_k$ times, and $\rho$ increases by exactly $1$ between consecutive indices. If consecutive indices $(k),(k+1)$ have different signs then $d_k\ge\gamma(\lambda)+1\ge c$. Let $C$ be the set of such $k$; the maximal runs of constant sign are blocks as in Lemma~\ref{det-lem:minors}(ii), with $T_j=[k]$ for $k\in C$. Since every $\Delta_{[k]}(y)\ge1$,
+\[
+m_{-\mu}(y)\ge\prod_{k\in C}\Delta_{[k]}(y)^{c}\ge\det(a_y)^{c/2}=\det(a_z)^{c/2}.
+\]
+In \eqref{det-eq:FJ} with $p=k$, $q=1$, bound $\lvert m_\Lambda(ku)\overline{m_\Lambda(u)}\rvert\le\tfrac12(\lvert m_\Lambda(ku)\rvert^2+\lvert m_\Lambda(u)\rvert^2)$; both integrate to $c_\Lambda$ by invariance of $du$. Hence $\lvert\psi_\lambda(g)\rvert\le\det(a_z)^{-c/2}$.
+
+For the consequences, use the Cartan decomposition $g=k_1a_tk_2$, where $a_t$ acts by $\begin{psmallmatrix}\cosh t_i&\sinh t_i\\\sinh t_i&\cosh t_i\end{psmallmatrix}$ on $r$ pairs of indices of opposite sign and trivially elsewhere. Then $\lvert\det a_g\rvert=\prod_i\cosh^2t_i\ge\cosh^2t_{\max}\ge e^{2t_{\max}}/4=\lVert g\rVert^2/4$. Also, writing $g=\begin{psmallmatrix}A&B\\C&D\end{psmallmatrix}$ by sign, $g^*Jg=J$ gives $A^*A=1+C^*C$ and $D^*D=1+B^*B$, so $a_g^*a_g=1+(g-a_g)^*(g-a_g)$ and $\lvert\det a_g\rvert^2\ge1+\lVert g-a_g\rVert_F^2$. Finally $c=0$ gives $\lvert\psi_\lambda\rvert\le1$.
+\end{proof}
+
+\subsection{Volume and integral estimates}\label{det-sec:measure}
+
+Here $U(J)$ has rank ${n_{\mathrm{det}}}$ and sits in $M_{n_{\mathrm{det}}}(\mathbb C)\cong\mathbb R^{2{n_{\mathrm{det}}}^2}$. A ball of radius $R$ in a norm on $\mathbb R^d$ is covered by at most $(1+2R/\epsilon)^d$ balls of radius $\epsilon$ centred in it.
+
+\begin{lemma}[Covering]\label{det-lem:cover}
+For $R\ge1$, $\mathrm{vol}\{h:\lVert h\rVert\le R\}\le(1+4R^2)^{2{n_{\mathrm{det}}}^2}\mathrm{vol}(B_1)$. For $0<\rho\le1$, $\mathrm{vol}(B_1)\le(1+16/\rho)^{2{n_{\mathrm{det}}}^2}\mathrm{vol}(B_\rho)$.
+\end{lemma}
+
+\begin{proof}
+Cover $\{\lVert h\rVert\le R\}\subset M_{n_{\mathrm{det}}}(\mathbb C)$ by $(1+4R^2)^{2{n_{\mathrm{det}}}^2}$ operator-norm balls of radius $1/(2R)$. If such a ball meets $U(J)$ at $h_0$, every $h\in U(J)$ in it has $\lVert h_0^{-1}h-1\rVert\le\lVert h_0^{-1}\rVert\cdot2\cdot\frac1{2R}\le1$, so $h\in h_0B_1$. The second claim is the same with $\{\lVert h\rVert\le2\}\supset B_1$ and balls of radius $\rho/4$.
+\end{proof}
+
+\begin{lemma}[Uniform decay integral]\label{det-lem:decayint}
+Let $H=U(J)$ of rank ${n_{\mathrm{det}}}$ embed in $G=U(J\oplus J')$ by $h\mapsto h\oplus1$, and let $c\ge8{n_{\mathrm{det}}}^2+1$. For every $y\in G$,
+\[
+\int_H\Bigl(\frac2{\lVert(h\oplus1)y\rVert}\Bigr)^c dh\le16^c\,\mathrm{vol}_H(B_1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E_R=\{h:\lVert(h\oplus1)y\rVert\le R\}$. If $h,h_1\in E_R$ then $\lVert hh_1^{-1}\rVert\le\lVert(h\oplus1)y\rVert\,\lVert((h_1\oplus1)y)^{-1}\rVert\le R^2$, since inverses in $G$ have the same norm. So $E_R\subset\{\lVert h'\rVert\le R^2\}h_1$ and, $H$ being unimodular, $\mathrm{vol}(E_R)\le(1+4R^4)^{2{n_{\mathrm{det}}}^2}\mathrm{vol}(B_1)$ by Lemma~\ref{det-lem:cover}. Since $\lVert(h\oplus1)y\rVert\ge1$, splitting into the layers $2^k\le\lVert\cdot\rVert<2^{k+1}$ gives
+\[
+\int\le\mathrm{vol}(B_1)\sum_{k=0}^\infty2^{c(1-k)}(1+4\cdot16^{k+1})^{2{n_{\mathrm{det}}}^2}\le\mathrm{vol}(B_1)\,2^{c+14{n_{\mathrm{det}}}^2}\sum_{k=0}^\infty2^{k(8{n_{\mathrm{det}}}^2-c)}\le16^c\,\mathrm{vol}(B_1).
+\]
+\end{proof}
+
+\paragraph{Gaussian shape near the identity}
+
+\begin{lemma}[Gaussian shape]\label{det-lem:G}
+Let $\lambda$ be a parameter on $U(J)$ of rank ${n_{\mathrm{det}}}$, with $\gamma(\lambda)>2{n_{\mathrm{det}}}$ and $\lvert\lambda_i\rvert\le L$. Let $T\ge\max(1,{n_{\mathrm{det}}}^2,{n_{\mathrm{det}}}^2\log({n_{\mathrm{det}}}+L+1))$, and let $g\in U(J)$ with $\lVert g-1\rVert_F\le\delta$, $10^{12}\delta T\le1$. Then there is $\kappa_g\in[0,1]$ with
+\[
+\Bigl\lvert\psi_\lambda(g)\,e^{-\mathrm{tr}(\Lambda\log g)}-\kappa_g\Bigr\rvert\le\frac{\kappa_g}{10}+e^{-100T}.
+\]
+\end{lemma}
+
+Section~\ref{det-sec:Gproof} proves this lemma.
+\subsection{The local Gaussian calculation}\label{det-sec:Gproof}
+
+We prove Lemma~\ref{det-lem:G}. Throughout, $\lVert\cdot\rVert$ is the Frobenius norm and $\lVert\cdot\rVert_{\mathrm{op}}$ the operator norm. We use $\lvert\mathrm{tr}(MN)\rvert\le\lVert M\rVert\lVert N\rVert$ and $\lVert MN\rVert\le\lVert M\rVert_{\mathrm{op}}\lVert N\rVert$. For $\lVert X\rVert_{\mathrm{op}}<1$ put $\log(1+X)=\int_0^1(1+sX)^{-1}X\,ds=\sum_{j\ge1}(-1)^{j+1}X^j/j$. Then $e^{\log(1+X)}=1+X$, $\det(1+X)=e^{\mathrm{tr}\log(1+X)}$, $\log(1+\omega^{-1}X\omega)=\omega^{-1}\log(1+X)\omega$, and $\lVert\log(1+X)\rVert\le2\lVert X\rVert$ when $\lVert X\rVert_{\mathrm{op}}\le\frac12$. A matrix $x$ is accretive if $x+x^*$ is positive definite. Every principal submatrix of an accretive matrix is accretive, hence invertible, and $\lVert x-1\rVert_{\mathrm{op}}<1$ implies that $x$ is accretive.
+
+\paragraph{Equivariance of weight minors}
+
+Let $K_{\mathbb C}$ be the group of invertible block-diagonal matrices. Order the indices of each block by $\lambda$. Let $B^+\subset K_{\mathbb C}$ be the subgroup of matrices $b$ with $b_{ij}=0$ unless $i=j$ or ($\varepsilon_i=\varepsilon_j$ and $\lambda_i>\lambda_j$), and $B^-=(B^+)^{\mathsf T}$. Let $N^\pm\subset B^\pm$ be the unipotent elements, $\mathfrak n^\pm$ their Lie algebras, and $\mathfrak t$ the diagonal matrices. For $b\in B^\pm$ put $\chi_w(b)=\prod_ib_{ii}^{w_i}$.
+
+\begin{lemma}\label{det-lem:equiv}
+\begin{itemize}
+\item[(i)] $m_w(Z^{\mathsf T})=m_w(Z)$. If $b_{ij}=0$ whenever $w_i<w_j$, then $m_w(Zb)=m_w(Z)\chi_w(b)$. If $b_{ij}=0$ whenever $w_i>w_j$, then $m_w(bZ)=\chi_w(b)m_w(Z)$.
+\item[(ii)] Within each block, $\Lambda$ is weakly increasing and $\mu$ strictly increasing in $\lambda$.
+\item[(iii)] $m_\Lambda(Zb)=m_\Lambda(Z)\chi_\Lambda(b)$ for $b\in B^+$, $m_\Lambda(bZ)=\chi_\Lambda(b)m_\Lambda(Z)$ for $b\in B^-$, $m_{-\mu}(bZ)=\chi_{-\mu}(b)m_{-\mu}(Z)$ for $b\in B^+$, and $m_{-\mu}(Zb)=m_{-\mu}(Z)\chi_{-\mu}(b)$ for $b\in B^-$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Principal minors are invariant under transposition. For $S=\{i:w_i\ge t\}$, $(Zb)_{SS}=Z_{SS}b_{SS}+Z_{S,S^c}b_{S^c,S}$, and $b_{S^c,S}=0$ under the hypothesis, so $\Delta_S(Zb)=\Delta_S(Z)\prod_{i\in S}b_{ii}$. Multiplying over $t$, the exponent of $b_{ii}$ is $\#\{t:t\le w_i\}-\#\{t:t\le0\}=w_i$. The left case is the same with $(bZ)_{SS}=b_{SS}Z_{SS}+b_{S,S^c}Z_{S^c,S}$.
+
+(ii) Let $\lambda_i>\lambda_j$ in one block, with $s$ indices strictly between them in the $\lambda$-order, $s_c$ of them in the block. Then $\rho_i-\rho_j=s+1$, $\rho_{c,i}-\rho_{c,j}=s_c+1$, and $\lambda_i-\lambda_j\ge s+1$. So $\mu_i-\mu_j\ge2s+2>0$ and $\Lambda_i-\Lambda_j\ge2(s-s_c)\ge0$.
+
+(iii) follows from (i) and (ii).
+\end{proof}
+
+\paragraph{The holomorphic shift}
+
+For $k_1,k_2\in K_{\mathbb C}$ and $x$ accretive put
+\[
+\Psi(k_1,x,k_2)=c_\Lambda^{-1}\int_K\frac{m_\Lambda(k_1u)\,m_\Lambda(u^*k_2)}{m_{-\mu}(u^*xu)}\,du ,
+\]
+which is holomorphic in $(k_1,x,k_2)$. Since $m_\Lambda$ has integer coefficients and is invariant under transposition, $m_\Lambda(u^*q^{*})=\overline{m_\Lambda(qu)}$ for $q\in K$. So \eqref{det-eq:FJ} reads
+\begin{equation}\label{det-eq:FJPsi}
+\psi_\lambda(k_1zk_2)=\Psi(k_1,z,k_2)\qquad(k_1,k_2\in K,\ z\in U(J)\text{ positive definite}).
+\end{equation}
+Substituting $v=\bar u$ (an automorphism of $K$ that preserves $du$) gives $\Psi(k_1,x,k_2)=\Psi(k_2^{\mathsf T},x^{\mathsf T},k_1^{\mathsf T})$.
+
+\begin{lemma}[Shift invariance]\label{det-lem:shift}
+Let $a:[0,1]\to K_{\mathbb C}$ be a smooth path with $a_s^{-1}x$ accretive for all $s$. Then $\Psi(k_1a_1,a_1^{-1}x,k_2)=\Psi(k_1a_0,a_0^{-1}x,k_2)$.
+\end{lemma}
+
+\begin{proof}
+The function $\Theta(a)=\Psi(k_1a,a^{-1}x,k_2)$ is holomorphic on the open set of $a$ with $a^{-1}x$ accretive. It suffices to show that its derivative in the direction $aY$ vanishes for $Y\in\mathfrak k$, the anti-Hermitian block-diagonal matrices, because $\mathfrak k\otimes\mathbb C$ is the Lie algebra of $K_{\mathbb C}$ and the derivative is complex linear. Substituting $u=e^{-tY}w$,
+\[
+\Theta(ae^{tY})=c_\Lambda^{-1}\int_K\frac{m_\Lambda(k_1aw)\,m_\Lambda(e^{tY_w}w^*k_2)}{m_{-\mu}(W e^{-tY_w})}\,dw,\qquad Y_w=w^*Yw,\quad W=w^*a^{-1}xw .
+\]
+For holomorphic $f$ write $L_Nf(M)=\frac d{dt}f(e^{tN}M)|_0$ and $R_Nf(M)=\frac d{dt}f(Me^{tN})|_0$, complex linear in $N$. Decompose $Y_w=N_++D+N_-$ with $N_\pm\in\mathfrak n^\pm$ and $D\in\mathfrak t$. By Lemma~\ref{det-lem:equiv}(iii), $L_{N_-}m_\Lambda=0$, $L_Dm_\Lambda=\mathrm{tr}(\Lambda D)m_\Lambda$, $R_{N_-}m_{-\mu}=0$ and $R_Dm_{-\mu}=-\mathrm{tr}(\mu D)m_{-\mu}$. Hence
+\begin{multline*}
+\frac d{dt}\Theta(ae^{tY})\Big|_0=c_\Lambda^{-1}\int_Km_\Lambda(k_1aw)\Bigl[\frac{L_{N_+}m_\Lambda(w^*k_2)}{m_{-\mu}(W)}+\frac{m_\Lambda(w^*k_2)R_{N_+}m_{-\mu}(W)}{m_{-\mu}(W)^2}\Bigr]dw\\
++c_\Lambda^{-1}\int_K\mathrm{tr}\bigl((\Lambda-\mu)D\bigr)\mathcal G\,dw ,
+\end{multline*}
+where $\mathcal G(w)=m_\Lambda(k_1aw)m_\Lambda(w^*k_2)/m_{-\mu}(w^*a^{-1}xw)$ and $N_+,D$ depend on $w$.
+
+For $X\in\mathfrak k$ let $V_X\mathcal G(w)=\frac d{ds}\mathcal G(we^{sX})|_0$. Since $(we^{sX})^*=e^{-sX}w^*$,
+\begin{multline*}
+V_X\mathcal G=\frac{R_Xm_\Lambda(k_1aw)\,m_\Lambda(w^*k_2)}{m_{-\mu}(W)}-\frac{m_\Lambda(k_1aw)L_Xm_\Lambda(w^*k_2)}{m_{-\mu}(W)}\\
+-\frac{m_\Lambda(k_1aw)m_\Lambda(w^*k_2)\bigl(R_Xm_{-\mu}(W)-L_Xm_{-\mu}(W)\bigr)}{m_{-\mu}(W)^2},
+\end{multline*}
+which is complex linear in $X$, so it defines $V_N\mathcal G$ for $N\in\mathfrak k\otimes\mathbb C$. By Lemma~\ref{det-lem:equiv}(iii), $R_{N_+}m_\Lambda=0$ and $L_{N_+}m_{-\mu}=0$, so the bracket above equals $-V_{N_+(w)}\mathcal G(w)/m_\Lambda(k_1aw)$.
+
+Let $(Z_\alpha)$ be a basis of $\mathfrak k$ orthonormal for $\langle A,B\rangle=-\mathrm{tr}(AB)$, extended bilinearly to $\mathfrak k\otimes\mathbb C$, and write $N_+(w)=\sum_\alpha\varphi_\alpha(w)Z_\alpha$ with $\varphi_\alpha=\langle N_+(w),Z_\alpha\rangle$. Right invariance of $dw$ gives $\int_KV_{Z_\alpha}F\,dw=0$ for smooth $F$, so
+\[
+\int_KV_{N_+(w)}\mathcal G\,dw=-\int_K\mathcal G\sum_\alpha V_{Z_\alpha}\varphi_\alpha\,dw .
+\]
+Since $Y_{we^{sZ}}=e^{-sZ}Y_we^{sZ}$, $V_{Z}\varphi_\alpha=\langle\pi_+[Y_w,Z],Z_\alpha\rangle$, where $\pi_+$ is the projection onto $\mathfrak n^+$ along $\mathfrak t\oplus\mathfrak n^-$. So $\sum_\alpha V_{Z_\alpha}\varphi_\alpha=\mathrm{tr}(\pi_+\circ\mathrm{ad}\,Y_w)$. In the basis of matrix units, the coefficient of $E_{ij}$ in $[Y_w,E_{ij}]$ is $D_i-D_j$, so
+\[
+\mathrm{tr}(\pi_+\circ\mathrm{ad}\,Y_w)=\sum_{\varepsilon_i=\varepsilon_j,\ \lambda_i>\lambda_j}(D_i-D_j)=\mathrm{tr}(2\rho_cD).
+\]
+Altogether the derivative is $c_\Lambda^{-1}\int_K\mathcal G\,\mathrm{tr}((2\rho_c+\Lambda-\mu)D)\,dw=0$, since $\Lambda=\mu-2\rho_c$.
+\end{proof}
+
+\begin{proposition}[Shifted formula]\label{det-prop:shift}
+Let $\gamma(\lambda)>2{n_{\mathrm{det}}}$ and $g\in U(J)$ with $X=g-1$, $\lVert X\rVert\le\frac1{16}$. Let $u$ (resp.\ $r$) keep the entries $X_{ij}$ with $\varepsilon_i=\varepsilon_j$ and $\lambda_i<\lambda_j$ (resp.\ $\lambda_i>\lambda_j$), and zero elsewhere. Put $y=(1-u)g(1-r)$. Then
+\[
+\psi_\lambda(g)=c_\Lambda^{-1}\int_K\frac{\lvert m_\Lambda(k)\rvert^2}{m_{-\mu}(k^*yk)}\,dk .
+\]
+\end{proposition}
+
+\begin{proof}
+Every matrix below lies within operator distance $\frac12$ of $1$, hence is accretive. Write $g=e^Az$ with $A\in\mathfrak k$ small and $z$ positive definite (polar decomposition). By \eqref{det-eq:FJPsi}, $\psi_\lambda(g)=\Psi(e^A,z,1)$, and Lemma~\ref{det-lem:shift} along $a_s=e^{-sA}$ gives $\Psi(1,g,1)$. Along $a_s=(1-su)^{-1}$ it gives $\Psi((1-u)^{-1},(1-u)g,1)=\Psi(1,g,1)$; since $(1-u)^{-1}\in N^-$, Lemma~\ref{det-lem:equiv}(iii) gives $\Psi(1,(1-u)g,1)=\Psi(1,g,1)$. Put $x=(1-u)g$. By transposition $\Psi(1,x(1-r),1)=\Psi(1,(1-r)^{\mathsf T}x^{\mathsf T},1)$, and $(1-r)^{\mathsf T}\in N^-$, so the same argument gives $\Psi(1,x^{\mathsf T},1)=\Psi(1,x,1)$. Finally $m_\Lambda(u^*)=\overline{m_\Lambda(u)}$.
+\end{proof}
+
+\paragraph{A determinant expansion}
+
+\begin{lemma}\label{det-lem:DC}
+Let $P,Q$ be orthogonal projections and $X,Y$ matrices with $\lVert X\rVert\le\delta\le\frac14$, $\mathrm{tr}([P,Q]Y)=0$, $\lVert[P,X]-Y\rVert\le\delta c$, $\lVert Y\rVert\le c$ and $\lVert Q-P\rVert\le c$. Then
+\[
+\det(1+PX)=\exp\bigl(\mathrm{tr}(Q\log(1+X))-\tfrac14\mathrm{tr}(Y^2)+\varrho\bigr),\qquad\lvert\varrho\rvert\le20\,\delta c^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $V_s=(1+sPX)^{-1}$, $W_s=(1+sX)^{-1}$ and $D=Q-P$. Since $\frac d{ds}\log\det(1+sPX)=\mathrm{tr}(V_sPX)$ and $\frac d{ds}\mathrm{tr}(Q\log(1+sX))=\mathrm{tr}(QW_sX)$, the claim holds with
+\[
+\varrho=\int_0^1\Bigl[\mathrm{tr}(V_sPX)-\mathrm{tr}(PW_sX)-\mathrm{tr}(DW_sX)+\tfrac s2\mathrm{tr}(Y^2)\Bigr]ds .
+\]
+Use blocks for $P=\mathrm{diag}(1,0)$, with $R=(1+sX_{22})^{-1}$. Then $\mathrm{tr}(V_sPX)=\mathrm{tr}((1+sX_{11})^{-1}X_{11})$, and by Schur complements $W_{11}=(1+sX_{11}-s^2X_{12}RX_{21})^{-1}$, $W_{12}=-sW_{11}X_{12}R$ and $W_{21}=-sRX_{21}W_{11}$. With $\lVert R-1\rVert_{\mathrm{op}}\le\frac43\delta$ and $\lVert W_{11}-1\rVert_{\mathrm{op}}\le2\delta$,
+\begin{align*}
+\mathrm{tr}(V_sPX)-\mathrm{tr}(PW_sX)&=s\,\mathrm{tr}(W_{11}X_{12}RX_{21})-s^2\mathrm{tr}\bigl((1+sX_{11})^{-1}X_{12}RX_{21}W_{11}X_{11}\bigr)\\
+&=s\,\mathrm{tr}(X_{12}X_{21})+e_1 ,
+\end{align*}
+with $\lvert e_1\rvert\le8\delta\lVert X_{12}\rVert\lVert X_{21}\rVert\le4\delta\lVert[P,X]\rVert^2$. Since $[P,X]=\begin{psmallmatrix}0&X_{12}\\-X_{21}&0\end{psmallmatrix}$, $s\,\mathrm{tr}(X_{12}X_{21})=-\frac s2\mathrm{tr}([P,X]^2)$. Then
+\[
+\bigl\lvert\tfrac s2\bigl(\mathrm{tr}(Y^2)-\mathrm{tr}([P,X]^2)\bigr)\bigr\rvert=\tfrac s2\bigl\lvert\mathrm{tr}\bigl((Y-[P,X])(Y+[P,X])\bigr)\bigr\rvert\le1.2\,\delta c^2 .
+\]
+From $Q^2=Q$ we get $PDP=-PD^2P$ and $(1-P)D(1-P)=(1-P)D^2(1-P)$, so $\lVert D_{11}\rVert+\lVert D_{22}\rVert\le\sqrt2c^2$. With $\lVert W_sX\rVert\le\frac43\delta$ the diagonal blocks give $\lvert\mathrm{tr}(D_{11}(W_sX)_{11})+\mathrm{tr}(D_{22}(W_sX)_{22})\rvert\le1.9\,\delta c^2$. For the off-diagonal blocks, $W_sX=X-sXW_sX$, and
+\[
+\mathrm{tr}(D_{12}X_{21})+\mathrm{tr}(D_{21}X_{12})=-\mathrm{tr}([P,D][P,X])=-\mathrm{tr}\bigl([P,D]([P,X]-Y)\bigr),
+\]
+because $\mathrm{tr}([P,D]Y)=\mathrm{tr}([P,Q]Y)=0$; this is at most $\delta c^2$. From $(XW_sX)_{21}=X_{21}(W_sX)_{11}+X_{22}(W_sX)_{21}$ and $\lVert(W_sX)_{21}\rVert\le2\lVert X_{21}\rVert$ we get $\lVert(XW_sX)_{21}\rVert\le4\delta\lVert X_{21}\rVert$, and likewise for the $(1,2)$ block. So the remaining terms are at most $4\delta\lVert D\rVert\lVert[P,X]\rVert\le5\delta c^2$, using $\lVert[P,X]\rVert\le\frac54c$. The sum of the bounds is at most $20\delta c^2$.
+\end{proof}
+
+\paragraph{Principal minors at the shifted point}
+
+\begin{lemma}\label{det-lem:minorexp}
+In the setting of Proposition~\ref{det-prop:shift} let $\lVert X\rVert\le\delta$ with $\delta\le\frac1{16}$ and ${n_{\mathrm{det}}}\delta\le\frac1{100}$, let $S$ be a set of indices with $\lambda_i<\lambda_j$ for all $i\in S$, $j\notin S$, and let $P$ be the coordinate projection onto $S$. For every $k\in K$,
+\[
+\Delta_S(k^*yk)=\exp\bigl(\mathrm{tr}(P\log g)+\tfrac14\lVert[P,X]\rVert^2+\varrho\bigr),\qquad\lvert\varrho\rvert\le1000\,\delta\bigl(\lVert[P,X]\rVert^2+\lVert[P,k]\rVert^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $m=y-1=X-u-r-uX-Xr+ur+uXr$, so $\lVert m\rVert\le4\delta$. Put $A=[P,X]$, $B=[P,u]$, $C=[P,r]$. Since $[P,\cdot]$ multiplies entries, $B+C=A_{\mathrm i}$ is the block-diagonal part of $A$, $A_{\mathrm o}=A-B-C$ is its off-block part, and $\lVert B\rVert,\lVert C\rVert\le\lVert A\rVert$. Expanding the commutators of the products in $m$ gives $\lVert[P,m]-A_{\mathrm o}\rVert\le7\delta\lVert A\rVert$.
+
+The complement $T=S^c$ satisfies $\lambda_i>\lambda_j$ for $i\in T$, $j\notin T$. Since $u_{ij}\ne0$ only if $\lambda_i<\lambda_j$ and $r_{ij}\ne0$ only if $\lambda_i>\lambda_j$, we get $(1-u)_{T,T^c}=0$ and $(1-r)_{T^c,T}=0$, so $\Delta_T(y)=\Delta_T(g)$. Also $\det y=\det g$. Lemma~\ref{det-lem:DC} with the projection $1-P$ in both places gives
+\[
+\Delta_T(g)=e^{\mathrm{tr}((1-P)\log g)-\frac14\mathrm{tr}(A^2)+x_1},\qquad\Delta_T(y)=e^{\mathrm{tr}((1-P)\log y)-\frac14\mathrm{tr}(A_{\mathrm o}^2)+x_2},
+\]
+with $(\delta,c,Y)=(\delta,\lVert A\rVert,-A)$ and $(4\delta,2\lVert A\rVert,-A_{\mathrm o})$, so $\lvert x_1\rvert\le20\delta\lVert A\rVert^2$ and $\lvert x_2\rvert\le320\delta\lVert A\rVert^2$. Every exponent here has absolute value below $\pi$, because $\lvert\mathrm{tr}\,M\rvert\le\sqrt {n_{\mathrm{det}}}\lVert M\rVert$ and ${n_{\mathrm{det}}}\delta\le\frac1{100}$, so equal exponentials have equal exponents. With $\mathrm{tr}\log y=\mathrm{tr}\log g$ this gives
+\[
+\mathrm{tr}(P\log y)=\mathrm{tr}(P\log g)+\tfrac14\mathrm{tr}(A^2)-\tfrac14\mathrm{tr}(A_{\mathrm o}^2)+x_2-x_1 .
+\]
+Next, $\Delta_S(k^*yk)=\det(1+Pk^*mk)=\det(1+Q_km)$ with $Q_k=kPk^*$. Apply Lemma~\ref{det-lem:DC} with $(P,Q)=(Q_k,P)$, $X=m$, $Y=A_{\mathrm o}$, $4\delta$ and $c=2(\lVert A\rVert+\lVert[P,k]\rVert)$. The hypotheses hold: $[Q_k,P]$ is block diagonal and $A_{\mathrm o}$ is off-block, so $\mathrm{tr}([Q_k,P]A_{\mathrm o})=0$; $\lVert Q_k-P\rVert=\lVert[k,P]\rVert$; and $\lVert[Q_k,m]-A_{\mathrm o}\rVert\le2\lVert[k,P]\rVert\cdot4\delta+7\delta\lVert A\rVert\le4\delta c$. So $\Delta_S(k^*yk)=\exp(\mathrm{tr}(P\log y)-\frac14\mathrm{tr}(A_{\mathrm o}^2)+x_3)$ with $\lvert x_3\rvert\le640\delta(\lVert A\rVert^2+\lVert[P,k]\rVert^2)$. Combining, and using $\mathrm{tr}(A_{\mathrm i}A_{\mathrm o})=0$,
+\[
+\Delta_S(k^*yk)=\exp\bigl(\mathrm{tr}(P\log g)+\tfrac14\mathrm{tr}(A_{\mathrm i}^2)-\tfrac14\mathrm{tr}(A_{\mathrm o}^2)+x_2-x_1+x_3\bigr).
+\]
+Finally, $g^*Jg=J$ gives $X+JX^*J=-JX^*JX$. On the diagonal blocks $JX^*J$ agrees with $X^*$, and off them with $-X^*$. Hence $\lVert A_{\mathrm i}-A_{\mathrm i}^*\rVert\le2\delta\lVert A\rVert$ and $\lVert A_{\mathrm o}+A_{\mathrm o}^*\rVert\le2\delta\lVert A\rVert$, which give $\lvert\mathrm{tr}(A_{\mathrm i}^2)-\lVert A_{\mathrm i}\rVert^2\rvert\le2\delta\lVert A\rVert^2$ and $\lvert\mathrm{tr}(A_{\mathrm o}^2)+\lVert A_{\mathrm o}\rVert^2\rvert\le2\delta\lVert A\rVert^2$. Since $\lVert A_{\mathrm i}\rVert^2+\lVert A_{\mathrm o}\rVert^2=\lVert A\rVert^2$, the exponent is $\mathrm{tr}(P\log g)+\frac14\lVert A\rVert^2+\varrho$ with $\lvert\varrho\rvert\le(20+320+640+1)\delta(\lVert A\rVert^2+\lVert[P,k]\rVert^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{det-lem:G}]
+
+Let $\lVert X\rVert\le\delta$ with $10^{12}\delta T\le1$, so $\delta\le10^{-12}$ and ${n_{\mathrm{det}}}^2\delta\le10^{-12}$. The sets $S_t=\{i:-\mu_i\ge t\}$ are of the kind in Lemma~\ref{det-lem:minorexp}, by Lemma~\ref{det-lem:equiv}(ii). Each $i$ lies in $S_t$ for $t\le-\mu_i$, and exactly one of $i,j$ lies in $S_t$ for $\lvert\mu_i-\mu_j\rvert$ values of $t$. Multiplying Lemma~\ref{det-lem:minorexp} over $t$ gives
+\[
+\frac1{m_{-\mu}(k^*yk)}=\exp\bigl(\mathrm{tr}(\mathrm{diag}(\mu)\log g)-q-\varrho_k\bigr),\qquad q=\tfrac14\sum_{i,j}\lvert\mu_i-\mu_j\rvert\lvert X_{ij}\rvert^2\ge0,
+\]
+with $\lvert\varrho_k\rvert\le1000\delta(4q+G'_k)$ and $G'_k=\sum_{i,j}\lvert\mu_i-\mu_j\rvert\lvert k_{ij}\rvert^2$. Write $\mathrm{diag}(\mu)=\mathrm{diag}(\Lambda)+\mathrm{diag}(2\rho_c)$ and $\sigma=\mathrm{tr}(\mathrm{diag}(2\rho_c)\log g)$; then $\lvert\sigma\rvert\le {n_{\mathrm{det}}}\cdot\sqrt {n_{\mathrm{det}}}\cdot2\delta\le2\cdot10^{-12}$. Put $G_k=\sum_{i,j}\lvert\Lambda_i-\Lambda_j\rvert\lvert k_{ij}\rvert^2$. Since $k$ is block diagonal and $\lvert\mu_i-\mu_j\rvert\le\lvert\Lambda_i-\Lambda_j\rvert+2{n_{\mathrm{det}}}$ within a block, $G'_k\le G_k+2{n_{\mathrm{det}}}^2$.
+
+For $k\in K$ and the sets $S'_t=\{i:\Lambda_i\ge t\}$ with projections $P'_t$, unitarity gives $\lvert\Delta_{S'_t}(k)\rvert^2=\det(1-P'_tk^*(1-P'_t)kP'_t)\le\exp(-\lVert(1-P'_t)kP'_t\rVert^2)=\exp(-\frac12\lVert[P'_t,k]\rVert^2)$. Since $\lvert\det k\rvert=1$, $\lvert m_\Lambda(k)\rvert^2\le e^{-G_k/2}$. By Schur orthogonality and Weyl's dimension formula, $c_\Lambda=1/\dim\tau_\Lambda\ge(2L+2{n_{\mathrm{det}}}+1)^{-{n_{\mathrm{det}}}^2/2}\ge e^{-T}$.
+
+Put $\kappa_g=e^{-q}\in(0,1]$. By Proposition~\ref{det-prop:shift},
+\[
+\psi_\lambda(g)e^{-\mathrm{tr}(\Lambda\log g)}-\kappa_g=\kappa_g\,c_\Lambda^{-1}\int_K\lvert m_\Lambda(k)\rvert^2\bigl(e^{\sigma-\varrho_k}-1\bigr)\,dk .
+\]
+On the set where $1000\delta(4q+G'_k)\le\frac1{50}$, $\lvert e^{\sigma-\varrho_k}-1\rvert\le\frac1{10}$, and since $c_\Lambda^{-1}\int\lvert m_\Lambda\rvert^2=1$ this part is at most $\kappa_g/10$. On the complement, $4q+G'_k\ge(5\cdot10^4\delta)^{-1}\ge2\cdot10^7T$ and $\lvert\varrho_k\rvert\le10^{-9}(4q+G'_k)$. Since $q+G_k/2\ge(4q+G'_k)/8-{n_{\mathrm{det}}}^2/4$, the integrand is at most
+\[
+2\exp\bigl(-(4q+G'_k)(\tfrac18-10^{-9})+\tfrac{{n_{\mathrm{det}}}^2}4+1\bigr)\le e^{-10^6T},
+\]
+and with $c_\Lambda^{-1}\le e^T$ this part is at most $e^{-100T}$.
+
+\end{proof}
+\subsection{The discrete series coefficient}\label{f3:sec:real-coefficient}
+This subsection identifies the function $\psi_\lambda$ of \eqref{det-eq:FJ} with a matrix coefficient of a discrete series representation. We use the conventions of Section~\ref{det-sec:setting} for a diagonal sign matrix $J=\operatorname{diag}(\varepsilon)$ of size $n$. These are the group $U(J)$ with its block-diagonal unitary subgroup $K$, a parameter $\lambda$ with gap $\gamma(\lambda)$, the weights $\rho$, $\rho_c$, $\mu=\lambda+\rho$ and $\Lambda=\mu-2\rho_c$, the weight minors $m_w$, the constant $c_\Lambda$ and the function $\psi_\lambda$. We write $\|g\|$ for the operator norm and $\|g\|_F$ for the Frobenius norm. Inner products are conjugate-linear in the first variable.
+
+Let $\mathfrak g=\mathfrak{gl}_n(\C)$, which is the complexification of the Lie algebra $\mathfrak u(J)$ of $U(J)$, let $\mathfrak h\subset\mathfrak g$ be the diagonal matrices and let $Z(\mathfrak g)$ be the center of the enveloping algebra $U(\mathfrak g)$. A parameter $\lambda$ defines the linear form $H\mapsto\sum_i\lambda_iH_{ii}$ on $\mathfrak h$ and the positive system
+\[
+ \Delta^+_\lambda=\{e_i-e_j:\lambda_i>\lambda_j\},
+\]
+whose half sum is $\rho$. The compact roots are the $e_i-e_j$ with $\varepsilon_i=\varepsilon_j$, and $\rho_c$ is the half sum of the compact roots in $\Delta_\lambda^+$. Let $\mathfrak u^+$ and $\mathfrak u^-$ be the spans of the matrix units $E_{ij}$ with $\lambda_i>\lambda_j$ and with $\lambda_i<\lambda_j$. For a linear form $\nu$ on $\mathfrak h$ let $\chi_\nu:Z(\mathfrak g)\to\C$ be the character by which $Z(\mathfrak g)$ acts on a $\mathfrak g$-module generated by a vector of weight $\nu-\rho$ that $\mathfrak u^+$ annihilates. The Harish-Chandra isomorphism gives $\chi_\nu=\chi_{\nu'}$ exactly when $\nu'$ is a permutation of $\nu$. A vector of weight $\nu+\rho$ that $\mathfrak u^-$ annihilates is a highest weight vector for the opposite positive system, whose half sum is $-\rho$, so $Z(\mathfrak g)$ acts on it by $\chi_\nu$ as well.
+
+We use three classical theorems. The group $U(J)$ is the product of $SU(J)$ and its compact center, and their intersection is finite. The statements below therefore follow from the statements for the connected semisimple group $SU(J)$ with finite center by fixing the central character.
+\begin{description}[leftmargin=2.2em,style=nextline]
+\item[(D1)] Harish-Chandra's parametrization of the discrete series \cite[Theorems~9.20 and~12.21]{KnappRT}. For every parameter $\lambda$ there is an irreducible unitary representation $\pi_\lambda$ of $U(J)$ on a closed invariant subspace of $L^2(U(J))$, with infinitesimal character $\chi_\lambda$. The $K$-type of highest weight $\Lambda=\lambda+\rho-2\rho_c$ occurs in $\pi_\lambda$ with multiplicity one, and every $K$-type of $\pi_\lambda$ has a highest weight of the form $\Lambda+\sum_{\alpha\in\Delta_\lambda^+}n_\alpha\alpha$ with integers $n_\alpha\ge0$. Two parameters give equivalent representations exactly when they differ by a permutation of the indices that preserves $\varepsilon$. Every irreducible closed invariant subspace of the right regular representation on $L^2(U(J))$ is equivalent to some $\pi_\lambda$.
+\item[(D2)] The orthogonality relations for a square-integrable irreducible representation $\pi$ \cite[Chapter~IX]{KnappRT}. There is a number $\mathfrak d_\pi>0$, the formal degree for the fixed Haar measure, with
+\[
+ \int_{U(J)}\langle\xi_1,\pi(g)\eta_1\rangle\overline{\langle\xi_2,\pi(g)\eta_2\rangle}\,dg
+ =\mathfrak d_\pi^{-1}\langle\xi_1,\xi_2\rangle\langle\eta_2,\eta_1\rangle .
+\]
+\item[(D3)] Harish-Chandra's finiteness theorem \cite[Lemma~77]{HC66}. If a smooth function in $L^2(U(J))$ is right $K$-finite and $Z(\mathfrak g)$-finite, then the smallest closed subspace of $L^2(U(J))$ that contains it and is invariant under right translation is an orthogonal sum of finitely many irreducible closed invariant subspaces.
+\end{description}
+Here $Z(\mathfrak g)$ acts on smooth functions by the left-invariant differential operators $R(z)$, where $(R(X)\varphi)(g)=\frac{d}{dt}\varphi(ge^{tX})|_{t=0}$ for $X\in\mathfrak u(J)$ and $R$ extends complex-linearly and multiplicatively to $U(\mathfrak g)$.
+
+\begin{lemma}[Holomorphic form and infinitesimal character]\label{f3:lem:central}
+Let $\lambda$ be a parameter on $U(J)$. For every $g_0\in U(J)$ there are $a\in K$ and a neighborhood $\Omega_0$ of $g_0$ in $\operatorname{GL}_n(\C)$ such that
+
+\begin{equation}\label{f3:eq:holomorphic-form}
+ \psi_\lambda(g)=c_\Lambda^{-1}\int_K m_\Lambda(au)\,\overline{m_\Lambda(u)}\;\frac{du}{m_{-\mu}\bigl((au)^{-1}gu\bigr)}\qquad(g\in\Omega_0\cap U(J)),
+\end{equation}
+and the right side is a holomorphic function of $g\in\Omega_0$. Consequently $\psi_\lambda$ is real analytic and
+\[
+ R(z)\psi_\lambda=\chi_\lambda(z)\psi_\lambda\qquad(z\in Z(\mathfrak g)).
+\]
+\end{lemma}
+\begin{proof}
+Write $g_0=pz$ with $p\in K$ and $z$ positive definite in $U(J)$, and put $a=p$. Then $a^{-1}g_0=z$ is accretive, so $a^{-1}g$ is accretive for $g$ in a neighborhood $\Omega_0$ of $g_0$. Let $g\in\Omega_0\cap U(J)$ have the polar decomposition $g=p'z'$. In the notation of Section~\ref{det-sec:Gproof}, equation \eqref{det-eq:FJPsi} gives $\psi_\lambda(g)=\Psi(p',p'^{-1}g,1)$. A block-diagonal matrix $a'$ satisfies the condition that $a'^{-1}g$ is accretive exactly when $g^{-1}a'$ is accretive, because the inverse of an accretive matrix is accretive. This condition is convex in $a'$ and it forces $a'$ to be invertible. The segment from $p'$ to $a$ therefore stays in the set of $a'\in K_{\C}$ with $a'^{-1}g$ accretive, and Lemma~\ref{det-lem:shift} gives $\Psi(p',p'^{-1}g,1)=\Psi(a,a^{-1}g,1)$. Since $m_\Lambda(u^*)=\overline{m_\Lambda(u)}$ and $u^*a^{-1}gu=(au)^{-1}gu$, this is \eqref{f3:eq:holomorphic-form}. For $g\in\Omega_0$ and $u\in K$ the matrix $u^*a^{-1}gu$ is accretive. Its principal minors do not vanish, so the integrand is continuous in $(g,u)$ and holomorphic in $g$, and the integral is holomorphic on $\Omega_0$.
+
+Put $\Phi(Z)=m_{-\mu}(Z)^{-1}$ on the open set $\mathcal V\subset\operatorname{GL}_n(\C)$ where the principal minors in $m_{-\mu}$ do not vanish. Lemma~\ref{det-lem:equiv}(i) with $w=-\mu$ gives $\Phi(Zb)=\Phi(Z)\prod_ib_{ii}^{\mu_i}$ for every invertible $b$ with $b_{ij}=0$ unless $i=j$ or $\lambda_i<\lambda_j$, since $\mu$ is strictly increasing in $\lambda$. For the holomorphic right derivatives $R(X)\Phi(Z)=\frac{d}{dt}\Phi(Ze^{tX})|_{t=0}$, $X\in\mathfrak g$, this gives $R(X)\Phi=0$ for $X\in\mathfrak u^-$ and $R(H)\Phi=\operatorname{tr}(\mu H)\Phi$ for $H\in\mathfrak h$. The operators $R(X)$ act by holomorphic differential operators on $\mathcal V$ and give a representation of $\mathfrak g$ there, and in it $\Phi$ is a vector of weight $\mu=\lambda+\rho$ that $\mathfrak u^-$ annihilates. Hence $R(z)\Phi=\chi_\lambda(z)\Phi$ for $z\in Z(\mathfrak g)$. For fixed invertible $A_1,A_2$ the function $\Phi_{A_1,A_2}(Z)=\Phi(A_1ZA_2)$ satisfies $R(X)\Phi_{A_1,A_2}=(R(\operatorname{Ad}(A_2^{-1})X)\Phi)_{A_1,A_2}$, and $\operatorname{Ad}(A_2^{-1})$ fixes $Z(\mathfrak g)$, so $R(z)\Phi_{A_1,A_2}=\chi_\lambda(z)\Phi_{A_1,A_2}$. The integrand of \eqref{f3:eq:holomorphic-form} is a multiple of $\Phi_{(au)^{-1},u}(g)$. Differentiation under the integral sign gives $R(z)\psi_\lambda=\chi_\lambda(z)\psi_\lambda$ for the holomorphic extension on $\Omega_0$. On $U(J)$ the holomorphic derivative along $X\in\mathfrak u(J)$ is the derivative of the restriction, which proves the assertion.
+\end{proof}
+
+\begin{lemma}[Exclusion of the lowest type]\label{f3:lem:ktype}
+Let $\lambda$ and $\lambda'$ be parameters on $U(J)$ such that $\lambda'$ is a permutation of $\lambda$ and both are decreasing along the same ordering of the indices of each sign. If the $K$-type of highest weight $\Lambda=\lambda+\rho-2\rho_c$ occurs in $\pi_{\lambda'}$, then $\lambda'=\lambda$.
+\end{lemma}
+\begin{proof}
+Let $\rho'$ be the half sum of $\Delta^+_{\lambda'}$. The two positive systems contain the same compact roots, so $\rho_c$ is the same for both, and the lowest type of $\pi_{\lambda'}$ is $\lambda'+\rho'-2\rho_c$. By (D1) there are integers $n_\alpha\ge0$ with
+\[
+ \lambda+\rho=\lambda'+\rho'+\sum_{\alpha\in\Delta^+_{\lambda'}}n_\alpha\alpha .
+\]
+Take the standard inner product with $\lambda'$. Every $\alpha\in\Delta^+_{\lambda'}$ has $\langle\alpha,\lambda'\rangle>0$, so $\langle\lambda-\lambda',\lambda'\rangle+\langle\rho-\rho',\lambda'\rangle\ge0$. The vectors $\lambda$ and $\lambda'$ have the same length, so $\langle\lambda-\lambda',\lambda'\rangle\le0$ by the Cauchy--Schwarz inequality, with equality exactly when $\lambda=\lambda'$. The difference $\rho'-\rho$ is the sum of the roots in $\Delta^+_{\lambda'}$ that are negative for $\Delta^+_\lambda$, so $\langle\rho-\rho',\lambda'\rangle\le0$. Both terms therefore vanish and $\lambda=\lambda'$.
+\end{proof}
+
+\begin{theorem}[The real coefficient]\label{f3:thm:real-coefficient}
+Let $\lambda$ be a parameter on $U(J)$ with $\gamma(\lambda)\ge8n^2+1$ and $|\lambda_i|\le L_\lambda$ for all $i$. Let $v_\lambda$ be a unit highest weight vector of the $K$-type $\Lambda$ of the discrete series representation $\pi_\lambda$.
+\begin{enumerate}[label=(\roman*)]
+\item For all $g\in U(J)$ we have $\psi_\lambda(g)=\langle v_\lambda,\pi_\lambda(g)v_\lambda\rangle$.
+\item For every integer $0\le A\le\gamma(\lambda)$ we have $|\psi_\lambda(g)|\le(2/\|g\|)^A$, and $\psi_\lambda$ is integrable.
+\item The number $\mathfrak d_\lambda=(\int_{U(J)}|\psi_\lambda|^2)^{-1}$ is the formal degree of $\pi_\lambda$, and $e=\mathfrak d_\lambda\psi_\lambda$ satisfies $e*e=e$ and $e(g^{-1})=\overline{e(g)}$, where $(\varphi*\varphi')(x)=\int\varphi(xg^{-1})\varphi'(g)\,dg$.
+\item Let $(X_\alpha)$ be an orthonormal basis of the off-block part of $\mathfrak u(J)$ for the trace form. Then $\sum_\alpha\|d\pi_\lambda(X_\alpha)v_\lambda\|^2$ is at most $2n(L_\lambda+n)^2$.
+\end{enumerate}
+Proposition~\ref{det-hyp:real-det} applies these assertions to the initial types.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{det-prop:A1} gives $|\psi_\lambda(g)|\le(2/\|g\|)^c$ for real $0\le c\le\gamma(\lambda)$, which is the bound in (ii). Lemma~\ref{det-lem:decayint}, applied to $U(J)$ inside $U(J\oplus1)$ at $y=1$, gives $\int_{U(J)}(2/\|g\|)^c\,dg<\infty$ for $c\ge8n^2+1$. Hence $\psi_\lambda$ is integrable, and it is square integrable since $|\psi_\lambda|\le1$.
+
+We next record the behavior under $K$. Let $(\tau_\Lambda,V_\Lambda)$ be the irreducible representation of $K$ of highest weight $\Lambda$ with unit highest weight vector $v$, so that $m_\Lambda(k)=\langle v,\tau_\Lambda(k)v\rangle$ on $K$. For $u_1\in V_\Lambda$ and $g=pz$ with $p\in K$ and $z$ positive definite put
+\begin{align*}
+ \psi^{u_1}(pz)&=c_\Lambda^{-1}\int_Km_\Lambda(pu)\,\langle\tau_\Lambda(u)v,u_1\rangle\,\frac{du}{m_{-\mu}(u^*zu)} ,\\
+ \psi_{u_1}(pz)&=c_\Lambda^{-1}\int_K\langle u_1,\tau_\Lambda(pu)v\rangle\,\overline{m_\Lambda(u)}\,\frac{du}{m_{-\mu}(u^*zu)} .
+\end{align*}
+Then $\psi^v=\psi_v=\psi_\lambda$. The map $u_1\mapsto\psi^{u_1}$ is linear and $u_1\mapsto\psi_{u_1}$ is conjugate-linear. For $k\in K$ we have $pzk=(pk)(k^{-1}zk)$, and the substitution $u\mapsto k^{-1}u$ gives
+
+\begin{equation}\label{f3:eq:k-covariance}
+ \psi^{u_1}(gk)=\psi^{\tau_\Lambda(k)u_1}(g),\qquad\psi_{u_1}(k^{-1}g)=\psi_{\tau_\Lambda(k)u_1}(g).
+\end{equation}
+In particular the right translates of $\psi_\lambda$ by $K$ span a finite-dimensional space, and in it $\psi_\lambda$ is the image of the highest weight vector $v$ under a $K$-equivariant linear map from $V_\Lambda$.
+
+By Lemma~\ref{f3:lem:central} the function $\psi_\lambda$ is smooth and $Z(\mathfrak g)$-finite. Let $\mathcal H$ be the closed span of its right translates. By (D3), $\mathcal H$ is an orthogonal sum of irreducible closed invariant subspaces $\mathcal H_1,\ldots,\mathcal H_q$, and by (D1) each $\mathcal H_j$ is equivalent to $\pi_{\lambda_j}$ for a parameter $\lambda_j$, which we take decreasing along the ordering of each sign that makes $\lambda$ decreasing. Let $\psi_j$ be the orthogonal projection of $\psi_\lambda$ to $\mathcal H_j$. The projection commutes with right translation and $\psi_\lambda$ generates $\mathcal H$, so $\psi_j\ne0$. For $\varphi\in C_c^\infty(U(J))$ the function $R(\varphi)\psi_\lambda=\int\varphi(g)\psi_\lambda(\,\cdot\,g)\,dg$ is a smooth vector of $\mathcal H$ and a smooth function, and $R(z)$ commutes with right translation for central $z$, so $R(z)R(\varphi)\psi_\lambda=\chi_\lambda(z)R(\varphi)\psi_\lambda$. Projecting to $\mathcal H_j$ and choosing $\varphi$ with $R(\varphi)\psi_j\ne0$ shows that $\mathcal H_j$ has infinitesimal character $\chi_\lambda$. Hence $\lambda_j$ is a permutation of $\lambda$. By \eqref{f3:eq:k-covariance} the vector $\psi_j$ is a highest weight vector of weight $\Lambda$ for the right action of $K$, so the $K$-type $\Lambda$ occurs in $\pi_{\lambda_j}$. Lemma~\ref{f3:lem:ktype} gives $\lambda_j=\lambda$ for every $j$.
+
+Write $\pi=\pi_\lambda$ on a Hilbert space $H_\pi$ and
+$c_{\xi,\eta}(g)=\langle\xi,\pi(g)\eta\rangle$.
+Let $T:H_\pi\to\mathcal H_j$ be a unitary intertwining operator
+for right translation. Choose nonnegative functions
+$\varphi_n\in C_c^\infty(U(J))$ of integral one whose supports shrink
+to the identity, and define
+\[
+ (L_nf)(x)=\int_{U(J)}\varphi_n(g)f(gx)\,dg.
+\]
+Left translations act strongly continuously on $L^2(U(J))$, so
+$L_nf\to f$ in $L^2$ for every $f\in L^2(U(J))$.
+For each $n$, the functional
+\[
+ \eta\longmapsto\int_{U(J)}\varphi_n(g)(T\eta)(g)\,dg
+\]
+is bounded and linear. Since the inner product is conjugate-linear
+in the first variable, there is a unique $\xi_n\in H_\pi$ for which
+this functional equals $\langle\xi_n,\eta\rangle$.
+The intertwining identity $T\pi(x)\eta=R(x)T\eta$ gives
+\[
+ (L_nT\eta)(x)
+ =\int_{U(J)}\varphi_n(g)(T\pi(x)\eta)(g)\,dg
+ =\langle\xi_n,\pi(x)\eta\rangle=c_{\xi_n,\eta}(x).
+\]
+Fix a unit vector $\eta_0\in H_\pi$. By (D2),
+\[
+ \|\xi_n-\xi_l\|^2
+ =\mathfrak d_\pi\|L_nT\eta_0-L_lT\eta_0\|_{L^2}^2.
+\]
+Thus $(\xi_n)$ is Cauchy; write $\xi$ for its limit. Applying (D2)
+again, for every $\eta\in H_\pi$ we have
+$c_{\xi_n,\eta}\to c_{\xi,\eta}$ in $L^2$. Comparison with
+$L_nT\eta\to T\eta$ proves $T\eta=c_{\xi,\eta}$ in $L^2$.
+Consequently $\psi_j=c_{\xi_j,\eta_j}$ for suitable
+$\xi_j,\eta_j\in H_\pi$, and $\eta_j$ is a highest weight vector
+of weight $\Lambda$ for $K$. The multiplicity-one assertion in (D1)
+gives $\eta_j\in\C v_\lambda$. Summing the finitely many components
+and absorbing these scalars into their first vectors yields
+$\psi_\lambda=c_{\xi,v_\lambda}$ in $L^2$ for some $\xi\in H_\pi$.
+Both functions are continuous, so this equality holds at every group
+element.
+
+Left translation gives $c_{\xi,v_\lambda}(k^{-1}g)=c_{\pi(k)\xi,v_\lambda}(g)$, and $\xi'\mapsto c_{\xi',v_\lambda}$ is conjugate-linear and injective by (D2). Comparing with the second relation in \eqref{f3:eq:k-covariance}, we obtain a linear $K$-equivariant map $V_\Lambda\to H_\pi$ that sends $v$ to $\xi$. Hence $\xi$ is a highest weight vector of weight $\Lambda$, and $\xi\in\C v_\lambda$. Since $\psi_\lambda(1)=1$, this proves (i).
+
+For (iii), (D2) with all four vectors equal to $v_\lambda$ gives $\int|\psi_\lambda|^2=\mathfrak d_\pi^{-1}$. The identity $\psi_\lambda(g^{-1})=\langle\pi(g)v_\lambda,v_\lambda\rangle=\overline{\psi_\lambda(g)}$ gives the symmetry of $e$, and
+\[
+ (\psi_\lambda*\psi_\lambda)(x)=\int\langle v_\lambda,\pi(g)v_\lambda\rangle\overline{\langle v_\lambda,\pi(g)\pi(x)^{-1}v_\lambda\rangle}\,dg
+ =\mathfrak d_\pi^{-1}\langle\pi(x)^{-1}v_\lambda,v_\lambda\rangle=\mathfrak d_\pi^{-1}\psi_\lambda(x)
+\]
+gives $e*e=e$.
+
+For (iv), let $(Y_\beta)$ be a basis of the block-diagonal part of $\mathfrak u(J)$ that is orthonormal for $-\operatorname{tr}(XY)$. The Casimir elements for the trace form are $\Omega=\sum_\alpha X_\alpha^2-\sum_\beta Y_\beta^2=\sum_{i,j}E_{ij}E_{ji}$ and $\Omega_K=-\sum_\beta Y_\beta^2$. Modulo $U(\mathfrak g)\mathfrak u^+$ we have $\Omega\equiv\sum_iE_{ii}^2+\sum_{\lambda_i>\lambda_j}(E_{ii}-E_{jj})$, so $\Omega$ acts on a highest weight vector of weight $\nu$ by $\langle\nu,\nu+2\rho\rangle$ and $\chi_\lambda(\Omega)=\|\lambda\|^2-\|\rho\|^2$. The same computation in $K$ shows that $\Omega_K$ acts on $v_\lambda$ by $\|\Lambda+\rho_c\|^2-\|\rho_c\|^2$. The operators $d\pi(X_\alpha)$ are skew-adjoint and $\Lambda+\rho_c=\lambda+\rho-\rho_c$, so
+\[
+ \sum_\alpha\|d\pi(X_\alpha)v_\lambda\|^2=\langle v_\lambda,d\pi(\Omega_K-\Omega)v_\lambda\rangle
+ =2\langle\lambda,\rho-\rho_c\rangle+\|\rho-\rho_c\|^2+\|\rho\|^2-\|\rho_c\|^2 .
+\]
+The entries of $\rho$ and of $\rho-\rho_c$ have absolute value at most $(n-1)/2$. The right side is therefore at most $n^2L_\lambda+n^3/2\le2n(L_\lambda+n)^2$.
+
+The integrability, coefficient identity, multiplicity and derivative bound now concern the discrete series with parameter $\lambda$. The compatibility of the global lifts with their types is treated in the chain comparison.
+\end{proof}
+The theorem rests on (D1), (D2) and (D3) and on the results of Sections~\ref{det-sec:A1} and~\ref{det-sec:Gproof} namely Proposition~\ref{det-prop:A1} and Lemmas~\ref{det-lem:decayint}, \ref{det-lem:equiv} and~\ref{det-lem:shift}. The uniqueness argument gives the coefficient identity independently of the integral formulas of \cite{FJ80} and \cite{Sun07}. Lemma~\ref{det-lem:near1} now holds for every parameter with $\gamma(\lambda)\ge8n^2+1$.
+
+\begin{lemma}[Near the identity]\label{det-lem:near1}
+Let $\lambda$ satisfy $\gamma(\lambda)\ge8n_{\mathrm{det}}^2+1$ and $\lvert\lambda_i\rvert\le L$. For $X$ in the Lie algebra of $U(J)$, $\lvert\psi_\lambda(e^X)-1\rvert\le3{n_{\mathrm{det}}}({n_{\mathrm{det}}}+L)\lVert X\rVert_F$. In particular $\lvert\psi_\lambda(g)\rvert\ge1/2$ when $\lVert g-1\rVert_F\le\rho_0({n_{\mathrm{det}}},L):=(12{n_{\mathrm{det}}}({n_{\mathrm{det}}}+L))^{-1}$.
+\end{lemma}
+
+\begin{proof}
+$\lvert\psi(e^X)-1\rvert\le\lVert(\pi(e^X)-1)v\rVert\le\int_0^1\lVert\pi(e^{sX})d\pi(X)v\rVert ds=\lVert d\pi(X)v\rVert$. Write $X=X_{\mathfrak k}+X_{\mathfrak p}$ (block-diagonal and off-block parts). On the lowest $K$-type, $\lVert d\pi(X_{\mathfrak k})v\rVert\le\sum_i\lvert\Lambda_i\rvert\,\lVert X_{\mathfrak k}\rVert\le {n_{\mathrm{det}}}(L+{n_{\mathrm{det}}})\lVert X\rVert_F$, since the weights of the $K$-type lie in the convex hull of the Weyl orbit of $\Lambda$. For an orthonormal basis $(X_\alpha)$ of $\mathfrak p$ for the trace form, Theorem~\ref{f3:thm:real-coefficient}(iv) gives $\sum_\alpha\lVert d\pi(X_\alpha)v\rVert^2\le2{n_{\mathrm{det}}}(L+{n_{\mathrm{det}}})^2$, so $\lVert d\pi(X_{\mathfrak p})v\rVert\le\sqrt{2{n_{\mathrm{det}}}}(L+{n_{\mathrm{det}}})\lVert X\rVert_F$. Adding gives the bound. If $\lVert g-1\rVert_F\le\rho_0\le\tfrac1{12}$ then $\lVert\log g\rVert_F\le2\lVert g-1\rVert_F$, which gives the last claim.
+\end{proof}
+
+\subsection{The initial spaces and parameters}\label{sec:initial-spaces}
+Write $d_\lambda=(\int_{U(J)}\lvert\psi_\lambda\rvert^2)^{-1}$ for the formal degree and $e_\lambda=d_\lambda\overline{\psi_\lambda}$. By Schur orthogonality $\pi_\lambda(e_\lambda)$ is the orthogonal projection onto $\mathbb Cv_\lambda$, where $\pi(f)=\int f(g)\pi(g)\,dg$, and $e_\lambda\ast f\ast e_\lambda=(\int f\psi_\lambda)\,e_\lambda$ for $f\in L^1$. A form of type $e_\lambda$ is an automorphic function $F$ with $R(e_\lambda)F=F$, where $R(f)F(x)=\int f(g)F(xg)\,dg$.
+
+\paragraph{The initial spaces.} In the restriction calculation write $V_0=Y_0$, $Z_0=V_0\oplus E\tilde e$ with $\langle\tilde e,\tilde e\rangle=1$, and $H_0=U(V_0)$, $G_0=U(Z_0)$. In the following real and adelic calculations we abbreviate $H_0,G_0$ to $H,G$ (neither denotes the finite translate group or rational Gram matrix). Write $\mathbb A=\mathbb A_F$. The initial rank is ${n_{\mathrm{det}}}=r$; at each real place the signature of $V_0$ is $(r-m/2,m/2)$. Use the graded finite lattice $\widehat L$ of Lemma~\ref{lem:finite-frames} on $V_0$, and $\widehat L\oplus\widehat{\mathcal O}_E\tilde e$ on $Z_0$. The Hermitian matrix in rational coordinates is $J_E$; in real orthonormal frames it is the diagonal sign matrix $J$. In finite integral frames the Hermitian matrix is unimodular. The initial forms have type $e_\lambda=\prod_{w\in\Phi}e_{\lambda_w}$ and the forms on $Z_0$ have type $e_\kappa=\prod_{w\in\Phi}e_{\kappa_w}$, with parameters specified below.
+
+For a real coefficient kernel $e$ and a compact open finite level $J_f$, let $\mathcal P(e,J_f)$ denote the full space of bounded continuous automorphic functions fixed by right convolution with $e$ and by right translation by $J_f$. This is the form-space convention of \cite{sernau-grh}. At the initial node set $P=\mathcal P(e_\lambda,K_{H_0}(M))$. At the initial node of the second grid set $P^\flat_0=\mathcal P(e_\kappa,K_{G_0}(\overline{\pi_M}^{\,b}\mathcal O_E))$. Neither space is defined as the image of a lift.
+\subsection{Restriction at the prescribed indefinite signature}\label{det-sec:A3}
+
+\paragraph{The actual parameters}
+
+At a real place $w$ write $B=w_0(w)$ for the smallest weight of the place. The index set of $V_0=Y_0$ is $X\sqcup M_H$ with $\lvert X\rvert=k-1$ and $\lvert M_H\rvert=m$, and that of $Z_0=Z_{0,0}$ is $X\sqcup M_G$, $M_G=M_H\sqcup\{*\}$. We number $M_G$ by $a=0,\dots,m$, with $*$ the last index $a=m$. The signs are $+$ on $X$ and $(-1)^a$ on $M_G$. The grid parameters are, for $i=0,\dots,k-2$ indexing $X$ and $a$ indexing $M_G$,
+\[
+\begin{aligned}\lambda_{X,i}&=\tfrac k2-1-i,&\lambda_{M,a}&=h_2-w_{a+1}\quad(0\le a<m),\\\lambda^Z_{X,i}&=\lambda_{X,i}+\tfrac12,&\lambda^Z_{M,a}&=h_2-w_{a+1}+\tfrac12\quad(0\le a\le m),\end{aligned}
+\]
+where $w_j=b_\bullet+jh+h_2$, $h=2h_2$, $h_2=r^8$, and $b_\bullet=\kappa_w$ is the weight of Section~\ref{sec:parameters} at the place $w$. The forms on $V_0$ have type $e_\lambda$, and the forms on $Z_0$ have type $e_\kappa$ with $\kappa=-\lambda^Z$.
+
+\begin{lemma}[Steep parameters]\label{det-lem:steep}
+The lowest $K$-types satisfy: $\Lambda_\lambda=0$ on $X$; on $M_H$, $\Lambda_\lambda\in[-3B,-B]$ and is strictly decreasing in $a$; $\Lambda_\kappa=0$ on $X$; on $M_G$, $\Lambda_\kappa\in[B,3B]$ and is strictly increasing in $a$. Moreover $\gamma(\lambda),\gamma(\kappa)\ge h-{n_{\mathrm{det}}}\ge r^8$, and $\lvert\lambda_i\rvert,\lvert\kappa_i\rvert\le3B$.
+\end{lemma}
+
+\begin{proof}
+Every $X$-parameter exceeds every $M$-parameter. For $i\in X$ (on $V_0$), $\#\{j:\lambda_j<\lambda_i\}=(k-2-i)+m$ and $\#\{\lambda_j>\lambda_i\}=i$; among indices of sign $+$ the counts are $(k-2-i)+m/2$ and $i$. So $\rho_i=\tfrac12(k-2-2i+m)$, $\rho_{c,i}=\tfrac12(k-2-2i+m/2)$, and
+\[
+\Lambda_i=\bigl(\tfrac k2-1-i\bigr)+\tfrac12(k-2-2i+m)-(k-2-2i+\tfrac m2)=0 .
+\]
+On $Z$ the extra index $*$ adds one to both lower counts and $\lambda^Z_i=\tfrac k2-\tfrac12-i$; the same computation gives $\Lambda^Z_i=0$, hence $\Lambda_\kappa=-\Lambda^Z=0$ on $X$. For both initial ranks, which are at most ${n_{\mathrm{det}}}+1$, we have $\lvert\rho_a\rvert\le\frac{{n_{\mathrm{det}}}}2$ and $\lvert2\rho_{c,a}\rvert\le {n_{\mathrm{det}}}$ on $M$, so $\lvert\Lambda_a-\lambda_a\rvert\le\frac32{n_{\mathrm{det}}}$. With $\lambda_a=h_2-w_{a+1}$ (plus $\frac12$ on $Z_0$), the bounds $w_1-w_0=h\ge h_2+2{n_{\mathrm{det}}}$ and $w_{m+1}=w_0+(m+1)h\le2w_0$ give $\Lambda_a\in[-3B,-B]$. Consecutive $\lambda_a$ differ by $-h$, $\rho$ changes by $-1$, and $2\rho_c$ by at most ${n_{\mathrm{det}}}$ in absolute value, so $\Lambda_a$ is strictly decreasing. Negation gives the claims for $\kappa$. Opposite signs occur only between $X$ and $M$, or between distinct $a$, so the gaps are at least $h-{n_{\mathrm{det}}}$; and $\lvert\lambda_a\rvert\le w_{m+1}\le2w_0$.
+\end{proof}
+
+\begin{proposition}[Identification of the initial coefficients]\label{det-hyp:real-det}
+The prescribed real kernels at the two initial nodes are the formal-degree idempotents of the discrete series with the signed parameters of Lemma~\ref{det-lem:steep}. Their normalized coefficients are \eqref{det-eq:FJ}; the lowest compact types have multiplicity one and the derivative and integrability estimates of Theorem~\ref{f3:thm:real-coefficient} apply to them.
+\end{proposition}
+\begin{proof}
+We use the original parameter and form-space conventions \cite{sernau-grh}. Number the base indices by $0,\ldots,r-1$, and append index $r$ in the second grid. At the first node the signed doubled parameter is twice the target parameter, with signs $+$ on the stem of length $k-1$ and $(-1)^a$ on the remaining indices $k-1+a$. At the second node the base parameter acquires $1$ in doubled coordinates, and the form kernel in that grid uses its negative. The extra index has sign $+$ because $m$ is even. Substituting $w_j=\kappa_\tau+jh+h_2$, $h=2h_2$ gives exactly the two parameters of Section~\ref{det-sec:A3}, including the shift by $1/2$ and the conjugation on $Z_0$. In particular their parity, regularity and opposite-sign gaps are those of Lemma~\ref{det-lem:steep}; for sufficiently large $x$, $r^8\ge8(r+1)^2+1$.
+
+The kernel at a parameter is defined using the normalized Flensted--Jensen integral, not a separate cohomologically induced module. Its polar-decomposition expression is \eqref{det-eq:FJ}: in the original definitions of \cite{sernau-grh}, the independence of the accretive splitting gives this expression by taking $g=pzq^*$ with $p,q\in K$ and $z$ positive. The weights in the integral are $\lambda+\rho$ and $\lambda+\rho-2\rho_c$, in undoubled notation, and compact Haar has mass one. Thus the normalized integral is the one of Theorem~\ref{f3:thm:real-coefficient}, not merely a function with the same infinitesimal character. Apply that theorem, retaining its classical discrete-series inputs (D1)--(D3). The convolution projectors are unaffected by a common Haar rescaling, since the formal degree rescales inversely. This identifies the initial kernels. Propositions~\ref{hyp:real-harmonic} and~\ref{hyp:chain-identity} identify the prescribed theta arrows with these types.
+\end{proof}
+\paragraph{A phase-cancelling point}
+
+\begin{lemma}\label{det-lem:omega}
+There is $\omega=1_X\oplus\omega_M\in G_w$ with $\lVert\omega\rVert\le(m+1)(6B)^{m+1}$ such that the $V_0\times V_0$ block of $\omega\,\mathrm{diag}(\Lambda_\kappa)\,\omega^{-1}$ is $\mathrm{diag}(\Lambda_\lambda)$. Consequently, for every $s\in H_w$ and $s'=\omega^{-1}(s\oplus1)\omega$,
+\[
+\mathrm{tr}\bigl(\Lambda_\lambda\,\ell(s-1)\bigr)=\mathrm{tr}\bigl(\Lambda_\kappa\,\ell(s'-1)\bigr)
+\]
+for $\ell=\mathrm{id}$, and for $\ell(X)=\log(1+X)$ whenever both $\|s-1\|$ and $\|s'-1\|$ are less than one.
+\end{lemma}
+
+\begin{proof}
+Let $b_a=\Lambda_{\lambda,a}$ ($a<m$), strictly decreasing in $[-3B,-B]$, and $a_0>a_1>\dots>a_m$ the values of $\Lambda_\kappa$ on $M_G$ in decreasing order, in $[B,3B]$; the value $\Lambda_{\kappa,a}$ is $a_{m-a}$. Let $J_M=\mathrm{diag}((-1)^a)_{a\le m}$ and look for a $J_M$-Hermitian matrix
+\[
+A=\begin{pmatrix}\mathrm{diag}(b)&z\\ \tilde z^{\mathsf T}&\alpha\end{pmatrix},\qquad\tilde z_a=(-1)^a\bar z_a,\ \alpha\in\mathbb R,
+\]
+with eigenvalues $a_0,\dots,a_m$. Its characteristic polynomial is
+\[
+ (t-\alpha)\prod_{0\le a<m}(t-b_a)
+ -\sum_{0\le a<m}(-1)^a|z_a|^2\prod_{a'\ne a}(t-b_{a'}).
+\] It equals $\prod_j(t-a_j)$ if $\alpha=\sum a_j-\sum b_a$ and $(-1)^a\lvert z_a\rvert^2=-\prod_j(b_a-a_j)/\prod_{a'\ne a}(b_a-b_{a'})$: the difference then has degree below $m$ and vanishes at the $m$ points $b_a$. The right side has sign $-(-1)^{m+1}(-1)^a=(-1)^a$ ($m$ even), so $z_a$ exists, and $\lvert z_a\rvert^2\le(6B)^{m+1}$.
+
+An eigenvector for $a_j$ is $v_j=(z_a/(a_j-b_a))_a\oplus1$, and its $J_M$-norm is
+\[
+\langle v_j,v_j\rangle=1+\sum_a\frac{(-1)^a\lvert z_a\rvert^2}{(a_j-b_a)^2}=\frac{\prod_{i\ne j}(a_j-a_i)}{\prod_a(a_j-b_a)},
+\]
+the derivative at $a_j$ of $t-\alpha-\sum_a(-1)^a\lvert z_a\rvert^2/(t-b_a)=\prod_i(t-a_i)/\prod_a(t-b_a)$. Its sign is $(-1)^j$, which is the sign $(-1)^{m-j}$ of the index carrying $a_j$. Eigenvectors of distinct eigenvalues of a $J_M$-Hermitian matrix are $J_M$-orthogonal. So the matrix $\omega_M$ whose column at index $a$ is $v_{m-a}/\lvert\langle v_{m-a},v_{m-a}\rangle\rvert^{1/2}$ satisfies $\omega_M^*J_M\omega_M=J_M$ and $A\omega_M=\omega_M\mathrm{diag}(\Lambda_\kappa)$. Entries of $v_j$ are at most $(6B)^{(m+1)/2}$ (since $a_j-b_a\ge2B\ge1$), and $\lvert\langle v_j,v_j\rangle\rvert\ge(6B)^{-m}$, which gives the norm bound. The $M_H$ block of $A$ is $\mathrm{diag}(b)$; on $X$ both weights vanish and $\omega$ is the identity. For the consequence, $s'-1=\omega^{-1}((s-1)\oplus0)\omega$, so $\ell(s'-1)=\omega^{-1}(\ell(s-1)\oplus0)\omega$, and $\mathrm{tr}(\Lambda_\kappa\omega^{-1}(Y\oplus0)\omega)=\mathrm{tr}([\omega\Lambda_\kappa\omega^{-1}]_{V_0\times V_0}Y)=\mathrm{tr}(\Lambda_\lambda Y)$.
+\end{proof}
+
+\paragraph{Near-diagonal points can be moved near the identity}
+
+For $s\in H_w$ write $s'=\omega^{-1}(s\oplus1)\omega$ and $\theta(s)=\psi_\lambda(s)\overline{\psi_\kappa(s')}$.
+
+\begin{lemma}[Transport]\label{det-lem:transport}
+Let $s\in H_w$ with $\lVert s-a_s\rVert_F^2+\lVert s'-a_{s'}\rVert_F^2\le r_s^2$, $r_s\le1/100$. There is $u\in U(X)\subset K_H$ with $\theta(us)=\theta(s)$, $\lVert us-1\rVert_F\le5r_s$ and $\lVert(us)'-1\rVert_F\le5r_s$.
+\end{lemma}
+
+\begin{proof}
+Put $X_0=s-1$ and $X_0'=s'-1$. For a real diagonal $W$ and $g=1+Y\in U(J)$, expanding $g^*Jg=J$ gives $Y+JY^*J=-JY^*JY$, hence
+\[
+\mathrm{Re}\,\mathrm{tr}(WY)=-\tfrac12\sum_{i,k}W_i\varepsilon_i\varepsilon_k\lvert Y_{ki}\rvert^2 .
+\]
+Take real parts in Lemma~\ref{det-lem:omega} with $\ell=\mathrm{id}$, use $\Lambda_\lambda=0=\Lambda_\kappa$ on $X$, $\Lambda_\lambda\le-B$ on $M_H$ and $\Lambda_\kappa\ge B$ on $M_G$, both at most $3B$ in size, and note that the entries with $\varepsilon_i\ne\varepsilon_k$ are entries of $s-a_s$ (resp.\ $s'-a_{s'}$). This gives
+\[
+\tfrac B2\Bigl(\sum_{i\in M_H}\sum_{k:\varepsilon_k=\varepsilon_i}\lvert(X_0)_{ki}\rvert^2+\sum_{i\in M_G}\sum_{k:\varepsilon_k=\varepsilon_i}\lvert(X_0')_{ki}\rvert^2\Bigr)\le\tfrac{3B}2r_s^2 ,
+\]
+so the $M_H$-columns of $X_0$ and the $M_G$-columns of $X_0'$ have Frobenius norm at most $2r_s$. Next, $\lVert s\rVert\le\lVert a_s\rVert+r_s\le1+2r_s$. For $i\in M_H$ we also have $\lvert s_{ii}\rvert\ge1-2r_s$. For $i\in M_H$, the $(i,j)$ entries of $s^*Js=J$ with $j\in X$ give $\varepsilon_i\bar s_{ii}s_{ij}=-\sum_{k\ne i}\varepsilon_k\overline{(X_0)_{ki}}s_{kj}$, so the row $(s_{ij})_{j\in X}$ has norm at most $\frac{1+2r_s}{1-2r_s}\lVert(X_0)_{\cdot i}\rVert$; hence $\lVert s_{M_H,X}\rVert_F^2\le5r_s^2$. Then $s_{XX}^*s_{XX}=1-s_{M_H,X}^*J_Ms_{M_H,X}$, so $s_{XX}=u_0P_0$ with $u_0$ unitary and $\lVert P_0-1\rVert_F\le\lVert s_{M_H,X}^*J_Ms_{M_H,X}\rVert_F\le5r_s^2$. Put $u=u_0^{-1}\oplus1$. The $X$-columns of $us-1$ are $(P_0-1;s_{M_H,X})$ and its $M_H$-columns are $u(X_0)_{\cdot,M_H}$, so $\lVert us-1\rVert_F\le5r_s$.
+
+Since $\omega=1_X\oplus\omega_M$ commutes with $u\oplus1$, $(us)'=(u\oplus1)s'$ and $s'_{XX}=s_{XX}$. The same argument applied to $s'$, whose $M_G$-columns are controlled, bounds $\lVert(us)'-1\rVert_F\le5r_s$, with no dependence on $\omega$. Finally $U(X)$ lies in the Levi subgroup of $K$ that fixes the highest-weight line of the lowest $K$-type, and it acts there by $\det^{0}=1$ because the weight vanishes on $X$. So $\pi_\lambda(u)v_\lambda=v_\lambda$, $\pi_\kappa(u\oplus1)v_\kappa=v_\kappa$, and $\theta(us)=\theta(s)$.
+\end{proof}

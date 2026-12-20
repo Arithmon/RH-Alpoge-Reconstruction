@@ -1,0 +1,224 @@
+\section{Near-spanning and the upper covolume}\label{sec:upper-covolume}
+
+\subsection{The centered moment and the good projection}
+\begin{lemma}\label{lem:near-isometry}
+Under the hypotheses of Propositions~\ref{prop:subgroup-moment} and~\ref{prop:bessel-character-mean}, every subspace $U\subset X$ satisfies
+\[
+ \|e_0B\operatorname{pr}_U\|_{\rm HS}^2\ge\dim U-5b^{-4}d_X.
+\]
+In particular $D>0$.
+\end{lemma}
+\begin{proof}
+For $h\in R_B$ and $s\in H$, Proposition~\ref{prop:bessel-covariance} gives
+\[
+ B_{hs}=B^*hsB=r_\psi(h)B_s,\qquad E_{hs}=r_\psi(h)E_s.
+\]
+In particular
+\[
+ |R_B|\|B^*B-1\|_{\rm HS}^2=\sum_{h\in R_B}\|E_h\|_{\rm HS}^2\le b^{-12}I.
+\]
+Let $z\in\C[H_i]$ be a self-adjoint idempotent. Define right convolution on functions $F:H\to\operatorname{End}(X)$ by $C_zF(h)=\sum_{s\in H_i}z(s)F(hs)$. The identities $C_z^*=C_z$ and $C_z^2=C_z$ follow by reindexing the finite sums. For $F(h)=\one_{R_BH_i}(h)E_h$, covariance gives
+\begin{align*}
+ |R_B|\left\|\sum_{s\in H_i}z(s)E_s\right\|_{\rm HS}^2
+ &=\sum_{h\in R_B}\|C_zF(h)\|_{\rm HS}^2\\
+ &\le\sum_{h\in H}\|C_zF(h)\|_{\rm HS}^2
+ \le\sum_{h\in R_BH_i}\|E_h\|_{\rm HS}^2\le b^{-12}I.
+\end{align*}
+Take $z=1-e^{(i)}$. Its group-algebra identity coefficient satisfies $z(1)=\sum_{s\in H_i}|z(s)|^2$. Because $z$ is central, the trace relation of Proposition~\ref{prop:bessel-covariance} and Proposition~\ref{prop:bessel-character-mean} give
+\begin{align*}
+ \|zB\|_{\rm HS}^2
+ &=\operatorname{tr}(B^*zB)=\sum_{s\in H_i}z(s)\operatorname{tr}B_s\\
+ &=d_X\sum_{s\in H_i}z(s)\psi_U^\#(s)+\operatorname{tr}\left(\sum_{s\in H_i}z(s)E_s\right)\\
+ &\le d_X\sqrt{2z(1)}+b^{-6}d_X\le2b^{-4}d_X.
+\end{align*}
+The two central projections commute, and $1-e_0=(1-e^{(0)})+e^{(0)}(1-e^{(1)})$ is an orthogonal sum. Thus $\|(1-e_0)B\|_{\rm HS}^2\le4b^{-4}d_X$. For $P=\operatorname{pr}_U$,
+\begin{align*}
+ \|e_0BP\|_{\rm HS}^2
+ &=\operatorname{tr}(PB^*BP)-\|(1-e_0)BP\|_{\rm HS}^2\\
+ &\ge\dim U-\sqrt{\dim U}\,b^{-6}\sqrt{d_X}-4b^{-4}d_X\\
+ &\ge\dim U-5b^{-4}d_X.
+\end{align*}
+Taking $U=X$ shows that $e_0B$ has nonzero image.
+\end{proof}
+
+\paragraph{Nonvanishing of the common datum.}
+Under the same moment hypotheses and the common-seesaw construction, the zero-datum branch in Theorem~\ref{hyp:seesaw} does not occur for sufficiently large $x$. The source has $d_X>0$ by its definite class and weight construction. Lemma~\ref{lem:ramified-source-codim}, the parameter bounds and Lemma~\ref{lem:near-isometry} give
+\[
+ \|e_0B\operatorname{pr}_{X^{\rm ram}}\|_{\rm HS}^2
+ \ge\bigl(1-f/(N-1)-5b^{-4}\bigr)d_X
+ \ge(1-b^{-8}-5b^{-4})d_X>0.
+\]
+Since $\mathcal P=(\operatorname{vol}(K_f)\nu)^{1/2}B$, some $\phi\in X^{\rm ram}$ has $v=e_0\mathcal P\phi\ne0$. If $c_0C=0$, the unfolded identity gives $\Theta_1\mathcal P\phi=0$. Here $\Theta_1$ denotes the lower-row composite on the full principal-level space before restriction to $V$, as in Section~\ref{sec:seesaw}. Its covariance under the coherent integral lifts, proved there and in Section~\ref{sec:good-projection}, gives
+\[
+ \Theta_1(h\mathcal P\phi)=0\quad(h\in H),
+ \qquad \Theta_1(e_0\mathcal P\phi)=0.
+\]
+The second equality follows by the fixed group-algebra expression for $e_0$. Its argument belongs to $V$, where $\Theta_1$ is injective by Theorem~\ref{thm:chain-determinant-factorization}; hence $v=0$, a contradiction. Thus $c_0C\ne0$. The same argument with the common-seesaw identity excludes $\Psi_1=0$.
+
+\subsection{The finite Fourier estimate}
+\begin{lemma}\label{lem:singular-minor}
+Let $G$ be a finite group acting by $s\mapsto g_s\in\operatorname{GL}_r(\mathbb F_q)$ and $\theta\ge0$ a function of positive type. For $r\times l$ matrices $A_0,A_1$ of full column rank, suppose each fixer of $A_0v$ and dual fixer of $A_1v$, $v\ne0$, has mass at most $Y$. Then
+\[
+ q\mu\{s:\det(A_1^{\mathsf T}g_s A_0)=0\}\le2\mu(G)+q^{l+r/2}Y.
+\]
+\end{lemma}
+\begin{proof}
+Choose vectors $u_s$ with $\langle u_a,u_b\rangle=\theta(a^{-1}b)$, taking the inner product conjugate-linear in the first variable. In $\ell^2(\mathbb F_q^r)$ let $e_z$ be the delta vector at $z$ and $f_x(z)=q^{-r/2}\psi(-x^{\mathsf T}z)$, for a nontrivial additive character $\psi$. For $z=A_0v$, $x=A_1y$ with $v,y\ne0$ set
+\[
+ U_z=\sum_{b\in G}e_{g_bz}\otimes u_b,
+ \qquad V_x=\sum_{a\in G}f_{g_a^{-\mathsf T}x}\otimes u_a.
+\]
+The orthonormality of each basis gives
+\begin{align*}
+ \|U_z\|^2&=\sum_{a,b\in G}\one_{\{g_az=g_bz\}}\theta(a^{-1}b)
+ =|G|\sum_{s\in G:g_sz=z}\theta(s)\le |G|Y,\\
+ \|V_x\|^2&=|G|\sum_{s\in G:g_s^{-\mathsf T}x=x}\theta(s)\le|G|Y,\\
+ \langle V_x,U_z\rangle&=q^{-r/2}\sum_{a,b\in G}\psi(x^{\mathsf T}g_a^{-1}g_bz)\theta(a^{-1}b)\\
+ &=|G|q^{-r/2}\sum_{s\in G}\psi(x^{\mathsf T}g_sz)\theta(s).
+\end{align*}
+Cauchy--Schwarz therefore bounds the last character sum in absolute value by $q^{r/2}Y$. For $Z_s=A_1^{\mathsf T}g_sA_0$, orthogonality in $y$ gives
+\begin{align*}
+ q\mu\{s\in G:\det Z_s=0\}
+ &\le\sum_{s\in G}\theta(s)\#\ker Z_s\\
+ &=q^{-l}\sum_{y,v\in\mathbb F_q^l}\sum_{s\in G}\theta(s)\psi(y^{\mathsf T}Z_sv)\\
+ &\le q^{-l}(2q^l-1)\mu(G)+q^{-l}(q^l-1)^2q^{r/2}Y\\
+ &\le2\mu(G)+q^{l+r/2}Y.
+\end{align*}
+\end{proof}
+
+\begin{proposition}\label{prop:total-moment}
+Under the hypotheses of Proposition~\ref{prop:fixer-moments},
+\[
+ \sum_{s\in H}\|B_s\|_{\rm HS}^2\le (1+9b^{-4})D_{\rm mom}.
+\]
+\end{proposition}
+\begin{proof}
+Put $T=BB^*$. For $a,b\in H$,
+\[
+ \langle aTa^{-1},bTb^{-1}\rangle_{\rm HS}
+ =\operatorname{tr}(Ta^{-1}bTb^{-1}a)=\theta(a^{-1}b).
+\]
+Thus $\theta$ and its restriction to each subgroup have positive type. We keep the open-fixer constant variable: suppose the full-fixer bound in \eqref{eq:fixer-moments} holds and
+\[
+ \mu(H(F_0,\mathbf d)\cap\mathcal O)
+ \le\beta b^{-6k|F_0|}D_{\rm mom}\quad(|F_0|<f),\qquad \beta\ge1.
+\]
+Set $\sigma_x=3(m/2-1)b^{-10}$, which is less than one for large $x$. We claim that these estimates imply
+\[
+ \mu(H)\le\frac{\beta}{1-\sigma_x}D_{\rm mom}.
+\]
+Maximize $b^{6k|F_0|}\mu(H(F_0,\mathbf d))$ over all fixer choices, including the empty set, and write $G_*=H(F_0,\mathbf d)$, $C=\mu(G_*)$. If $|F_0|=f$, maximality and the full-fixer bound give $\mu(H)\le D_{\rm mom}$, proving the claim. Otherwise choose an unused place $w$. Every additional fixer there has mass at most $b^{-6k}C$ inside $G_*$. Apply Lemma~\ref{lem:singular-minor} to the first $l$ columns of the frame at $w$, with $q=p_0$ and $Y=b^{-6k}C$. For $1\le l<m/2$, the inequalities $p_0\le b^{11}$ and $r=k+m-1$ give, for sufficiently large $x$,
+\[
+ 11(l+r/2)\le \tfrac{11}{2}(k+2m-3)\le6k.
+\]
+Hence each singular-minor mass is at most
+\[
+ \mu\{s\in G_*:\det Z_s=0\}
+ \le p_0^{-1}(2C+p_0^{l+r/2}b^{-6k}C)\le3b^{-10}C.
+\]
+The complement of $\mathcal O$ is contained in the union of these $m/2-1$ singular loci at the selected place. Consequently
+\[
+ (1-\sigma_x)C\le\mu(G_*\cap\mathcal O)
+ \le\beta b^{-6k|F_0|}D_{\rm mom}.
+\]
+Maximality gives $\mu(H)\le b^{6k|F_0|}C$ and proves the claim. For Proposition~\ref{prop:fixer-moments}, take $\beta=1+4b^{-4}$. Since $\sigma_x\le b^{-4}$ eventually,
+\[
+ \mu(H)\le\frac{1+4b^{-4}}{1-b^{-4}}D_{\rm mom}
+ \le(1+9b^{-4})D_{\rm mom}.
+\]
+\end{proof}
+
+\subsection{The dimension of the sum of images}
+\begin{lemma}[Selection at variable tolerance]\label{int:lem:greedy}
+Suppose $D>0$, $0<\eta<1/16$, and the three independent estimates
+\begin{gather*}
+ DD_{\rm mom}\le |H|d_X^2,\qquad
+ \|e_0B\operatorname{pr}_U\|_{\rm HS}^2\ge\dim U-\eta d_X\quad(U\subseteq X),\\
+ \sum_s\|B_s\|_{\rm HS}^2\le(1+\eta)D_{\rm mom}.
+\end{gather*}
+hold. There is a set $\mathcal S\subset H$ with
+\[
+ |\mathcal S|d_X\le\tfrac52D(1+\log(1/(16\eta))),\qquad
+ \operatorname{codim}_V\sum_{s\in\mathcal S}P_s(X)\le16\eta D.
+\]
+\end{lemma}
+\begin{proof}
+For $W\subset V$ of dimension $\alpha D$, put $Q_B=\sum_s sBB^*s^{-1}$. Cyclicity of the trace gives
+\begin{align*}
+ \|Q_B\|_{\rm HS}^2&=\sum_{s,t\in H}\operatorname{tr}(sBB^*s^{-1}tBB^*t^{-1})\\
+ &=|H|\sum_{u\in H}\operatorname{tr}(B^*uBB^*u^{-1}B)
+ =|H|\sum_{u\in H}\|B_u\|_{\rm HS}^2,\\
+ \sum_{s\in H}\|\operatorname{pr}_W sB\|_{\rm HS}^2&=\operatorname{tr}(\operatorname{pr}_W Q_B).
+\end{align*}
+Cauchy--Schwarz bounds the second expression by $|H|d_X\sqrt{\alpha(1+\eta)}$. Some $s$ therefore satisfies $\|\operatorname{pr}_W sB\|_{\rm HS}^2\le (1+\alpha+\eta)d_X/2$. For $U=(e_0sB)^{-1}W$, commutation of $e_0$ with $s$ and the near-isometry inequality give
+\[
+ \dim U-\eta d_X\le\|e_0B\operatorname{pr}_U\|_{\rm HS}^2
+ \le\|\operatorname{pr}_W sB\|_{\rm HS}^2.
+\]
+Since $P_s$ is a nonzero scalar multiple of $e_0sB$, the map $X\to (W+P_s(X))/W$ has kernel $U$. The dimension increment satisfies
+\[
+ \dim(W+P_s(X))-\dim W=d_X-\dim U\ge\frac{1-\alpha-3\eta}{2}d_X.
+\]
+If $c_W=D-\dim W>16\eta D$, this is at least $2c_Wd_X/(5D)$. At the first step $W=0$, the increment cannot exceed $D$, hence $\lambda:=2d_X/(5D)\le1$. After $j$ steps, provided the iteration has not stopped, the codimension $c_j$ satisfies
+\[
+ c_j\le(1-\lambda)c_{j-1}\le (1-\lambda)^jD\le e^{-\lambda j}D.
+\]
+Therefore at most $J=\lceil\lambda^{-1}\log(1/(16\eta))\rceil$ steps suffice. Repeated translates cannot increase the span at a nonterminal step. Consequently
+\begin{align*}
+ |\mathcal S|d_X&\le Jd_X\le\tfrac52D\log(1/(16\eta))+d_X\\
+ &\le\tfrac52D(1+\log(1/(16\eta))).
+\end{align*}
+The stopping condition is $c_j\le16\eta D$.
+\end{proof}
+
+\begin{theorem}\label{thm:near-spanning}
+Under the hypotheses of Lemma~\ref{lem:near-isometry}, Proposition~\ref{prop:total-moment} and the spectral inputs of Theorem~\ref{thm:equal-multiplicities}, a finite subset $\mathcal S\subset H$ satisfies
+
+\begin{align}
+ |\mathcal S|d_X&\le5D\log(1+2b^2),\label{eq:target-translate-count}\\
+ \dim\sum_{s\in\mathcal S}P_s(X)&\ge(1-2b^{-2})D.\label{eq:target-span}
+\end{align}
+\end{theorem}
+\begin{proof}
+Take $\eta=1/(8b^2)$. Lemma~\ref{lem:near-isometry} and Proposition~\ref{prop:total-moment} give the two analytic estimates of Lemma~\ref{int:lem:greedy} for large $x$, and the spectral comparison gives $DD_{\rm mom}\le |H|d_X^2$. That lemma yields both assertions, since $16\eta=2b^{-2}$ and $\tfrac52(1+\log(b^2/2))\le5\log(1+2b^2)$.
+\end{proof}
+
+\subsection{Selection and the upper determinant}\label{sec:common-selection}
+\begin{theorem}[Common independent list]\label{thm:upper-selection}
+Under the hypotheses of Theorem~\ref{thm:near-spanning}, Proposition~\ref{hyp:short-upper} and Corollary~\ref{cor:common-carry}, one can select independent forms $y_1,\ldots,y_n$ from the union $\bigcup_{s\in\mathcal S}A_s(\mathcal Q)$ with
+
+\begin{equation}\label{eq:target-selection}
+ n\ge(1-4b^{-2})D,\qquad
+ \delta\le30DfaL^4,\qquad
+ c\le n(\Main-m\R+faL^4).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For the rank bound, quotient $\sum_{s\in\mathcal S} P_s(X)$ by $\sum_{s\in\mathcal S}P_s(X^{\rm ram})$. The map
+\[
+ \bigoplus_{s\in\mathcal S}X/X^{\rm ram}\longrightarrow
+ \frac{\sum_{s\in\mathcal S}P_s(X)}{\sum_{s\in\mathcal S}P_s(X^{\rm ram})},\qquad
+ ([v_s])_{s\in\mathcal S}\longmapsto[\sum_{s\in\mathcal S}P_s(v_s)]
+\]
+is well-defined and surjective. Hence restriction loses at most $|\mathcal S|(d_X-d_S)$ dimensions. By Lemma~\ref{lem:scale-bounds} and Proposition~\ref{prop:level-N}, $f/(N-1)\le b^{-8}$ for large $x$. Equations \eqref{eq:target-translate-count} and \eqref{eq:target-span} therefore give
+\[
+ n\ge (1-2b^{-2})D-5Db^{-8}\log(1+2b^2)\ge(1-4b^{-2})D.
+\]
+The set $\mathcal Q$ spans $X^{\rm ram}$ and the scalar in \eqref{eq:common-source-maps} is nonzero. Choose an independent sublist $y_j=A_{s_j}\phi_j$ from the union, with $s_j\in\mathcal S$ and $\phi_j\in\mathcal Q$ for $1\le j\le n$, that spans the sum of the ramified images.
+
+Every chosen $\phi_j$ belongs to $M_\iota^S$ at every finite embedding,
+by Proposition~\ref{prop:common-short-source}. Corollary~\ref{cor:common-carry}
+therefore applies directly to the selected list $(A_{s_j}\phi_j)_{j=1}^n$.
+Its row matrices act on these selected indices and work for every allowed
+twist. Consequently
+\begin{align*}
+ \delta&\le|\mathcal S|d_XfaL^3\\
+ &\le5DfaL^3\log(1+2b^2)\le30DfaL^4.
+\end{align*}
+Finally put $Y_\sigma=((y_1)_\sigma,\ldots,(y_n)_\sigma)$ in the rational Gram coordinates of Section~\ref{sec:twisted-lattices}. For every $\sigma\in\operatorname{Aut}(\C)$, Hadamard's inequality and \eqref{eq:target-short-image} give
+\[
+ \det(Y_\sigma^*GY_\sigma)\le\prod_{j=1}^n\|A_{s_j}\phi_j\|_\sigma^2
+ \le\exp\bigl(n(\Main-m\R+faL^4)\bigr).
+\]
+The three bounds therefore hold for a single list and the common integral normalization of Section~\ref{sec:normalized-source}.
+\end{proof}

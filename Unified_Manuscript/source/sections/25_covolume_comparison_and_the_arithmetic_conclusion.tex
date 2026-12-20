@@ -1,0 +1,108 @@
+\section{Covolume comparison and the arithmetic conclusion}\label{sec:final-covolume-comparison}
+
+\subsection{The lower estimate for the selected list}\label{sec:lower-estimate}
+Put $n'=D-n$ and complete the selected list $y$ by the construction of
+Proposition~\ref{prop:auxiliary-forms}. Lemma~\ref{lem:auxiliary-height}
+gives $b_s\le 2x_1^2b^2$ and $b_d\le b$. At the chosen twist $\xi_\iota$,
+take both completion matrices in Theorem~\ref{thm:twisted-determinant}
+equal to $\gamma(\xi_\iota)I_{n'}$. Their paired determinant is
+$(\overline{\gamma(\xi_\iota)}\gamma(\xi_\iota))^{n'}$, so its inverse
+family height is at most $n'b_d$. Corollary~\ref{cor:common-carry}
+supplies carrying matrices on this same list at both $\iota$ and
+$\bar\iota$, for every allowed twist. The rational Gram metric and the
+paired-module integrality in \eqref{eq:paired-module-integrality}
+therefore give
+\[
+ 0\le c+2\delta+n'(b_s+b_d)+b_v.
+\]
+When $n'=0$ the completion matrices are empty and their determinants equal one.
+
+The rank estimate in \eqref{eq:target-selection} yields
+\[
+ n'(b_s+b_d)\le4Db^{-2}(2x_1^2b^2+b)
+ =4D(2x_1^2+b^{-1})\le Db
+\]
+for sufficiently large $x$, by Lemma~\ref{lem:scale-bounds}.
+Theorem~\ref{thm:chain-height} supplies the signed height of the same
+regular family. Since $b\le faL^4$ eventually, we obtain
+\[
+ 0\le c+2\delta+D(2b+faL^4-\Main)
+ \le c+2\delta+D(3faL^4-\Main).
+\]
+Thus
+\begin{equation}\label{eq:target-lower}
+ D(\Main-3faL^4)\le c+2\delta.
+\end{equation}
+
+\subsection{Proof of the main theorem}\label{sec:synthesis}
+
+Fix $d\in\Dset_0$ and $0<\varepsilon<1/100$, and take the parameters of Section~\ref{sec:parameters}. For a given sufficiently large integer $x$, consider the following application of the preceding results. Take one target space $V$ and the chain maps $\Theta_\vartheta$ on that space, with the Gram matrices and integral pairings of Section~\ref{sec:twisted-lattices}. Suppose the data satisfy the hypotheses of Theorems~\ref{thm:upper-selection} and~\ref{thm:chain-height} and Proposition~\ref{prop:auxiliary-forms}. The source space in Theorem~\ref{thm:upper-selection} has positive dimension by its class and weight construction; Lemma~\ref{lem:near-isometry} then gives $D>0$ for large $x$. In applying these results require the same rational Gram metrics, integral value lattices and injective chain maps, the normalization $\Theta_1$ at the trivial twist, and the paired-module integrality \eqref{eq:paired-module-integrality}. The regular twists in Theorem~\ref{thm:chain-height} belong to the allowed family in Theorem~\ref{thm:upper-selection} at the corresponding rational prime. The carrying matrices work on every twist of that family at both embeddings above the prime.
+
+\paragraph{Applicability to the prescribed construction.}
+The preceding results verify the hypotheses of this common construction,
+with all cited results retained in their stated scope. Lemma~\ref{orb:lem:common-parameter} identifies the actual definite
+and real parameters. Proposition~\ref{prop:actual-regular-family} supplies
+one family of base twists for the signed heights, restricted clearing and
+ramified ratios. On the upper side, the actual kernel construction,
+including Proposition~\ref{fl:prop:assembled}, supplies the analytic inputs
+of Lemma~\ref{lem:near-isometry} and Proposition~\ref{prop:total-moment};
+Proposition~\ref{hyp:short-upper} and Corollary~\ref{cor:common-carry} then
+give Theorem~\ref{thm:upper-selection} on one selected list. On the lower
+side, Propositions~\ref{det-hyp:real-det} and~\ref{det-hyp:det-levels}
+verify the initial data, while
+Propositions~\ref{int:prop:first-path-restriction},
+\ref{hyp:completion-path-data} and~\ref{hyp:completion-last-path} give
+the scalar completion of Proposition~\ref{prop:auxiliary-forms}.
+Lemma~\ref{lem:auxiliary-height} and the displayed codimension estimate
+give $n'(b_s+b_d)\le Db$. Propositions~\ref{hyp:comparison-period},
+\ref{hyp:comparison-integral-glue} and~\ref{prop:comparison-restricted},
+together with Theorem~\ref{thm:signed-hecke}, give the single-lift heights
+and hence Theorem~\ref{thm:chain-height}.
+
+All these applications use the terminal class pairing
+\eqref{eq:definite-petersson} and the transported Weyl value lattices
+\eqref{eq:transported-value}. The final principal conditions at both
+chosen residue characteristics give paired-module integrality by
+Lemmas~\ref{lem:free-level} and~\ref{lem:paired-definite}.
+The spectral and chain identifications are those of
+Theorems~\ref{thm:equal-multiplicities} and
+\ref{thm:chain-determinant-factorization}, including their normalized
+harmonic, exchange and automorphic inputs. At $\iota$ the mixed Gram
+argument uses the same twist $\xi_\iota$ on both sides: carrying and
+completion hold at both $\iota$ and $\bar\iota$ for every permitted twist.
+Thus the original scalar-completion route applies with the selected list
+unchanged and the same Gram metric and regular family throughout.
+
+\begin{theorem}[Arithmetic comparison]\label{thm:arithmetic-comparison}
+Under these hypotheses on the common construction, for sufficiently large $x$,
+\[
+ m\R\le128faL^4.
+\]
+\end{theorem}
+\begin{proof}
+Choose the list $y$ of Theorem~\ref{thm:upper-selection} and complete
+it by Proposition~\ref{prop:auxiliary-forms}. Put $E_x=faL^4$ and
+$C=(D-n)(b_s+b_d)$. Section~\ref{sec:lower-estimate} gives
+$C\le Db$ and the determinant inequality for this list.
+Theorem~\ref{thm:chain-height} gives
+$b_v\le D(b+E_x)-D\Main$ for the same regular twists.
+Apply Proposition~\ref{prop:covolume-budget} with
+\[
+ U=E_x,\qquad H=D(b+E_x).
+\]
+For sufficiently large $x$, the upper theorem gives $n\ge D/2>0$ and
+$\delta\le30DE_x$, while $b\le E_x$ and $\Main\ge0$ follow from
+Lemma~\ref{lem:scale-bounds} and Lemma~\ref{lem:main-identity}.
+Consequently
+\[
+ m\R\le E_x+\frac{2\delta+C+D(b+E_x)}n
+ \le E_x+\frac{63DE_x}{n}\le127E_x\le128E_x.
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:conditional-rh}
+If for each $d\in\Dset_0$ and each $0<\varepsilon<1/100$ the common construction satisfies the hypotheses of Theorem~\ref{thm:arithmetic-comparison} for every sufficiently large integer $x$, then the Riemann hypothesis holds.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:arithmetic-comparison}, then Theorem~\ref{thm:arithmetic-criterion}. In both theorems we fix $d$ and $\varepsilon$ before increasing $x$.
+\end{proof}

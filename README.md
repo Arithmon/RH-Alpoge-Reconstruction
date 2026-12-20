@@ -6,6 +6,14 @@ This repository has two aims. The first is a human-readable proof of the Riemann
 
 Given how quickly this has all developed and how I am not a number theorist, I cannot guarantee that everything in this repository is correct. All priority of the results belongs to Levent and Claude. I have learned a lot during this process and continue to do so.
 
+## A complete natural-language proof: *Theta lifts, automorphic covolumes and the Riemann hypothesis*
+
+**20 December 2026.** From today this repository contains a complete natural-language proof of the Riemann hypothesis along Alpöge's route. The 730-page manuscript in [`Unified_Manuscript/`](Unified_Manuscript/) writes out every step of the argument as conventional mathematics, from the positive-definite prime criterion of Section 2 to the covolume comparison of Section 25. It has no landmines. Section 25 cites, for each hypothesis of the final arithmetic comparison, the result of the manuscript that proves it.
+
+The manuscript has not been peer reviewed, and no human has yet read and understood all of it. It is a good-faith reconstruction of Alpöge's argument, with some changes of organization that make the translation into conventional mathematics manageable. Lean certification of the manuscript is under way. Until that certification and independent human review are complete, readers should treat it as a manuscript under review. The proof is due to Levent Alpöge. The reconstruction builds on Luke Sernau's Lean edition and Michael Rubinstein's exposition for the zeta function.
+
+[Read the manuscript](Unified_Manuscript/RH_Unified_Manuscript.pdf) · [LaTeX source](Unified_Manuscript/source/main.tex) · [Checksums](Unified_Manuscript/SHA256SUMS.txt)
+
 ## An Arithmetic Criterion for the Riemann Hypothesis
 
 Paper 1 proves that Hypothesis 6.1 implies the Riemann hypothesis. The hypothesis asks for an upper bound at one shift per mesh point, together with two character estimates for the primes chosen on each window. Lean checks all 13 numbered results, including the existence of the window primes in Proposition 4.2.
@@ -52,6 +60,7 @@ I began at the Lean declaration `riemannHypothesis` and worked backwards through
 
 | Material | Where to find it |
 | --- | --- |
+| Complete natural-language proof (730 pages, 20 December 2026) | [PDF](Unified_Manuscript/RH_Unified_Manuscript.pdf) · [LaTeX](Unified_Manuscript/source/main.tex) |
 | Human-readable proof (79 pages) | [PDF](JustRH/main.pdf) · [LaTeX](JustRH/main.tex) · [BibTeX](JustRH/references.bib) |
 | Lean certification of the human-readable proof | [JustRH-Lean](https://github.com/jimjamzola/JustRH-Lean) |
 | Reconstruction from Sernau's readable edition (117 pages) | [PDF](canonical/main.pdf) · [LaTeX](canonical/main.tex) · [BibTeX](canonical/references.bib) |

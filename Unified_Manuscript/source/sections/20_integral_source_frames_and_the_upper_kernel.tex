@@ -1,0 +1,281 @@
+\section{Integral source frames and the upper kernel}\label{sec:upper-determinant}
+
+\subsection{Short integral source forms}\label{sec:short-source}
+Put $h=N-1$ and let $\mathcal W_N$ be the set of the $f$ chosen places over $N$. For each $w\in\mathcal W_N$, choose the norm-one finite idele $z_w$ whose component at $w$ is a unit generating $\mathbb F_N^\times$ modulo $w$, whose conjugate component is its conjugate inverse, and whose remaining components equal one. These scalar ideles commute with $K_X$. Define
+\[
+ K_X^+:=K_X\langle z_w:w\in\mathcal W_N\rangle,
+ \qquad C_N:=K_X^+/K_X\cong\prod_{w\in\mathcal W_N}\Z/h\Z.
+\]
+Both principal congruence conditions remain in force at the enlarged level. Choose representatives $g_c$ for the classes at level $K_X^+$, with $c\in\mathcal C^+$. If two points of the fiber over $c$ coincide at level $K_X$, then
+\[
+ g_c\prod_{w\in\mathcal W_N}z_w^{j_w}
+ =\gamma g_c\prod_{w\in\mathcal W_N}z_w^{j'_w}u,
+ \qquad u\in K_X,\quad \gamma\in U_k(F).
+\]
+Thus $g_c^{-1}\gamma g_c\in K_X^+$, so Lemma~\ref{lem:free-level} gives $\gamma=1$. Reduction at each chosen place gives $j_w=j'_w\pmod h$. Evaluating the forms at the representatives in these fibers identifies the source with
+\[
+ X\cong\bigoplus_{c\in\mathcal C^+} W\otimes_\C
+                     \bigotimes_{w\in\mathcal W_N}\C[\Z/h\Z],
+\]
+where $W$ is the tensor product of the prescribed one-row Weyl value spaces.
+
+For a valuation ring $\mathcal O_\iota$ as in Section~\ref{sec:integral-petersson}, the same identification holds with the transported value lattices: if $z=\prod_{w\in\mathcal W_N}z_w^{j_w}$, then
+\[
+ R(A_\iota((g_cz)^{-1}))=R(A_\iota(z^{-1}))R(A_\iota(g_c^{-1})).
+\]
+The first factor and its inverse preserve the integral Weyl lattice. At infinity, the source norm in class coordinates has stabilizer weight one. Choosing all representatives in the fiber with the same infinite coordinate makes the translations permute the value coordinates. This choice also preserves the conjugate metrics in the transported model whenever the conjugate source metrics use those class coordinates.
+
+\begin{lemma}[Integral ramification projection]\label{lem:ramified-augmentation}
+In each of the above transported coordinate lattices, the intersection of the augmentation kernels equals the image of $\prod_{w\in\mathcal W_N}(1-R(z_w))$. In particular,
+\[
+ d_S=d_X(1-h^{-1})^f\ge d_X(1-f/h).
+\]
+\end{lemma}
+\begin{proof}
+For any coefficient module $W_0$ over a valuation ring, define $\epsilon:W_0[\Z/h\Z]\to W_0$ by $\epsilon(\sum_{j=0}^{h-1}a_j z^j)=\sum_{j=0}^{h-1}a_j$. If $\epsilon(a)=0$, set $b_i=\sum_{j=0}^i a_j$ for $0\le i<h$. Since $b_{h-1}=0$, the cyclic convention $b_{-1}=b_{h-1}$ gives
+\[
+ (1-z)\sum_{i=0}^{h-1}b_i z^i
+ =\sum_{i=0}^{h-1}(b_i-b_{i-1})z^i=\sum_{i=0}^{h-1}a_i z^i.
+\]
+Conversely $\epsilon(1-z)=0$. The section $a\mapsto a z^0$ splits the augmentation sequence. Distributing the tensor product over the resulting direct sums, the kernel in each factor consists of the summands containing that factor's augmentation kernel. Their intersection consists of the tensor product of all the augmentation kernels. Over $\C$ its dimension is $(h-1)^f$ in each tensor factor $\C[C_N]$, whereas the dimension of $\C[C_N]$ is $h^f$. Bernoulli's inequality gives the asserted lower bound.
+\end{proof}
+
+\begin{lemma}[Short vectors in a definite class lattice]\label{lem:completion-short-bases}
+Let $g\in U_u(\mathbb A_{F,f})$ for the standard definite Hermitian space of rank $u$. Put $N_0=q_1d$. There exists $Y\in\operatorname{GL}_u(E)$ with $g^{-1}Y\in M_u(\widehat{\mathcal O}_E)$ and
+\[
+ |\tau(Y_{ij})|\le fuN_0
+ \qquad(\tau:E\hookrightarrow\C,\ 1\le i,j\le u).
+\]
+\end{lemma}
+\begin{proof}
+Take $L_g=E^u\cap g\widehat{\mathcal O}_E^u$ and let $\Lambda$ be its image in $\prod_{\tau\in\Phi}\C^u$, with real Euclidean product $\tfrac12\operatorname{Tr}_{E/\Q}(\bar v^{\mathsf T}w)$. The completions of $L_g$ are the self-dual Hermitian lattices $g_w\mathcal O_{E_w}^u$. Hence $\bar v^{\mathsf T}v\in\mathcal O_F$ for $v\in L_g$, and for $v\ne0$,
+\[
+ \|v\|^2=\sum_{\tau\in\Phi}\tau(\bar v^{\mathsf T}v)
+ \ge f\operatorname{Nm}_{F/\Q}(\bar v^{\mathsf T}v)^{1/f}\ge f.
+\]
+The rationality and nondegeneracy of the trace pairing identify the Euclidean dual $\Lambda^*$ with the image of a lattice in $E^u$. If $w$ represents a vector of $\Lambda^*$, test the trace pairing against $\alpha v$ for $v\in L_g$, $\alpha\in\mathcal O_E$. This gives
+\[
+ \bar w^{\mathsf T}L_g\subseteq 2\mathfrak d_E^{-1}\subseteq (2/N_0)\mathcal O_E.
+\]
+Here $N_0\mathfrak d_E^{-1}\subseteq\mathcal O_E$: in $\Q(\zeta_{N_0})$ the different divides $(N_0)$, by the cyclotomic derivative formula, and the tower formula for the different and contraction of ideals give the same divisibility in $E$. Hermitian self-duality of $L_g$ now implies $N_0w/2\in L_g$. In particular $\lambda_1(\Lambda^*)\ge2/N_0$. Apply Banaszczyk's transference theorem \cite[Theorem~2.1]{Ban93} to the Euclidean lattice of real dimension $2fu$:
+\[
+ \lambda_{2fu}(\Lambda)\lambda_1(\Lambda^*)\le2fu,
+ \qquad \lambda_{2fu}(\Lambda)\le fuN_0.
+\]
+Thus the vectors of $L_g$ of length at most $fuN_0$ span $E^u$ over $E$: a proper $E$-subspace has real dimension less than $2fu$ after extending scalars to $\mathbb R$. Choose $u$ independent vectors as the columns of $Y$. The defining inclusion for $L_g$ gives the finite integrality; the Euclidean length bounds each complex coordinate.
+\end{proof}
+
+Put $a_\tau=a$ for $\tau\in A$ and $a_\tau=0$ otherwise. Write $q_X=\sum_{\tau\in\Phi}a_\tau\le fa$. At each $\tau\in\Phi$ choose the one-row dual monomial basis of degree $a_\tau$ from \eqref{eq:one-row-weyl}, with index set
+\[
+ \mathcal J_\tau=\{\alpha\in\Z_{\ge0}^{k}:\ \sum_{j=1}^k\alpha_j=a_\tau\}.
+\]
+For a basis vector $v_{\tau,\alpha}$ the metric satisfies
+\[
+ \|v_{\tau,\alpha}\|^2=\frac{a_\tau!}{\prod_{j=1}^k\alpha_j!}
+ \le \sum_{\beta\in\mathcal J_\tau}\frac{a_\tau!}{\prod_{j=1}^k\beta_j!}=k^{a_\tau}.
+\]
+In the standard tensor power of $\C^k$ of degree $a_\tau$, identify $v_{\tau,\alpha}$ with the sum of all elementary tensors whose word has content $\alpha$. The summands are orthonormal, so this identification is isometric. The action of a matrix $T$ on the word sums has entries $C_{a_\tau}(T^{\mathsf T})^{\mathsf T}$, by counting the words contributing to any fixed output word. Consequently the one-row representation satisfies
+\[
+ \|S_{\lambda_\tau}(T)\|_{\lambda_\tau}\le\|T\|_{\mathrm{op}}^{a_\tau}.
+\]
+
+For each $c\in\mathcal C^+$ choose $Y_c$ from Lemma~\ref{lem:completion-short-bases} at $g_c$, with $u=k$. Define $w_{c,\alpha}$ for $\alpha\in\prod_{\tau\in\Phi}\mathcal J_\tau$ by
+\[
+ w_{c,\alpha}:=\bigotimes_{\tau\in\Phi}
+       S_{\lambda_\tau}(\tau(\overline{Y_c}))v_{\tau,\alpha_\tau}.
+\]
+These vectors constitute a basis of the value space because all $Y_c$ are invertible. For $\mathbf j\in\{0,\ldots,h-1\}^{\mathcal W_N}$ let $v_{c,\mathbf j,\alpha}$ be the form with value $w_{c,\alpha}$ at $g_cz$, where $z=\prod_{w\in\mathcal W_N}z_w^{j_w}$, and zero on the other classes. Extend this function by \eqref{eq:form-equivariance}. The source has zero determinant exponent, and its level character is trivial. At any finite embedding $\iota$, the inverse gauge at the nonzero class gives
+\begin{align*}
+ R(A_\iota((g_cz)^{-1}))\iota(w_{c,\alpha})
+ &=R(A_\iota(z^{-1}))
+     \bigotimes_{\tau\in\Phi}S_{\lambda_\tau}
+       (\lambda_{\tau,\iota}(g_c^{-1}Y_c))v_{\tau,\alpha_\tau}.
+\end{align*}
+The matrices $g_c^{-1}Y_c$ are integral at every finite place. The integral scalar unit $z^{-1}$ also acts integrally, as do the polynomial substitution matrices. Thus $v_{c,\mathbf j,\alpha}\in M_\iota$ for every $\iota$, by equivariance. A right translation by any $z_w$ preserves this property: the inverse gauge at $g$ differs from the inverse gauge at $gz_w$ by the integral unitary matrix $z_w$. Define
+\[
+ \mathcal Q:=\left\{\prod_{w\in\mathcal W_N}(1-R(z_w))v_{c,\mathbf j,\alpha}:
+        c\in\mathcal C^+,\ \mathbf j\in\{0,\ldots,h-1\}^{\mathcal W_N},\
+        \alpha\in\prod_{\tau\in\Phi}\mathcal J_\tau\right\}.
+\]
+This is one algebraic family independent of the finite embedding and the twist.
+
+\begin{proposition}[Simultaneously integral short source family]\label{prop:common-short-source}
+For sufficiently large $x$, the family $\mathcal Q$ spans $X^{\rm ram}$ and is contained in $M_\iota^S$ for every $\iota$. For each $\phi\in\mathcal Q$, each $\sigma\in\operatorname{Aut}(\C)$ and each finite adelic point $g$ of the source,
+\[
+ \|\phi\|_\sigma^2\le \exp(\tfrac12faL^3),\qquad
+ \|\sigma(\phi(g))\|^2\le\exp(\tfrac12faL^3).
+\]
+\end{proposition}
+\begin{proof}
+The preceding construction gives integrality and Lemma~\ref{lem:ramified-augmentation} gives spanning. Every conjugate of $Y_c$ has entries of modulus at most $fkN_0$, so $\|\sigma\tau(\overline{Y_c})\|_{\mathrm{op}}\le fk^2N_0$. The class metric has stabilizer weight one. The source scalar translations permute the class coordinates at every conjugate, since the chosen representatives in each fiber differ by those same scalar translations and the level character is trivial. Therefore
+\begin{align*}
+ \|v_{c,\mathbf j,\alpha}\|_\sigma^2&\le (fk^2N_0)^{2q_X}k^{q_X},\\
+ \|\phi\|_\sigma^2&\le 4^f(fk^2N_0)^{2q_X}k^{q_X}.
+\end{align*}
+Here $f\le x^{12}$, $k\le3x^5$ and $N_0=dq_1\le dx^{12}$. With $d,\varepsilon$ fixed, the logarithm of the last bound is at most
+\[
+ f\log 4+fa\{2\log(9dx^{34})+\log(3x^5)\}=o(faL^3).
+\]
+The class norm bounds every individual class value. At an arbitrary point $g=\gamma g_czk_0$ use \eqref{eq:form-equivariance}. The field $E$ is CM and Galois over $\Q$, with central conjugation. Hence $\sigma\tau(\bar\gamma)$ is unitary for each $\tau$, and its one-row representation preserves the rational Gram matrix. The right-level action has unit norm. This proves the pointwise estimate at $g$ as well.
+\end{proof}
+
+The common datum fixed in Section~\ref{sec:marked-transfer} is used for both the local carrying and the archimedean estimate. We record its exact normalization before applying the kernel bound.
+\begin{proposition}[Identification of the normalized upper datum]\label{hyp:short-upper}
+The finite coefficients and the scalar $c_{\rm ss}$ are those of the common integral seesaw of Theorem~\ref{hyp:seesaw}. On each individual vacuum translate, the upper kernel is the Schur differential matrix of Proposition~\ref{hyp:local-jet-identification}, with the original marked CM period, derivative scale $\pi_Mj_*$, integral vacuum, rational Weyl metrics and terminal restriction. For the trivial twist its coefficient sum before the $N$-gluing is at most $B^{3m}$ at every complex conjugate, where $B=M^{fn_m^2}$.
+\end{proposition}
+\begin{proof}
+Use the scalar $c_{\rm ss}$ and the coefficients $\Psi_\vartheta$
+constructed in Theorem~\ref{hyp:seesaw}.
+Lemmas~\ref{ss:finite-assembly}
+and~\ref{ss:global-descent} construct this datum with the
+original integral vacua and the same level-$N$ glued tensors.
+Their admissible translations have denominator $\bar\pi_M$;
+\eqref{ss:eq:coefficient-bound} gives the bound $B^{3m}$
+before opening the gluing. The support truncation and the zero branch
+are part of that same construction.
+
+Proposition~\ref{hyp:local-jet-identification} identifies each
+individual translated kernel with its literal Schur differential
+matrix at derivative scale $\pi_Mj_*$, including the factorials,
+determinant powers and integral-vacuum scalar. Both calculations
+use the original marked CM period, the integral Weyl value
+coordinates and their rational Gram metrics. The terminal map is
+the original branching map divided by $c_N$.
+Thus the finite and archimedean calculations apply to the same datum.
+The direct estimate in Section~\ref{sec:native-upper-size} applies
+to this matrix.
+\end{proof}
+Opening the $N$-gluing of this datum adds $N^{f\sum_{i=0}^{m/2-1}n_{2i+1}}$ terms with unit phases. Proposition~\ref{hyp:short-upper} therefore bounds the expanded coefficient sum by
+\[
+ B^{3m}N^{f\sum_{i=0}^{m/2-1}n_{2i+1}}\le e^{x^{60}}
+\]
+for large $x$, by $n_j\le x^6$, $f\le x^{12}$, $m<2\sqrt x$ and $\log N\le25mL$. The zero branch obeys the same bound.
+
+\subsubsection*{The conjugate norm of the upper kernel}
+\label{sec:native-upper-size}
+We estimate the differential matrix of the common datum in Proposition~\ref{hyp:short-upper}, at its fixed CM period, integral vacuum and rational Weyl metrics.
+
+\paragraph{The conjugated vacuum.}
+We next prove the one-stage estimate from the normalized CM conjugation and the vacuum bound, using the same kernel as in Section~\ref{sec:native-standard-gauge}. Let $R=n_jn_{j+1}$ and $d_0=fR$. For $\sigma$ fixing $K$, the semilinear map of Lemma~\ref{lem:cm-jet-conj} transports the Taylor coefficients to those of the conjugate coherent section, at scale $t_\sigma$ with $|t_\sigma|^2=\Omega_E^{-1}$. Its finite coordinate multiplier is a unit times a norm-one idele. Factor it into an integral unit and a norm-one idele and remove the latter by a unitary scalar action on the finite space. The integral unit permutes the normalized integral Heisenberg translations; hence the transported vacuum belongs to their one-dimensional fixed space. It follows that the original integral vacuum is sent to a scalar multiple of a unitary translate of the unit vacuum. In undoing the coordinate adjustment we retain that unitary translate. The scalar is not replaced by one.
+
+Indeed, the finite values of the original integral vacuum have conjugate absolute value at most $\exp(C_d Rq_1^2)$ by Proposition~\ref{prop:cm-integral-vacuum}. The exact CM transport at the finite points of Theorem~\ref{hyp:cm-reciprocity} identifies the transported finite evaluations with these conjugate values. The finite multiplier is invertible, so these values bound the absolute value of the transported function at every finite point. The normalized square-mean identity for the theta realization then bounds its norm by the same number. Here the finite point bound also gives the bound on the additive adelic quotient: on the subset with rational archimedean coordinate, translation by the rational vector makes the archimedean coordinate zero, multiplying the value by a unit complex phase. Density and continuity give the bound at every point. This uses the actual rationally invariant theta functional of the common model. Its probability quotient square-mean is the representation norm; the normalization is the one of the unit vacuum. It follows that the scalar multiplying the unitary translate is at most $\exp(C_dRq_1^2)$ in modulus.
+
+The semilinear transport commutes with the finite pair action up to a scalar of modulus one. To verify the modulus assertion, the identities $\Delta_f(g)\overline{\Delta_f(g)}=I_g$ and $\Delta_f(g)/\overline{\Delta_f(g)}=\upsilon(\det g)$ in the signed model give
+\[
+ \left(\frac{\sigma(\Delta_f(g))}{\Delta_f(g)}\right)^2
+   =\frac{\sigma(\upsilon(\det g))}{\upsilon(\det g)}.
+\]
+The absolute value of the right side is one: the norm-one determinant character, after a principal ideal-class power, is a product of quotients of conjugate CM numbers and of roots of unity. All its conjugates have modulus one. This reasoning applies also to the rank-twisted pair characters. We have used the algebraic multiplier identities rather than commuting an arbitrary automorphism with the complex norm.
+
+We give the uniform bound for a unitary moved vacuum used in the Gaussian integral. Let $v=H(t)\omega(g)V_0$ in a positive definite Hom space, and let $F_v(z)$ be its normalized theta evaluation after translation by $z$ on the additive adelic quotient. The function $|F_v|^2$ descends to that quotient. In the normalized trace character, its Fourier coefficient at the character $z\mapsto\psi(2B(z,\gamma))$, for a rational vector $\gamma$, is the matrix coefficient of $v$ with its translate by $\gamma$ (with the opposite character if the inverse convention for $H$ is used). This follows by polarization of the square-mean identity: move the rational translate through $H(z)$, use invariance of the theta functional under rational translation, and apply the signed multiplication law. More explicitly, the polarized integrand $\overline{F_v(z)}F_{H(\gamma)v}(z)$ equals $|F_v(z)|^2$ times the commutator character, so integration gives the desired Fourier coefficient. Every Fourier character occurs this way, by adelic additive duality and nondegeneracy of the alternating pairing. Its absolute value is that of the unit vacuum matrix coefficient at $g^{-1}\gamma$.
+
+The finite part of this coefficient is zero off the finite vacuum lattice; its real part is the Gaussian $\exp(-c_d\|g^{-1}\gamma\|_\infty^2)$ for the fixed positive constant $c_d$ determined by the real Fock coordinates. In the unscaled embedding coordinates, the points in this support are separated by a fixed positive distance (in the arithmetic normalization the distance is at least one). For the difference of two distinct points, its Hermitian square lies locally in the relative codifferent by the defining finite vacuum lattice, so its trace to $K$ is a positive rational integer. This trace is exactly the squared Euclidean norm of the vector of embeddings. The argument uses the lattice for the same $g$ in both support conditions. Thus packing balls of radius $1/2$ gives at most $(1+2u)^{2d_0}$ support points in a real ball of radius $u$ in these coordinates. If $c_d>0$, then
+\[
+ e^{-c_du^2}\le \exp\bigl((2d_0+1)^2/(4c_d)\bigr)e^{-(2d_0+1)u}.
+\]
+Since $(1+2u)^{2d_0}\le 3^{2d_0}e^{2d_0u}$ for $u\ge0$, summation of the exponential bound by integrating the counting function gives an absolutely convergent Fourier series, of absolute sum at most
+\[
+ \exp\bigl((2d_0+1)^2/(4c_d)\bigr)(2d_0+1)3^{2d_0}.
+\]
+Fourier uniqueness on the compact quotient identifies it with the continuous squared evaluation function. Taking square roots, and then multiplying by the already bounded scalar of the transported integral vacuum, bounds the absolute value of the conjugate moved theta function by
+\[
+ \exp\bigl(C'_d(q_1 R+1)^2\bigr),
+\]
+uniformly in the translation, the finite pair of points, and the real argument. We used $f\le q_1$ and enlarged the constant depending only on the fixed $d$. This proves the estimate with all scalar factors in the fixed normalized model. Proposition~\ref{hyp:short-upper} identifies this realization with the actual upper kernel, so the estimate applies to the common witness.
+
+\paragraph{The Schur derivative matrix.}
+For $F$ the transported finite vector, the Gaussian moment identity at its real jet scale $t$ is
+\[
+ Q(\partial)J(t,F)(0)=\int_{\C^{d_0}} Q(t\bar Z)e^{-\|Z\|^2/2}F(\operatorname{realVec}Z)\,\frac{dZ}{\pi^{d_0}}.
+\]
+The identity follows by expansion of the entire Fock function and the orthogonality integral $\int z^\alpha\bar z^\beta e^{-\|z\|^2}\,dz/\pi^{d_0}=\alpha!\,\one_{\alpha=\beta}$. Equivalently it is obtained by first applying the identity on bounded-radius balls and using the Gaussian majorant below to pass to the limit. We apply it after conjugating the Taylor coefficients; a field automorphism is not applied inside a real integral.
+
+Write $l_{\tau i}$ for the actual row lengths of the arrow, so that the squared norm of its Schur matrix at $Y$ is bounded by $\prod_{\tau,i}r_{\tau i}^{l_{\tau i}}$, where $r_{\tau i}$ are the squared singular values of $Y_\tau$, in decreasing order. This bound follows from the exterior-column construction: the norm of a height-$h$ exterior power is the product of the first $h$ singular values, and the product over columns counts the row lengths. The Weyl spaces have the induced rational Gram metrics. The determinant factors of full-height columns are included. Let $A_0=a+1$, $T_0=M/\Omega_E$, and put $V_Z=\|Z\|^2/(2A_0+2)$. In the Gaussian integral the argument of the Schur matrix is the one at the permuted conjugate embeddings with squared length $T_0\|Z\|^2$. The exponential-series inequality gives, for every nonnegative $r$ and integer $l$,
+\[
+ r^l\le l!\exp\bigl(l(\log T_0+A_0^{-1})+rT_0^{-1}e^{-1/A_0}\bigr).
+\]
+Since $(2A_0+2)e^{-1/A_0}\le2A_0$, multiplication and taking square roots give the operator bound for the Schur matrix
+\[
+ \exp\left(\frac12\sum_{\tau,i}\bigl(\log(l_{\tau i}!)+l_{\tau i}\log T_0+l_{\tau i}/A_0\bigr)+A_0V_Z\right).
+\]
+Multiply by the Gaussian $e^{-\|Z\|^2/2}$. The remaining Gaussian is $e^{-V_Z}$, with integral $(2A_0+2)^{d_0}$ in the displayed measure. Test the matrix against a unit input and a unit dual output vector before integrating; taking the supremum afterwards introduces no dimension factor. Consequently its conjugate operator norm is at most
+\[
+ \exp\left(C'_d(q_1R+1)^2+d_0\log(2A_0+2)+\frac12\sum_{\tau,i}l_{\tau i}/A_0+\frac12 R_j^{\rm wt}\right),
+\]
+where $R_j^{\rm wt}=\sum_{\tau,i}(\log(l_{\tau i}!)+l_{\tau i}\log(M/\Omega_E))$ is the row-size sum. Both $\pi_M$ and $\bar\pi_M$ give $|\sigma(c)|^2=M$, so the argument applies in either of the consistently chosen normalizations of Section~\ref{f2:sec:scale-parity}. Every row is at most $2a$. The parameter estimates $q_1,f\le x^{12}$, $n_j,n_{j+1}\le x^6$, and $L\le x^{1/100}$ bound the first three contributions by $O_d(x^{48})+O(x^{25})+O(x^{18})$. This is less than $x^{50}$ for sufficiently large $x$, for fixed $d,\varepsilon$. Thus the required one-stage estimate is
+\[
+ \|\sigma J_j(F)\|_{\mathrm{op}}\le\exp(x^{50}+R_j^{\rm wt}/2).
+\]
+If $\sigma$ does not fix $K$, compose with ordinary complex conjugation to fix $K$; the integer Gram matrices and absolute values of the matrix norm are unaffected. The estimate is uniform in the actual finite translations and the two finite points.
+
+The literal kernel and the normalized finite assembly are those of Proposition~\ref{hyp:short-upper}. Inserting the coefficient and operator bounds just derived into the projected upper composite therefore preserves the same $c_{\rm ss}$, the same source family and the same integral carrying normalization.
+
+\begin{lemma}[Size of the projected upper composite]\label{f3:lem:translate-expansion}
+For the common datum of Proposition~\ref{hyp:short-upper}, the conjugate squared norm on the terminal definite classes of $\Theta_1(c_{\rm ss}^{-1}P_s\phi)$, for $\phi\in\mathcal Q$, is at most
+\[
+ \exp(c_s-|A|a\log N+faL^3)
+\]
+for all sufficiently large $x$, uniformly in $s\in H$ and $\sigma\in\operatorname{Aut}(\C)$.
+\end{lemma}
+\begin{proof}
+We first bound the row-size sum using just the column inequalities of Section~\ref{sec:charged-jets}. In this proof put $u=faL^3$, $J_\infty(t)=s_\infty(t)$ and $X_*=x^{60}$. Write $r_{j,\tau,i}$ for the length of the $i$-th row, indexed from zero, of the diagram with its height-one columns removed. The nonzero Schur kernels have column heights at most $n_j$. Their row lengths including the height-one columns are $r_{j,\tau,i}+a_\tau\one_{\{0\}}(i)$. The stated column bounds give
+\[
+ 0\le r_{j,\tau,i}\le C_\tau:=\kappa_\tau+X_*,\qquad
+ \sum_{i=0}^{n_j-1}r_{j,\tau,i}\le k\kappa_\tau+X_*.
+\]
+For integers $1\le t\le C_\tau$, $J_\infty(t)/t$ is nondecreasing, by averaging the increasing sequence $\log h+\log(M/\Omega)$ for $1\le h\le t$. Also $J_\infty(0)=0$ and $M/\Omega>1$ eventually. The increments of $J_\infty$ up to $2a$ are bounded by $25L$. This applies since $C_\tau+a_\tau\le2a$ eventually. It follows that
+\begin{align*}
+ \sum_{i=0}^{n_j-1}J_\infty(r_{j,\tau,i})
+ &\le \frac{k\kappa_\tau+X_*}{C_\tau}J_\infty(C_\tau)\\
+ &\le kJ_\infty(\kappa_\tau)+25(k+1)X_*L.
+\end{align*}
+Here $(k\kappa_\tau+X_*)/C_\tau\le k$. Adding the height-one columns increases the estimate by at most $J_\infty(a_\tau)+25 C_\tau L$: indeed $J_\infty(a_\tau+r_{j,\tau,0})\le J_\infty(a_\tau)+25r_{j,\tau,0}L$. Thus, with $R_j^{\rm wt}=\sum_{\tau\in\Phi}\sum_{i=0}^{n_j-1}J_\infty(r_{j,\tau,i}+a_\tau\one_{\{0\}}(i))$,
+\begin{align*}
+ \sum_{j=0}^{m-1}R_j^{\rm wt}
+ &\le c_s+25mfL\{b+(k+2)X_*\}\\
+ &=c_s+o(u).
+\end{align*}
+The last limit uses $m/x\to0$ and the exponential growth of $b$ compared with every fixed power of $x$. No separate bound on the distribution of the large rows is needed.
+
+The calculation in Section~\ref{sec:native-upper-size}, applied to the literal kernel of Proposition~\ref{hyp:short-upper}, bounds the operator norm of the $j$-th coefficientwise conjugated kernel by $\exp(x^{50}+R_j^{\rm wt}/2)$. The derivative scale is $c=\pi_M$, so $|\sigma c|^2=M$. The estimate holds at arbitrary finite class points and on each translate of the same integral vacuum.
+
+For the free upper levels, use the class-count estimate of Lemma~\ref{lem:completion-class-count}. It applies at each rank $n_j\le x^6$ since the principal congruence of ideal $(\pi_M\pi_N)$ lies in the upper level. In its general bound the logarithm of the level index is at most $fn_j^2(\log M+\log N)$, and the remaining logarithm is $O_d(x^{36}\log x)$. Thus each class count is at most $e^{x^{38}}$ for sufficiently large $x$. The same bound applies to the terminal level, whose level index above the maximal compact is bounded by the principal congruence at $M$. We use this weaker, already proved polynomial-exponent bound rather than impose a sharper independent class-count hypothesis.
+
+The jointly invariant tensor is expanded after choosing representatives of the intermediate classes, as in Proposition~\ref{prop:restricted-sum}. The stabilizers are trivial by the two principal conditions. Hence there are at most $e^{mx^{38}}$ outer tuples and the bound $e^{x^{60}}$ on the inner coefficient sum applies to each tuple. This expansion does not require individual summands to be level invariant. Proposition~\ref{prop:common-short-source} gives initial squared norm at most $e^{u/2}$ at every conjugate. Taking the sum of the operator norms gives the following bound on the squared norm at a single terminal class point, before the final restriction:
+\[
+ \exp\left(\tfrac12 u+2mx^{38}+2x^{60}+2mx^{50}
+       +\sum_{j=0}^{m-1}R_j^{\rm wt}\right).
+\]
+The branching estimate of Theorem~\ref{thm:integral-branching} and its terminal application give a squared-norm factor at most $e^{x^{70}}N^{-|A|a+fm\Delta/2}$. Combining this with the preceding row bound gives
+\[
+ \exp\bigl(c_s-|A|a\log N+\tfrac12 u+o(u)\bigr)
+\]
+at each terminal point. Indeed all the displayed polynomial terms and $fm\Delta\log N/2$ are $o(u)$. These estimates also hold after right translation of the terminal point by any lift of $H$.
+
+For the good projection use the lower-arrow covariance established in Section~\ref{sec:good-projection}. With $|H|e_0=\sum_{h\in H}a_h h$, the character formula gives $|\sigma(a_h)|\le |H|$ for every $h$. The accompanying character of the lower translate has finite order on the integral level and absolute value one at each conjugate. The sum of absolute coefficients is at most $|H|^2$, so squaring the pointwise bound costs $4\log|H|\le88r^2fL=o(u)$. Finally sum the resulting squared norms over the terminal classes with their reciprocal stabilizer weights, which are at most one. This costs at most $x^{38}=o(u)$. The terminal class norm is the pulled-back norm used in the determinant comparison, not the initial Petersson norm on $Y_0$. The result is bounded by the claimed exponent since $u/2+o(u)\le u$ eventually.
+\end{proof}
+\begin{proposition}\label{prop:short-normalized}
+For sufficiently large $x$,
+
+\begin{equation}\label{eq:target-short-image}
+ \|A_s\phi\|_\sigma^2\le \exp(\Main-m\R+faL^4)
+ \quad(\phi\in\mathcal Q,\ s\in H).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{f3:lem:translate-expansion} and the numerical level compensation of Proposition~\ref{prop:level-compensation},
+\[
+ \log\|c_{\rm ss}^{-1}P_s\phi\|_\sigma^2
+ \le \Main-m\R+2\sum_{p}\operatorname{gain}(p)\log p+32faL+faL^3.
+\]
+Equation~\eqref{eq:prime-normalization} gives
+\[
+ \log|c_B|^2\le -2\sum_p\operatorname{gain}(p)\log p+2\sum_p E_p\log p+2\sum_{p\in S_B}\log p,
+\]
+where $S_B$ consists of the primes with nonzero gain or error. Lemma~\ref{lem:arithmetic-error-budget} bounds the second sum by $2faL^3$; $S_B\subseteq\{p\le x_1\}\cup\{N\}$ and $\log N\le25mL$. Hence the last sum contributes at most $2x_1\log x_1+50mL=o(faL^3)$. Therefore
+\[
+ \log\|A_s\phi\|_\sigma^2\le\Main-m\R+3faL^3+32faL+o(faL^3)
+ \le\Main-m\R+faL^4
+\]
+for all sufficiently large $x$, which proves \eqref{eq:target-short-image}.
+\end{proof}

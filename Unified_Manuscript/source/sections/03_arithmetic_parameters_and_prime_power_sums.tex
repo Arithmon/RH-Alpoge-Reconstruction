@@ -1,0 +1,462 @@
+\section{Arithmetic parameters and prime-power sums}\label{sec:parameters}
+
+We construct the parameters of Theorem~\ref{thm:arithmetic-criterion} and the weights and level primes for the theta lifts. The sparsity condition on $B$ permits the selection of disjoint pairs of coefficient indices.
+
+\subsection{Scales and the CM field}\label{sec:scales}
+
+Fix $d\in\Dset_0$ and $0<\varepsilon<1/100$. In every asymptotic estimate in $x$, we hold $d$ and $\varepsilon$ fixed. Put
+\begin{equation}\label{eq:scale-choices}
+ \begin{gathered}
+ W=x^{\varepsilon/6},\qquad x_1=\lfloor e^W\rfloor,\qquad
+ m=2^{\lceil\log_2\sqrt{x}\rceil},\qquad r=3^{\lceil\log_3(x^5)\rceil},\\
+ k=r+1-m,\qquad t_0=5r,\qquad 2^s=m^{22},\qquad
+ l_0=3^{\lfloor\log_3s\rfloor+4}.
+ \end{gathered}
+\end{equation}
+Thus $m$ is a power of two, $r$ is a power of three, and $l_0$ is the least power of three strictly greater than $27s$. The ranks and weight increment of the theta lifts are
+\begin{equation}\label{eq:rank-parameters}
+ n_j=k+j(t_0+1)\quad(0\le j\le m),\qquad \Delta=2r^8.
+\end{equation}
+Define the moduli and the positive integer $b$ by
+\begin{equation}\label{eq:moduli-choices}
+ \begin{gathered}
+ q_1=q_0\,3l_0\,2^s,\qquad q_2=(q_0d)^{s+6},\qquad Q=q_2^2,\\
+ b=q_1x_1\left(1+\left\lfloor\frac{e^{W^6}}{q_1x_1}\right\rfloor\right),\qquad
+ a=xb,\qquad L=\log b.
+ \end{gathered}
+\end{equation}
+In particular, $q_1x_1$ divides $b$. Put $K=\Q(\sqrt{-d})$ and $E=K(\zeta_{q_1})$, and fix the embedding of $K$ in $\C$ that sends $\sqrt{-d}$ to $i\sqrt d$. Let $\Phi$ denote the embeddings of $E$ in $\C$ that extend this embedding of $K$. As in Section~\ref{sec:arithmetic-sums}, identify $\Phi$ with $(\Z/q_1)^\times$ by the action on $\zeta_{q_1}$. Write $f=|\Phi|$ and
+\[
+ A=\{\tau\in\Phi:\tau\equiv1\pmod{q_0}\},\qquad
+ a_\tau=a\one_A(\tau).
+\]
+For a number field $F$, write $\mathcal O_F$ for its ring of integers and $\operatorname{rd}(F)=|\operatorname{disc}(F)|^{1/[F:\Q]}$ for its root discriminant. For a prime $p$ and a nonzero integer $n$, let $v_p(n)$ denote the exponent of $p$ in $n$.
+
+\begin{lemma}\label{lem:field-parameters}
+The field $E$ satisfies
+\[
+ [E:\Q]=2f,\qquad f=3l_0\,2^s h,\qquad |A|=f/h,
+ \qquad q_1d\mid q_2,\qquad 1\le\operatorname{rd}(E)\le q_1d.
+\]
+Every prime dividing $q_1$ splits in $K$.
+\end{lemma}
+\begin{proof}
+The discriminant of $K$ equals $-d$, and $d$ does not divide $q_1$. Thus $K$ ramifies at $d$ while $\Q(\zeta_{q_1})$ does not. Since $[K:\Q]=2$, the two fields have intersection $\Q$. Every prime factor of $3l_0\,2^s$ divides $q_0$, so $\varphi(q_1)=3l_0\,2^s\varphi(q_0)=3l_0\,2^s h$. Reduction modulo $q_0$ maps $(\Z/q_1)^\times$ onto $(\Z/q_0)^\times$ with kernel $A$. These facts give the degree and cardinalities.
+
+For the divisibility, compare the valuations in \eqref{eq:moduli-choices}:
+\begin{align*}
+ v_2(q_1d)&=4+s\le4(s+6)=v_2(q_2),\\
+ v_3(q_1d)&=\lfloor\log_3s\rfloor+6\le s+6=v_3(q_2).
+\end{align*}
+At $5,7,11,d$ the divisibility follows directly from the same definitions. The quadratic Gauss sum $G(\chi_{-d})$ satisfies $G(\chi_{-d})^2=-d$. Hence
+\[
+ K\subset\Q(\zeta_d),\qquad E\subset\Q(\zeta_{q_1d}),\qquad
+ \operatorname{rd}(E)\le\operatorname{rd}(\Q(\zeta_{q_1d}))\le q_1d.
+\]
+The last two inequalities follow from the relative and cyclotomic discriminant formulas, respectively.
+
+Finally, $d\equiv9239\pmod{18480}$ gives $-d\equiv1\pmod8$ and $-d\equiv1$ modulo each of $3,5,7,11$. These congruences show that every prime dividing $q_1$ splits in $K$. In particular, every prime $p$ with $\chi_{-d}(p)\ne1$ satisfies $p\ge13$.
+\end{proof}
+
+\begin{lemma}\label{lem:scale-bounds}
+For sufficiently large $x$ the choices in \eqref{eq:scale-choices}--\eqref{eq:moduli-choices} satisfy
+\begin{align*}
+ &\sqrt{x}\le m<2\sqrt{x},\qquad x^5\le r<3x^5,\qquad
+ 27s<l_0\le81s,\qquad s\le32\log x,\\
+ &W-1\le\log x_1\le W,\qquad W^6\le L\le W^6+1,\\
+ &x^{10^6}\le x_1,\qquad x_1^{10^6}\le b,\qquad
+ (\log x_1)^6\le L,\qquad L^{100}\le x,\\
+ &x^{11}\le 2^s\le f\le q_1\le x^{12},\qquad q_1d\le b,\\
+ &100m\le k,\qquad x^5/2\le k\le3x^5,\qquad n_m\le12rm.
+\end{align*}
+Moreover $\log L$ exceeds every fixed constant as $x\to\infty$, and $Q\le W^{C}$ for some constant $C$ depending only on $d$ and $\varepsilon$.
+\end{lemma}
+\begin{proof}
+For every real $v>1$ and integer $a_0\ge2$, $v\le a_0^{\lceil\log_{a_0}v\rceil}<a_0v$. Apply this inequality to $\sqrt{x}$ and $x^5$. Since $3^{\lfloor\log_3s\rfloor}\le s<3^{1+\lfloor\log_3s\rfloor}$, we also have $27s<l_0\le81s$. Finally,
+\begin{align*}
+ s=22\log_2 m&<22+11\log_2x\le32\log x,\\
+ x^{11}\le 2^s=m^{22}&<2^{22}x^{11},\\
+ q_1=3q_0l_0\,2^s&=O(x^{11}\log x).
+\end{align*} In particular $q_1\le x^{12}$ eventually. Lemma~\ref{lem:field-parameters} gives $2^s\le f\le q_1$.
+
+The inequalities $e^W/2\le x_1\le e^W$ give the bounds for $\log x_1$. Since $q_1x_1e^{-W^6}\to0$, the definition of $b$ gives $e^{W^6}<b\le2e^{W^6}$ for large $x$. This proves the bounds for $L$. Since $W/\log x\to\infty$, $W^6/W\to\infty$, and $100\varepsilon<1$, we obtain
+\[
+ 10^6\log x\le\log x_1,\quad 10^6\log x_1\le L,
+ \quad (\log x_1)^6\le L,\quad L^{100}\le x.
+\]
+The estimate for $q_1$ and the lower bound for $L$ give $q_1d\le b$. The bounds for $m,r$ imply $k=r+1-m\ge x^5/2\ge100m$ for large $x$, and $n_m=k+m(5r+1)\le12rm$. Finally,
+\[
+ \log Q=2(s+6)\log(q_0d)=O_d(\log x)=O_{d,\varepsilon}(\log W),
+\]
+which gives the required exponent $C$.
+\end{proof}
+
+In particular, $\log x_1\ge x^{\varepsilon/12}$ and $L\le2x^\varepsilon$ eventually. The construction of $B$ below will establish the remaining cardinality condition in \eqref{eq:parameter-bounds}.
+
+\subsection{A large subset of embeddings without short prime progressions}\label{sec:sparse-embeddings}
+
+For a rational prime $\ell$, let $q_1^{(\ell)}$ denote the largest divisor of $q_1$ coprime to $\ell$. We require a subset $B\subseteq\Phi$ with the following property: for every prime $\ell\le kt_0$, no $\sigma,\tau,\upsilon\in B$, signs $\eta,\eta'\in\{-1,1\}$ and integers $0<i<j<l_0$ satisfy
+\begin{equation}\label{eq:sparsity}
+ \tau\sigma^{-1}\equiv\eta\ell^i,\qquad
+ \upsilon\sigma^{-1}\equiv\eta'\ell^j\pmod{q_1^{(\ell)}}.
+\end{equation}
+The prohibition includes triples with repeated embeddings. We call a set with this property \emph{sparse up to $kt_0$}. For the proof we use the same definition with an arbitrary positive integer bound $P$ in place of $kt_0$.
+
+\begin{lemma}[Weighted Behrend construction]\label{lem:behrend}
+Let $u,H,J_0,o$ be positive integers with $(J_0H)^u\le o$. There is a set $S\subset\{0,\ldots,o-1\}$ with $|S|\ge H^u/(uH^2)$ such that
+\[
+ (\alpha+\beta)e_2\equiv\alpha e_1+\beta e_3\pmod o
+ \quad\Longrightarrow\quad e_1=e_2=e_3
+\]
+for $e_1,e_2,e_3\in S$ and positive integers $\alpha,\beta$ with $\alpha+\beta\le J_0$.
+\end{lemma}
+\begin{proof}
+The vectors in $\{0,\ldots,H-1\}^u$ have at most $u(H-1)^2+1\le uH^2$ distinct squared Euclidean norms. Choose one squared norm with at least $H^u/(uH^2)$ vectors. Map each such vector $z$ to $\sum_{v=0}^{u-1}z_v(J_0H)^v$ and let $S$ denote the image. The digit expansion gives an injection (if $J_0H=1$, the domain has one vector).
+
+In the stated congruence every digit sum is at most $(\alpha+\beta)(H-1)<J_0H$. Both integers lie between $0$ and $(J_0H)^u-1$, so the congruence gives equality of every digit. The vectors $z_1,z_2,z_3$ then satisfy $(\alpha+\beta)z_2=\alpha z_1+\beta z_3$. Since their squared norms agree,
+\[
+ \alpha\beta\|z_1-z_3\|^2
+ =(\alpha+\beta)(\alpha\|z_1\|^2+\beta\|z_3\|^2)
+       -\|(\alpha+\beta)z_2\|^2=0.
+\]
+Positivity of $\alpha\beta$ gives $z_1=z_3=z_2$, hence $e_1=e_2=e_3$.
+\end{proof}
+
+\begin{lemma}\label{lem:sparse-general}
+Suppose $(2l_0H)^u\le2^s$ and $2l_0(P+1)<2^s$. Then some $B\subset\Phi$ is sparse up to $P$, lies in the class $-1$ modulo $q_0$, and satisfies $|B|\ge H^u/(uH^2)$.
+\end{lemma}
+\begin{proof}
+Put $g=1+3l_0q_0$. For every positive integer $e$, successive squaring and factorization of the odd power give
+\[
+ v_2(g^e-1)=4+v_2(e).
+\]
+Write $e=2^at$ with $t$ odd. Because $g\equiv1\pmod{16}$, each $g^{2^j}+1$ has valuation one. The factorization
+\[
+ g^e-1=(g-1)\prod_{j=0}^{a-1}(g^{2^j}+1)
+               \sum_{j=0}^{t-1}(g^{2^a})^j
+\]
+has an odd final factor and $v_2(g-1)=4$. Thus $g$ has order $2^s$ modulo $2^{s+4}$.
+
+Apply Lemma~\ref{lem:behrend} with $J_0=2l_0$ and $o=2^s$. Set $B=\{-g^e\bmod q_1:e\in S\}$. Since $g\equiv1\pmod{q_0}$, the elements of $B$ lie in the required class. The order of $g$ modulo $2^{s+4}$ gives $|B|=|S|$.
+
+Suppose \eqref{eq:sparsity} holds for a prime $\ell\le P$. If $\ell=2$, reduce the first congruence modulo $3l_0$ and square it. Every ratio of elements of $B$ equals $1$ modulo $3l_0$, so $4^i\equiv1\pmod{3l_0}$. Write $i=3^at$ with $3\nmid t$. For $u\equiv1\pmod3$ we have $u^2+u+1\equiv3\pmod9$; hence
+\[
+ 4^i-1=(4-1)\prod_{j=0}^{a-1}(4^{2\cdot3^j}+4^{3^j}+1)
+                 \sum_{j=0}^{t-1}4^{3^aj}
+\]
+has valuation $1+a$. Hence $l_0\mid i$, contrary to $0<i<l_0$.
+
+If $\ell$ is odd, write $(\sigma,\tau,\upsilon)=(-g^{e_1},-g^{e_2},-g^{e_3})$. Reduce the two congruences modulo $2^{s+4}$ and square both sides to remove the signs. Raising the first to power $j$ and the second to power $i$ gives
+\[
+ g^{2j(e_2-e_1)}\equiv g^{2i(e_3-e_1)}\pmod{2^{s+4}},
+\]
+so
+\[
+ 2je_2\equiv 2(j-i)e_1+2ie_3\pmod{2^s}.
+\]
+The positive weights $2(j-i)$ and $2i$ sum to $2j<2l_0$. Lemma~\ref{lem:behrend} gives $e_1=e_2=e_3$. The first squared congruence now gives $\ell^{2i}\equiv1\pmod{2^{s+4}}$. Write $i=2^at$ with $t$ odd. Factoring the odd power and then the successive squares gives
+\begin{align*}
+ \ell^{2i}-1&=(\ell-1)(\ell+1)\prod_{j=1}^{a}(\ell^{2^j}+1)
+                  \sum_{j=0}^{t-1}\ell^{2^{a+1}j},\\
+ v_2(\ell^{2i}-1)&=v_2(\ell-1)+v_2(\ell+1)+a.
+\end{align*}
+Here $\ell^{2^j}\equiv1\pmod8$ for $j\ge1$, and the last sum is odd.
+One of the first two valuations equals one and the other contributes a power of two at most $\ell+1$. Consequently $2^{s+4}\le2(\ell+1)i$, which contradicts $2l_0(P+1)<2^s$. Neither case admits a triple.
+\end{proof}
+
+\begin{proposition}\label{prop:sparse-existence}
+For sufficiently large $x$ there exists a nonempty $B\subset\Phi$, sparse up to $kt_0$ and contained in the class $-1$ modulo $q_0$, with
+\[
+ \frac f h\le |B|L.
+\]
+\end{proposition}
+\begin{proof}
+Choose a fixed integer $u>66/\varepsilon+1$. Lemma~\ref{lem:scale-bounds} implies, eventually,
+\begin{equation*}
+ W\le2^s\le W^u,\qquad (2l_0)^u\le W,\qquad
+ 3l_0u2^u\le W^3,\qquad 2l_0(kt_0+1)<2^s.
+\end{equation*}
+For the last inequality, $kt_0\le45x^{10}$, $l_0=O(\log x)$ and $2^s\ge x^{11}$. Choose a power $H$ of two with $H^u\le2^s/W<(2H)^u$. Then $1\le H\le W$ and $(2l_0H)^u\le WH^u\le2^s$. Apply Lemma~\ref{lem:sparse-general} with $P=kt_0$. Its cardinality estimate gives
+\[
+ \frac f h=3l_0\,2^s
+ < 3l_0\,2^uWH^u
+ \le 3l_0u2^uWH^2|B|
+ \le W^6|B|\le L|B|.
+\]
+\end{proof}
+
+Fix one such $B$ and define, as in Section~\ref{sec:arithmetic-sums},
+\begin{equation}\label{eq:integer-weights}
+ \kappa_\tau=\begin{cases} b,&\tau\in B,\\ a/x_1,&\tau\notin B.\end{cases}
+\end{equation}
+Since $x_1\mid b$ and $x<x_1<b$ for large $x$, these weights are positive integers between $a/x_1$ and $b$. Proposition~\ref{prop:sparse-existence} and Lemma~\ref{lem:scale-bounds} give every inequality in \eqref{eq:parameter-bounds}.
+
+\subsection{The level primes and their norm elements}\label{sec:level-primes}
+
+We need two distinct primes $p_0,p_1$ in $[b^{10},b^{11}]$ with $p_i\equiv1\pmod Q$, and an algebraic integer $\pi_M\in\mathcal O_K$ with $\pi_M\overline{\pi_M}=p_0p_1$. The third prime $N$ must lie in a logarithmic interval that depends on the weights and the product of the first two primes. We use the notation $M=p_0p_1$ for this product; $\Main$ will denote the difference of the archimedean and finite-prime sums in Section~\ref{sec:main-amount}.
+
+\begin{lemma}\label{lem:prime-windows}
+For all sufficiently large $x$, every real $V\ge W$ admits a prime $p\equiv1\pmod Q$ with $V<\log p\le V+1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:scale-bounds}, $Q\le W^C$ for some fixed $C>0$. The Siegel--Walfisz theorem \citep{MV} gives, uniformly for $q\le(\log Y)^C$ and $(c,q)=1$,
+\[
+ \vartheta(Y;q,c)=\frac{Y}{\varphi(q)}+O_C\left(\frac{Y}{(\log Y)^{2C+2}}\right),
+ \qquad \vartheta(Y;q,c)=\sum_{\substack{p\le Y\\p\equiv c\ (q)}}\log p.
+\]
+Apply this estimate at $Y=e^{V+1}$ and $Y=e^V$, with $q=Q$ and $c=1$. Since $Q\le V^C$, subtraction gives
+\[
+ \vartheta(e^{V+1};Q,1)-\vartheta(e^V;Q,1)
+ =\frac{(e-1)e^V}{\varphi(Q)}+O_C(e^VV^{-2C-2})>0
+\]
+for sufficiently large $W$, uniformly in $V\ge W$. A prime in the interval contributes to this positive difference. The argument needs no effective threshold in $x$.
+\end{proof}
+
+Let $h_K$ denote the class number of $K$. Since $W/L\to0$, the $h_K+1$ intervals
+\[
+ [10L+2jW,\,10L+(2j+1)W]\qquad(0\le j\le h_K)
+\]
+lie in $[10L,11L]$ for all sufficiently large $x$. Lemma~\ref{lem:prime-windows} gives a prime congruent to $1$ modulo $Q$ in each logarithmic interval. Every such prime splits completely in $E$, since $q_1d\mid Q$ and $E\subset\Q(\zeta_{q_1d})$.
+
+\begin{proposition}\label{prop:level-pair}
+Two of these primes $p_0,p_1$ satisfy
+\[
+ \pi_M\overline{\pi_M}=M=p_0p_1
+ \qquad\text{for some }\pi_M\in\mathcal O_K.
+\]
+\end{proposition}
+\begin{proof}
+Choose one prime ideal of $\mathcal O_K$ above each of the $h_K+1$ primes. Two ideals $\mathfrak p_0,\mathfrak p_1$ have the same class in the ideal class group of $K$. Since $\mathfrak p_1\overline{\mathfrak p_1}=(p_1)$, the integral ideal $\mathfrak p_0\overline{\mathfrak p_1}$ is principal. Choose an integral generator $\pi_M$. Taking the absolute norm to $\Q$ gives $\pi_M\overline{\pi_M}=p_0p_1$.
+\end{proof}
+
+Fix the two primes and $\pi_M$. Define
+\begin{equation}\label{eq:level-window}
+ \bar w=\frac1f\sum_{\tau\in\Phi}\log\kappa_\tau,\qquad
+ G=\log\frac{M\operatorname{rd}(E)}{2\pi},\qquad
+ U=m\bar w+(m-1)G-\frac{15}{2}L.
+\end{equation}
+We choose the third prime $N$ with $N\equiv1\pmod Q$ and $U\le\log N\le U+\sqrt L$.
+
+\begin{proposition}\label{prop:level-N}
+For sufficiently large $x$ such a prime $N$ exists, with
+\[
+ mL\le\log N\le25mL,
+ \qquad \pi_N\overline{\pi_N}=N\quad\text{for some }\pi_N\in\Z[i]\subset\mathcal O_E.
+\]
+The prime $N$ differs from $p_0,p_1$.
+\end{proposition}
+\begin{proof}
+The weights satisfy $0\le\bar w\le L$. The bounds $20L\le\log M\le22L$ and $1\le\operatorname{rd}(E)\le b$ give $20L-2\le G\le23L$. Thus
+\[
+ (m-1)(20L-2)-\tfrac{15}{2}L\le U\le mL+23(m-1)L.
+\]
+For sufficiently large $x$, the left side is at least $mL$; the right side is at most $24mL$. Since $mL\ge W$, Lemma~\ref{lem:prime-windows} gives $N$ with $U<\log N\le U+1\le U+\sqrt L$. This proves the logarithmic bounds and $N>b^{11}$ eventually. Finally, $4\mid Q$ implies $N\equiv1\pmod4$. Fermat's two-square theorem gives integers $u_0,v_0$ with $N=u_0^2+v_0^2$. Since $4\mid q_1$, the field $E$ contains $i$ and the integer $\pi_N=u_0+iv_0$ has the desired norm.
+\end{proof}
+
+Both $\pi_M$ and $\pi_N$ determine a choice of prime in each conjugate pair above their respective rational primes. Indeed, for $p=p_0,p_1$ use $\pi=\pi_M$, and for $p=N$ use $\pi=\pi_N$. If $\mathfrak p$ lies over $p$, normalize its valuation by $v_{\mathfrak p}(p)=1$. Complete splitting gives integer valuations, and the norm identities give
+\[
+ v_{\mathfrak p}(\pi)+v_{\overline{\mathfrak p}}(\pi)=1.
+\]
+Exactly one valuation equals one and the other equals zero. Also, every $\tau\in A$ restricts to the identity on $\Q(i)$, for the chosen $i=\zeta_{q_1}^{q_1/4}$ and the identification of $\Phi$ with $(\Z/q_1)^\times$. We will use this common restriction when we impose the congruence condition at $N$.
+
+For every sufficiently large integer $x$, the field $E$, the sets $A,B$, the integer weights and the three primes satisfy the parameter conditions simultaneously.
+
+\subsection{Prime-power gains and the main amount}\label{sec:main-amount}
+
+We group the prime sum of Section~\ref{sec:arithmetic-sums} according to rational primes. For $p\nmid q_1$ and $0\le y\le a$ define
+\begin{equation}\label{eq:prime-power-gain}
+ s_p(y,\tau)=\sum_{e\ge1}\frac{1-\chi_{-d}(p^e)}2
+               \left(\frac{y}{p^e}-\kappa_{[-p^e]\tau}\right)_+.
+\end{equation}
+Put $s_p(y,\tau)=0$ if $p\mid q_1$. This convention agrees with the quadratic character, since such primes split in $K$. Define
+\begin{equation}\label{eq:finite-sum}
+ s_{\mathrm{fin}}(y,\tau)=2\sum_p s_p(y,\tau)\log p.
+\end{equation}
+Every term in \eqref{eq:prime-power-gain} is nonnegative. If $p^e\ge x_1$, the lower bound $\kappa_{[-p^e]\tau}\ge a/x_1$ and $y\le a$ make that term zero. If $p$ splits in $K$, the character factor vanishes for every $e$. Thus all the sums have finite support, and grouping the von Mangoldt sum \eqref{eq:prime-at-place} by prime powers gives $s_{\mathrm{fin}}(a,\tau)=s(\tau)$. In particular,
+\begin{equation}\label{eq:R-finite-sum}
+ \R=\sum_{\tau\in A}\bigl(s_{\mathrm{fin}}(a,\tau)-s_{\mathrm{main}}\bigr).
+\end{equation}
+The finite-prime estimate for the theta lifts will concern the following nonnegative real number at each prime:
+\begin{equation}\label{eq:gain-p}
+ \operatorname{gain}(p)=m\left(\sum_{\tau\in A}s_p(a,\tau)
+                              +k\sum_{\tau\in\Phi}s_p(\kappa_\tau,\tau)\right).
+\end{equation}
+Here $m$ counts the stages, and $k$ is the height of the columns in the weight construction. The gain vanishes for $p\ge x_1$ and for $\chi_{-d}(p)=1$.
+
+For the archimedean expression, let $\gamma$ denote Euler's constant and put
+\begin{equation}\label{eq:omega}
+ C_d=\gamma-\frac{L'}{L}(1,\chi_{-d}),\qquad
+ \Omega=\frac{2\pi e^{C_d}}{\operatorname{rd}(E)},\qquad
+ s_\infty(j)=\log(j!)+j\log(M/\Omega)\quad(j\in\Z_{\ge0}).
+\end{equation}
+In $L'/L(1,\chi_{-d})$, the letter $L$ denotes the Dirichlet $L$-function, not $\log b$. The character is real, so $C_d$ is real. The centering constant of Section~\ref{sec:remainders} has the following expression.
+
+\begin{lemma}\label{lem:centering-value}
+We have $c_{1,d}=-1-C_d$.
+\end{lemma}
+\begin{proof}
+For $g=1$ and modulus one, \eqref{eq:mellin} reads
+\[
+ F_{1,d}(s)=\frac{-\zeta'(s)/\zeta(s)+L'(s,\chi_{-d})/L(s,\chi_{-d})}{s(s-1)}
+             -\frac1{(s-1)^2}-\frac{c_{1,d}}{s-1}.
+\]
+Put $t=s-1$. The Laurent expansion of $\zeta$ and regularity of the quadratic $L$-function give
+\begin{align*}
+ \zeta(1+t)&=t^{-1}+\gamma+O(t),\\
+ -\frac{\zeta'}{\zeta}(1+t)+\frac{L'}L(1+t,\chi_{-d})&=t^{-1}-C_d+O(t).
+\end{align*}
+Consequently
+\begin{align*}
+ F_{1,d}(1+t)
+ &=\frac{(1-t+O(t^2))(t^{-1}-C_d+O(t))}{t}
+    -t^{-2}-c_{1,d}t^{-1}\\
+ &=(-1-C_d-c_{1,d})t^{-1}+O(1).
+\end{align*}
+Lemma~\ref{lem:mellin} gives holomorphy at $1$, so the coefficient of $t^{-1}$ vanishes.
+\end{proof}
+
+Define the sums
+\begin{equation}\label{eq:main-amount}
+ J=\sum_{\tau\in\Phi}s_\infty(\kappa_\tau),\qquad
+ F_0=\sum_{\tau\in\Phi}s_{\mathrm{fin}}(\kappa_\tau,\tau),\qquad
+ \Main=mk(J-F_0).
+\end{equation}
+
+\begin{lemma}\label{lem:main-identity}
+For sufficiently large $x$, $\Main\ge0$ and
+\[
+ \Main-m\R+2\sum_p\operatorname{gain}(p)\log p=m|A|s_{\mathrm{main}}+mkJ.
+\]
+\end{lemma}
+\begin{proof}
+Mertens' estimate $\sum_{n\le X}\Lambda(n)/n=\log X+O(1)$ gives a constant $C_0>0$ such that, for $0\le y\le a$,
+\[
+ 0\le s_{\mathrm{fin}}(y,\tau)\le2y\sum_{n<x_1}\frac{\Lambda(n)}n
+ \le2y(\log x_1+C_0).
+\]
+On the other hand, $\log(M/\Omega)=G-C_d\ge20L-2-C_d$. Since we hold $d$ fixed and $\log x_1=o(L)$, we have $\log(M/\Omega)\ge2(\log x_1+C_0)$ for sufficiently large $x$. Consequently $s_\infty(\kappa_\tau)\ge s_{\mathrm{fin}}(\kappa_\tau,\tau)$ for every $\tau$, and $\Main\ge0$.
+
+Equations \eqref{eq:finite-sum} and \eqref{eq:gain-p} give
+\[
+ 2\sum_p\operatorname{gain}(p)\log p=m\sum_{\tau\in A}s_{\mathrm{fin}}(a,\tau)+mkF_0.
+\]
+Substitution now gives the cancellation in the determinant comparison:
+\begin{align*}
+ \Main-m\R+2\sum_{p\text{ prime}}\operatorname{gain}(p)\log p
+ &=mk(J-F_0)-m\sum_{\tau\in A}\bigl(s_{\rm fin}(a,\tau)-s_{\rm main}\bigr)\\
+ &\quad+m\sum_{\tau\in A}s_{\rm fin}(a,\tau)+mkF_0\\
+ &=m|A|s_{\rm main}+mkJ.
+\end{align*}
+\end{proof}
+
+The factorial expression for the $m$ stages takes the form
+\begin{equation}\label{eq:chain-size-expression}
+ c_s=m\bigl(|A|s_\infty(a)+kJ\bigr).
+\end{equation}
+The next inequality explains the choice of the logarithmic interval for $N$ in \eqref{eq:level-window}.
+
+\begin{proposition}\label{prop:level-compensation}
+For sufficiently large $x$,
+\[
+ c_s-|A|a\log N\le\Main-m\R+2\sum_p\operatorname{gain}(p)\log p+32faL.
+\]
+\end{proposition}
+\begin{proof}
+Using \eqref{eq:s-main}, \eqref{eq:omega} and Lemma~\ref{lem:centering-value}, we obtain
+\begin{align*}
+ s_\infty(a)-s_{\mathrm{main}}
+ &=\log(a!)-a\log a+a+a(\bar w+G)\\
+ &\le a(\bar w+G)+1+\tfrac12\log a,
+\end{align*}
+where the last inequality follows from Stirling's bound. Proposition~\ref{prop:level-N} gives $\log N\ge m\bar w+(m-1)G-15L/2$. Hence
+\[
+ m(s_\infty(a)-s_{\mathrm{main}})-a\log N
+ \le a(G+\tfrac{15}{2}L)+m(1+\tfrac12\log a)\le32aL.
+\]
+For the last step, use $G\le23L$ and $m(1+\tfrac12\log a)\le aL$ eventually, since $m<2\sqrt{x}$, $a=xb$ and $\log a=L+\log x$. Multiply by $|A|$ and use $|A|\le f$. With \eqref{eq:chain-size-expression} and Lemma~\ref{lem:main-identity} this gives
+\begin{align*}
+ c_s-|A|a\log N
+ &\le m|A|s_{\rm main}+mkJ+32faL\\
+ &=\Main-m\R+2\sum_{p\text{ prime}}\operatorname{gain}(p)\log p+32faL.
+\end{align*}
+\end{proof}
+
+\subsection{A bound for the arithmetic errors}\label{sec:numerical-errors}
+
+The local divisibility estimates require an error at each prime, in addition to the gain in \eqref{eq:gain-p}. We establish here the numerical bound for the following allowable errors. Let
+\[
+ \mathscr P=\{p\text{ prime}:p<x_1,\ \chi_{-d}(p)\ne1\}\cup\{N\},\qquad
+ u=faL^3.
+\]
+For a prime $p<x_1$ with $\chi_{-d}(p)\ne1$, set
+\[
+ \operatorname{loss}(p)=\frac{faL^2}{p}
+ \begin{cases}m,&p\equiv\pm1\pmod m,\\1,&\text{otherwise}.\end{cases}
+\]
+Define $\operatorname{loss}(p)=0$ at all other primes and put
+\begin{equation}\label{eq:allowable-errors}
+ E_p=\begin{cases}
+ 2\operatorname{loss}(p),&p<x_1,\ \chi_{-d}(p)\ne1,\\
+ 2mfb,&p=N,\\
+ 0,&p\notin\mathscr P.
+ \end{cases}
+\end{equation}
+The inequalities for $N$ and $x_1$ ensure that the cases do not overlap.
+
+\begin{lemma}\label{lem:arithmetic-error-budget}
+For sufficiently large $x$,
+\[
+ \sum_p E_p\log p\le u,\qquad \sum_{p\in\mathscr P}\log p\le b.
+\]
+\end{lemma}
+\begin{proof}
+Write $L_1=\log x_1$ and $T=4faL^2L_1$. At the prime $N$, the bound $\log N\le25mL$ gives
+\[
+ E_N\log N\le50m^2fbL\le200faL\le T
+\]
+for large $x$. At a prime $p<x_1$ with $\chi_{-d}(p)\ne1$ and $p\not\equiv\pm1\pmod m$, we have $E_p\log p\le T/p$. If $p\equiv\pm1\pmod m$, write $p=mc\pm1$ for an integer $c\ge1$. Then $mc\le p+1\le2p$, so $E_p\log p\le T/c$.
+
+Assign the integer $1$ to $N$, the integer $p$ to each prime in the second case, and the integer $c$ to each prime in the third case. At most four primes share any integer $c$, since only $N,c,mc-1,mc+1$ can occur. Every integer in this assignment is at most $x_1$. Therefore
+\[
+ \sum_p E_p\log p\le4T\sum_{c\le x_1}\frac1c
+ \le16faL^2L_1(1+L_1)\le32faL^2L_1^2\le u,
+\]
+where the final step follows from $L\ge L_1^6$ and $L_1\to\infty$. Finally,
+\[
+ \sum_{p\in\mathscr P}\log p\le x_1\log x_1+25mL\le b
+\]
+for large $x$, because $\log x_1\le W$, $L\ge W^6$ and $m<2\sqrt{x}$.
+\end{proof}
+
+For any real numbers $e_p\ge0$ with $e_p=0$ for $p\notin\mathscr P$ and $\sum_p e_p\log p\le u$, define the positive rational number
+\begin{equation}\label{eq:prime-normalization}
+ c_B(e)=\prod_{p\in\mathscr P}p^{-\lfloor\operatorname{gain}(p)-e_p\rfloor}.
+\end{equation}
+The integral estimates for the theta lifts must justify the chosen numbers $e_p$. Lemma~\ref{lem:arithmetic-error-budget} shows that the particular choice $e_p=E_p$ satisfies the numerical requirement, but we do not assume that it satisfies any local estimate.
+
+\begin{lemma}\label{lem:rounding-budget}
+For every such choice of $(e_p)$,
+\[
+ 2\log c_B(e)\le-2\sum_p\operatorname{gain}(p)\log p+2u+2b.
+\]
+\end{lemma}
+\begin{proof}
+The inequality $\lfloor t\rfloor\ge t-1$ for real $t$ gives
+\begin{align*}
+ 2\log c_B(e)
+ &\le-2\sum_p\operatorname{gain}(p)\log p
+      +2\sum_p e_p\log p+2\sum_{p\in\mathscr P}\log p\\
+ &\le-2\sum_p\operatorname{gain}(p)\log p+2u+2b.
+\end{align*}
+\end{proof}
+
+Combining Proposition~\ref{prop:level-compensation} with Lemma~\ref{lem:rounding-budget} yields the entirely numerical inequality
+\begin{equation}\label{eq:combined-numerical}
+ c_s-|A|a\log N+2\log c_B(e)\le\Main-m\R+32faL+2u+2b.
+\end{equation}
+The local divisibility and upper determinant estimates must use the same errors $(e_p)$ and scalar $c_B(e)$.
+
+For large $x$, we have $32faL+2u+2b\le faL^4$, since $u=faL^3$, $a=xb$ and $L\to\infty$. Hence
+\begin{equation}\label{eq:numerical-upper}
+ c_s-|A|a\log N+2\log c_B(e)\le\Main-m\R+faL^4.
+\end{equation}
