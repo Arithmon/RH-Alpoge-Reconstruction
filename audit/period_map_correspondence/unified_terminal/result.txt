@@ -1,0 +1,4 @@
+PASS cyclic actions=5913 mixed stabilizers=4975
+PASS equality, scalar, block sign, support, zero cases, cancellation
+PASS complex Gram matrix, transported pairing and i-row mutation
+PASS branch B=-2 brStd=-12 q/n=1/168, double division rejected
