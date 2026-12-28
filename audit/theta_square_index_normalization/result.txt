@@ -1,0 +1,6 @@
+PASS odd ranks, orientation, denominator, missing conjugate, homothety
+PASS split p=3 n=9 inverse=1/3 return=9 strict=3 distinct equality=1
+PASS mixed corner triples=729 beyond initial condition=36
+PASS arbitrary planes=42875 nonsquare quotients=20790
+PASS inert=1008 forward and reverse, coefficient e=2
+PASS split=406875 strict=377472 equal=29403
