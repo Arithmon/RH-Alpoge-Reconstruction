@@ -132,6 +132,37 @@ In [tripleformula (ii)][triple] the prefactor is $1/m$, so the constrained
 sum of phases is exactly $m$. This equality of sums on the theta line
 implies no termwise divisibility.
 
+### Corollary for the reduced Gauss sum
+
+Put $Z=A\cap C$, $u=[B:X+Y]$, $v=[Z:T]$ and $N=B\cap(A+C)$.
+The [bijection in the proof of (iv)][swap] gives the cyclic identification
+
+$$
+Q=\frac{C\cap(A+B)}{Z+Y}\ \simeq\ \frac{N}{X+Y},\qquad [z]\mapsto[y],\quad z+y\in A.
+$$
+
+Indeed both additive projections of $P=\{(z,y)\in C\times B:z+y\in A\}$ onto
+these quotients are surjective by the numerator conditions and have kernel
+$K=(Z\times X)+\{(t,-t):t\in Y\}$. If $z=z_0+t$ with $z_0\in Z$,
+$t\in Y$, then $y+t\in X$, and conversely $y=x-t$ gives $z-t\in Z$.
+
+Duality for $E_H$ reverses inclusions and preserves finite indices
+(by inverse transpose in lattice bases). It exchanges sums and
+intersections by integrality on each summand and biduality. Thus
+$Z^\#=A+C$ by self-duality, so $(B+Z)^\#=N$ and
+$[B:N]=[B+Z:B]=[Z:T]=v$. Hence $u=v|Q|$ and $m^2=uv=v^2|Q|$.
+
+In the fixed Hom family $m$ is a positive integer. Since $(m/v)^2=|Q|$
+is integral, reducing the fraction gives $v\mid m$. The [fibers in (iii)][fibers]
+have size $v$. With unrestricted path independence, [tripleformula (iii)][triple]
+now gives $1=\mu=(v/m)\sum_{z\in Q}f(z)$, hence
+
+$$
+\sum_{z\in Q}f(z)=\sqrt{|Q|}=m/v\in\mathbf Z_{>0}.
+$$
+
+Part (iv) alone fixes the magnitude. Path independence fixes the phase.
+
 ## The detour in the base vector
 
 Return to pairs. For $A=(L_1,L'_1)$, $B=(L_2,L'_1)$, $C=(L_2,L'_2)$,
@@ -193,6 +224,12 @@ I checked the [pinned archive][pin] at `40e56bab026552e089d7afcfeff08d2defb9c005
   a nonzero fixed vector, character sums and an eighth-power identity.
   Positivity does not require each phase to be one. [e1path and e2path][axes]
   transport the moved vector in one coordinate at a time.
+* The archive's [pairs and Quo][pairs] use $P$ and $P/\mathrm{triv}$.
+  The latter indexes the [unreduced sum][sumphi]. [mem_big][big]
+  identifies $\mathrm{big}$ with $K$ above. [card_idx and big_swap][cardidx]
+  count $v[P:K]$ constrained pairs of representatives and preserve
+  $[P:K]$ under the swap. I found no explicit positive integral
+  evaluation of the reduced sum in these sources or long §§7 and 11.
 
 I searched the original sources for these declarations and related
 index powers, IsSquare, valuations and compositions. I did not locate
@@ -206,9 +243,10 @@ or the native family is assumed. JustRH Hypothesis 13.1 remains open.
 ## Replay
 
 [SquareIndex.lean](SquareIndex.lean) checks split parity, the inert
-entry identity, divisibility given the index equation, and composition
-given the restricted law. The lattice and theta arguments above are
-paper proofs. There is no native instantiation or archive build.
+entry identity, divisibility and the reduced square given the index
+equations, and composition given the restricted law.
+The lattice and theta arguments above are paper proofs. There is no
+native instantiation or archive build.
 Lean 4.33.1 with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`
 on `LEAN_PATH` reports only `propext`, `Quot.sound` and `Classical.choice`
 across the arithmetic proofs and no axioms for composition.
@@ -218,7 +256,11 @@ It adapts an independently reconstructed synthetic grid. The 729 triples
 test only the corner condition. The 35 planes in $\mathbf F_2^4$ test
 the index identity outside the Hom hypotheses. Their inverse images in
 $\mathbf Z^4$ have equal covolumes, yet 20,790 triples give nonsquare
-ratios. The other grids use local exponents, with no native data.
+ratios. On the 15 Lagrangians for the standard symplectic form, all
+3,375 ordered triples check the quotient bijection and index identities.
+Of 855 triples with square pairwise indices, 375 give $|Q|=1$ and 480
+give $|Q|=4$. Outside this subset 1,170 give $|Q|=2$ and 1,350 still
+give $|Q|=1$. These tests evaluate no phases and use no native data.
 
 From the repository root, with the Lean dependencies available, run
 
@@ -269,3 +311,9 @@ grep -Fx 'AssertionError: corner defect' "$t/sign.log"
 [mu]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/KernelLattices/ColumnData/ColumnDataEquations/MuFinal.lean#L59-L126
 [axes]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/KernelLattices/ColumnData/ColumnDataEquations/NormOneUnitIdealAlt.lean#L78-L99
 [export]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/TorsionIntegrality/QuadraticSemicharacters/SelfDualCovolume.lean#L29-L31
+[swap]: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/ece067b7b686bf41c37d85db90d1317f2b287ecb/manuscript/sec7_chain.tex#L106
+[fibers]: https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/ece067b7b686bf41c37d85db90d1317f2b287ecb/manuscript/sec7_chain.tex#L100
+[pairs]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/TorsionIntegrality/QuadraticSemicharacters/CayleyGaussianIntegrals/TripleSumEighthOf.lean#L13-L49
+[sumphi]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/TorsionIntegrality/QuadraticSemicharacters/CayleyGaussianIntegrals/TripleSumEighthOf.lean#L137-L156
+[big]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/TorsionIntegrality/QuadraticSemicharacters/CayleyGaussianIntegrals/TripleEighthProof.lean#L29-L46
+[cardidx]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/LocalToGlobal/TorsionIntegrality/QuadraticSemicharacters/CayleyGaussianIntegrals/TripleEighthProof.lean#L73-L110

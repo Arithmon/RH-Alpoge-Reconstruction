@@ -1,4 +1,5 @@
 """Exact synthetic checks for the long manuscript, section 7. Python 3.9+."""
+from collections import Counter
 from fractions import Fraction
 from itertools import permutations, product
 from math import isqrt
@@ -103,6 +104,46 @@ def arbitrary_triples():
         total += 1
     require((total, nonsquare) == (42875, 20790), "plane regression")
     print(f"PASS arbitrary planes={total} nonsquare quotients={nonsquare}")
+    lagrangian_triples(planes)
+
+
+def lagrangian_triples(planes):
+    # Index arithmetic only. Pair the low two bits with the high two bits.
+    def orthogonal(x, y):
+        return ((x & (y >> 2)) ^ (y & (x >> 2))) in (0, 3)
+
+    def add(a, b):
+        return {x ^ y for x in a for y in b}
+
+    def coset(x, sub):
+        return frozenset(x ^ y for y in sub)
+
+    lag = [a for a in planes if all(orthogonal(x, y) for x in a for y in a)]
+    require(len(lag) == 15, "Lagrangian enumeration")
+    counts = Counter()
+    for a, b, c in product(lag, repeat=3):
+        ab, bc, ac = a & b, b & c, a & c
+        nc, nb = c & add(a, b), b & add(a, c)
+        dc, db = add(ac, bc), add(ab, bc)
+        q = len(nc) // len(dc)
+        graph = {(coset(z, dc), coset(y, db)) for z in nc for y in nb if z ^ y in a}
+        require(len({x for x, _ in graph}) == q == len(graph) ==
+                len({y for _, y in graph}) == len(nb) // len(db), "cyclic quotient bijection")
+        u, v = len(b) // len(db), len(ac) // len(ac & b)
+        require(len(b) == v * len(nb), "dual index")
+        require(u == v * q, "reduced order")
+        ij, jk, ik = (4 // len(x) for x in (ab, bc, ac))
+        require(ij * jk == ik * v**2 * q, "reduced multiplier")
+        square = all(isqrt(k)**2 == k for k in (ij, jk, ik))
+        counts[square, q] += 1
+        if square:
+            m = Fraction(isqrt(ij) * isqrt(jk), isqrt(ik))
+            require(isqrt(q)**2 == q and m == v * isqrt(q), "integral reduced root")
+    require(counts == {(True, 1): 375, (True, 4): 480, (False, 1): 1350, (False, 2): 1170},
+            "Lagrangian orders including nonsquare controls")
+    square_count = counts[True, 1] + counts[True, 4]
+    print(f"PASS Lagrangian triples={sum(counts.values())} square indices={square_count}"
+          f" Q=1:{counts[True, 1]} Q=4:{counts[True, 4]} outside Q=2:{counts[False, 2]}")
 
 
 def mixed_corner():

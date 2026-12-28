@@ -36,6 +36,13 @@ theorem rootDvd (ab bc ac u v : ℕ) (h : ab ^ 2 * bc ^ 2 = ac ^ 2 * (u * v)) :
   rw [mul_pow, h]
   exact dvd_mul_right _ _
 
+/-- The order of the reduced quotient is a square once the raw multiplier is integral. -/
+theorem reducedSquare (m v q : ℕ) (hv : 0 < v) (h : m ^ 2 = v ^ 2 * q) :
+    v ∣ m ∧ q = (m / v) ^ 2 := by
+  have hd : v ∣ m := (Nat.pow_dvd_pow_iff (by decide : (2 : ℕ) ≠ 0)).mp ⟨q, h⟩
+  refine ⟨hd, Nat.mul_left_cancel (pow_pos hv 2) ?_⟩
+  rw [← h, ← mul_pow, Nat.mul_div_cancel' hd]
+
 def repeats {X : Type*} (a b c : X) : Prop := a = b ∨ b = c ∨ a = c
 
 /-- The hypothesis models the printed, restricted path law on the whole product. -/
@@ -52,6 +59,7 @@ theorem compose {X Y : Type*} (F : X × Y → Type*) (I : ∀ a b, F a → F b)
 #print axioms splitEven
 #print axioms cornerExcess
 #print axioms rootDvd
+#print axioms reducedSquare
 #print axioms compose
 
 end ThetaSquareIndex
